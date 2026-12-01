@@ -2576,7 +2576,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-04-12 تيسيسرمصطلح الحديث.mp4",
    "minutes": 16.2,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T01:10+05:00",
+    "by": "nightly"
+   },
    "repair": "fixed 81%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
@@ -2590,7 +2593,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-04-13 تيسيسرمصطلح الحديث.mp4",
    "minutes": 17.5,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T01:10+05:00",
+    "by": "nightly"
+   },
    "repair": "fixed 83%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
