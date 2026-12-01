@@ -26,7 +26,7 @@ def build(script, out_name, env_home="../"):
         return f.read()
 
 
-PAGES = [
+PAGES = [   # kitab-template books are built in main(): h4_site, h3_site, books_site (Tibyan, Baydawi, Taysir, Nukhba)
     # (folder, file, builder, built html, audio files {site path: source})
     ("mishkat1", "iman.html", "m1_build.py", "mishkat1_cards.html", {}),
     ("mishkat1", "hifz.html", "m1_hifz.py", "mishkat1_hifz.html", {}),
@@ -109,8 +109,8 @@ __PAPERS__
 """
 
 PAPERS = [
-    ("1", "التبیان، تیسیر مصطلح الحدیث، شرح نخبۃ الفکر، آئینہ قادیانیت", "", []),
-    ("2", "بیضاوی (ربع پارہ اول)", "", []),
+    ("1", "التبیان، تیسیر مصطلح الحدیث، شرح نخبۃ الفکر، آئینہ قادیانیت", "", "__B1__"),   # books_site: linked once a book has cards
+    ("2", "بیضاوی (ربع پارہ اول)", "", "__B2__"),
     ("3", "مشکوٰۃ المصابیح جلد اول", "پیر 11 جنوری",
      [("mishkat1/hifz.html", "حفظ الأحاديث", "نصاب کی 38 احادیث · یاد کرنے کی مشق اور دہرائی", ["hifz"]),
       ("mishkat1/iman.html", "كتاب الإيمان", "الفصل الأول · 2 حدیثیں", ["sample"])]),
@@ -121,13 +121,15 @@ PAPERS = [
 TAGS = {"sample": "نمونہ", "audio": "آواز یہیں", "hifz": "15 نمبر"}
 
 
-def home_html(h4_links, h3_links=()):
+def home_html(h4_links, h3_links=(), book_links=None):
     items = []
     for n, name, date, links in PAPERS:
         if links == "__H4__":
             links = h4_links
         elif links == "__H3__":
             links = list(h3_links)
+        elif links in ("__B1__", "__B2__"):
+            links = list((book_links or {}).get(links[3], []))
         if links:
             lis = "".join(
                 f'<li><a href="{href}"><span class="t" lang="ar">{t}</span><span class="d">{d}</span>'
@@ -183,6 +185,25 @@ def main():
         done3, n3, aud3 = h3_site.summary(D3)
         h3_links = [("hidaya3/", "فہرست", f"{len(done3)} {'کتاب' if len(done3) == 1 else 'کتابیں'} ({'، '.join(k['title'].replace('كتاب ', '') for k in done3)}) · {n3} کارڈ · صفحات بشریٰ جلد ٥ کے",
                      ["audio"] if aud3 else [])]
+    # Tibyan, Taysir, Nukhba (paper 1) and Baydawi (paper 2): one folder per book with cards; no cards -> no page, no link
+    import books_site, books_data
+    b_pages, _, DB = books_site.pages()
+    for rel, body in b_pages.items():
+        dst = os.path.join(SITE, rel)
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        with open(dst, "w", encoding="utf-8") as f:
+            f.write(full_document(body))
+    book_links = {}
+    for slug, (_, paper) in books_data.BOOKS.items():
+        folder = os.path.join(SITE, slug)
+        for old in glob.glob(os.path.join(folder, "*.html")):
+            if os.path.relpath(old, SITE).replace(os.sep, "/") not in b_pages:
+                os.remove(old)
+        if os.path.isdir(folder) and not os.listdir(folder):
+            os.rmdir(folder)
+        link = books_site.home_link(DB[slug])
+        if link:
+            book_links.setdefault(paper, []).append(link)
     done = [k for k in D["kitabs"] if k["cards"]]
     n = sum(len(k["cards"]) for k in done)
     h4_links = [("hidaya4/", "فہرست", f"{len(done)} کتابیں ({'، '.join(k['title'].replace('كتاب ', '') for k in done)}) · {n} کارڈ", ["audio"])]
@@ -197,7 +218,7 @@ def main():
             if not os.path.exists(dst) or os.path.getsize(dst) != os.path.getsize(src):
                 shutil.copyfile(src, dst)
     with open(os.path.join(SITE, "index.html"), "w", encoding="utf-8") as f:
-        f.write(full_document(home_html(h4_links, h3_links)))
+        f.write(full_document(home_html(h4_links, h3_links, book_links)))
     with open(os.path.join(SITE, "robots.txt"), "w") as f:
         f.write("User-agent: *\nDisallow: /\n")
     open(os.path.join(SITE, ".nojekyll"), "w").close()

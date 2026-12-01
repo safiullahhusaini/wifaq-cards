@@ -1629,13 +1629,14 @@
    "id": "eng-books-site",
    "kind": "eng",
    "book": null,
-   "state": "todo",
+   "state": "done",
    "claim": null,
    "title": "Pages for the four books: src/cards/books_data.py + books_site.py (pattern of h3_data.py/h3_site.py, same kitab_template.html), registered in build_site.py PAGES, linked from the home paper list. One folder per book (tibyan/, baydawi/, taysir/, nukhba/): contents page from <slug>_toc.py (every heading in book order with its page and card count, «ابھی کارڈ نہیں» where none), and one page per top-level heading (Baydawi: per surah, cards ordered by ayah) with cards grouped by `topic`. Cards come from src/cards/books/<slug>/<slug>_<key>.py (TEMPLATE.py). Section labels per book: masala = Taysir/Nukhba «تعریف و حکم», Tibyan «اصل بات», Baydawi «تفسیر»; dalil = Taysir/Nukhba «مثال و دلیل», Tibyan «دلیل و مثال», Baydawi «نحو، بلاغت، قراءت». Tags: U = teacher green (ts), R = book blue «کتاب (استاد کی قراءت)», A = amber. The card head shows the lesson date «پچھلے سال کی کلاس» and the ts; no audio yet (play button hidden until eng-audio-host), page = the heading's page from the contents list, footer says pages are heading-level from the Bushra contents pages.",
    "needs": "nothing (test with a throwaway card file built from one Taysir transcript; don't commit it)",
    "done_when": "build_site.py builds the four books' pages (empty books: no page, no home link, like h3); existing pages byte-identical; Playwright 390×844 screenshot of one contents view and one topic page with the test card looks right; HANDOVER section 0f written",
    "why": "lessons of the four books can go live as soon as they are carded",
-   "created": "2026-12-01"
+   "created": "2026-12-01",
+   "note": "done 2 Dec 2026"
   },
   {
    "id": "eng-toc-tibyan",
@@ -1653,13 +1654,14 @@
    "id": "eng-toc-taysir",
    "kind": "eng",
    "book": "taysir",
-   "state": "todo",
+   "state": "done",
    "claim": null,
    "title": "src/cards/books/taysir_toc.py from the Taysir (Tahhan, Bushra 3rd ed., 224 pp) contents photos IMG_20261009_150616, 150631, 150638 (from-me.md): same format and rules as eng-toc-tibyan.",
    "needs": "nothing",
    "done_when": "as eng-toc-tibyan",
    "why": "as eng-toc-tibyan",
-   "created": "2026-12-01"
+   "created": "2026-12-01",
+   "note": "done 2 Dec 2026"
   },
   {
    "id": "eng-toc-nukhba",
@@ -2464,7 +2466,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-01 تيسيسرمصطلح الحديث.mp4",
    "minutes": 19.0,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T00:52+05:00",
+    "by": "nightly"
+   },
    "repair": "fixed 91%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
@@ -2478,7 +2483,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-02 تيسيسرمصطلح الحديث.mp4",
    "minutes": 20.8,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T00:52+05:00",
+    "by": "nightly"
+   },
    "repair": "fixed 89%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
@@ -2492,7 +2500,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-08 تيسيسرمصطلح الحديث.mp4",
    "minutes": 20.9,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T00:52+05:00",
+    "by": "nightly"
+   },
    "repair": "fixed 77%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
@@ -2520,7 +2531,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-15 تيسيسرمصطلح الحديث.mp4",
    "minutes": 17.8,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T00:52+05:00",
+    "by": "nightly"
+   },
    "repair": "fixed 86%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
@@ -2534,7 +2548,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-16 تيسيسرمصطلح الحديث.mp4",
    "minutes": 25.2,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T00:52+05:00",
+    "by": "nightly"
+   },
    "repair": "fixed 88%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
@@ -2548,7 +2565,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-04-06 تيسيسرمصطلح الحديث.mp4",
    "minutes": 16.4,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T00:52+05:00",
+    "by": "nightly"
+   },
    "repair": "fixed 89%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
