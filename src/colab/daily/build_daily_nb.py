@@ -95,7 +95,8 @@ else:
 
 # Settings used by the repair and Opus code below
 BOOK_ORDER = ["ہدایہ جلد رابع", "ہدایہ جلد ثالث", "مشکوۃ المصابیح جلد اول", "مشکوۃ المصابیح جلد دوم",
-              "تیسیر مصطلح الحدیث", "شرح نخبۃ الفکر", "التبیان فی علوم القرآن", "بیضاوی", "آئینہ قادیانیت"]
+              "التبیان فی علوم القرآن", "بیضاوی", "تیسیر مصطلح الحدیث", "شرح نخبۃ الفکر", "آئینہ قادیانیت"]
+# 1 Dec 2026 (user): the four last-year books are carded in this order: Tibyan, Baydawi, Taysir, Nukhba
 OPUS_ONLY = CONFIG.get("opus_only", {})
 ONLY_BOOKS = CONFIG["repair_books"]
 WHISPER_MODEL = CONFIG.get("whisper_model", "large-v3")
@@ -180,7 +181,10 @@ if '5' not in globals().get("SKIP", set()):
     new_todo = [t for t in new_todo if os.path.exists(t["path"])]
     NEW_ALL = list(new_todo)
     new_todo = [t for t in new_todo if not rx.transcript_for_audio(t["path"])]
-    new_todo.sort(key=lambda t: t["date"])
+    # this year's class recordings first (by date); then CONFIG["transcribe"] in the order the list gives (1 Dec 2026:
+    # the user's book order Tibyan, Baydawi, Taysir, Nukhba; a plain date sort would mix the books)
+    _this_year = NEW_CFG.get("year", "1448")
+    new_todo.sort(key=lambda t: (t["year"] != _this_year, t["date"] if t["year"] == _this_year else ""))
 if not new_todo:
     print("No new class recordings to transcribe.")
 elif not (rx.LANES or rx.setup_lanes(_secret)):
