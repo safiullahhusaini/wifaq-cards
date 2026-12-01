@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>تیسیر مصطلح الحدیث · تمہیدی کارڈ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root {
+  --paper: #FDFCFB; --surface: #FFFFFF; --ink: #1F1A1B; --muted: #6E6566; --rule: #E9E3E2;
+  --matn: #A3211A; --teacher: #17624C; --teacher-tint: #E3F2EC; --book: #2B4B7E; --ai: #8A5A00; --ai-tint: #FBF0DA; --focus: #2B4B7E;
+  --ui: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; --arabic: "Amiri", "Noto Naskh Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+    --matn: #F07B6F; --teacher: #5CC7A2; --teacher-tint: #173229; --book: #93B2EA; --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+  --matn: #F07B6F; --teacher: #5CC7A2; --teacher-tint: #173229; --book: #93B2EA; --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 15px; padding-inline: 16px; padding-block: 0 48px; }
+.wrap { max-width: 720px; margin: 0 auto; }
+[lang="ar"] { font-family: var(--arabic); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+header { padding-block: 14px 6px; display: grid; gap: 4px; }
+.homelink { justify-self: start; color: var(--book); font-size: 13.5px; font-weight: 600; text-decoration: none; padding-block: 6px; }
+h1 { margin: 6px 0 0; font-family: var(--arabic); color: var(--matn); font-size: clamp(34px, 8vw, 46px); line-height: 1.3; }
+.lead { margin: 0; color: var(--muted); font-size: 14px; line-height: 2; max-width: 62ch; }
+.tochead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 16px 4px; }
+.tochead h2 { margin: 0; font-size: 15px; color: var(--muted); }
+form.jump { display: flex; gap: 4px; margin-inline-start: auto; }
+form.jump input { inline-size: 92px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 14px; direction: ltr; text-align: center; }
+form.jump button { cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 13.5px; }
+.msg { margin: 8px 0 0; background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+ol.toc { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc li { border-bottom: 1px solid var(--rule); padding-block: 11px 10px; display: grid; gap: 3px; }
+.toc .row { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
+.toc .tt { font-family: var(--arabic); font-size: 22px; line-height: 1.6; color: var(--muted); }
+.toc a.row .tt { color: var(--matn); font-weight: 700; }
+.toc a.row:hover .tt, .toc a.row:focus-visible .tt { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.toc .dots { flex: 1 1 24px; min-inline-size: 24px; border-bottom: 2px dotted var(--rule); transform: translateY(-5px); }
+.toc .pp { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc .sub { font-size: 12.5px; color: var(--muted); }
+.toc .sub b { color: var(--teacher); font-weight: 600; }
+.toc .sub .ex { color: var(--matn); font-weight: 600; margin-inline-start: 10px; }
+details.exw { font-size: 13px; }
+.toc .sub .pe { color: var(--muted); margin-inline-start: 10px; white-space: nowrap; }
+.toc .sub .pe.hot { color: var(--book); font-weight: 600; }
+details.exw.pw summary { color: var(--book); }
+details.exw.pw li { border-inline-start-color: var(--book); }
+details.exw.pw .ar { color: var(--ink); }
+details.exw summary { cursor: pointer; color: var(--matn); padding-block: 4px; }
+details.exw ul { list-style: none; margin: 4px 0 2px; padding: 0; display: grid; gap: 8px; }
+details.exw li { display: grid; gap: 1px; border-inline-start: 3px solid var(--matn); padding-inline-start: 10px; }
+details.exw .ar { font-family: var(--arabic); font-size: 18px; line-height: 1.8; color: var(--matn); }
+details.exw .said { line-height: 1.9; }
+details.exw .when { color: var(--muted); font-size: 12px; }
+.ltr { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+section.how { margin-block-start: 26px; border-top: 1px solid var(--rule); padding-block-start: 14px; display: grid; gap: 6px; }
+section.how h2 { margin: 0; font-size: 15px; }
+section.how ul { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 13.5px; line-height: 2.1; }
+
+.toc li.lv2 { padding-inline-start: 16px; }
+.toc li.lv3 { padding-inline-start: 32px; }
+.toc li.lv2 .tt { font-size: 19px; }
+.toc li.lv3 .tt { font-size: 17.5px; }
+.toc li.lv1 .tt { font-weight: 700; }
+.note { margin: 6px 0 0; background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+@media (max-width: 460px) { .toc li.lv2 { padding-inline-start: 10px; } .toc li.lv3 { padding-inline-start: 20px; } }</style>
+</head>
+<body>
+
+<div class="wrap" dir="rtl" lang="ur">
+  <header>
+    <a class="homelink" href="../">→ تمام پرچے</a>
+    <h1>تیسیر مصطلح الحدیث</h1>
+    <p class="lead">عنوانات اسی ترتیب سے جیسے کتاب کی فہرست میں ہیں، ہر عنوان کے ساتھ اس کا صفحہ اور کارڈوں کی تعداد۔ اب تک 30 کارڈ، 6 اسباق (پچھلے سال کی کلاس) سے۔</p>
+    <p class="note">صفحہ نمبر مکتبۃ البشریٰ کے نسخے کی فہرست سے ہیں اور عنوان کے ہیں: ہر کارڈ پر اس عنوان کا صفحہ لکھا ہے جس کے تحت وہ آتا ہے، کارڈ کا اپنا صفحہ نہیں۔ اصل جگہ کارڈ کی پہلی عربی سطر سے پہچانیں۔</p>
+  </header>
+  <div class="tochead">
+    <h2>فہرست</h2>
+    <form class="jump" id="jump" role="search"><input inputmode="numeric" placeholder="صفحہ نمبر" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form>
+  </div>
+  <p class="msg" id="msg" hidden></p>
+  <ol class="toc">
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">مقدمة الطبعة الجديدة</span><span class="dots"></span><span class="pp">3</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">مقدمة الطبعة القديمة</span><span class="dots"></span><span class="pp">5</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">مقدمة صاحب التعليق حفظه الله</span><span class="dots"></span><span class="pp">6</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><a class="row" href="p8.html#u0"><span class="tt" lang="ar">ترجمة المؤلف رحمه الله</span><span class="dots"></span><span class="pp">8</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">علم مصطلح الحديث</span><span class="dots"></span><span class="pp">10</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><a class="row" href="p13.html#u0"><span class="tt" lang="ar">مقدمة الطبعة الأولى للمؤلف رحمه الله</span><span class="dots"></span><span class="pp">13</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">المقدمة العلمية في نشأة علم المصطلح وأشهر المصنفات فيه</span><span class="dots"></span><span class="pp">17</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><a class="row" href="p17.html#u1"><span class="tt" lang="ar">1- نبذة تاريخية عن نشأة علم المصطلح والأطوار التي مر بها</span><span class="dots"></span><span class="pp">17</span></a><div class="sub"><b>6 کارڈ</b>، 2 اسباق</div></li>
+    <li class="lv2"><a class="row" href="p17.html#u2"><span class="tt" lang="ar">2- أشهر المصنفات في علم المصطلح</span><span class="dots"></span><span class="pp">19</span></a><div class="sub"><b>7 کارڈ</b>، 2 اسباق</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">3- تعريفات أولية</span><span class="dots"></span><span class="pp">24</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">علم المصطلح</span><span class="dots"></span><span class="pp">24</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الحديث</span><span class="dots"></span><span class="pp">24</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الخبر</span><span class="dots"></span><span class="pp">24</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الأثر</span><span class="dots"></span><span class="pp">25</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الإسناد</span><span class="dots"></span><span class="pp">25</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">السند</span><span class="dots"></span><span class="pp">25</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المتن</span><span class="dots"></span><span class="pp">25</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المسنَد (بفتح النون)</span><span class="dots"></span><span class="pp">25</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المسنِد (بكسر النون)</span><span class="dots"></span><span class="pp">26</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المحدث</span><span class="dots"></span><span class="pp">26</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الحافظ</span><span class="dots"></span><span class="pp">26</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الحاكم</span><span class="dots"></span><span class="pp">26</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الباب الأول: الخبر</span><span class="dots"></span><span class="pp">27</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مخطط الخبر وتقسيماته</span><span class="dots"></span><span class="pp">28</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><a class="row" href="p27.html#u2"><span class="tt" lang="ar">الفصل الأول: تقسيم الخبر بالنسبة لوصوله إلينا، وفيه مبحثان</span><span class="dots"></span><span class="pp">29</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u3"><span class="tt" lang="ar">المبحث الأول: الخبر المتواتر</span><span class="dots"></span><span class="pp">29</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u4"><span class="tt" lang="ar">شروطه</span><span class="dots"></span><span class="pp">29</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u5"><span class="tt" lang="ar">حكمه</span><span class="dots"></span><span class="pp">30</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u6"><span class="tt" lang="ar">أقسامه</span><span class="dots"></span><span class="pp">30</span></a><div class="sub"><b>2 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u7"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">31</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u8"><span class="tt" lang="ar">المبحث الثاني: خبر الآحاد</span><span class="dots"></span><span class="pp">32</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u9"><span class="tt" lang="ar">حكمه</span><span class="dots"></span><span class="pp">32</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">الفصل الثاني: تقسيما خبر الآحاد، وفيه مبحثان</span><span class="dots"></span><span class="pp">33</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الأول: تقسيم خبر الآحاد بالنسبة إلى عدد طرقه، وفيه ثلاثة مطالب</span><span class="dots"></span><span class="pp">33</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u12"><span class="tt" lang="ar">المطلب الأول: المشهور</span><span class="dots"></span><span class="pp">33</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مخطط أسانيد حديث: إن الله لا يقبض العلم انتزاعا</span><span class="dots"></span><span class="pp">34</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u14"><span class="tt" lang="ar">المستفيض</span><span class="dots"></span><span class="pp">35</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u15"><span class="tt" lang="ar">المشهور غير الاصطلاحي</span><span class="dots"></span><span class="pp">35</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u16"><span class="tt" lang="ar">أنواع المشهور غير الاصطلاحي</span><span class="dots"></span><span class="pp">35</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u17"><span class="tt" lang="ar">حكم المشهور</span><span class="dots"></span><span class="pp">36</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p27.html#u18"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">36</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الثاني: العزيز</span><span class="dots"></span><span class="pp">37</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">38</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">توضيح المثال بالرسم</span><span class="dots"></span><span class="pp">38</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الثالث: الغريب</span><span class="dots"></span><span class="pp">39</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الغريب المطلق أو الفرد المطلق</span><span class="dots"></span><span class="pp">39</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الغريب النسبي أو الفرد النسبي</span><span class="dots"></span><span class="pp">40</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">42</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الثاني: تقسيم خبر الآحاد بالنسبة إلى قوته وضعفه، وفيه مطلبان</span><span class="dots"></span><span class="pp">43</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الأول: الخبر المقبول، وفيه مقصدان</span><span class="dots"></span><span class="pp">43</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المقصد الأول: أقسام المقبول</span><span class="dots"></span><span class="pp">44</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الصحيح</span><span class="dots"></span><span class="pp">44</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">ما هو أول مصنف في الصحيح المجرد</span><span class="dots"></span><span class="pp">48</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المستخرجات على الصحيحين</span><span class="dots"></span><span class="pp">51</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مراتب الصحيح</span><span class="dots"></span><span class="pp">52</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الحسن</span><span class="dots"></span><span class="pp">54</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكمه</span><span class="dots"></span><span class="pp">55</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مراتبه</span><span class="dots"></span><span class="pp">55</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">معنى قول الترمذي وغيره: «حديث حسن صحيح»</span><span class="dots"></span><span class="pp">57</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الصحيح لغيره</span><span class="dots"></span><span class="pp">58</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الحسن لغيره</span><span class="dots"></span><span class="pp">59</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">خبر الآحاد المقبول المحتف بالقرائن</span><span class="dots"></span><span class="pp">60</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المقصد الثاني: تقسيم الخبر المقبول إلى معمول به وغير معمول به</span><span class="dots"></span><span class="pp">61</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المحكم ومختلف الحديث</span><span class="dots"></span><span class="pp">61</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">ناسخ الحديث ومنسوخه</span><span class="dots"></span><span class="pp">64</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أهميته وصعوبته وأشهر المبرزين فيه</span><span class="dots"></span><span class="pp">64</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">بم يعرف الناسخ من المنسوخ؟</span><span class="dots"></span><span class="pp">65</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">66</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الثاني: الخبر المردود، وفيه ثلاثة مقاصد</span><span class="dots"></span><span class="pp">67</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الخبر المردود وأسباب رده</span><span class="dots"></span><span class="pp">67</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المقصد الأول: الضعيف</span><span class="dots"></span><span class="pp">67</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أوهى الأسانيد</span><span class="dots"></span><span class="pp">68</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم روايته</span><span class="dots"></span><span class="pp">69</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم العمل به</span><span class="dots"></span><span class="pp">69</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات التي هي مظنة الضعيف</span><span class="dots"></span><span class="pp">70</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المقصد الثاني: المردود بسبب سقط من الإسناد</span><span class="dots"></span><span class="pp">71</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أنواع السقط</span><span class="dots"></span><span class="pp">71</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أنواع السقط الظاهر</span><span class="dots"></span><span class="pp">72</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المعلق</span><span class="dots"></span><span class="pp">72</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم المعلقات في «الصحيحين»</span><span class="dots"></span><span class="pp">73</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المرسل</span><span class="dots"></span><span class="pp">73</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المرسل عند الفقهاء والأصوليين</span><span class="dots"></span><span class="pp">75</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مرسل الصحابي</span><span class="dots"></span><span class="pp">76</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">77</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المعضل</span><span class="dots"></span><span class="pp">78</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المنقطع</span><span class="dots"></span><span class="pp">79</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المنقطع عند المتأخرين من أهل الحديث</span><span class="dots"></span><span class="pp">80</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أنواع السقط الخفي</span><span class="dots"></span><span class="pp">81</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المدلس</span><span class="dots"></span><span class="pp">81</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أقسام التدليس</span><span class="dots"></span><span class="pp">81</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم التدليس</span><span class="dots"></span><span class="pp">85</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الأغراض الحاملة على التدليس</span><span class="dots"></span><span class="pp">85</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات في التدليس والمدلسين</span><span class="dots"></span><span class="pp">86</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المرسل الخفي</span><span class="dots"></span><span class="pp">87</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">ملحقات الحديث المنقطع</span><span class="dots"></span><span class="pp">88</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تعريف المعنعن</span><span class="dots"></span><span class="pp">88</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تعريف المؤنن</span><span class="dots"></span><span class="pp">89</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المقصد الثالث: المردود بسبب طعن في الراوي</span><span class="dots"></span><span class="pp">90</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أسباب الطعن في الراوي</span><span class="dots"></span><span class="pp">90</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الموضوع</span><span class="dots"></span><span class="pp">91</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">طرق الوضاعين في صياغة الحديث</span><span class="dots"></span><span class="pp">91</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مذاهب الكرامية في وضع الحديث</span><span class="dots"></span><span class="pp">93</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المتروك</span><span class="dots"></span><span class="pp">96</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أسباب اتهام الراوي بالكذب</span><span class="dots"></span><span class="pp">96</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المنكر</span><span class="dots"></span><span class="pp">97</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الفرق بينه وبين الشاذ</span><span class="dots"></span><span class="pp">98</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المعروف</span><span class="dots"></span><span class="pp">99</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الشاذ والمحفوظ</span><span class="dots"></span><span class="pp">100</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم الشاذ والمحفوظ</span><span class="dots"></span><span class="pp">101</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المعلل</span><span class="dots"></span><span class="pp">101</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تعريف العلة</span><span class="dots"></span><span class="pp">102</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">بم يستعان على إدراك العلة؟</span><span class="dots"></span><span class="pp">103</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل العلة في الإسناد تقدح في المتن؟</span><span class="dots"></span><span class="pp">103</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المخالفة للثقات</span><span class="dots"></span><span class="pp">105</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المدرج</span><span class="dots"></span><span class="pp">105</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مدرج الإسناد</span><span class="dots"></span><span class="pp">106</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مدرج المتن</span><span class="dots"></span><span class="pp">106</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم الإدراج</span><span class="dots"></span><span class="pp">107</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">108</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المقلوب</span><span class="dots"></span><span class="pp">108</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الأسباب الحاملة على القلب</span><span class="dots"></span><span class="pp">109</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم الحديث المقلوب</span><span class="dots"></span><span class="pp">110</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">110</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المزيد في متصل الأسانيد</span><span class="dots"></span><span class="pp">110</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الاعتراضات الواردة على ادعاء وقوع الزيادة:</span><span class="dots"></span><span class="pp">111</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المضطرب</span><span class="dots"></span><span class="pp">112</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">شروط تحقق الاضطراب</span><span class="dots"></span><span class="pp">112</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المصحف</span><span class="dots"></span><span class="pp">113</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تقسيماته</span><span class="dots"></span><span class="pp">114</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مخطط توضيحي لتقسيمات المصحف</span><span class="dots"></span><span class="pp">116</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الجهالة بالراوي</span><span class="dots"></span><span class="pp">117</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أنواع المجهول</span><span class="dots"></span><span class="pp">118</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات في أسباب الجهالة</span><span class="dots"></span><span class="pp">119</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">البدعة</span><span class="dots"></span><span class="pp">120</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم رواية المبتدع</span><span class="dots"></span><span class="pp">120</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل لحديث المبتدع اسم خاص؟</span><span class="dots"></span><span class="pp">120</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">سوء الحفظ</span><span class="dots"></span><span class="pp">121</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">الفصل الثالث خبر الآحاد المشترك بين المقبول والمردود، وفيه مبحثان</span><span class="dots"></span><span class="pp">122</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الأول: تقسيم الخبر بالنسبة إلى من أسند إليه، وفيه أربعة مطالب</span><span class="dots"></span><span class="pp">122</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الأول: الحديث القدسي</span><span class="dots"></span><span class="pp">122</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الفرق بينه وبين القرآن</span><span class="dots"></span><span class="pp">122</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">عدد الأحاديث القدسية</span><span class="dots"></span><span class="pp">123</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">صيغ روايته</span><span class="dots"></span><span class="pp">123</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">123</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الثاني: المرفوع</span><span class="dots"></span><span class="pp">124</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الثالث: الموقوف</span><span class="dots"></span><span class="pp">125</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">فروع تتعلق بالمرفوع حكما</span><span class="dots"></span><span class="pp">126</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الرابع: المقطوع</span><span class="dots"></span><span class="pp">128</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">من مظنات الموقوف والمقطوع:</span><span class="dots"></span><span class="pp">129</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الثاني: أنواع أخرى مشتركة بين المقبول والمردود، وفيه أربعة مطالب</span><span class="dots"></span><span class="pp">130</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الأول: المسند</span><span class="dots"></span><span class="pp">130</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الثاني: المتصل</span><span class="dots"></span><span class="pp">131</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الثالث: زيادات الثقات</span><span class="dots"></span><span class="pp">131</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم الزيادة في المتن</span><span class="dots"></span><span class="pp">132</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم الزيادة في الإسناد</span><span class="dots"></span><span class="pp">134</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المطلب الرابع: الاعتبار والمتابع والشاهد</span><span class="dots"></span><span class="pp">135</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الباب الثاني: صفة من تقبل روايته وما يتعلق بذلك من الجرح والتعديل</span><span class="dots"></span><span class="pp">137</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">الفصل الأول: في الراوي وشروط قبوله</span><span class="dots"></span><span class="pp">137</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مذهب الحافظ ابن عبد البر في ثبوت العدالة</span><span class="dots"></span><span class="pp">138</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل يُقبل الجرح والتعديل من غير بيان سببه؟</span><span class="dots"></span><span class="pp">139</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">اجتماع الجرح والتعديل في راو واحد</span><span class="dots"></span><span class="pp">140</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم رواية من عُرِفَ بالتساهل أو بقبول التلقين أو كثرة السهو</span><span class="dots"></span><span class="pp">141</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">الفصل الثاني: فكرة عامة عن كتب الجرح والتعديل</span><span class="dots"></span><span class="pp">142</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جدول مراتب الجرح والتعديل</span><span class="dots"></span><span class="pp">146</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">الفصل الثالث: مراتب الجرح والتعديل</span><span class="dots"></span><span class="pp">147</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مراتب التعديل وبعض ألفاظها</span><span class="dots"></span><span class="pp">147</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مراتب الجرح وألفاظها</span><span class="dots"></span><span class="pp">148</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم هذه المراتب</span><span class="dots"></span><span class="pp">148</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الباب الثالث: الرواية وآدابها وكيفية ضبطها</span><span class="dots"></span><span class="pp">149</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">الفصل الأول: كيفية ضبط الرواية وطرق تحملها، وفيه أربعة مباحث</span><span class="dots"></span><span class="pp">149</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الأول: كيفية سماع الحديث وتحمله وصفة ضبطه</span><span class="dots"></span><span class="pp">149</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جدول طرق التحمل وصيغ الأداء (أ)</span><span class="dots"></span><span class="pp">151</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جدول طرق التحمل وصيغ الأداء (ب)</span><span class="dots"></span><span class="pp">152</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الثاني: طرق التحمل وصيغ الأداء</span><span class="dots"></span><span class="pp">153</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">السماع من لفظ الشيخ</span><span class="dots"></span><span class="pp">153</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">القراءة على الشيخ</span><span class="dots"></span><span class="pp">153</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الإجازة</span><span class="dots"></span><span class="pp">154</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المناولة</span><span class="dots"></span><span class="pp">155</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الكتابة</span><span class="dots"></span><span class="pp">156</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الإعلام</span><span class="dots"></span><span class="pp">157</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الوصية</span><span class="dots"></span><span class="pp">157</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الوجادة</span><span class="dots"></span><span class="pp">157</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الثالث: كتابة الحديث وضبطه والتصنيف فيه</span><span class="dots"></span><span class="pp">158</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكم كتابة الحديث</span><span class="dots"></span><span class="pp">158</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">سبب الاختلاف في حكم كتابته</span><span class="dots"></span><span class="pp">158</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الجمع بين أحاديث الإباحة وبين أحاديث النهي</span><span class="dots"></span><span class="pp">158</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">اصطلاحات في كتابة ألفاظ الأداء وغيرها</span><span class="dots"></span><span class="pp">159</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أنواع التصنيف في الحديث</span><span class="dots"></span><span class="pp">160</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الرابع: صفة رواية الحديث</span><span class="dots"></span><span class="pp">161</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">رواية الحديث بالمعنى وشروطها</span><span class="dots"></span><span class="pp">162</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">اللحن في الحديث وسببه</span><span class="dots"></span><span class="pp">163</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">غريب الحديث</span><span class="dots"></span><span class="pp">163</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">164</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">الفصل الثاني: آداب الرواية، وفيه مبحثان</span><span class="dots"></span><span class="pp">165</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الأول: آداب المحدث</span><span class="dots"></span><span class="pp">165</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">166</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المبحث الثاني: آداب طالب الحديث</span><span class="dots"></span><span class="pp">166</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الباب الرابع: الإسناد وما يتعلق به، وفيه فصلان</span><span class="dots"></span><span class="pp">168</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">الفصل الأول: لطائف الإسناد</span><span class="dots"></span><span class="pp">168</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جدول الحديث باعتبار عدد الرواة</span><span class="dots"></span><span class="pp">169</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الإسناد العالي والنازل</span><span class="dots"></span><span class="pp">170</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أقسام العلو</span><span class="dots"></span><span class="pp">170</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أقسام النزول</span><span class="dots"></span><span class="pp">172</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">172</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جدول الحديث باعتبار أوصاف الرواة (أ)</span><span class="dots"></span><span class="pp">173</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جدول الحديث باعتبار أوصاف الرواة (ب)</span><span class="dots"></span><span class="pp">174</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المسلسل</span><span class="dots"></span><span class="pp">175</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أنواعه</span><span class="dots"></span><span class="pp">175</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المسلسل بأحوال الرواة</span><span class="dots"></span><span class="pp">175</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المسلسل بصفات الرواة</span><span class="dots"></span><span class="pp">176</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المسلسل بصفات الرواية</span><span class="dots"></span><span class="pp">177</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">179</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">رواية الأكابر عن الأصاغر</span><span class="dots"></span><span class="pp">179</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">رواية الآباء عن الأبناء</span><span class="dots"></span><span class="pp">181</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">رواية الأبناء عن الآباء</span><span class="dots"></span><span class="pp">181</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المدبج ورواية الأقران</span><span class="dots"></span><span class="pp">182</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">السابق واللاحق</span><span class="dots"></span><span class="pp">184</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">الفصل الثاني: معرفة الرواة وفيه واحد وعشرون نوعا من أنواع علوم الحديث</span><span class="dots"></span><span class="pp">185</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">1- معرفة الصحابة</span><span class="dots"></span><span class="pp">185</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تعديل جميع الصحابة</span><span class="dots"></span><span class="pp">186</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أكثرهم حديثا</span><span class="dots"></span><span class="pp">187</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أكثرهم فتيا</span><span class="dots"></span><span class="pp">187</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">عدد الصحابة</span><span class="dots"></span><span class="pp">188</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">189</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">2- معرفة التابعين</span><span class="dots"></span><span class="pp">189</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">طبقات التابعين</span><span class="dots"></span><span class="pp">190</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الفقهاء السبعة</span><span class="dots"></span><span class="pp">190</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">191</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">3- معرفة الإخوة والأخوات</span><span class="dots"></span><span class="pp">191</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">4- معرفة المتفق والمفترق</span><span class="dots"></span><span class="pp">193</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">5- معرفة المؤتلف والمختلف</span><span class="dots"></span><span class="pp">195</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">6- معرفة المتشابه</span><span class="dots"></span><span class="pp">197</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أنواع أخرى من المتشابه</span><span class="dots"></span><span class="pp">197</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">198</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">7- معرفة المهمل</span><span class="dots"></span><span class="pp">198</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الفرق بينه وبين المبهم</span><span class="dots"></span><span class="pp">199</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">8- معرفة المبهمات</span><span class="dots"></span><span class="pp">199</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">9- معرفة الوحدان</span><span class="dots"></span><span class="pp">200</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">10- معرفة من ذكر بأسماء أو صفات مختلفة</span><span class="dots"></span><span class="pp">201</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">11- معرفة المفردات من الأسماء والكنى والألقاب</span><span class="dots"></span><span class="pp">202</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">12- معرفة أسماء من اشتهروا بكناهم</span><span class="dots"></span><span class="pp">203</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أقسام أصحاب الكنى وأمثلتها</span><span class="dots"></span><span class="pp">203</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">13- معرفة الألقاب</span><span class="dots"></span><span class="pp">204</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">14- معرفة المنسوبين إلى غير آبائهم</span><span class="dots"></span><span class="pp">206</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">15- معرفة النسب التي على خلاف ظاهرها</span><span class="dots"></span><span class="pp">207</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">16- معرفة تواريخ الرواة</span><span class="dots"></span><span class="pp">208</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">17- معرفة من اختلط من الثقات</span><span class="dots"></span><span class="pp">210</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">18- معرفة طبقات العلماء والرواة</span><span class="dots"></span><span class="pp">211</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">19- معرفة الموالي من الرواة والعلماء</span><span class="dots"></span><span class="pp">212</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">20- معرفة الثقات والضعفاء من الرواة</span><span class="dots"></span><span class="pp">213</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه وأنواعها:</span><span class="dots"></span><span class="pp">213</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">21- معرفة أوطان الرواة وبلدانهم</span><span class="dots"></span><span class="pp">214</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المصنفات فيه</span><span class="dots"></span><span class="pp">215</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">فهرس المصادر والمراجع</span><span class="dots"></span><span class="pp">216</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">فهرس الموضوعات</span><span class="dots"></span><span class="pp">218</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+  </ol>
+</div>
+<script>
+const KITABS = [{"t": "مقدمة الطبعة الجديدة", "f": 3, "to": 4, "h": ""}, {"t": "مقدمة الطبعة القديمة", "f": 5, "to": 5, "h": ""}, {"t": "مقدمة صاحب التعليق حفظه الله", "f": 6, "to": 7, "h": ""}, {"t": "ترجمة المؤلف رحمه الله", "f": 8, "to": 9, "h": "p8.html"}, {"t": "علم مصطلح الحديث", "f": 10, "to": 12, "h": ""}, {"t": "مقدمة الطبعة الأولى للمؤلف رحمه الله", "f": 13, "to": 16, "h": "p13.html"}, {"t": "المقدمة العلمية في نشأة علم المصطلح وأشهر المصنفات فيه", "f": 17, "to": 26, "h": "p17.html"}, {"t": "الباب الأول: الخبر", "f": 27, "to": 136, "h": "p27.html"}, {"t": "الباب الثاني: صفة من تقبل روايته وما يتعلق بذلك من الجرح والتعديل", "f": 137, "to": 148, "h": ""}, {"t": "الباب الثالث: الرواية وآدابها وكيفية ضبطها", "f": 149, "to": 167, "h": ""}, {"t": "الباب الرابع: الإسناد وما يتعلق به، وفيه فصلان", "f": 168, "to": 215, "h": ""}, {"t": "فهرس المصادر والمراجع", "f": 216, "to": 217, "h": ""}, {"t": "فهرس الموضوعات", "f": 218, "to": 218, "h": ""}];
+const toLatin = (v) => String(v).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const J = document.getElementById("jump");
+if (J) J.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = toLatin(e.target.querySelector("input").value || ""), msg = document.getElementById("msg");
+  if (!/^\d+$/.test(v)) return;
+  const p = +v, k = [...KITABS].reverse().find((x) => x.f <= p && p <= x.to);
+  if (k && k.h) { location.href = `${k.h}#p${p}`; return; }
+  msg.hidden = false;
+  msg.textContent = k ? `صفحہ ${p} «${k.t}» میں ہے؛ اس کے کارڈ ابھی نہیں بنے۔` : `صفحہ ${p} اس فہرست میں نہیں۔`;
+});
+</script>
+
+</body>
+</html>

@@ -2466,13 +2466,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-01 تيسيسرمصطلح الحديث.mp4",
    "minutes": 19.0,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T00:52+05:00",
-    "by": "nightly"
-   },
+   "claim": null,
    "repair": "fixed 91%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 5,
+   "qa": "full: wrong lines fixed in place (03-01:1, 03-02:5, 03-08:4, 03-15:0, 03-16:3, 04-06:1), 0 left"
   },
   {
    "id": "taysir-2025-03-02",
@@ -2483,13 +2482,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-02 تيسيسرمصطلح الحديث.mp4",
    "minutes": 20.8,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T00:52+05:00",
-    "by": "nightly"
-   },
+   "claim": null,
    "repair": "fixed 89%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 5,
+   "qa": "full: wrong lines fixed in place (03-01:1, 03-02:5, 03-08:4, 03-15:0, 03-16:3, 04-06:1), 0 left"
   },
   {
    "id": "taysir-2025-03-08",
@@ -2500,13 +2498,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-08 تيسيسرمصطلح الحديث.mp4",
    "minutes": 20.9,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T00:52+05:00",
-    "by": "nightly"
-   },
+   "claim": null,
    "repair": "fixed 77%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 5,
+   "qa": "full: wrong lines fixed in place (03-01:1, 03-02:5, 03-08:4, 03-15:0, 03-16:3, 04-06:1), 0 left"
   },
   {
    "id": "taysir-2025-03-09",
@@ -2531,13 +2528,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-15 تيسيسرمصطلح الحديث.mp4",
    "minutes": 17.8,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T00:52+05:00",
-    "by": "nightly"
-   },
+   "claim": null,
    "repair": "fixed 86%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 4,
+   "qa": "focused: wrong lines fixed in place (03-01:1, 03-02:5, 03-08:4, 03-15:0, 03-16:3, 04-06:1), 0 left"
   },
   {
    "id": "taysir-2025-03-16",
@@ -2548,13 +2544,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-16 تيسيسرمصطلح الحديث.mp4",
    "minutes": 25.2,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T00:52+05:00",
-    "by": "nightly"
-   },
+   "claim": null,
    "repair": "fixed 88%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 7,
+   "qa": "focused: wrong lines fixed in place (03-01:1, 03-02:5, 03-08:4, 03-15:0, 03-16:3, 04-06:1), 0 left"
   },
   {
    "id": "taysir-2025-04-06",
@@ -2565,13 +2560,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-04-06 تيسيسرمصطلح الحديث.mp4",
    "minutes": 16.4,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T00:52+05:00",
-    "by": "nightly"
-   },
+   "claim": null,
    "repair": "fixed 89%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 4,
+   "qa": "focused: wrong lines fixed in place (03-01:1, 03-02:5, 03-08:4, 03-15:0, 03-16:3, 04-06:1), 0 left"
   },
   {
    "id": "taysir-2025-04-12",

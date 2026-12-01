@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>الباب الأول: الخبر · تیسیر مصطلح الحدیث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+/* One kitab of a book. Two views on one page:
+   فہرست (contents, styled like the book's own contents page: title … page) and a unit view (one bab/fasl,
+   its cards, page chips). Recordings live in a bottom sheet behind the header button. */
+:root {
+  --paper: #FDFCFB; --surface: #FFFFFF; --ink: #1F1A1B; --muted: #6E6566; --rule: #E9E3E2;
+  --matn: #A3211A; --matn-tint: #FBEDEB; --teacher: #17624C; --teacher-tint: #E3F2EC;
+  --book: #2B4B7E; --book-tint: #E8EEF8; --note: #545A68; --note-tint: #EDEEF2;
+  --ai: #8A5A00; --ai-tint: #FBF0DA; --focus: #2B4B7E;
+  --shadow: 0 1px 2px rgba(31,26,27,.05), 0 4px 16px rgba(31,26,27,.05);
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;
+  --ui: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+    --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+    --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+    --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+  --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+  --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+  --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 15px; padding-inline: 16px; padding-block: 0 110px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+[lang="ar"] { font-family: var(--arabic); }
+button, input, a.btn { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* header */
+header.top { padding-block: 14px 8px; display: grid; gap: 4px; }
+.topbar { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.homelink { color: var(--book); font-size: 13.5px; font-weight: 600; text-decoration: none; padding-block: 6px; }
+.homelink:hover { text-decoration: underline; }
+.recbtn { margin-inline-start: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--rule);
+  background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 600; }
+.recbtn svg { width: 15px; height: 15px; fill: none; stroke: var(--teacher); stroke-width: 1.7; stroke-linecap: round; }
+.recbtn:hover { border-color: var(--teacher); }
+h1 { margin: 6px 0 0; font-family: var(--arabic); font-weight: 700; color: var(--matn); font-size: clamp(36px, 8vw, 50px); line-height: 1.25; }
+.meta { color: var(--muted); font-size: 13.5px; line-height: 1.9; margin: 0; }
+.meta b { color: var(--ink); font-weight: 600; }
+
+/* contents (فہرست) */
+.tochead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 14px 4px; }
+.tochead h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); }
+form.jump { display: flex; gap: 4px; margin-inline-start: auto; }
+form.jump input { inline-size: 92px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px;
+  padding: 5px 12px; font-size: 14px; font-variant-numeric: tabular-nums; direction: ltr; text-align: center; }
+form.jump button { cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 5px 13px; font-size: 13.5px; }
+.msg { margin: 8px 0 0; color: var(--ink); background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+.msg a { color: var(--book); font-weight: 600; }
+ol.toc { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc li { border-bottom: 1px solid var(--rule); padding-block: 10px 9px; display: grid; gap: 4px; }
+.toc li.lv3 { padding-inline-start: 22px; }
+.toc a.row { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
+.toc .tt { font-family: var(--arabic); line-height: 1.6; }
+.toc li.lv1 .tt { font-size: 23px; color: var(--matn); font-weight: 700; }
+.toc li.lv2 .tt { font-size: 20px; font-weight: 700; }
+.toc li.lv3 .tt { font-size: 18.5px; }
+.toc .dots { flex: 1 1 24px; min-inline-size: 24px; border-bottom: 2px dotted var(--rule); transform: translateY(-5px); }
+.toc .pp { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc a.row:hover .tt, .toc a.row:focus-visible .tt { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.toc .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.toc .sub .n { margin-inline-end: 4px; }
+.toc .sub .none { color: var(--ai); }
+.toc .sub .exn { color: var(--matn); font-weight: 600; margin-inline-end: 4px; }
+.toc .sub .pxn { color: var(--book); font-weight: 600; margin-inline-end: 4px; }
+a.pchip { text-decoration: none; color: var(--ink); border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 0 9px;
+  font-size: 12.5px; line-height: 1.9; font-variant-numeric: tabular-nums; }
+a.pchip:hover { border-color: var(--ink); }
+
+/* unit view */
+.ubar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); margin-inline: -16px; padding: 8px 16px 8px;
+  border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
+.ubar-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back { flex: none; cursor: pointer; text-decoration: none; color: var(--book); font-size: 13.5px; font-weight: 600; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 12px; background: var(--surface); }
+.utitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--arabic); font-size: 19px; font-weight: 700; line-height: 1.6; }
+.pbar { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.pbar::-webkit-scrollbar { display: none; }
+.pbar a { flex: none; text-decoration: none; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 13px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pbar a[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ubar form.jump input { inline-size: 70px; padding: 3px 8px; }
+.ubar form.jump button { padding: 3px 10px; }
+.ubar form.jump { flex: none; }
+body.unit h1 { font-size: 26px; margin-top: 0; }
+body.unit header .meta { display: none; }
+.uhead { padding-block: 16px 0; display: grid; gap: 2px; }
+.uhead .parent { margin: 0; font-family: var(--arabic); color: var(--muted); font-size: 16px; }
+.uhead h2 { margin: 0; font-family: var(--arabic); color: var(--matn); font-size: clamp(26px, 6vw, 32px); line-height: 1.5; }
+.uhead p.meta { margin: 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-block: 12px 0; color: var(--muted); font-size: 12.5px; align-items: center; }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.linkbtn { cursor: pointer; background: none; border: 0; color: var(--book); font-weight: 600; font-size: 13px; padding: 4px 0; margin-inline-start: auto; }
+
+main { display: grid; gap: 18px; padding-block: 14px; }
+article.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); padding: 18px 18px 14px; display: grid; gap: 12px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pg { font-size: 12.5px; font-weight: 600; color: var(--matn); background: var(--matn-tint); border-radius: 6px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.v7 { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cnum { color: var(--muted); font-size: 12.5px; }
+.badge { font-size: 12px; font-weight: 600; color: var(--book); background: var(--book-tint); border-radius: 999px; padding: 1px 9px; }
+.badge.exam { color: var(--matn); background: var(--matn-tint); border: 0; font-family: inherit; line-height: inherit; }
+button.badge.exam { cursor: pointer; }
+.badge.paper { cursor: pointer; font-family: inherit; line-height: inherit; color: var(--book); background: transparent; border: 1px solid var(--book); }
+.badge.paper.hot { color: var(--paper, #fff); background: var(--book); }
+.badge.paper[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--book-tint); }
+.paperq { border-inline-start: 3px solid var(--book); background: var(--book-tint); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.paperq ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.paperq li { display: grid; gap: 1px; }
+.paperq .py { font-size: 12px; color: var(--book); font-weight: 600; }
+.paperq .pt { font-family: var(--arabic); font-size: 17px; line-height: 1.8; }
+.paperq .psrc { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+.les { color: var(--muted); font-size: 12.5px; margin-inline-start: auto; }
+.play { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--teacher); color: var(--teacher); background: transparent;
+  border-radius: 999px; padding: 3px 11px; font-size: 13px; font-variant-numeric: tabular-nums; direction: ltr; }
+.play svg { width: 10px; height: 10px; fill: currentColor; }
+.norec-chip { margin-inline-start: auto; color: var(--ai); background: var(--ai-tint); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; }
+.label { margin: 0; font-family: var(--arabic); color: var(--book); font-size: 15px; line-height: 1.7; }
+h3.title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.7; text-wrap: balance; }
+.start { margin: 0; font-family: var(--arabic); font-size: 21px; line-height: 1.9; color: var(--matn); border-inline-start: 3px solid var(--matn); padding-inline-start: 12px; }
+.ref { margin: -4px 0 0; color: var(--book); font-size: 13px; line-height: 1.9; }
+.start-note { margin: -6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+.norec { margin: 0; background: var(--ai-tint); color: var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; line-height: 1.9; }
+.norec b { color: var(--ai); }
+.sec { display: grid; gap: 6px; }
+.sec h4 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sec li { font-family: var(--urdu); font-size: 16px; line-height: 2.35; }
+.sec.tamheed li { font-size: 16.5px; }
+.sec.masala li { font-weight: 600; }
+.srcs { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin-inline-start: 4px; }
+.chip { font-family: var(--ui); font-size: 11.5px; line-height: 1.6; border-radius: 5px; padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; border: 0; font-weight: 600; }
+.chip.u { background: var(--teacher-tint); color: var(--teacher); cursor: pointer; }
+.chip.k { background: var(--book-tint); color: var(--book); }
+.chip.s { background: var(--note-tint); color: var(--note); }
+.chip.a { background: var(--ai-tint); color: var(--ai); }
+/* in the "سب" view a card opens folded: head, title, Arabic start and the note under it; the rest behind .ctoggle */
+.ctoggle { display: none; cursor: pointer; align-items: center; gap: 6px 10px; inline-size: 100%; background: none; border: 0; border-top: 1px dashed var(--rule);
+  padding: 8px 0 2px; color: var(--book); font-weight: 600; font-size: 13.5px; text-align: start; }
+.ctoggle::before { content: "−"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+.ctoggle[aria-expanded="false"]::before { content: "+"; }
+body.allview .ctoggle { display: flex; }
+.cbody { display: grid; gap: 12px; }
+article.card.folded .cbody { display: none; }
+article.card { scroll-margin-top: 112px; }
+.dlall { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--teacher-tint); }
+.dlall .btns { align-items: center; }
+.dlall .sub { color: var(--muted); font-size: 12.5px; }
+.dlall .dlstat { font-size: 12.5px; color: var(--ink); line-height: 1.9; }
+.btn[disabled] { opacity: .55; cursor: default; }
+details.more { border-top: 1px dashed var(--rule); padding-top: 8px; }
+details.more > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--book); font-weight: 600; font-size: 13.5px; padding-block: 2px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+details.more[open] > summary::before { content: "−"; }
+details.more > summary .hint { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+details.more > .inner { display: grid; gap: 12px; padding-top: 10px; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; }
+.word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-block: 4px; border-bottom: 1px solid var(--rule); }
+.word .ar { font-family: var(--arabic); font-size: 19px; color: var(--matn); }
+.word .ur { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; flex: 1 1 auto; }
+.word .chip { font-size: 10.5px; }
+
+section.gaps { display: grid; gap: 8px; margin-block-start: 6px; border: 1px dashed var(--rule); border-radius: 12px; padding: 12px 14px; }
+section.gaps h3 { margin: 0; font-size: 14.5px; }
+section.gaps p.lead { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.glist { margin: 0; padding: 0; list-style: none; display: grid; }
+.glist li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start; padding-block: 8px; border-top: 1px solid var(--rule); }
+.glist .gp { font-size: 12px; font-weight: 600; color: var(--ai); background: var(--ai-tint); border-radius: 6px; padding: 1px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.glist .gt { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; }
+.glist .gv { grid-column: 2; color: var(--muted); font-size: 12px; }
+
+nav.unav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 18px; }
+nav.unav a { display: grid; gap: 2px; text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+nav.unav a:hover { border-color: var(--ink); }
+nav.unav .k { color: var(--muted); font-size: 12px; }
+nav.unav .t { font-family: var(--arabic); font-size: 17px; line-height: 1.6; }
+nav.unav a.next { text-align: left; grid-column: 2; }
+
+footer { margin-block-start: 28px; color: var(--muted); font-size: 13px; line-height: 2; border-top: 1px solid var(--rule); padding-block-start: 14px; }
+footer p { margin: 0 0 6px; }
+
+/* sheet */
+.backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.38); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); color: var(--ink); inline-size: 100%; max-inline-size: 600px; max-block-size: 88vh; overflow-y: auto; border-radius: 16px 16px 0 0;
+  padding: 16px 18px calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
+.sheet-head { display: flex; align-items: center; gap: 10px; }
+.sheet h3 { margin: 0; font-size: 17px; line-height: 1.7; }
+.sheet .x { margin-inline-start: auto; cursor: pointer; border: 1px solid var(--rule); background: transparent; color: var(--ink); border-radius: 999px; inline-size: 34px; block-size: 34px; font-size: 18px; line-height: 1; }
+.sheet p { margin: 0; font-size: 13.5px; line-height: 1.95; color: var(--muted); }
+.sheet p b { color: var(--ink); }
+.rec { display: grid; gap: 6px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.rec-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rec-top b { font-size: 14.5px; }
+.rec-top .sub { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.state { font-size: 12px; font-weight: 600; border-radius: 5px; padding: 0 7px; }
+.state.on { color: var(--teacher); background: var(--teacher-tint); }
+.state.off { color: var(--muted); border: 1px solid var(--rule); }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--teacher);
+  background: var(--teacher); color: var(--surface); font-weight: 600; font-size: 13.5px; line-height: 1.6; }
+.btn.ghost { background: transparent; color: var(--teacher); }
+.btn svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+
+/* player */
+.player { position: fixed; inset-inline: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--rule); padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; justify-content: center; }
+.player audio { flex: 1 1 280px; max-width: 520px; height: 36px; }
+.speeds { display: flex; gap: 4px; direction: ltr; }
+.speeds button, .pclose { cursor: pointer; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 3px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.speeds button[aria-pressed="true"] { background: var(--teacher); color: var(--surface); border-color: var(--teacher); }
+.now { font-size: 12.5px; color: var(--muted); }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--teacher); } to { box-shadow: var(--shadow); } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+.nolink { cursor: default !important; }
+@media (max-width: 460px) {
+  article.card { padding: 14px 14px 10px; }
+  .start { font-size: 19px; }
+  .sec li { font-size: 15.5px; }
+  .toc li.lv3 { padding-inline-start: 14px; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap" dir="rtl" lang="ur">
+  <header class="top">
+    <div class="topbar">
+      <a class="homelink" id="homeLink" href="./" hidden></a>
+      <button type="button" class="recbtn" id="recBtn" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2"/><path d="M2.5 10h2v4h-2zM11.5 10h2v4h-2z"/></svg><span>ریکارڈنگز</span>
+      </button>
+    </div>
+    <h1 lang="ar" id="kitab"></h1>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <section id="tocView">
+    <div class="tochead">
+      <h2>فہرست</h2>
+      <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ نمبر" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form>
+    </div>
+    <p class="msg" id="tocMsg" hidden></p>
+    <ol class="toc" id="toc"></ol>
+  </section>
+
+  <section id="unitView" hidden>
+    <div class="ubar">
+      <div class="ubar-top"><a class="back" href="#">فہرست</a><span class="utitle" lang="ar" id="ubarTitle"></span>
+        <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form></div>
+      <nav class="pbar" id="pbar" aria-label="صفحات"></nav>
+    </div>
+    <div class="uhead">
+      <p class="parent" lang="ar" id="uParent"></p>
+      <h2 lang="ar" id="uTitle"></h2>
+      <p class="meta" id="uMeta"></p>
+    </div>
+    <p class="msg" id="uMsg" hidden></p>
+    <div class="legend" id="legend" aria-label="ماخذ کی علامتیں">
+      <span class="lg" data-t="u"><span class="chip u">استاد</span><span>ریکارڈنگ کا وقت</span></span>
+      <span class="lg" data-t="r"><span class="chip k">کتاب (استاد کی قراءت)</span><span>متن</span></span>
+      <span class="lg" data-t="s"><span class="chip s">شرح</span><span>حاشیہ یا بین السطور</span></span>
+      <span class="lg" data-t="a"><span class="chip a">AI</span><span>خود جانچیں</span></span>
+      <button type="button" class="linkbtn" id="toggleAll" aria-pressed="false">سب تفصیل کھولیں</button>
+    </div>
+    <main id="cards"></main>
+    <section class="gaps" id="gaps" hidden>
+      <h3 id="gapsTitle"></h3>
+      <p class="lead" id="gapsLead"></p>
+      <ul class="glist" id="gapList"></ul>
+    </section>
+    <nav class="unav" id="unav" aria-label="پچھلا اور اگلا حصہ"></nav>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="backdrop" id="backdrop" dir="rtl" lang="ur" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+</div>
+
+<div class="player" id="player" dir="rtl" lang="ur" hidden>
+  <audio id="audio" controls preload="metadata"></audio>
+  <div class="speeds" id="speeds" role="group" aria-label="رفتار">
+    <button type="button" data-rate="1" aria-pressed="true">1×</button>
+    <button type="button" data-rate="1.25" aria-pressed="false">1.25×</button>
+    <button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
+  </div>
+  <span class="now" id="now"></span>
+  <button type="button" class="pclose" id="pclose" aria-label="آواز بند کریں">✕</button>
+</div>
+
+<script>
+const DATA = {"book": {"book": "تیسیر مصطلح الحدیث", "kitab": "الباب الأول: الخبر", "from": 27, "to": 136, "unit": "کارڈ", "unitOne": "کارڈ"}, "home": "./", "homeLabel": "تیسیر مصطلح الحدیث", "store": "taysir", "lessons": {"2025-03-15": {"file": "2025-03-15 تيسيسرمصطلح الحديث.mp4", "minutes": 17.8, "id": "", "size_mb": null, "label": "15 مارچ 2025، پچھلے سال کی کلاس", "source": "last-year"}, "2025-03-16": {"file": "2025-03-16 تيسيسرمصطلح الحديث.mp4", "minutes": 25.2, "id": "", "size_mb": null, "label": "16 مارچ 2025، پچھلے سال کی کلاس", "source": "last-year"}, "2025-04-06": {"file": "2025-04-06 تيسيسرمصطلح الحديث.mp4", "minutes": 16.4, "id": "", "size_mb": null, "label": "6 اپریل 2025، پچھلے سال کی کلاس", "source": "last-year"}}, "units": [{"key": "u0", "level": 1, "title": "الباب الأول: الخبر", "page": 27, "page_to": 27}, {"key": "u1", "level": 3, "title": "مخطط الخبر وتقسيماته", "page": 28, "page_to": 28}, {"key": "u2", "level": 2, "title": "الفصل الأول: تقسيم الخبر بالنسبة لوصوله إلينا، وفيه مبحثان", "page": 29, "page_to": 29}, {"key": "u3", "level": 3, "title": "المبحث الأول: الخبر المتواتر", "page": 29, "page_to": 29}, {"key": "u4", "level": 3, "title": "شروطه", "page": 29, "page_to": 29}, {"key": "u5", "level": 3, "title": "حكمه", "page": 30, "page_to": 30}, {"key": "u6", "level": 3, "title": "أقسامه", "page": 30, "page_to": 30}, {"key": "u7", "level": 3, "title": "أشهر المصنفات فيه", "page": 31, "page_to": 31}, {"key": "u8", "level": 3, "title": "المبحث الثاني: خبر الآحاد", "page": 32, "page_to": 32}, {"key": "u9", "level": 3, "title": "حكمه", "page": 32, "page_to": 32}, {"key": "u10", "level": 2, "title": "الفصل الثاني: تقسيما خبر الآحاد، وفيه مبحثان", "page": 33, "page_to": 33}, {"key": "u11", "level": 3, "title": "المبحث الأول: تقسيم خبر الآحاد بالنسبة إلى عدد طرقه، وفيه ثلاثة مطالب", "page": 33, "page_to": 33}, {"key": "u12", "level": 3, "title": "المطلب الأول: المشهور", "page": 33, "page_to": 33}, {"key": "u13", "level": 3, "title": "مخطط أسانيد حديث: إن الله لا يقبض العلم انتزاعا", "page": 34, "page_to": 34}, {"key": "u14", "level": 3, "title": "المستفيض", "page": 35, "page_to": 35}, {"key": "u15", "level": 3, "title": "المشهور غير الاصطلاحي", "page": 35, "page_to": 35}, {"key": "u16", "level": 3, "title": "أنواع المشهور غير الاصطلاحي", "page": 35, "page_to": 35}, {"key": "u17", "level": 3, "title": "حكم المشهور", "page": 36, "page_to": 36}, {"key": "u18", "level": 3, "title": "أشهر المصنفات فيه", "page": 36, "page_to": 36}, {"key": "u19", "level": 3, "title": "المطلب الثاني: العزيز", "page": 37, "page_to": 37}, {"key": "u20", "level": 3, "title": "أشهر المصنفات فيه", "page": 38, "page_to": 38}, {"key": "u21", "level": 3, "title": "توضيح المثال بالرسم", "page": 38, "page_to": 38}, {"key": "u22", "level": 3, "title": "المطلب الثالث: الغريب", "page": 39, "page_to": 39}, {"key": "u23", "level": 3, "title": "الغريب المطلق أو الفرد المطلق", "page": 39, "page_to": 39}, {"key": "u24", "level": 3, "title": "الغريب النسبي أو الفرد النسبي", "page": 40, "page_to": 41}, {"key": "u25", "level": 3, "title": "أشهر المصنفات فيه", "page": 42, "page_to": 42}, {"key": "u26", "level": 3, "title": "المبحث الثاني: تقسيم خبر الآحاد بالنسبة إلى قوته وضعفه، وفيه مطلبان", "page": 43, "page_to": 43}, {"key": "u27", "level": 3, "title": "المطلب الأول: الخبر المقبول، وفيه مقصدان", "page": 43, "page_to": 43}, {"key": "u28", "level": 3, "title": "المقصد الأول: أقسام المقبول", "page": 44, "page_to": 44}, {"key": "u29", "level": 3, "title": "الصحيح", "page": 44, "page_to": 47}, {"key": "u30", "level": 3, "title": "ما هو أول مصنف في الصحيح المجرد", "page": 48, "page_to": 50}, {"key": "u31", "level": 3, "title": "المستخرجات على الصحيحين", "page": 51, "page_to": 51}, {"key": "u32", "level": 3, "title": "مراتب الصحيح", "page": 52, "page_to": 53}, {"key": "u33", "level": 3, "title": "الحسن", "page": 54, "page_to": 54}, {"key": "u34", "level": 3, "title": "حكمه", "page": 55, "page_to": 55}, {"key": "u35", "level": 3, "title": "مراتبه", "page": 55, "page_to": 56}, {"key": "u36", "level": 3, "title": "معنى قول الترمذي وغيره: «حديث حسن صحيح»", "page": 57, "page_to": 57}, {"key": "u37", "level": 3, "title": "الصحيح لغيره", "page": 58, "page_to": 58}, {"key": "u38", "level": 3, "title": "الحسن لغيره", "page": 59, "page_to": 59}, {"key": "u39", "level": 3, "title": "خبر الآحاد المقبول المحتف بالقرائن", "page": 60, "page_to": 60}, {"key": "u40", "level": 3, "title": "المقصد الثاني: تقسيم الخبر المقبول إلى معمول به وغير معمول به", "page": 61, "page_to": 61}, {"key": "u41", "level": 3, "title": "المحكم ومختلف الحديث", "page": 61, "page_to": 63}, {"key": "u42", "level": 3, "title": "ناسخ الحديث ومنسوخه", "page": 64, "page_to": 64}, {"key": "u43", "level": 3, "title": "أهميته وصعوبته وأشهر المبرزين فيه", "page": 64, "page_to": 64}, {"key": "u44", "level": 3, "title": "بم يعرف الناسخ من المنسوخ؟", "page": 65, "page_to": 65}, {"key": "u45", "level": 3, "title": "أشهر المصنفات فيه", "page": 66, "page_to": 66}, {"key": "u46", "level": 3, "title": "المطلب الثاني: الخبر المردود، وفيه ثلاثة مقاصد", "page": 67, "page_to": 67}, {"key": "u47", "level": 3, "title": "الخبر المردود وأسباب رده", "page": 67, "page_to": 67}, {"key": "u48", "level": 3, "title": "المقصد الأول: الضعيف", "page": 67, "page_to": 67}, {"key": "u49", "level": 3, "title": "أوهى الأسانيد", "page": 68, "page_to": 68}, {"key": "u50", "level": 3, "title": "حكم روايته", "page": 69, "page_to": 69}, {"key": "u51", "level": 3, "title": "حكم العمل به", "page": 69, "page_to": 69}, {"key": "u52", "level": 3, "title": "أشهر المصنفات التي هي مظنة الضعيف", "page": 70, "page_to": 70}, {"key": "u53", "level": 3, "title": "المقصد الثاني: المردود بسبب سقط من الإسناد", "page": 71, "page_to": 71}, {"key": "u54", "level": 3, "title": "أنواع السقط", "page": 71, "page_to": 71}, {"key": "u55", "level": 3, "title": "أنواع السقط الظاهر", "page": 72, "page_to": 72}, {"key": "u56", "level": 3, "title": "المعلق", "page": 72, "page_to": 72}, {"key": "u57", "level": 3, "title": "حكم المعلقات في «الصحيحين»", "page": 73, "page_to": 73}, {"key": "u58", "level": 3, "title": "المرسل", "page": 73, "page_to": 74}, {"key": "u59", "level": 3, "title": "المرسل عند الفقهاء والأصوليين", "page": 75, "page_to": 75}, {"key": "u60", "level": 3, "title": "مرسل الصحابي", "page": 76, "page_to": 76}, {"key": "u61", "level": 3, "title": "أشهر المصنفات فيه", "page": 77, "page_to": 77}, {"key": "u62", "level": 3, "title": "المعضل", "page": 78, "page_to": 78}, {"key": "u63", "level": 3, "title": "المنقطع", "page": 79, "page_to": 79}, {"key": "u64", "level": 3, "title": "المنقطع عند المتأخرين من أهل الحديث", "page": 80, "page_to": 80}, {"key": "u65", "level": 3, "title": "أنواع السقط الخفي", "page": 81, "page_to": 81}, {"key": "u66", "level": 3, "title": "المدلس", "page": 81, "page_to": 81}, {"key": "u67", "level": 3, "title": "أقسام التدليس", "page": 81, "page_to": 84}, {"key": "u68", "level": 3, "title": "حكم التدليس", "page": 85, "page_to": 85}, {"key": "u69", "level": 3, "title": "الأغراض الحاملة على التدليس", "page": 85, "page_to": 85}, {"key": "u70", "level": 3, "title": "أشهر المصنفات في التدليس والمدلسين", "page": 86, "page_to": 86}, {"key": "u71", "level": 3, "title": "المرسل الخفي", "page": 87, "page_to": 87}, {"key": "u72", "level": 3, "title": "ملحقات الحديث المنقطع", "page": 88, "page_to": 88}, {"key": "u73", "level": 3, "title": "تعريف المعنعن", "page": 88, "page_to": 88}, {"key": "u74", "level": 3, "title": "تعريف المؤنن", "page": 89, "page_to": 89}, {"key": "u75", "level": 3, "title": "المقصد الثالث: المردود بسبب طعن في الراوي", "page": 90, "page_to": 90}, {"key": "u76", "level": 3, "title": "أسباب الطعن في الراوي", "page": 90, "page_to": 90}, {"key": "u77", "level": 3, "title": "الموضوع", "page": 91, "page_to": 91}, {"key": "u78", "level": 3, "title": "طرق الوضاعين في صياغة الحديث", "page": 91, "page_to": 92}, {"key": "u79", "level": 3, "title": "مذاهب الكرامية في وضع الحديث", "page": 93, "page_to": 95}, {"key": "u80", "level": 3, "title": "المتروك", "page": 96, "page_to": 96}, {"key": "u81", "level": 3, "title": "أسباب اتهام الراوي بالكذب", "page": 96, "page_to": 96}, {"key": "u82", "level": 3, "title": "المنكر", "page": 97, "page_to": 97}, {"key": "u83", "level": 3, "title": "الفرق بينه وبين الشاذ", "page": 98, "page_to": 98}, {"key": "u84", "level": 3, "title": "المعروف", "page": 99, "page_to": 99}, {"key": "u85", "level": 3, "title": "الشاذ والمحفوظ", "page": 100, "page_to": 100}, {"key": "u86", "level": 3, "title": "حكم الشاذ والمحفوظ", "page": 101, "page_to": 101}, {"key": "u87", "level": 3, "title": "المعلل", "page": 101, "page_to": 101}, {"key": "u88", "level": 3, "title": "تعريف العلة", "page": 102, "page_to": 102}, {"key": "u89", "level": 3, "title": "بم يستعان على إدراك العلة؟", "page": 103, "page_to": 103}, {"key": "u90", "level": 3, "title": "هل العلة في الإسناد تقدح في المتن؟", "page": 103, "page_to": 104}, {"key": "u91", "level": 3, "title": "المخالفة للثقات", "page": 105, "page_to": 105}, {"key": "u92", "level": 3, "title": "المدرج", "page": 105, "page_to": 105}, {"key": "u93", "level": 3, "title": "مدرج الإسناد", "page": 106, "page_to": 106}, {"key": "u94", "level": 3, "title": "مدرج المتن", "page": 106, "page_to": 106}, {"key": "u95", "level": 3, "title": "حكم الإدراج", "page": 107, "page_to": 107}, {"key": "u96", "level": 3, "title": "أشهر المصنفات فيه", "page": 108, "page_to": 108}, {"key": "u97", "level": 3, "title": "المقلوب", "page": 108, "page_to": 108}, {"key": "u98", "level": 3, "title": "الأسباب الحاملة على القلب", "page": 109, "page_to": 109}, {"key": "u99", "level": 3, "title": "حكم الحديث المقلوب", "page": 110, "page_to": 110}, {"key": "u100", "level": 3, "title": "أشهر المصنفات فيه", "page": 110, "page_to": 110}, {"key": "u101", "level": 3, "title": "المزيد في متصل الأسانيد", "page": 110, "page_to": 110}, {"key": "u102", "level": 3, "title": "الاعتراضات الواردة على ادعاء وقوع الزيادة:", "page": 111, "page_to": 111}, {"key": "u103", "level": 3, "title": "المضطرب", "page": 112, "page_to": 112}, {"key": "u104", "level": 3, "title": "شروط تحقق الاضطراب", "page": 112, "page_to": 112}, {"key": "u105", "level": 3, "title": "المصحف", "page": 113, "page_to": 113}, {"key": "u106", "level": 3, "title": "تقسيماته", "page": 114, "page_to": 115}, {"key": "u107", "level": 3, "title": "مخطط توضيحي لتقسيمات المصحف", "page": 116, "page_to": 116}, {"key": "u108", "level": 3, "title": "الجهالة بالراوي", "page": 117, "page_to": 117}, {"key": "u109", "level": 3, "title": "أنواع المجهول", "page": 118, "page_to": 118}, {"key": "u110", "level": 3, "title": "أشهر المصنفات في أسباب الجهالة", "page": 119, "page_to": 119}, {"key": "u111", "level": 3, "title": "البدعة", "page": 120, "page_to": 120}, {"key": "u112", "level": 3, "title": "حكم رواية المبتدع", "page": 120, "page_to": 120}, {"key": "u113", "level": 3, "title": "هل لحديث المبتدع اسم خاص؟", "page": 120, "page_to": 120}, {"key": "u114", "level": 3, "title": "سوء الحفظ", "page": 121, "page_to": 121}, {"key": "u115", "level": 2, "title": "الفصل الثالث خبر الآحاد المشترك بين المقبول والمردود، وفيه مبحثان", "page": 122, "page_to": 122}, {"key": "u116", "level": 3, "title": "المبحث الأول: تقسيم الخبر بالنسبة إلى من أسند إليه، وفيه أربعة مطالب", "page": 122, "page_to": 122}, {"key": "u117", "level": 3, "title": "المطلب الأول: الحديث القدسي", "page": 122, "page_to": 122}, {"key": "u118", "level": 3, "title": "الفرق بينه وبين القرآن", "page": 122, "page_to": 122}, {"key": "u119", "level": 3, "title": "عدد الأحاديث القدسية", "page": 123, "page_to": 123}, {"key": "u120", "level": 3, "title": "صيغ روايته", "page": 123, "page_to": 123}, {"key": "u121", "level": 3, "title": "أشهر المصنفات فيه", "page": 123, "page_to": 123}, {"key": "u122", "level": 3, "title": "المطلب الثاني: المرفوع", "page": 124, "page_to": 124}, {"key": "u123", "level": 3, "title": "المطلب الثالث: الموقوف", "page": 125, "page_to": 125}, {"key": "u124", "level": 3, "title": "فروع تتعلق بالمرفوع حكما", "page": 126, "page_to": 127}, {"key": "u125", "level": 3, "title": "المطلب الرابع: المقطوع", "page": 128, "page_to": 128}, {"key": "u126", "level": 3, "title": "من مظنات الموقوف والمقطوع:", "page": 129, "page_to": 129}, {"key": "u127", "level": 3, "title": "المبحث الثاني: أنواع أخرى مشتركة بين المقبول والمردود، وفيه أربعة مطالب", "page": 130, "page_to": 130}, {"key": "u128", "level": 3, "title": "المطلب الأول: المسند", "page": 130, "page_to": 130}, {"key": "u129", "level": 3, "title": "المطلب الثاني: المتصل", "page": 131, "page_to": 131}, {"key": "u130", "level": 3, "title": "المطلب الثالث: زيادات الثقات", "page": 131, "page_to": 131}, {"key": "u131", "level": 3, "title": "حكم الزيادة في المتن", "page": 132, "page_to": 133}, {"key": "u132", "level": 3, "title": "حكم الزيادة في الإسناد", "page": 134, "page_to": 134}, {"key": "u133", "level": 3, "title": "المطلب الرابع: الاعتبار والمتابع والشاهد", "page": 135, "page_to": 136}], "cards": [{"unit": "u2", "pages": [29], "lesson": "2025-03-15", "ts": "0:00:02", "title": "ہم تک پہنچنے کے اعتبار سے خبر کی دو قسمیں", "start": "تقسيم الخبر باعتبار وصوله إلينا", "tamheed": [{"x": "فصل اول: خبر کی تقسیم اس اعتبار سے کہ وہ ہم تک کیسے پہنچتی ہے۔", "s": [{"t": "u", "v": "0:00:11"}, {"t": "u", "v": "0:00:18"}]}], "masala": [{"x": "ہم تک پہنچنے کے اعتبار سے خبر کی دو قسمیں ہیں: متواتر اور آحاد۔", "s": [{"t": "u", "v": "0:00:30"}, {"t": "r", "v": "0:00:26"}]}, {"x": "متواتر: جس کے طرق (اسانید) کسی معین عدد میں محصور نہ ہوں۔", "s": [{"t": "u", "v": "0:00:42"}, {"t": "u", "v": "0:00:45"}, {"t": "r", "v": "0:00:32"}]}, {"x": "بس اتنی سندیں ہوں کہ اس خبر کا قطعی علم حاصل ہو جائے، تو وہ متواتر ہے۔", "s": [{"t": "u", "v": "0:01:30"}, {"t": "u", "v": "0:01:37"}]}, {"x": "آحاد: جس کے طرق معین عدد میں محصور ہوں (مثلاً دو، تین، چار) اور ان سے علمِ قطعی حاصل نہ ہو۔ خبرِ واحد کی جمع آحاد ہے۔", "s": [{"t": "u", "v": "0:02:09"}, {"t": "u", "v": "0:02:15"}, {"t": "u", "v": "0:02:21"}, {"t": "r", "v": "0:01:59"}]}, {"x": "ہر ایک کی اقسام اور تفصیل آگے آئے گی؛ ابتدا متواتر سے۔", "s": [{"t": "u", "v": "0:02:35"}, {"t": "u", "v": "0:02:41"}, {"t": "r", "v": "0:02:24"}]}], "dalil": [], "ikhtilaf": [{"x": "بعض حضرات نے متواتر کے لیے تعداد بیان کی ہے، خود مصنف بھی آگے بیان کریں گے؛ بہت سے حضرات کے نزدیک راجح یہ ہے کہ یہ کسی تعداد (دس، بیس، چار) میں منحصر نہیں۔", "s": [{"t": "u", "v": "0:01:08"}, {"t": "u", "v": "0:01:16"}, {"t": "u", "v": "0:01:24"}]}], "faida": [], "lughat": [{"ar": "طرق", "ur": "اسانید، سندیں", "s": [{"t": "u", "v": "0:00:42"}]}, {"ar": "بلا حصر عدد معين", "ur": "کسی معین عدد میں حصر کے بغیر", "s": [{"t": "u", "v": "0:00:45"}, {"t": "u", "v": "0:01:52"}]}, {"ar": "محصورة", "ur": "گنی چنی، معین عدد میں بند", "s": [{"t": "a", "v": ""}]}, {"ar": "الآحاد", "ur": "خبرِ واحد کی جمع", "s": [{"t": "u", "v": "0:02:21"}]}]}, {"unit": "u3", "pages": [29], "lesson": "2025-03-15", "ts": "0:02:42", "title": "متواتر کی تعریف: عادتاً محال، عقلاً نہیں", "start": "المبحث الأول: الخبر المتواتر", "tamheed": [{"x": "عقلاً محال اور عادتاً محال میں فرق سمجھ لیں: بعض چیزیں عقلاً ممکن مگر عادتاً محال ہوتی ہیں، اور اسی وجہ سے ان کے نقیض کا ہمیں قطعی علم ہوتا ہے۔", "s": [{"t": "u", "v": "0:03:56"}, {"t": "u", "v": "0:04:05"}, {"t": "u", "v": "0:04:08"}, {"t": "u", "v": "0:04:11"}]}, {"x": "یہ علم الکلام والا مستحیل (واجب، مستحیل، جائز) نہیں جو وجود کو قبول ہی نہ کرے؛ یہ عادتاً محال ہے۔ ہمارے علومِ عادیہ کی یہی شان ہے۔", "s": [{"t": "u", "v": "0:04:36"}, {"t": "u", "v": "0:04:45"}, {"t": "u", "v": "0:04:53"}, {"t": "u", "v": "0:05:35"}]}, {"x": "مثال: کوئی کہے کہ آپ کے گھر کا ایک صوفہ ڈاکٹر، دوسرا انجینئر اور تیسرا عالم بن گیا ہے؛ آپ قطعی تکذیب کریں گے۔ حالانکہ عقلاً محال نہیں (پہاڑ سے اونٹنی نکل سکتی ہے، اللہ کی قدرت متعلق ہو سکتی ہے)، بس عادتاً محال ہے۔", "s": [{"t": "u", "v": "0:06:03"}, {"t": "u", "v": "0:06:18"}, {"t": "u", "v": "0:06:25"}, {"t": "u", "v": "0:06:40"}, {"t": "u", "v": "0:06:44"}, {"t": "u", "v": "0:06:56"}]}, {"x": "ہاں، عادتاً محال چیز کا ثبوت کسی خبرِ صادق سے ہو جائے تو وہ الگ بات ہے۔", "s": [{"t": "u", "v": "0:07:08"}, {"t": "u", "v": "0:07:11"}, {"t": "u", "v": "0:07:17"}]}], "masala": [{"x": "لغۃً: متواتر، تواتر (تواتر يتواتر تواتراً) سے اسم فاعل ہے، یعنی تتابع: پے در پے، یکے بعد دیگرے آنا۔ «تواتر المطر»: بارش پے در پے اتری۔", "s": [{"t": "u", "v": "0:02:59"}, {"t": "u", "v": "0:03:01"}, {"t": "u", "v": "0:03:07"}, {"t": "u", "v": "0:03:20"}, {"t": "r", "v": "0:02:42"}, {"t": "r", "v": "0:02:56"}]}, {"x": "اصطلاحاً: جسے اتنے کثیر عدد نے روایت کیا ہو کہ عادت ان کے جھوٹ پر اتفاق کو محال قرار دے۔", "s": [{"t": "u", "v": "0:03:33"}, {"t": "u", "v": "0:03:52"}, {"t": "r", "v": "0:03:25"}]}, {"x": "خبرِ متواتر میں راویوں کا جھوٹ پر اتفاق عادتاً محال ہے، عقلاً محال نہیں۔", "s": [{"t": "u", "v": "0:07:28"}, {"t": "u", "v": "0:07:34"}]}, {"x": "معنی التعریف: سند کے ہر طبقے میں (پہلا طبقہ جس نے مشاہدہ کیا، دوسرا جس نے ان سے سنا، پھر اگلا) اتنے زیادہ راوی ہوں کہ عقل عادتاً یہ محال قرار دے کہ انہوں نے مل کر یہ خبر گھڑنے پر اتفاق کر لیا ہو۔", "s": [{"t": "u", "v": "0:08:18"}, {"t": "u", "v": "0:08:34"}, {"t": "u", "v": "0:08:38"}, {"t": "u", "v": "0:08:50"}, {"t": "u", "v": "0:09:02"}, {"t": "r", "v": "0:07:37"}, {"t": "r", "v": "0:08:14"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "استاد: «دیکھیں، یہ بات بڑی اہم ہے» — عادتاً محال کے نقیض کا یقینی علم ہوتا ہے، اگرچہ وہ عقلاً ممکن ہو۔", "s": [{"t": "u", "v": "0:05:07"}, {"t": "u", "v": "0:05:12"}]}, {"x": "مصنف بار بار «عادةً» کی قید لگاتے ہیں، «يستحيل عقلاً» نہیں کہتے؛ عقل یہاں عادت سے مدد لے کر حکم لگاتی ہے۔", "s": [{"t": "u", "v": "0:07:52"}, {"t": "u", "v": "0:07:58"}, {"t": "u", "v": "0:08:08"}, {"t": "u", "v": "0:08:12"}]}], "lughat": [{"ar": "التتابع", "ur": "پے در پے، یکے بعد دیگرے، مسلسل آنا", "s": [{"t": "u", "v": "0:03:07"}, {"t": "u", "v": "0:03:10"}]}, {"ar": "تحيل العادة", "ur": "عادت محال قرار دے", "s": [{"t": "u", "v": "0:03:42"}, {"t": "u", "v": "0:03:44"}]}, {"ar": "تواطؤهم على الكذب", "ur": "ان کا جھوٹ پر اتفاق کر لینا", "s": [{"t": "u", "v": "0:03:48"}, {"t": "u", "v": "0:03:52"}]}, {"ar": "اختلاق", "ur": "گھڑ لینا", "s": [{"t": "u", "v": "0:09:09"}]}, {"ar": "طبقات السند", "ur": "سند کے طبقات: مشاہدہ کرنے والے، پھر ان سے سننے والے، وغیرہ", "s": [{"t": "u", "v": "0:08:34"}, {"t": "u", "v": "0:08:45"}]}]}, {"unit": "u4", "pages": [29], "lesson": "2025-03-15", "ts": "0:09:17", "title": "تواتر کی چار شرطیں", "start": "يتبين من شرح التعريف أن التواتر لا يتحقق في الخبر", "tamheed": [{"x": "تعریف کی شرح سے ظاہر ہے کہ کسی خبر میں تواتر چار شرطوں کے بغیر متحقق نہیں ہوتا۔", "s": [{"t": "u", "v": "0:09:20"}, {"t": "u", "v": "0:09:35"}, {"t": "r", "v": "0:09:17"}]}], "masala": [{"x": "پہلی شرط: اسے عددِ کثیر روایت کرے۔", "s": [{"t": "u", "v": "0:09:42"}, {"t": "u", "v": "0:09:54"}, {"t": "r", "v": "0:09:40"}]}, {"x": "دوسری: یہ کثرت سند کے تمام طبقات میں ہو؛ کسی ایک طبقے میں بھی راوی اتنے کم ہو گئے کہ عقل عادتاً ان کے غلط بات پر اتفاق کو محال نہ کہے، تو تواتر باقی نہیں رہے گا۔", "s": [{"t": "u", "v": "0:12:15"}, {"t": "u", "v": "0:12:19"}, {"t": "u", "v": "0:12:28"}, {"t": "u", "v": "0:12:36"}, {"t": "r", "v": "0:12:09"}]}, {"x": "تیسری: عادت ان کے جھوٹ پر اتفاق کو محال قرار دے۔", "s": [{"t": "u", "v": "0:12:39"}, {"t": "r", "v": "0:12:37"}]}, {"x": "چوتھی: ان کی خبر کی بنیاد حس ہو، یعنی ایسی چیز جس کا ادراک حواس سے ہو: ہم نے دیکھا، سنا، چکھا، چھوا۔", "s": [{"t": "u", "v": "0:13:13"}, {"t": "u", "v": "0:13:19"}, {"t": "u", "v": "0:13:27"}, {"t": "u", "v": "0:13:29"}, {"t": "r", "v": "0:12:54"}, {"t": "r", "v": "0:14:12"}]}, {"x": "اگر بنیاد عقل ہو، جیسے حدوثِ عالم کا قول، تو وہ خبر متواتر نہیں کہلائے گی؛ کسی نے عالم کا حدوث حواس سے نہیں دیکھا، اس کی بنیاد دلائلِ عقلیہ ہیں۔", "s": [{"t": "u", "v": "0:13:46"}, {"t": "u", "v": "0:13:56"}, {"t": "u", "v": "0:14:03"}, {"t": "u", "v": "0:14:31"}, {"t": "r", "v": "0:14:19"}, {"t": "r", "v": "0:14:30"}]}], "dalil": [{"x": "عقلی بات میں خبر سے یقین نہیں آتا: عقلاً صحیح ہو تو خبر کے بغیر بھی یقین ہے، غلط ہو تو کسی طرح نہیں۔ جمِ غفیر آ کر کہے کہ دو اور دو پانچ ہوتے ہیں تو بھی نہیں مانا جائے گا۔", "s": [{"t": "u", "v": "0:14:39"}, {"t": "u", "v": "0:14:43"}, {"t": "u", "v": "0:14:54"}, {"t": "u", "v": "0:15:06"}]}], "ikhtilaf": [{"x": "کثرت کے کم سے کم عدد میں کئی اقوال ہیں: چار، پانچ، سات، دس، بارہ، چالیس۔", "s": [{"t": "u", "v": "0:10:04"}, {"t": "u", "v": "0:11:44"}, {"t": "u", "v": "0:11:53"}, {"t": "r", "v": "0:09:40"}]}, {"x": "مصنف کا مختار: دس اشخاص۔", "s": [{"t": "u", "v": "0:10:17"}, {"t": "u", "v": "0:10:23"}, {"t": "r", "v": "0:10:05"}]}, {"x": "بعض دیگر حضرات (استاد کے نزدیک یہی تحقیقی بات): کوئی عدد مقرر نہیں؛ جس عدد سے علمِ قطعی حاصل ہو جائے، اور یہ راویوں کی حالت سے بدلتا ہے۔ پانچ سات بہت عادل و ثقہ راویوں سے قطعیت ہو جاتی ہے، اور پندرہ بیس غیر معتبر لوگوں سے بسا اوقات نہیں ہوتی۔", "s": [{"t": "u", "v": "0:10:31"}, {"t": "u", "v": "0:10:45"}, {"t": "u", "v": "0:10:48"}, {"t": "u", "v": "0:10:56"}, {"t": "u", "v": "0:11:06"}, {"t": "u", "v": "0:11:59"}, {"t": "u", "v": "0:12:06"}]}], "faida": [{"x": "دس کو ایسا لازمی کم از کم سمجھنا کہ اس سے کم میں کسی صورت تواتر ثابت نہ ہو، صحیح نہیں؛ بسا اوقات دس سے کم میں بھی حاصل ہو جاتا ہے۔", "s": [{"t": "u", "v": "0:11:24"}, {"t": "u", "v": "0:11:30"}, {"t": "u", "v": "0:11:34"}, {"t": "u", "v": "0:11:38"}]}], "lughat": [{"ar": "أقل الكثرة", "ur": "کثرت کا کم سے کم درجہ", "s": [{"t": "u", "v": "0:10:02"}]}, {"ar": "مستند خبرهم", "ur": "ان کی خبر کی بنیاد", "s": [{"t": "u", "v": "0:13:04"}, {"t": "u", "v": "0:13:08"}]}, {"ar": "الحس", "ur": "جس کا ادراک حواس سے ہو", "s": [{"t": "u", "v": "0:13:13"}]}, {"ar": "لمسنا", "ur": "ہم نے چھوا", "s": [{"t": "u", "v": "0:13:29"}]}, {"ar": "حدوث العالم", "ur": "عالم کا حادث ہونا", "s": [{"t": "u", "v": "0:13:46"}]}]}, {"unit": "u5", "pages": [30], "lesson": "2025-03-15", "ts": "0:15:06", "title": "متواتر کا حکم: علمِ ضروری", "start": "المتواتر يفيد العلم الضروري، أي اليقيني الذي يضطر الإنسان", "tamheed": [{"x": "یہاں تصدیق سے مراد تصدیقِ منطقی ہے، تصدیقِ لغوی نہیں۔ لغوی تصدیق (قائل کی طرف صدق کی نسبت) اپنے اختیار سے ہوتی ہے؛ منطقی تصدیق یعنی معرفت و ادراک غیر اختیاری ہے۔", "s": [{"t": "u", "v": "0:15:35"}, {"t": "u", "v": "0:15:45"}, {"t": "u", "v": "0:15:49"}, {"t": "u", "v": "0:16:00"}, {"t": "u", "v": "0:16:04"}, {"t": "u", "v": "0:16:10"}]}, {"x": "جیسے آپ کوئی چیز دیکھیں تو یہ اختیار نہیں کہ اس کا علم حاصل نہ ہو؛ آپ مضطر اور مجبور ہیں۔", "s": [{"t": "u", "v": "0:16:23"}, {"t": "u", "v": "0:16:38"}, {"t": "u", "v": "0:16:42"}]}], "masala": [{"x": "متواتر علمِ ضروری کا فائدہ دیتی ہے: ایسا یقینی علم کہ انسان اس کی جازم تصدیق پر مجبور ہو، ظنی نہیں۔", "s": [{"t": "u", "v": "0:15:21"}, {"t": "u", "v": "0:15:24"}, {"t": "u", "v": "0:15:30"}, {"t": "u", "v": "0:15:33"}]}, {"x": "جیسے خود مشاہدہ کرنے والا اپنی دیکھی چیز کی تصدیق میں تردد نہیں کرتا، یہی حال خبرِ متواتر کا ہے۔", "s": [{"t": "u", "v": "0:16:13"}, {"t": "u", "v": "0:16:46"}, {"t": "r", "v": "0:16:12"}, {"t": "r", "v": "0:16:44"}]}, {"x": "اسی وجہ سے متواتر سب کی سب مقبول ہے اور اس کے راویوں کے احوال کی بحث کی ضرورت نہیں۔", "s": [{"t": "u", "v": "0:17:19"}]}], "dalil": [{"x": "مثال: آپ چاہیں بھی تو یہ علم دور نہیں کر سکتے کہ افغانستان دنیا میں ایک ملک ہے؛ یہ خبرِ متواتر سے معلوم ہوا۔", "s": [{"t": "u", "v": "0:16:58"}, {"t": "u", "v": "0:17:01"}, {"t": "u", "v": "0:17:07"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "العلم الضروري", "ur": "یقینی علم جس کی تصدیق پر انسان مجبور ہو", "s": [{"t": "u", "v": "0:15:21"}, {"t": "u", "v": "0:15:24"}]}, {"ar": "يضطر", "ur": "مضطر، مجبور ہوتا ہے", "s": [{"t": "u", "v": "0:15:24"}]}, {"ar": "تصديقاً جازماً", "ur": "قطعی تصدیق، ظنی نہیں", "s": [{"t": "u", "v": "0:15:30"}, {"t": "u", "v": "0:15:33"}, {"t": "u", "v": "0:15:35"}]}, {"ar": "لا يتردد", "ur": "تردد نہیں کرتا", "s": [{"t": "u", "v": "0:16:46"}]}]}, {"unit": "u6", "pages": [30], "lesson": "2025-03-16", "ts": "0:00:06", "title": "متواتر کی اقسام: لفظی، معنوی (اور طبقی، عملی)", "start": "يَنقَسِمُ الخَبَرُ المُتَوَاتِرُ إِلَى قِسمَينِ هُمَا لَفظِيٌّ وَمَعنَوِيٌّ", "tamheed": [{"x": "بعض حضرات نے متواتر کی دو اور قسمیں بھی بیان کی ہیں؛ باقاعدہ قسم کے طور پر انہیں علامہ انور شاہ کشمیری نے پہلی دفعہ بیان کیا۔", "s": [{"t": "u", "v": "0:03:11"}, {"t": "u", "v": "0:03:15"}, {"t": "u", "v": "0:03:21"}]}, {"x": "نئی چیز لانا اور موجود چیز کو ترتیب سے تقسیم کرنا الگ ہیں؛ جیسے اسم، فعل، حرف کلامِ عرب میں پہلے سے تھے، نحویوں نے صرف ان کی تقسیم بیان کی۔", "s": [{"t": "u", "v": "0:03:47"}, {"t": "u", "v": "0:04:08"}, {"t": "u", "v": "0:04:18"}, {"t": "u", "v": "0:04:29"}]}], "masala": [{"x": "متواتر کی دو قسمیں ہیں: لفظی اور معنوی۔", "s": [{"t": "u", "v": "0:00:07"}, {"t": "r", "v": "0:00:07"}]}, {"x": "لفظی: جس کا لفظ بھی متواتر ہو اور معنی بھی۔", "s": [{"t": "u", "v": "0:00:26"}, {"t": "r", "v": "0:00:23"}]}, {"x": "معنوی: جس کا معنی متواتر ہو، لفظ نہیں؛ قطعیت سے نہیں کہہ سکتے کہ یہی الفاظ آپ ﷺ نے فرمائے، مگر معنی اتنی احادیث سے ثابت ہے کہ اس کا انکار نہیں ہو سکتا۔", "s": [{"t": "u", "v": "0:01:07"}, {"t": "u", "v": "0:01:11"}, {"t": "u", "v": "0:01:19"}, {"t": "u", "v": "0:01:31"}, {"t": "r", "v": "0:00:59"}]}, {"x": "کتاب سے زائد، استاد کا اضافہ: علامہ انور شاہ کشمیری کی مزید دو قسمیں: تواترِ طبقہ (متواترِ طبقی) اور تواترِ عملی۔ یوں تواتر کی چار قسمیں: لفظی، معنوی، طبقہ، عملی۔", "s": [{"t": "u", "v": "0:04:40"}, {"t": "u", "v": "0:04:51"}, {"t": "u", "v": "0:05:02"}, {"t": "u", "v": "0:05:10"}]}, {"x": "طبقی: امت کا پورا ایک طبقہ اگلے طبقے کو بات نقل کرے۔", "s": [{"t": "u", "v": "0:05:27"}]}, {"x": "عملی: کوئی چیز عملاً متواتر ہو، نبی ﷺ کے دور سے آج تک۔", "s": [{"t": "u", "v": "0:06:18"}, {"t": "u", "v": "0:06:32"}]}], "dalil": [{"x": "لفظی کی مثال: «مَنْ كَذَبَ عَلَيَّ مُتَعَمِّدًا فَلْيَتَبَوَّأْ مَقْعَدَهُ مِنَ النَّارِ»، جسے ستر سے زیادہ صحابہ نے روایت کیا۔", "s": [{"t": "u", "v": "0:00:49"}, {"t": "u", "v": "0:00:56"}, {"t": "r", "v": "0:00:32"}]}, {"x": "معنوی کی مثال: دعا میں ہاتھ اٹھانا؛ تقریباً سو احادیث، مگر مختلف واقعات میں۔ ہر واقعہ متواتر نہیں، قدرِ مشترک (دعا کے وقت ہاتھ اٹھانا) مجموعِ طرق کے اعتبار سے متواتر ہے۔", "s": [{"t": "u", "v": "0:02:09"}, {"t": "u", "v": "0:02:15"}, {"t": "u", "v": "0:02:25"}, {"t": "u", "v": "0:02:40"}, {"t": "u", "v": "0:02:54"}, {"t": "r", "v": "0:01:41"}, {"t": "r", "v": "0:02:52"}]}, {"x": "طبقی کی مثال: قرآنِ مجید؛ صحابہ کے پورے طبقے نے تابعین کو، تابعین نے تبع تابعین کو نقل کیا؛ اس میں سندیں یاد رکھنے کی ضرورت ہی نہیں۔", "s": [{"t": "u", "v": "0:05:34"}, {"t": "u", "v": "0:05:44"}, {"t": "u", "v": "0:05:48"}, {"t": "u", "v": "0:06:05"}]}, {"x": "عملی کی مثال: پانچ نمازیں، نماز سے پہلے اذان؛ ان کے لیے احادیث و آیات دکھانے کی ضرورت نہیں، اگرچہ دکھائی جا سکتی ہیں۔", "s": [{"t": "u", "v": "0:06:26"}, {"t": "u", "v": "0:06:32"}, {"t": "u", "v": "0:06:39"}, {"t": "u", "v": "0:06:52"}]}], "ikhtilaf": [{"x": "کتاب: متواتر کی دو قسمیں (لفظی، معنوی)۔ استاد کا اضافہ (کتاب میں نہیں): علامہ انور شاہ کشمیری نے دو مزید (طبقی، عملی) بیان کیں۔", "s": [{"t": "r", "v": "0:00:07"}, {"t": "u", "v": "0:04:40"}]}], "faida": [{"x": "چاروں اقسام سامنے ہوں تو نظر آئے گا کہ دین میں بہت سی چیزیں متواتر ہیں، اور حفاظتِ دین پر اشکالات کا جواب آسانی سے سمجھ آئے گا۔", "s": [{"t": "u", "v": "0:07:02"}, {"t": "u", "v": "0:07:13"}, {"t": "u", "v": "0:07:18"}]}, {"x": "استاد: «یہ بہت اہم بات ہے» — اصولِ دین (علم الکلام)، اصولِ فقہ اور اصولِ حدیث سمجھ کر پڑھیں؛ جسے اصول آتے ہوں وہ اشکالات میں مبتلا نہیں ہوتا، صرف جزئیات جاننے والا آسانی سے گمراہ ہو جاتا ہے۔", "s": [{"t": "u", "v": "0:07:33"}, {"t": "u", "v": "0:07:43"}, {"t": "u", "v": "0:08:10"}, {"t": "u", "v": "0:08:37"}, {"t": "u", "v": "0:09:07"}]}], "lughat": [{"ar": "مُتَعَمِّدًا", "ur": "جان بوجھ کر", "s": [{"t": "u", "v": "0:00:49"}]}, {"ar": "فَلْيَتَبَوَّأْ مَقْعَدَهُ", "ur": "اپنا ٹھکانہ بنا لے", "s": [{"t": "u", "v": "0:00:49"}]}, {"ar": "بِضعَةٌ وَسَبعُونَ", "ur": "ستر سے زیادہ", "s": [{"t": "u", "v": "0:00:49"}]}, {"ar": "قَضَايَا", "ur": "واقعات", "s": [{"t": "u", "v": "0:02:15"}]}, {"ar": "القَدرُ المُشتَرَكُ", "ur": "سب واقعات میں مشترک چیز", "s": [{"t": "u", "v": "0:02:30"}, {"t": "u", "v": "0:02:40"}]}, {"ar": "مَجمُوعِ الطُّرُقِ", "ur": "تمام اسانید کا مجموعہ", "s": [{"t": "u", "v": "0:02:54"}]}]}, {"unit": "u6", "pages": [30], "lesson": "2025-03-16", "ts": "0:09:10", "title": "متواتر کا وجود", "start": "وُجُودُهُ: يُوجَدُ عَدَدٌ لَا بَأسَ بِهِ مِنَ الأَحَادِيثِ المُتَوَاتِرَةِ", "tamheed": [{"x": "سوال: متواتر کا وجود ہے یا نہیں؟", "s": [{"t": "u", "v": "0:09:11"}, {"t": "u", "v": "0:09:13"}]}], "masala": [{"x": "احادیثِ متواترہ کی اچھی خاصی تعداد پائی جاتی ہے۔", "s": [{"t": "u", "v": "0:09:19"}, {"t": "u", "v": "0:09:29"}, {"t": "r", "v": "0:09:16"}]}, {"x": "لیکن احادیثِ آحاد کی تعداد کے مقابلے میں متواتر بہت کم ہیں، کیونکہ اخبارِ آحاد بہت زیادہ ہیں۔", "s": [{"t": "u", "v": "0:11:31"}, {"t": "u", "v": "0:11:48"}, {"t": "u", "v": "0:12:00"}, {"t": "r", "v": "0:11:22"}]}], "dalil": [{"x": "مثالیں: حدیثِ حوض (آخرت میں نبی ﷺ کا حوض)، موزوں پر مسح، نماز میں رفع الیدین، «نَضَّرَ اللهُ امرَأً»، اور بہت سی۔", "s": [{"t": "u", "v": "0:09:38"}, {"t": "u", "v": "0:09:42"}, {"t": "u", "v": "0:09:48"}, {"t": "u", "v": "0:11:16"}, {"t": "r", "v": "0:09:36"}, {"t": "r", "v": "0:09:41"}, {"t": "r", "v": "0:09:46"}, {"t": "r", "v": "0:11:14"}, {"t": "r", "v": "0:11:19"}]}], "ikhtilaf": [{"x": "رفع الیدین فی الصلاۃ: اس میں اختلاف نہیں کہ آپ ﷺ نے نماز میں ہاتھ اٹھائے؛ احناف نے کبھی انکار نہیں کیا۔ مختلف احادیث میں مختلف مواقع ہیں۔ اختلاف اس میں ہے کہ آخری عمل کیا تھا؛ دلائل و قرائن کی بنا پر کہ آخری عمل یہ نہیں تھا، احناف رفع الیدین نہیں کرتے۔", "s": [{"t": "u", "v": "0:10:09"}, {"t": "u", "v": "0:10:17"}, {"t": "u", "v": "0:10:42"}, {"t": "u", "v": "0:10:55"}, {"t": "u", "v": "0:11:02"}, {"t": "u", "v": "0:11:09"}]}], "faida": [{"x": "استاد: «یاد رکھیں کہ اختلاف ہے ہی نہیں» کہ آپ ﷺ نے نماز میں ہاتھ اٹھائے؛ سوال آخری عمل کا ہے۔", "s": [{"t": "u", "v": "0:10:09"}, {"t": "u", "v": "0:10:26"}]}], "lughat": [{"ar": "عَدَدٌ لَا بَأسَ بِهِ", "ur": "اچھی خاصی تعداد", "s": [{"t": "u", "v": "0:09:27"}]}, {"ar": "الحَوض", "ur": "آخرت میں نبی ﷺ کا حوض", "s": [{"t": "u", "v": "0:09:38"}]}, {"ar": "الخُفَّين", "ur": "موزے", "s": [{"t": "u", "v": "0:09:42"}]}, {"ar": "نَضَّرَ", "ur": "تر و تازہ کرے", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u7", "pages": [31], "lesson": "2025-03-16", "ts": "0:12:02", "title": "احادیثِ متواترہ پر مشہور کتابیں", "start": "لَقَدِ اعتَنَى العُلَمَاءُ بِجَمعِ الأَحَادِيثِ المُتَوَاتِرَةِ وَجَعلِهَا فِي مُصَنَّفٍ مُستَقِلٍّ", "tamheed": [{"x": "علماء نے احادیثِ متواترہ کو جمع کر کے ایک مستقل کتاب میں رکھنے کا اہتمام کیا تاکہ طالب کے لیے رجوع آسان ہو۔", "s": [{"t": "u", "v": "0:12:22"}, {"t": "u", "v": "0:12:31"}, {"t": "u", "v": "0:12:34"}, {"t": "r", "v": "0:12:12"}]}], "masala": [{"x": "«الأزهار المتناثرة في الأخبار المتواترة» — امام سیوطی؛ ابواب پر مرتب۔", "s": [{"t": "u", "v": "0:12:41"}, {"t": "u", "v": "0:12:55"}, {"t": "r", "v": "0:12:47"}]}, {"x": "«قطف الأزهار» — سیوطی ہی کی، پچھلی کتاب کی تلخیص۔", "s": [{"t": "u", "v": "0:13:02"}, {"t": "u", "v": "0:13:06"}, {"t": "r", "v": "0:13:01"}, {"t": "r", "v": "0:13:04"}]}, {"x": "«نظم المتناثر من الحديث المتواتر» — محمد بن جعفر الکتانی۔", "s": [{"t": "u", "v": "0:13:34"}, {"t": "r", "v": "0:13:29"}]}], "dalil": [], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "اعتنى", "ur": "اہتمام کیا", "s": [{"t": "u", "v": "0:12:22"}]}, {"ar": "مصنف مستقل", "ur": "ایک الگ کتاب جس میں سب اکٹھی ہوں", "s": [{"t": "u", "v": "0:12:31"}]}, {"ar": "مرتب على الأبواب", "ur": "ابواب پر مرتب", "s": [{"t": "u", "v": "0:12:55"}]}, {"ar": "تلخيص", "ur": "خلاصہ، اختصار", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u8", "pages": [32], "lesson": "2025-03-16", "ts": "0:13:37", "title": "خبرِ آحاد کی تعریف", "start": "المبحث الثاني: خبر الآحاد. تعريفه: أ- لغة: الآحاد جمع أحد", "tamheed": [{"x": "خبرِ آحاد خبر کی دوسری قسم ہے۔", "s": [{"t": "u", "v": "0:13:41"}, {"t": "u", "v": "0:13:46"}]}], "masala": [{"x": "لغۃً: آحاد، أحد کی جمع بمعنی واحد؛ خبرِ واحد وہ جسے ایک ہی شخص روایت کرے۔", "s": [{"t": "u", "v": "0:14:02"}, {"t": "u", "v": "0:14:06"}, {"t": "r", "v": "0:13:47"}]}, {"x": "اصطلاحاً: جو متواتر کی شرطوں کو جامع نہ ہو؛ یعنی جس خبر میں متواتر کی شرائط نہ پائی جائیں۔", "s": [{"t": "u", "v": "0:14:13"}, {"t": "u", "v": "0:14:20"}, {"t": "u", "v": "0:14:22"}, {"t": "r", "v": "0:14:12"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "خبرِ واحد کا مطلب یہ نہیں کہ ایک ہی آدمی روایت کرے؛ دو، تین بھی ہو سکتے ہیں، بس تواتر کے درجے کو نہ پہنچے۔", "s": [{"t": "u", "v": "0:14:28"}, {"t": "u", "v": "0:14:34"}]}], "lughat": [{"ar": "الآحاد", "ur": "أحد کی جمع، بمعنی واحد", "s": [{"t": "r", "v": "0:13:47"}]}, {"ar": "خبر الواحد", "ur": "لغۃً: جسے ایک ہی شخص روایت کرے", "s": [{"t": "u", "v": "0:14:02"}, {"t": "u", "v": "0:14:06"}]}, {"ar": "ما لم يجمع شروط المتواتر", "ur": "جو متواتر کی شرطوں کو جامع نہ ہو", "s": [{"t": "u", "v": "0:14:20"}, {"t": "u", "v": "0:14:22"}]}]}, {"unit": "u9", "pages": [32], "lesson": "2025-03-16", "ts": "0:14:44", "title": "خبرِ آحاد کا حکم: علمِ نظری", "start": "يفيد العلم النظري، أي العلم المتوقف على النظر والاستدلال", "tamheed": [{"x": "متواتر علمِ ضروری دیتی ہے: نظر و استدلال کی ضرورت نہیں، جیسے کسی چیز کو دیکھتے ہی اس کا علم ہو جاتا ہے۔", "s": [{"t": "u", "v": "0:14:54"}, {"t": "u", "v": "0:14:59"}, {"t": "u", "v": "0:15:19"}, {"t": "u", "v": "0:15:32"}]}], "masala": [{"x": "خبرِ واحد علمِ نظری کا فائدہ دیتی ہے، یعنی وہ علم جو نظر و استدلال پر موقوف ہو۔", "s": [{"t": "u", "v": "0:15:44"}, {"t": "u", "v": "0:15:48"}, {"t": "u", "v": "0:15:52"}, {"t": "r", "v": "0:14:46"}]}, {"x": "سوال: علم تو یقینی ہوتا ہے، اور خبرِ واحد سے ظنی علم حاصل ہوتا ہے۔", "s": [{"t": "u", "v": "0:15:55"}, {"t": "u", "v": "0:16:00"}]}, {"x": "توجیہ (بعض حضرات): یہ ہمیشہ نہیں؛ مخصوص صورت میں جب دلائل و قرائن موجود ہوں اور ان سے استدلال کیا جائے تو یقین اور علمِ قطعی (نظری) دیتی ہے؛ ورنہ صرف ظن۔", "s": [{"t": "u", "v": "0:16:04"}, {"t": "u", "v": "0:16:12"}, {"t": "u", "v": "0:16:39"}, {"t": "u", "v": "0:17:01"}, {"t": "u", "v": "0:17:06"}, {"t": "u", "v": "0:17:14"}]}], "dalil": [{"x": "مثال: زید سفر سے آنے والا تھا؛ اس کے گھر رش ہے، لوگ مٹھائیاں لے کر جا رہے ہیں، خوشی کا سماں ہے؛ ایسے میں ایک ثقہ آدمی خبر دے کہ زید آ گیا، تو یہ قرائن مل کر خبرِ واحد سے علم دے دیتے ہیں۔", "s": [{"t": "u", "v": "0:17:35"}, {"t": "u", "v": "0:17:49"}, {"t": "u", "v": "0:17:58"}, {"t": "u", "v": "0:18:02"}, {"t": "u", "v": "0:18:07"}, {"t": "u", "v": "0:18:31"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "العلم النظري", "ur": "وہ علم جو نظر و استدلال کے بعد حاصل ہو", "s": [{"t": "u", "v": "0:15:48"}, {"t": "u", "v": "0:15:52"}]}, {"ar": "العلم الضروري", "ur": "جس میں نظر و استدلال کی ضرورت نہ ہو", "s": [{"t": "u", "v": "0:14:56"}, {"t": "u", "v": "0:14:59"}]}, {"ar": "المتوقف على", "ur": "موقوف", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u12", "pages": [33], "lesson": "2025-03-16", "ts": "0:18:37", "title": "آحاد کی تین قسمیں اور مشہور کی تعریف", "start": "أقسامه بالنسبة إلى عدد طرقه", "tamheed": [{"x": "خبرِ آحاد کی اقسام اس کے طرق یعنی اسانید کے عدد کے اعتبار سے۔", "s": [{"t": "u", "v": "0:18:44"}, {"t": "u", "v": "0:18:49"}, {"t": "u", "v": "0:18:53"}]}], "masala": [{"x": "عددِ طرق کے اعتبار سے آحاد کی تین قسمیں: مشہور، عزیز، غریب؛ ہر ایک پر مستقل بحث ہوگی۔", "s": [{"t": "u", "v": "0:19:10"}, {"t": "u", "v": "0:19:20"}, {"t": "r", "v": "0:18:57"}, {"t": "r", "v": "0:19:14"}]}, {"x": "مشہور لغۃً: «شهرت الأمر» سے اسم مفعول، یعنی میں نے بات کا اعلان کیا، اسے ظاہر کیا؛ ظاہر ہونے کی وجہ سے نام مشہور رکھا۔", "s": [{"t": "u", "v": "0:19:35"}, {"t": "u", "v": "0:19:38"}, {"t": "u", "v": "0:19:49"}, {"t": "r", "v": "0:19:27"}]}, {"x": "اصطلاحاً: جسے ہر طبقے میں تین یا زیادہ راوی روایت کریں، جب تک تواتر کی حد کو نہ پہنچے۔", "s": [{"t": "u", "v": "0:20:07"}, {"t": "u", "v": "0:20:14"}, {"t": "u", "v": "0:20:15"}, {"t": "u", "v": "0:20:28"}, {"t": "r", "v": "0:19:58"}]}, {"x": "اگر تواتر کی حد کو پہنچ گئی تو متواتر ہے، اصطلاحی مشہور نہیں؛ اسے مشہور کہنا عمومی (غیر اصطلاحی) اطلاق ہوگا۔", "s": [{"t": "u", "v": "0:20:30"}, {"t": "u", "v": "0:20:51"}, {"t": "u", "v": "0:20:55"}, {"t": "u", "v": "0:21:00"}]}], "dalil": [{"x": "مثال: «إن الله لا يقبض العلم انتزاعاً ينتزعه...» — اللہ علم کو علماء کے دلوں سے کھینچ کر نہیں اٹھائے گا، بلکہ علماء کو اٹھا کر علم اٹھائے گا۔", "s": [{"t": "u", "v": "0:21:13"}, {"t": "u", "v": "0:21:20"}, {"t": "r", "v": "0:21:04"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "طرق", "ur": "اسانید", "s": [{"t": "u", "v": "0:18:49"}]}, {"ar": "أعلنته", "ur": "میں نے اس کا اعلان کیا", "s": [{"t": "u", "v": "0:19:38"}]}, {"ar": "أظهرته", "ur": "اسے ظاہر کیا", "s": [{"t": "u", "v": "0:19:46"}]}, {"ar": "انتزاعاً", "ur": "کھینچ لینا، نکال لینا", "s": [{"t": "u", "v": "0:21:17"}, {"t": "u", "v": "0:21:20"}]}]}, {"unit": "u14", "pages": [35], "lesson": "2025-03-16", "ts": "0:21:27", "title": "مستفیض: تعریف میں تین اقوال", "start": "لغة: اسم فاعل من \"استفاض\" مشتق من \"فاض الماء\"", "tamheed": [{"x": "مشہور کے قریب قریب ایک اور اصطلاح بھی استعمال ہوتی ہے: خبرِ مستفیض۔", "s": [{"t": "u", "v": "0:21:36"}]}], "masala": [{"x": "لغۃً: «استفاض» (استفاضة) سے اسم فاعل، جو «فاض الماء» (پانی بہہ پڑا) سے مشتق ہے؛ بہتا پانی پھیل جاتا ہے، اسی طرح یہ خبر بھی پھیلتی ہے۔", "s": [{"t": "u", "v": "0:21:42"}, {"t": "u", "v": "0:21:53"}, {"t": "u", "v": "0:21:55"}, {"t": "u", "v": "0:21:59"}, {"t": "r", "v": "0:21:41"}]}, {"x": "اصطلاحاً اس کی تعریف میں تین اقوال ہیں۔", "s": [{"t": "u", "v": "0:22:14"}, {"t": "r", "v": "0:22:06"}]}], "dalil": [], "ikhtilaf": [{"x": "پہلا قول: مستفیض مشہور کا مرادف ہے؛ دونوں ایک ہی چیز ہیں۔", "s": [{"t": "u", "v": "0:22:26"}, {"t": "u", "v": "0:22:30"}, {"t": "r", "v": "0:22:23"}]}, {"x": "دوسرا قول: مستفیض مشہور سے اخص ہے؛ مستفیض میں شرط ہے کہ سند کے دونوں کنارے برابر ہوں (ابتدا و انتہا میں تین یا زیادہ)، مشہور میں یہ شرط نہیں۔", "s": [{"t": "u", "v": "0:22:35"}, {"t": "u", "v": "0:22:58"}, {"t": "u", "v": "0:23:19"}, {"t": "u", "v": "0:23:26"}, {"t": "r", "v": "0:22:33"}]}, {"x": "تیسرا قول: مستفیض مشہور سے اعم ہے، یعنی دوسرے قول کا الٹ: ابتدا و انتہا میں تین ہونا مشہور میں ضروری ہے، مستفیض میں نہیں۔", "s": [{"t": "u", "v": "0:23:46"}, {"t": "u", "v": "0:24:28"}, {"t": "u", "v": "0:24:35"}, {"t": "u", "v": "0:24:37"}, {"t": "r", "v": "0:24:23"}]}], "faida": [], "lughat": [{"ar": "فاض الماء", "ur": "پانی بہہ پڑا", "s": [{"t": "u", "v": "0:21:53"}]}, {"ar": "انتشاره", "ur": "پھیل جانا", "s": [{"t": "u", "v": "0:21:59"}]}, {"ar": "مرادف", "ur": "ایک ہی چیز", "s": [{"t": "u", "v": "0:22:26"}]}, {"ar": "يستوي طرفا إسناده", "ur": "سند کی دونوں طرفیں (ابتدا و انتہا) برابر ہوں", "s": [{"t": "u", "v": "0:22:54"}, {"t": "u", "v": "0:22:58"}, {"t": "u", "v": "0:23:16"}]}, {"ar": "أعم", "ur": "عام", "s": [{"t": "u", "v": "0:23:46"}]}]}, {"unit": "u15", "pages": [35], "lesson": "2025-04-06", "ts": "0:00:00", "title": "مشہور غیر اصطلاحی", "start": "ويقصد به ما اشتهر على الألسنة من غير شروط تعتبر", "tamheed": [{"x": "مشہور کی اصطلاحی تعریف گزر چکی: ہر طبقے میں تین یا زیادہ راوی۔", "s": [{"t": "u", "v": "0:00:03"}, {"t": "u", "v": "0:00:07"}, {"t": "u", "v": "0:00:09"}]}], "masala": [{"x": "غیر اصطلاحی مشہور: جو لوگوں کی زبانوں پر مشہور ہو، بغیر کسی شرط کے۔", "s": [{"t": "u", "v": "0:00:17"}, {"t": "u", "v": "0:00:34"}, {"t": "u", "v": "0:00:36"}, {"t": "r", "v": "0:00:16"}]}, {"x": "یہ کسی خاص طبقے کی زبان پر بھی ہو سکتی ہے اور عوام کی زبان پر بھی۔", "s": [{"t": "u", "v": "0:00:41"}]}, {"x": "اس میں وہ بھی شامل ہے جس کی ایک سند ہو، جس کی کئی سندیں ہوں، اور جس کی کوئی سند ہی نہ ہو۔", "s": [{"t": "u", "v": "0:00:50"}, {"t": "u", "v": "0:01:00"}, {"t": "u", "v": "0:01:02"}, {"t": "r", "v": "0:00:48"}, {"t": "r", "v": "0:00:56"}, {"t": "r", "v": "0:01:01"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "بعض لوگ ایسی احادیث بیان کرتے ہیں جن کی کوئی سند موجود نہیں، بس بطور حدیث زبانوں پر مشہور ہو گئیں۔", "s": [{"t": "u", "v": "0:01:11"}, {"t": "u", "v": "0:01:15"}, {"t": "u", "v": "0:01:17"}]}], "lughat": [{"ar": "الألسنة", "ur": "لوگوں کی زبانیں", "s": [{"t": "u", "v": "0:00:17"}]}, {"ar": "من غير شروط تعتبر", "ur": "بغیر کسی شرط کا اعتبار کیے", "s": [{"t": "u", "v": "0:00:17"}, {"t": "u", "v": "0:00:34"}]}, {"ar": "ما لا يوجد له إسناد أصلا", "ur": "جس کی کوئی سند ہو ہی نہیں", "s": [{"t": "u", "v": "0:01:02"}]}]}, {"unit": "u16", "pages": [35], "lesson": "2025-04-06", "ts": "0:01:21", "title": "غیر اصطلاحی مشہور کی قسمیں اور مثالیں", "start": "له أنواع كثيرة أشهرها، مشهور بين أهل الحديث خاصة", "tamheed": [{"x": "اہلِ حدیث سے مراد محدثین ہیں، آج کل کی جماعت اہلِ حدیث نہیں؛ کوئی نام رکھ لینے سے اس کا مصداق نہیں بن جاتا۔", "s": [{"t": "u", "v": "0:02:17"}, {"t": "u", "v": "0:02:22"}, {"t": "u", "v": "0:02:50"}, {"t": "u", "v": "0:02:53"}]}], "masala": [{"x": "اس کی بہت سی اقسام ہیں؛ مشہور یہ ہیں: (۱) صرف اہلِ حدیث میں مشہور، (۲) اہلِ حدیث، علماء اور عوام میں، (۳) فقہاء میں، (۴) اصولیین میں، (۵) نحاۃ میں، (۶) عوام میں۔", "s": [{"t": "u", "v": "0:01:29"}, {"t": "u", "v": "0:12:13"}, {"t": "r", "v": "0:01:28"}, {"t": "r", "v": "0:01:35"}, {"t": "r", "v": "0:02:14"}, {"t": "r", "v": "0:03:19"}, {"t": "r", "v": "0:03:31"}, {"t": "r", "v": "0:11:41"}]}], "dalil": [{"x": "اہلِ حدیث میں: حدیثِ انس «أن رسول الله صلى الله عليه وسلم قنت شهرا بعد الركوع يدعو على رعل وذكوان» — ایک مہینہ قنوت میں رعل و ذکوان (دو قبیلوں) پر بددعا فرمائی۔", "s": [{"t": "u", "v": "0:01:56"}, {"t": "u", "v": "0:02:06"}, {"t": "u", "v": "0:02:08"}, {"t": "r", "v": "0:01:42"}, {"t": "r", "v": "0:01:43"}]}, {"x": "اہلِ حدیث، علماء اور عوام میں: «المسلم من سلم المسلمون من لسانه ويده» — مسلمان وہ ہے جس کی زبان اور ہاتھ سے دوسرے مسلمان محفوظ ہوں۔", "s": [{"t": "u", "v": "0:03:11"}, {"t": "r", "v": "0:03:00"}]}, {"x": "فقہاء میں: «أبغض الحلال إلى الله الطلاق» — حلال میں اللہ کے نزدیک سب سے مبغوض طلاق ہے۔", "s": [{"t": "u", "v": "0:03:26"}, {"t": "r", "v": "0:03:22"}]}, {"x": "اصولیین میں: «رفع عن أمتي الخطأ والنسيان وما استكرهوا عليه» — ابن حبان اور حاکم نے صحیح کہا۔", "s": [{"t": "u", "v": "0:03:52"}, {"t": "u", "v": "0:04:01"}, {"t": "r", "v": "0:03:44"}, {"t": "r", "v": "0:03:46"}]}, {"x": "نحاۃ میں: «نعم العبد صهيب، لو لم يخف الله لم يعصه» — اس کی کوئی اصل نہیں، کسی معتبر کتاب میں نہیں۔", "s": [{"t": "u", "v": "0:11:49"}, {"t": "u", "v": "0:11:55"}, {"t": "r", "v": "0:11:43"}, {"t": "r", "v": "0:11:46"}]}, {"x": "عوام میں: «العجلة من الشيطان» — ترمذی نے سند سے روایت کی اور حسن کہا۔", "s": [{"t": "u", "v": "0:12:13"}, {"t": "u", "v": "0:12:21"}, {"t": "r", "v": "0:11:59"}, {"t": "r", "v": "0:12:01"}]}, {"x": "خطا اور عمد کا حکم ایک نہیں؛ قتلِ خطا اور قتلِ عمد کا فرق: «وَمَا كَانَ لِمُؤْمِنٍ أَن يَقْتُلَ مُؤْمِنًا إِلَّا خَطَأً»۔", "s": [{"t": "u", "v": "0:06:58"}, {"t": "u", "v": "0:07:01"}, {"t": "u", "v": "0:07:08"}]}], "ikhtilaf": [], "faida": [{"x": "«رفع عن أمتي» میں «إثم» محذوف ماننا پڑے گا: رفع عن أمتي إثم الخطأ...؛ بھول چوک تو ہوتی ہے، مقصد یہ ہے کہ اس کا گناہ نہیں۔", "s": [{"t": "u", "v": "0:04:08"}, {"t": "u", "v": "0:04:11"}, {"t": "u", "v": "0:04:33"}, {"t": "u", "v": "0:04:39"}]}, {"x": "خطا عمد کے مقابلے میں ہے: بات یاد ہو مگر ارادہ نہ ہو۔ روزے میں کلی کرتے ہوئے پانی حلق سے اتر گیا تو روزہ ٹوٹ جائے گا، گناہ نہیں؛ بھول کر کھایا تو حدیث کی وجہ سے، خلافِ قیاس، روزہ نہیں ٹوٹتا۔", "s": [{"t": "u", "v": "0:04:44"}, {"t": "u", "v": "0:04:55"}, {"t": "u", "v": "0:05:13"}, {"t": "u", "v": "0:05:21"}, {"t": "u", "v": "0:05:25"}, {"t": "u", "v": "0:05:37"}, {"t": "u", "v": "0:05:41"}, {"t": "u", "v": "0:06:16"}]}, {"x": "استاد: «یہ مسئلہ آپ کو پتہ ہونا چاہیے» — خطاءً زبان سے کلمۂ کفر نکل جائے تو کفر کا حکم نہیں لگایا جائے گا؛ فقہاء نے صراحت کی ہے۔", "s": [{"t": "u", "v": "0:06:27"}, {"t": "u", "v": "0:06:33"}, {"t": "u", "v": "0:06:45"}, {"t": "u", "v": "0:09:05"}]}], "lughat": [{"ar": "قنت", "ur": "قنوت پڑھی", "s": [{"t": "u", "v": "0:02:01"}]}, {"ar": "رعل وذكوان", "ur": "دو قبیلے", "s": [{"t": "u", "v": "0:02:06"}]}, {"ar": "الأصوليين", "ur": "اصولِ فقہ کے ماہرین", "s": [{"t": "u", "v": "0:03:36"}, {"t": "u", "v": "0:03:39"}]}, {"ar": "النسيان", "ur": "بھول", "s": [{"t": "u", "v": "0:04:17"}]}, {"ar": "ما استكرهوا عليه", "ur": "جس پر انہیں مجبور کیا گیا", "s": [{"t": "u", "v": "0:03:56"}]}, {"ar": "العجلة", "ur": "جلد بازی", "s": [{"t": "u", "v": "0:12:15"}]}, {"ar": "لا أصل له", "ur": "اس کی کوئی سند نہیں، کسی معتبر کتاب میں نہیں", "s": [{"t": "u", "v": "0:11:55"}, {"t": "u", "v": "0:11:58"}]}]}, {"unit": "u17", "pages": [36], "lesson": "2025-04-06", "ts": "0:12:30", "title": "مشہور کا حکم", "start": "المشهور الاصطلاحي وغير الاصطلاحي لا يوصف بكونه صحيحا أو غير صحيح", "tamheed": [{"x": "محض کسی حدیث کے مشہور ہونے سے لازم نہیں آتا کہ وہ صحیح ہو۔", "s": [{"t": "u", "v": "0:13:13"}, {"t": "u", "v": "0:13:18"}]}], "masala": [{"x": "مشہور، اصطلاحی ہو یا غیر اصطلاحی، محض شہرت کی وجہ سے صحیح یا غیر صحیح نہیں کہلاتی۔", "s": [{"t": "u", "v": "0:12:37"}, {"t": "u", "v": "0:12:41"}, {"t": "r", "v": "0:12:32"}, {"t": "r", "v": "0:12:34"}]}, {"x": "بلکہ اس میں صحیح بھی ہے، حسن بھی، ضعیف بھی، بلکہ موضوع بھی۔", "s": [{"t": "u", "v": "0:12:56"}, {"t": "u", "v": "0:13:02"}, {"t": "r", "v": "0:12:50"}]}, {"x": "لیکن اگر اصطلاحی مشہور صحیح بھی ہو تو اسے ایک امتیاز حاصل ہوگا جو اسے صحیح عزیز اور صحیح غریب پر ترجیح دے گا۔", "s": [{"t": "u", "v": "0:13:29"}, {"t": "u", "v": "0:13:39"}, {"t": "u", "v": "0:13:48"}, {"t": "u", "v": "0:13:55"}, {"t": "u", "v": "0:14:30"}, {"t": "r", "v": "0:13:22"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "عزیز: جسے ہر طبقے میں دو راوی روایت کریں؛ غریب: جس کے کسی ایک طبقے میں ایک راوی رہ جائے (تفصیل آگے)۔", "s": [{"t": "u", "v": "0:13:59"}]}, {"x": "صحیح، حسن، ضعیف، موضوع کی اصطلاحات کی وضاحت آگے آئے گی۔", "s": [{"t": "u", "v": "0:13:05"}, {"t": "u", "v": "0:13:08"}]}], "lughat": [{"ar": "لا يوصف", "ur": "موصوف نہیں ہوتی", "s": [{"t": "u", "v": "0:12:41"}]}, {"ar": "ميزة", "ur": "خصوصیت، امتیاز", "s": [{"t": "u", "v": "0:13:48"}]}, {"ar": "ترجحه", "ur": "اسے ترجیح دے", "s": [{"t": "u", "v": "0:13:51"}]}]}, {"unit": "u18", "pages": [36], "lesson": "2025-04-06", "ts": "0:14:31", "title": "زبان زد احادیث پر کتابیں", "start": "المراد بالمصنفات في الأحاديث المشهورة، هو الأحاديث المشهورة على الألسنة", "tamheed": [{"x": "ان کتابوں سے مراد زبانوں پر مشہور احادیث کی کتابیں ہیں، اصطلاحی مشہور کی نہیں۔", "s": [{"t": "u", "v": "0:14:56"}, {"t": "u", "v": "0:15:00"}, {"t": "u", "v": "0:15:05"}, {"t": "u", "v": "0:15:09"}, {"t": "r", "v": "0:14:31"}]}], "masala": [{"x": "«المقاصد الحسنة فيما اشتهر على الألسنة» — امام سخاوی۔", "s": [{"t": "u", "v": "0:15:14"}, {"t": "r", "v": "0:15:12"}]}, {"x": "«كشف الخفاء ومزيل الإلباس عما اشتهر من الحديث على ألسنة الناس» — امام عجلونی۔", "s": [{"t": "u", "v": "0:15:35"}, {"t": "r", "v": "0:15:27"}, {"t": "r", "v": "0:15:33"}]}, {"x": "«تمييز الطيب من الخبيث فيما يدور على ألسنة الناس من الحديث» — ابن الدیبع الشیبانی۔", "s": [{"t": "r", "v": "0:15:44"}, {"t": "r", "v": "0:15:46"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "اس کتاب («تمييز الطيب») میں یہ تمیز کی گئی ہے کہ کس کی واقعی سند ہے اور کیا حیثیت ہے؛ بعض زبان زد احادیث کی کوئی بنیاد یا اصل ہی نہیں ہوتی۔", "s": [{"t": "u", "v": "0:15:56"}, {"t": "u", "v": "0:16:09"}, {"t": "u", "v": "0:16:13"}]}], "lughat": [{"ar": "تمييز", "ur": "فرق کرنا، چھانٹنا", "s": [{"t": "u", "v": "0:15:56"}]}, {"ar": "يدور على ألسنة الناس", "ur": "لوگوں کی زبان پر مشہور ہو", "s": [{"t": "u", "v": "0:15:56"}]}, {"ar": "الإلباس", "ur": "التباس، شبہ", "s": [{"t": "a", "v": ""}]}]}], "gaps": [{"unit": "u13", "pages": "34", "page_list": [34], "v7": "", "text": "کتاب میں اس حدیث کی اسانید کا خاکہ ہے؛ استاد مثال پڑھ کر سیدھا «المستفيض» پر چلے گئے، خاکے کی وضاحت نہیں کی۔"}], "kitabs": [{"title": "مقدمة الطبعة الجديدة", "from": 3, "to": 4, "href": null}, {"title": "مقدمة الطبعة القديمة", "from": 5, "to": 5, "href": null}, {"title": "مقدمة صاحب التعليق حفظه الله", "from": 6, "to": 7, "href": null}, {"title": "ترجمة المؤلف رحمه الله", "from": 8, "to": 9, "href": "p8.html"}, {"title": "علم مصطلح الحديث", "from": 10, "to": 12, "href": null}, {"title": "مقدمة الطبعة الأولى للمؤلف رحمه الله", "from": 13, "to": 16, "href": "p13.html"}, {"title": "المقدمة العلمية في نشأة علم المصطلح وأشهر المصنفات فيه", "from": 17, "to": 26, "href": "p17.html"}, {"title": "الباب الأول: الخبر", "from": 27, "to": 136, "href": "p27.html"}, {"title": "الباب الثاني: صفة من تقبل روايته وما يتعلق بذلك من الجرح والتعديل", "from": 137, "to": 148, "href": null}, {"title": "الباب الثالث: الرواية وآدابها وكيفية ضبطها", "from": 149, "to": 167, "href": null}, {"title": "الباب الرابع: الإسناد وما يتعلق به، وفيه فصلان", "from": 168, "to": 215, "href": null}, {"title": "فهرس المصادر والمراجع", "from": 216, "to": 217, "href": null}, {"title": "فهرس الموضوعات", "from": 218, "to": 218, "href": null}], "sections": [["tamheed", "تمہید"], ["masala", "تعریف و حکم"], ["dalil", "مثال و دلیل"], ["ikhtilaf", "اختلاف"], ["faida", "فائدہ"]], "quick": ["tamheed", "masala"], "footer": ["صفحہ نمبر مکتبۃ البشریٰ کے نسخے کی فہرست سے ہیں اور عنوان کے ہیں: ہر کارڈ پر اس عنوان کا صفحہ لکھا ہے جس کے تحت وہ آتا ہے، کارڈ کا اپنا صفحہ نہیں۔ اصل جگہ کارڈ کی پہلی عربی سطر سے پہچانیں۔", "«پچھلے سال کی کلاس» = پچھلے سال کی ریکارڈنگ۔ ریکارڈنگ ابھی اس سائٹ پر نہیں لگی؛ ہر سطر کے ساتھ اس کا وقت لکھا ہے۔", "ٹرانسکرپٹ ریکارڈنگ سے Gemini نے بنایا اور اس کے وقت آواز سے ملا کر درست کیے گئے۔ کارڈ اسی ٹرانسکرپٹ سے بنے ہیں؛ ہر سطر کے آخر میں اس کا ماخذ ہے۔", "سبز = استاد کی بات (ریکارڈنگ کا وقت)، نیلا = کتاب کی عبارت جیسے استاد نے پڑھی، پیلا = AI کی لکھی ہوئی سطر، خود جانچیں۔"]};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const secs = (ts) => ts.split(":").map(Number).reduce((a, n) => a * 60 + n, 0);
+const B = DATA.book, LES = DATA.lessons, UNITS = DATA.units || [], CARDS = DATA.cards, GAPS = DATA.gaps || [];
+const PAGED = CARDS.some((c) => c.pages && c.pages.length);
+const ONE = B.unitOne || "کارڈ";
+const audio = $("audio");
+const OPUS_OK = (() => { try { return audio.canPlayType('audio/ogg; codecs="opus"') !== ""; } catch (e) { return false; } })();
+const ICON = {
+  play: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg>',
+  down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h2v5h2.5L6 9.5 2.5 6H5zM1 10.5h10V12H1z"/></svg>',
+};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+const KEY = DATA.store || "cards";
+const toLatin = (v) => String(v).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const LRI = "\u2066", PDI = "\u2069";
+const range = (a, b) => (a === b ? `${a}` : `${LRI}${a}–${b}${PDI}`);
+const iso = (s) => String(s ?? "").replace(/(\d+)\s*[–-]\s*(\d+)/g, `${LRI}$1–$2${PDI}`);
+const sizeMB = (x) => `${LRI}${x >= 10 ? Math.round(x) : Math.round(x * 10) / 10} MB${PDI}`;
+const pagesLabel = (ps) => `ص ${range(ps[0], ps[ps.length - 1])}`;
+
+// ---------- header
+document.title = `${B.kitab} · ${B.book}`;
+if (DATA.home) { $("homeLink").href = DATA.home; $("homeLink").textContent = `→ ${DATA.homeLabel || B.book}`; $("homeLink").hidden = false; }
+$("kitab").textContent = B.kitab;
+const usedLessons = [...new Set(CARDS.map((c) => c.lesson).filter(Boolean))].sort();
+$("meta").innerHTML = (PAGED && B.from ? `صفحات <b class="ltr num">${range(B.from, B.to)}</b>، ` : "") +
+  `<b>${CARDS.length}</b> ${esc(B.unit || "کارڈ")}، <b>${usedLessons.length}</b> اسباق کی ریکارڈنگ سے`;
+
+// ---------- units
+const unitByKey = Object.fromEntries(UNITS.map((u) => [u.key, u]));
+const cardsOf = (k) => CARDS.filter((c) => c.unit === k);
+const pagesOf = (k) => [...new Set(cardsOf(k).flatMap((c) => c.pages || []))].sort((a, b) => a - b);
+const gapsOf = (k) => GAPS.filter((g) => g.unit === k);
+const parentOf = (u) => {
+  const i = UNITS.indexOf(u);
+  for (let j = i - 1; j >= 0; j--) if (UNITS[j].level < u.level) return UNITS[j];
+  return null;
+};
+
+$("toc").innerHTML = UNITS.map((u) => {
+  const n = cardsOf(u.key).length, ps = pagesOf(u.key);
+  const pr = PAGED && u.page ? `<span class="pp">${range(u.page, u.page_to || u.page)}</span>` : "";
+  const ex = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "t").length, 0);
+  const px = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "p").length, 0);
+  const sub = n
+    ? `<span class="n">${n} ${esc(ONE)}</span>` + (ex ? `<span class="exn" title="استاد نے اہم کہا">★ ${ex}</span>` : "") + (px ? `<span class="pxn" title="وفاق کے پرچوں کے سوال">وفاق ${px}</span>` : "") + (PAGED ? ps.map((p) => `<a class="pchip" href="#${u.key}-${p}" aria-label="صفحہ ${p}">${p}</a>`).join("") : "")
+    : `<span class="none">${gapsOf(u.key).length ? "ریکارڈنگ نہیں ملی" : "ابھی کارڈ نہیں"}</span>`;
+  return `<li class="lv${u.level}" id="toc-${u.key}"><a class="row" href="#${u.key}"><span class="tt" lang="ar">${esc(u.title)}</span><span class="dots"></span>${pr}</a>
+    <div class="sub">${sub}</div></li>`;
+}).join("");
+if (!PAGED) document.querySelectorAll("form.jump").forEach((f) => { f.hidden = true; });
+
+// ---------- cards (rendered once; views show and hide them)
+function chip(s, lesson) {
+  if (s.t === "u") return `<span class="chip u nolink" title="ریکارڈنگ میں وقت">استاد ${s.v}</span>`;
+  if (s.t === "k") return `<span class="chip k"${s.v7 ? ` title="بشریٰ ج${s.v7 >= 1000 ? "٨" : "٧"} ص ${s.v7 >= 1000 ? s.v7 - 1000 : s.v7}"` : ""}>کتاب ص ${iso(esc(s.v))}</span>`;
+  if (s.t === "r") return `<span class="chip k" title="استاد ${esc(s.v)} پر پڑھتے ہیں">کتاب (استاد کی قراءت)</span>`;
+  if (s.t === "s") return `<span class="chip s">شرح: ${esc(s.v)}</span>`;
+  return `<span class="chip a">AI · تصدیق طلب</span>`;
+}
+const chips = (arr, l) => `<span class="srcs">${arr.map((s) => chip(s, l)).join("")}</span>`;
+const QUICK = DATA.quick || ["tamheed", "masala"];
+$("cards").innerHTML = CARDS.map((c, i) => {
+  const l = c.lesson;
+  const sec = ([key, label]) => {
+    const items = c[key] || [];
+    if (!items.length) return "";
+    return `<div class="sec ${key}"><h4>${label}</h4><ul>${items.map((it) => `<li>${esc(it.x)} ${chips(it.s, l)}</li>`).join("")}</ul></div>`;
+  };
+  const quick = DATA.sections.filter(([k]) => QUICK.includes(k)).map(sec).join("");
+  const examSecs = DATA.sections.filter(([k]) => !QUICK.includes(k) && (c[k] || []).length);
+  const n = examSecs.reduce((a, [k]) => a + c[k].length, 0);
+  const exam = n ? `<details class="more"><summary>${examSecs.map(([, lb]) => lb).join("، ")} <span class="hint">${n} نکات، امتحان کی تیاری کے لیے</span></summary><div class="inner">${examSecs.map(sec).join("")}</div></details>` : "";
+  const words = (c.lughat || []).length ? `<div class="sec lughat"><h4>مشکل الفاظ</h4><div class="words">${c.lughat.map((w) =>
+    `<div class="word"><span class="ar" lang="ar">${esc(w.ar)}</span><span class="ur">${esc(w.ur)}</span>${chips(w.s, l)}</div>`).join("")}</div></div>` : "";
+  const head = l && c.ts
+    ? `<span class="les">${esc(LES[l].label)}</span><span class="play nolink" title="ریکارڈنگ میں وقت">${c.ts}</span>`
+    : `<span class="norec-chip">ریکارڈنگ نہیں</span>`;
+  const pq = (c.exam || []).filter((x) => x.k === "p").sort((a, b) => a.year - b.year);
+  const pyears = [...new Set(pq.map((x) => x.year))];
+  const badges = (c.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join("")
+    + (c.exam || []).filter((x) => x.k === "t").map((x) =>
+      `<button type="button" class="badge exam" data-ts="${x.ts}" data-l="${x.l}" title="استاد (${x.ts}): «${esc(x.said)}»" aria-label="استاد نے ${esc(x.kind)} کہا، ${x.ts} سے سنیں">★ استاد: ${esc(x.kind)}</button>`).join("")
+    + (pq.length ? `<button type="button" class="badge paper${pyears.length >= 3 ? " hot" : ""}" aria-expanded="false" aria-controls="pq${i + 1}" aria-label="وفاق کے پرچوں میں ${pyears.length} بار آیا، سوال دیکھیں">وفاق ${pyears.length > 2 ? `${pyears.length} بار` : pyears.map((y) => iso(String(y))).join("، ")}</button>` : "");
+  const paperList = pq.length ? `<div class="paperq" id="pq${i + 1}" hidden><ul>${pq.map((x) =>
+    `<li><span class="py">${iso(String(x.year))}ھ · س ${esc(x.n)}</span><span class="pt" lang="ar">«${esc(x.q)}»</span></li>`).join("")}</ul><p class="psrc">الجواب للموقوف علیہ</p></div>` : "";
+  const pg = PAGED && c.pages && c.pages.length ? `<span class="pg">${pagesLabel(c.pages)}</span>` : (c.group ? `<span class="pg">${esc(c.group)}</span>` : "");
+  return `<article class="card" id="c${i + 1}" data-unit="${esc(c.unit || "")}" data-pages="${(c.pages || []).join("|")}" hidden>
+    <div class="card-head">${pg}${c.v7 ? `<span class="v7">${iso(esc(c.v7))}</span>` : ""}<span class="cnum">${esc(ONE)} ${i + 1}</span>${badges}${head}</div>
+    ${paperList}
+    ${c.label ? `<p class="label" lang="ar">(${esc(c.label)})</p>` : ""}
+    <h3 class="title">${esc(c.title)}</h3>
+    <p class="start" lang="ar">«${esc(c.start)}»</p>
+    ${c.ref ? `<p class="ref">${esc(c.ref)}</p>` : ""}
+    ${c.start_note ? `<p class="start-note">${esc(c.start_note)}</p>` : ""}
+    <button type="button" class="ctoggle" aria-expanded="true" aria-controls="cb${i + 1}">تفصیل بند کریں</button>
+    <div class="cbody" id="cb${i + 1}">
+    ${c.norec ? `<p class="norec"><b>توجہ:</b> ${esc(c.norec)}</p>` : ""}
+    ${quick}${words}${exam}
+    </div>
+  </article>`;
+}).join("");
+const ARTS = [...document.querySelectorAll("article.card")];
+const usedT = new Set();
+CARDS.forEach((c) => {
+  DATA.sections.forEach(([k]) => (c[k] || []).forEach((it) => it.s.forEach((x) => usedT.add(x.t))));
+  (c.lughat || []).forEach((w) => w.s.forEach((x) => usedT.add(x.t)));
+});
+document.querySelectorAll(".legend .lg").forEach((el) => { el.hidden = !usedT.has(el.dataset.t); });
+$("foot").innerHTML = (DATA.footer || []).map((p) => `<p>${esc(p)}</p>`).join("");
+
+// ---------- views
+function showToc(msg) {
+  $("tocView").hidden = false; $("unitView").hidden = true; document.body.classList.remove("unit");
+  $("tocMsg").hidden = !msg; if (msg) $("tocMsg").innerHTML = msg;
+  document.title = `${B.kitab} · ${B.book}`;
+  const last = store.get(`${KEY}-unit`, "");
+  const row = last && $(`toc-${last}`);
+  if (row && !msg) row.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
+}
+function showUnit(key, page, msg) {
+  const u = unitByKey[key];
+  $("tocView").hidden = true; $("unitView").hidden = false; document.body.classList.add("unit");
+  const par = u.level > 1 ? parentOf(u) : null;
+  $("ubarTitle").textContent = u.title;
+  $("uParent").textContent = par ? par.title : "";
+  $("uParent").hidden = !par;
+  $("uTitle").textContent = u.title;
+  const ps = pagesOf(key), n = cardsOf(key).length;
+  $("uMeta").innerHTML = (PAGED && u.page ? `ص <span class="ltr num">${range(u.page, u.page_to || u.page)}</span>، ` : "") + (n ? `${n} ${esc(ONE)}` : "ابھی کارڈ نہیں");
+  $("pbar").innerHTML = (ps.length > 1 || page ? [`<a href="#${key}" aria-current="${!page}">سب</a>`, ...ps.map((p) =>
+    `<a href="#${key}-${p}" aria-current="${page === p}">${p}</a>`)].join("") : "");
+  $("pbar").hidden = !$("pbar").innerHTML;
+  const allView = !page && !$("pbar").hidden;   // the «سب» chip is selected: cards start folded
+  document.body.classList.toggle("allview", allView);
+  $("toggleAll").hidden = !allView;
+  let shown = 0;
+  ARTS.forEach((a) => {
+    const on = a.dataset.unit === key && (!page || a.dataset.pages.split("|").includes(String(page)));
+    a.hidden = !on; if (on) shown++;
+    setFold(a, allView);
+  });
+  syncToggleAll();
+  if (page && !shown && !msg) msg = `صفحہ ${page} کا کوئی ${esc(ONE)} ابھی نہیں بنا۔`;
+  $("uMsg").hidden = !msg; if (msg) $("uMsg").innerHTML = msg;
+  const gs = gapsOf(key).filter((g) => !page || (g.page_list || []).includes(page));
+  $("gaps").hidden = !gs.length;
+  $("gapsTitle").textContent = n ? "اس حصے کی وہ عبارت جو استاد نے نہیں سمجھائی" : "اس حصے کی ریکارڈنگ نہیں ملی";
+  $("gapsLead").textContent = n ? "یہ باتیں کارڈوں میں متن اور حاشیے سے لکھی گئی ہیں؛ ریکارڈنگ میں ان کی وضاحت نہیں۔"
+    : "کسی ساتھی کے پاس اس حصے کی ریکارڈنگ ہو تو بھیج دیں، اس کے کارڈ بھی بن جائیں گے۔";
+  $("gapList").innerHTML = gs.map((g) => `<li><span class="gp">${PAGED && g.pages ? "ص " + iso(esc(g.pages)) : ""}</span><span class="gt">${esc(g.text)}</span>${g.v7 ? `<span class="gv">${iso(esc(g.v7))}</span>` : ""}</li>`).join("");
+  const i = UNITS.indexOf(u), prev = UNITS[i - 1], next = UNITS[i + 1];
+  $("unav").innerHTML = (prev ? `<a class="prev" href="#${prev.key}"><span class="k">پچھلا حصہ</span><span class="t" lang="ar">${esc(prev.title)}</span></a>` : "") +
+    (next ? `<a class="next" href="#${next.key}"><span class="k">اگلا حصہ</span><span class="t" lang="ar">${esc(next.title)}</span></a>` : "");
+  document.title = `${u.title} · ${B.kitab}`;
+  store.set(`${KEY}-unit`, key);
+  window.scrollTo(0, 0);
+}
+function findPage(p) {
+  const withCards = UNITS.find((u) => pagesOf(u.key).includes(p));
+  if (withCards) return { unit: withCards.key, page: p };
+  const inRange = [...UNITS].reverse().find((u) => u.page && u.page <= p && p <= (u.page_to || u.page));
+  if (inRange) return { unit: inRange.key, page: p };
+  return null;
+}
+function outsideMsg(p) {
+  const k = (DATA.kitabs || []).find((x) => x.from <= p && p <= x.to);
+  if (!k) return `صفحہ ${p} اس کتاب میں نہیں۔`;
+  if (k.href) return `صفحہ ${p} <a href="${k.href}#p${p}">${esc(k.title)}</a> میں ہے۔`;
+  return `صفحہ ${p} «${esc(k.title)}» میں ہے؛ اس کے کارڈ ابھی نہیں بنے۔`;
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m;
+  if ((m = h.match(/^p(\d+)$/))) {
+    const p = +m[1], f = findPage(p);
+    if (f) { history.replaceState(null, "", `#${f.unit}-${p}`); return showUnit(f.unit, p); }
+    return showToc(outsideMsg(p));
+  }
+  if ((m = h.match(/^(u\d+)(?:-(\d+))?$/)) && unitByKey[m[1]]) return showUnit(m[1], m[2] ? +m[2] : null);
+  if (!h && UNITS.length === 1) return showUnit(UNITS[0].key, null);   // nothing to choose from
+  showToc();
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("form[data-jump]");
+  if (!f) return;
+  e.preventDefault();
+  const v = toLatin(f.querySelector("input").value || "");
+  if (!/^\d+$/.test(v)) return;
+  const p = +v, hit = findPage(p);
+  if (hit) location.hash = `${hit.unit}-${p}`;
+  else showToc(outsideMsg(p));
+});
+// folding: «سب تفصیل» opens or folds every card shown; each card's دلیل/اختلاف (details.more) stays as the reader left it
+function setFold(a, fold) {
+  a.classList.toggle("folded", fold);
+  const t = a.querySelector(".ctoggle");
+  t.setAttribute("aria-expanded", String(!fold));
+  t.textContent = fold ? "تمہید اور تفصیل" : "تفصیل بند کریں";
+}
+function syncToggleAll() {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  $("toggleAll").setAttribute("aria-pressed", String(!anyFolded));
+  $("toggleAll").textContent = anyFolded ? "سب تفصیل کھولیں" : "سب تفصیل بند کریں";
+}
+$("toggleAll").addEventListener("click", () => {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  ARTS.forEach((a) => { if (!a.hidden) setFold(a, !anyFolded); });
+  syncToggleAll();
+});
+$("cards").addEventListener("click", (e) => {
+  const pb = e.target.closest("button.badge.paper");
+  if (pb) {
+    const box = $(pb.getAttribute("aria-controls"));
+    const open = pb.getAttribute("aria-expanded") !== "true";
+    pb.setAttribute("aria-expanded", String(open));
+    if (box) box.hidden = !open;
+    return;
+  }
+  const t = e.target.closest(".ctoggle");
+  if (!t) return;
+  const a = t.closest("article.card");
+  const wasOpen = !a.classList.contains("folded");
+  setFold(a, wasOpen);
+  if (wasOpen && a.getBoundingClientRect().top < 0) a.scrollIntoView({ block: "start" });   // folding a long card: keep it in view
+  syncToggleAll();
+});
+route();
+
+// ---------- recordings: light (Opus) copies on this site
+const hasWeb = (l) => !!(LES[l] && LES[l].web && LES[l].web.length);
+const webOk = (l) => hasWeb(l) && (OPUS_OK || !/\.ogg$/i.test(LES[l].web[0].src));
+const NO_OPUS = "یہ براؤزر یہاں کی ہلکی فائلیں (Opus) نہیں چلاتا۔ آئی فون پر iOS 18.4 یا نیا ورژن چاہیے؛ اینڈرائیڈ پر Chrome میں کھولیں۔";
+let current = null, sheetMode = null;
+const blobUrls = {}, triedBlob = {};
+let curPart = null, lastOffset = 0, pendingSeek = null;
+function webPart(l, sec) {
+  let p = LES[l].web[0];
+  for (const x of LES[l].web) if (x.start <= sec + 0.5) p = x;
+  return p;
+}
+function recRow(l) {
+  const L = LES[l], btns = [];
+  if (webOk(l)) btns.push(`<button type="button" class="btn" data-ts="0:00:00" data-l="${l}">${ICON.play}شروع سے سنیں</button>`);
+  if (hasWeb(l)) {   // one button per lesson, whatever the number of parts
+    const mb = L.web.reduce((a, p) => a + (p.mb || 0), 0);
+    btns.push(`<button type="button" class="btn ghost" data-dl="${l}">${ICON.down}ڈاؤن لوڈ${L.web.length > 1 ? ` (${L.web.length} حصے)` : ""}${mb ? ` ${sizeMB(mb)}` : ""}</button>`);
+  }
+  const mins = L.minutes ? `${Math.round(L.minutes)} منٹ` : "";
+  const state = webOk(l) ? `<span class="state on">یہیں چلتی ہے</span>` : (hasWeb(l) ? "" : `<span class="state off">ابھی نہیں لگی</span>`);
+  return `<div class="rec" id="rec-${l}"><div class="rec-top"><b>${esc(L.label)}</b><span class="sub">${mins}</span>${state}</div>
+    ${btns.length ? `<div class="btns">${btns.join("")}</div>` : ""}</div>`;
+}
+function sheetAll() {
+  sheetMode = "all";
+  const anyWeb = usedLessons.some(hasWeb);
+  const hint = anyWeb && !OPUS_OK ? NO_OPUS : "کسی سبز وقت پر ٹیپ کریں تو استاد کی آواز اسی صفحے پر وہیں سے چلتی ہے۔";
+  const missing = usedLessons.filter((l) => !hasWeb(l)).length;
+  const all = filesOf(usedLessons.filter(hasWeb));
+  const mb = all.reduce((a, f) => a + (f.mb || 0), 0);
+  const dlAll = all.length > 1 ? `<div class="dlall"><div class="btns"><button type="button" class="btn" data-dl="*">${ICON.down}سب ڈاؤن لوڈ کریں</button>
+      <span class="sub">${usedLessons.filter(hasWeb).length} اسباق، ${all.length} فائلیں، کل ${sizeMB(mb)}</span></div>
+      <span class="dlstat" id="dlstat" hidden></span></div>` : "";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">ریکارڈنگز</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${hint}${missing ? ` ${missing} اسباق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔` : ""}</p>
+    ${dlAll}
+    <div>${usedLessons.map(recRow).join("")}</div>`;
+  if (dlBusy) markBusy();
+  $("backdrop").hidden = false;
+}
+function sheetOne(l, ts) {
+  sheetMode = "one";
+  const L = LES[l];
+  const why = hasWeb(l) && !OPUS_OK ? NO_OPUS : "اس سبق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">یہ حصہ ${esc(L.label)} کی ریکارڈنگ میں <span class="ltr">${ts}</span> پر ہے</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${why}</p>
+    <button type="button" class="linkbtn" data-allrecs style="margin-inline-start:0">سب ریکارڈنگز</button>`;
+  $("backdrop").hidden = false;
+  $("sheet").querySelector("[data-close]").focus();
+}
+function closeSheet() { $("backdrop").hidden = true; sheetMode = null; }
+
+// downloads: every part of a lesson, or every lesson of this kitab, one after another.
+// Phones ask once to allow several downloads from this site.
+function filesOf(ls) {
+  return ls.flatMap((l) => LES[l].web.map((p, i, all) => {
+    const ext = (p.src.match(/\.\w+$/) || [".ogg"])[0];
+    return { src: p.src, mb: p.mb, name: `${l} ${B.book}${all.length > 1 ? ` - حصہ ${i + 1}` : ""}${ext}` };
+  }));
+}
+let dlBusy = false;
+function markBusy() { $("sheet").querySelectorAll("[data-dl]").forEach((b) => { b.disabled = dlBusy; }); }
+function dlStatus(html) { const s = $("dlstat"); if (s) { s.hidden = !html; s.innerHTML = html || ""; } }
+async function runDownloads(files) {
+  if (dlBusy || !files.length) return;
+  dlBusy = true; markBusy();
+  const allow = files.length > 1 ? " براؤزر «کئی فائلیں ڈاؤن لوڈ کریں؟» پوچھے تو Allow دبائیں۔" : "";
+  for (let i = 0; i < files.length; i++) {
+    dlStatus(`فائل <span class="ltr num">${i + 1} / ${files.length}</span> ڈاؤن لوڈ کے لیے بھیجی جا رہی ہے…${allow}`);
+    const a = document.createElement("a");
+    a.href = files[i].src; a.download = files[i].name; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+  dlBusy = false; markBusy();
+  dlStatus(files.length > 1
+    ? `${files.length} فائلیں بھیج دی گئیں؛ فون کے Downloads میں دیکھیں۔ اگر کم آئیں تو براؤزر کی سیٹنگ میں اس سائٹ کو <span class="ltr">Automatic downloads</span> کی اجازت دے کر دوبارہ دبائیں۔`
+    : "");
+}
+$("recBtn").addEventListener("click", sheetAll);
+$("backdrop").addEventListener("click", (e) => {
+  if (e.target === $("backdrop") || e.target.closest("[data-close]")) closeSheet();
+  else if (e.target.closest("[data-allrecs]")) sheetAll();
+  else if (e.target.closest("[data-dl]")) {
+    const k = e.target.closest("[data-dl]").dataset.dl;
+    runDownloads(filesOf(k === "*" ? usedLessons.filter(hasWeb) : [k]));
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("backdrop").hidden) closeSheet(); });
+
+function playAt(l, ts) {
+  if (!l || !LES[l]) return;
+  const sec = secs(ts);
+  if (!webOk(l)) { sheetOne(l, ts); return; }
+  const p = webPart(l, sec), src = blobUrls[p.src] || p.src, offset = sec - p.start;
+  curPart = p;
+  closeSheet();
+  current = l; lastOffset = Math.max(0, offset);
+  $("player").hidden = false;
+  if (audio.dataset.src !== src) { audio.dataset.src = src; audio.src = src; pendingSeek = lastOffset; }
+  else if (audio.readyState >= 1) {
+    if (!blobUrls[curPart.src] && !canSeekTo(lastOffset)) { pendingSeek = lastOffset; useBlob(); return; }
+    try { audio.currentTime = lastOffset; } catch (e) {}
+  } else pendingSeek = lastOffset;
+  audio.play().catch(() => {});
+  $("now").innerHTML = `${esc(LES[l].label)} · <span class="ltr">${ts}</span>`;
+}
+function canSeekTo(o) { const r = audio.seekable; return o < 1 || (r && r.length && r.end(r.length - 1) >= o - 1); }
+audio.addEventListener("loadedmetadata", () => {
+  const on = document.querySelector("#speeds button[aria-pressed='true']");
+  if (on) audio.playbackRate = +on.dataset.rate;
+  if (pendingSeek === null) return;
+  const o = pendingSeek;
+  if (curPart && !blobUrls[curPart.src] && !canSeekTo(o)) { useBlob(); return; }
+  pendingSeek = null;
+  try { audio.currentTime = o; } catch (e) {}
+  audio.play().catch(() => {});
+});
+audio.addEventListener("error", () => useBlob());
+async function useBlob() {   // the server can't jump to the time (or the stream failed): fetch the light copy whole
+  const p = curPart;
+  if (!p || blobUrls[p.src] || triedBlob[p.src]) return;
+  triedBlob[p.src] = true;
+  const label = $("now").innerHTML;
+  $("now").textContent = "آواز لوڈ ہو رہی ہے…";
+  try {
+    const r = await fetch(p.src);
+    if (!r.ok) throw new Error(r.status);
+    blobUrls[p.src] = URL.createObjectURL(await r.blob());
+    if (curPart !== p) return;
+    audio.dataset.src = blobUrls[p.src]; audio.src = blobUrls[p.src]; pendingSeek = lastOffset;
+    audio.play().catch(() => {});
+    $("now").innerHTML = label;
+  } catch (e) { $("now").textContent = "یہ آواز نہیں چل سکی؛ انٹرنیٹ دیکھ کر دوبارہ ٹیپ کریں۔"; }
+}
+$("pclose").addEventListener("click", () => { audio.pause(); $("player").hidden = true; });
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ts]");
+  if (!b) return;
+  playAt(b.dataset.l, b.dataset.ts);
+  const card = b.closest("article.card");
+  if (card) { card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+});
+$("speeds").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-rate]");
+  if (!b) return;
+  audio.playbackRate = +b.dataset.rate;
+  document.querySelectorAll("#speeds button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+// files people picked on earlier versions of this page: free the space on their phone
+try { if (window.indexedDB) indexedDB.deleteDatabase(`${KEY}-audio`); } catch (e) {}
+try { localStorage.removeItem(`${KEY}-remember`); } catch (e) {}
+</script>
+
+</body>
+</html>
