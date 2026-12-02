@@ -1,5 +1,5 @@
 {
- "updated": "1 Dec 2026, 3:30 pm (chat: four last-year books queued with the lean flow; book_order Tibyan → Baydawi → Taysir → Nukhba)",
+ "updated": "2 Dec 2026, 11:15 pm (chat: eng-papers-all, eng-audio-books; audio host decided)",
  "settings": {
   "paused": false,
   "max_lessons_per_run": 3,
@@ -1321,10 +1321,11 @@
   {
    "id": "eng-audio-host",
    "kind": "eng",
-   "state": "todo",
+   "state": "done",
    "title": "Audio beyond 1 GB: GitHub Pages stays under 1 GB (Hidaya 4 alone ≈ 400 MB; Mishkat ≈ 1.3 GB). Test GitHub Releases assets in this repo (range requests, CORS, phone playback) via a workflow; else ask the user to create extra repos",
    "needs": "nothing for the test",
-   "done_when": "decision recorded in HANDOVER section 7, with a tested player path"
+   "done_when": "decision recorded in HANDOVER section 7, with a tested player path",
+   "note": "2 Dec 2026 (chat, user's decision): extra audio goes to a separate public repo `safiullahhusaini/wifaq-audio` served by GitHub Pages at https://safiullahhusaini.github.io/wifaq-audio/ — the same origin as the site, so the existing player (range requests, blob fallback, download-all) works unchanged; no new accounts. Releases were not used (no CORS for download-all, octet-stream type). Keep each audio repo under ~900 MB; Mishkat (~1.2 GB) will need wifaq-audio-2 (user creates it). Work: eng-audio-books."
   },
   {
    "id": "eng-mishkat-site",
@@ -1347,11 +1348,11 @@
   {
    "id": "eng-past-papers",
    "kind": "eng",
-   "state": "blocked",
+   "state": "done",
    "title": "Past-paper badges and A/B/C tiers from «الجواب للموقوف علیہ» (10 years of Wifaq papers)",
    "needs": "the PDF from the user (the free online scans are old editions; their OCR is garbled and the sandbox cannot download them). Hidaya 3 + 4 sections are enough to start",
    "done_when": "each paper question in src/data/h4_exam.json 'papers' as {year, n (question no.), start (Arabic as printed), q (short Urdu gist)}; build matches 'start' to a card (rapidfuzz against card start + OCR offset) and the template already renders it as «★ وفاق ۱۴۴x · س n»; per-fasl tier mark (A ≥3 times, B 1–2, C never) on the contents pages",
-   "note": "8 Oct (chat): teacher-flag part done — searched all 84 Hidaya 4 transcripts; the teacher never says a passage comes in the exam, but flags 17 masāʾil as «اہم/مشہور/بہت ضروری». They are in h4_exam.json 'teacher'; 5 sit on cards, 12 wait in uncarded kitabs and show on hidaya4/index.html until those lessons are carded."
+   "note": "8 Oct (chat): teacher-flag part done — searched all 84 Hidaya 4 transcripts; the teacher never says a passage comes in the exam, but flags 17 masāʾil as «اہم/مشہور/بہت ضروری». They are in h4_exam.json 'teacher'; 5 sit on cards, 12 wait in uncarded kitabs and show on hidaya4/index.html until those lessons are carded. | 3 Nov: Hidaya 4 badges done; all six papers read (dashboard G7EP5Yzvfub5Dk8wU5wJLe). 2 Dec: the rest continues as eng-papers-all."
   },
   {
    "id": "eng-exact-pages",
@@ -1637,6 +1638,30 @@
    "why": "lessons of the four books can go live as soon as they are carded",
    "created": "2026-12-01",
    "note": "done 2 Dec 2026"
+  },
+  {
+   "id": "eng-papers-all",
+   "kind": "eng",
+   "book": null,
+   "state": "todo",
+   "claim": null,
+   "created": "2026-12-02",
+   "title": "Past-paper marks on EVERY paper's pages (user, 2 Dec: «so we know which topics are important»), from src/data/past_paper_tiers.md (topic level: tier A ≥3 exams, B 1–2, C never; years). For each book with pages (taysir now; tibyan, baydawi, nukhba as their pages appear; hidaya3; Mishkat when its site exists): write src/data/papers_<slug>.json = [{topic, tier, years, gist, headings: [exact toc heading texts or Baydawi ayah ranges or h3 kitab/fasl]}] — match by meaning, list doubtful matches in the note. Site: on the contents page a red chip on each matched heading row «★ A · ۱۴۳۰، ۱۴۳۲، ۱۴۴۷» (like Hidaya 4's «★ n»), on each card under it a small badge «پرچوں میں: ۱۴۳۰، ۱۴۴۷» with the gist on tap; kitab/book tier on the home paper list; a legend line (A/B/C, years 1430–1441 + 1447, 1442–1446 missing). Taysir is in the syllabus only since 1447, so on Taysir headings also show the Nukhba history of the same topic, labelled «نخبہ کے پرچوں میں» (same paper, same subject). C = a heading of a tiered kitab never asked: no chip. Built on every build, so new cards get marks by themselves.",
+   "needs": "nothing",
+   "done_when": "marks visible on taysir and hidaya3 pages (screenshots 390×844 of one contents view and one card), papers_<slug>.json for every book in the tiers file, a build step that applies them to future cards; HANDOVER note",
+   "why": "students should see at a glance which topics the exam keeps asking"
+  },
+  {
+   "id": "eng-audio-books",
+   "kind": "eng",
+   "book": null,
+   "state": "blocked",
+   "claim": null,
+   "created": "2026-12-02",
+   "title": "In-page audio for Taysir, Tibyan, Baydawi, Nukhba from the separate repo wifaq-audio (decision in eng-audio-host). The Daily makes their Opus copies into wifaq-data audio/ (opus_books, since 2 Dec). Extend .github/workflows/audio.yml + publish_audio.py (or a sibling script): for every carded lesson of these books whose Opus part(s) exist in wifaq-data, copy them to wifaq-audio/<slug>/<key>.ogg (parts <key>-pN.ogg, start seconds in wifaq-audio/<slug>/parts.json), push to wifaq-audio with the WIFAQ_DATA_TOKEN secret (the user adds wifaq-audio to that token). books_site.py: play button at each card's ts + the recordings sheet (listen / light download / download all), audio base https://safiullahhusaini.github.io/wifaq-audio/<slug>/, exactly like Hidaya 4's sheet. Watch the repo size: stop and put a panel note at 900 MB.",
+   "needs": "the user: creates public repo safiullahhusaini/wifaq-audio (with a README), turns on Pages (branch main, root), gives the Claude GitHub app access to it, and adds wifaq-audio to the fine-grained token stored as WIFAQ_DATA_TOKEN (Contents: read and write). Then set this item todo.",
+   "done_when": "Taysir cards play in-page on the phone (check a card's play button and one download); workflow log shows the copies; HANDOVER section 7 updated",
+   "why": "classmates listen to the teacher at each card"
   },
   {
    "id": "eng-toc-tibyan",
