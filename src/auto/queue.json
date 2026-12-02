@@ -1668,7 +1668,10 @@
    "kind": "eng",
    "book": "tibyan",
    "state": "todo",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T19:52:12.202301Z",
+    "by": "scheduled run 3 Dec"
+   },
    "title": "src/cards/books/tibyan_toc.py: HEADINGS = [(page, level, title)] for al-Tibyan (Sabuni, Bushra «طبعة جديدة ملونة»), from the contents photos in wifaq-data automation/from-me (IMG_20261009_150806 … 150902, catalogued in src/auto/from-me.md, plus the 3 photos the user added 17 Oct: follow THAT edition's page sequence, panel note 17 Oct). Read the photos yourself (Read tool on the .jpg); the earlier OCR scrambled the page columns. Titles exactly as printed.",
    "needs": "nothing",
    "done_when": "every heading of the contents pages in order with its page; pages non-decreasing; doubtful numbers listed in the item note",
@@ -2633,7 +2636,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-04-20 تيسيسرمصطلح الحديث.mp4",
    "minutes": 24.2,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T19:52:12.202301Z",
+    "by": "scheduled run 3 Dec"
+   },
    "repair": "fixed 86%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
@@ -2647,7 +2653,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-04-27 تيسيسرمصطلح الحديث.mp4",
    "minutes": 48.0,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T19:52:12.202301Z",
+    "by": "scheduled run 3 Dec"
+   },
    "repair": "fixed 83%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
@@ -2661,7 +2670,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-05-04 تيسيسرمصطلح الحديث.mp4",
    "minutes": 48.6,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T19:52:12.202301Z",
+    "by": "scheduled run 3 Dec"
+   },
    "repair": "fixed 85%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
@@ -2675,7 +2687,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-05-11 تيسيسرمصطلح الحديث.mp4",
    "minutes": 16.8,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T19:52:12.202301Z",
+    "by": "scheduled run 3 Dec"
+   },
    "repair": "fixed 84%",
    "state": "ready",
    "needs": "eng-toc-taysir (eng-books-site before publishing)"
