@@ -40,7 +40,8 @@
    "max_minutes_per_draft_agent": 70,
    "parallel_draft_agents": 2,
    "qa": "focused (full for a book's first 3 lessons)",
-   "screenshots": "only when a book's page is first built or its layout changes"
+   "screenshots": "only when a book's page is first built or its layout changes",
+   "next_qa_note": "taysir/tibyan: 8 wrong lines in 2 lessons on 3 Dec (focused) -> next batch of the book gets full QA"
   },
   "updated_note": "1 Dec 2026: book_order + lean settings for the four books"
  },
@@ -1667,16 +1668,14 @@
    "id": "eng-toc-tibyan",
    "kind": "eng",
    "book": "tibyan",
-   "state": "todo",
-   "claim": {
-    "run": "2026-12-02T19:52:12.202301Z",
-    "by": "scheduled run 3 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "title": "src/cards/books/tibyan_toc.py: HEADINGS = [(page, level, title)] for al-Tibyan (Sabuni, Bushra «طبعة جديدة ملونة»), from the contents photos in wifaq-data automation/from-me (IMG_20261009_150806 … 150902, catalogued in src/auto/from-me.md, plus the 3 photos the user added 17 Oct: follow THAT edition's page sequence, panel note 17 Oct). Read the photos yourself (Read tool on the .jpg); the earlier OCR scrambled the page columns. Titles exactly as printed.",
    "needs": "nothing",
    "done_when": "every heading of the contents pages in order with its page; pages non-decreasing; doubtful numbers listed in the item note",
    "why": "cards are grouped by these headings and show their pages",
-   "created": "2026-12-01"
+   "created": "2026-12-01",
+   "note": "174 headings from the 17 Oct edition photos (Bushra, pp.3-181); doubtful: p.63 الكسائي/الفصل الخامس, p.57 القراءات المشهورة"
   },
   {
    "id": "eng-toc-taysir",
@@ -2636,13 +2635,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-04-20 تيسيسرمصطلح الحديث.mp4",
    "minutes": 24.2,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T19:52:12.202301Z",
-    "by": "scheduled run 3 Dec"
-   },
+   "claim": null,
    "repair": "fixed 86%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 6,
+   "qa": "focused: 8 wrong lines fixed (1 unsupported claim, 5 ts, 1 misquote)"
   },
   {
    "id": "taysir-2025-04-27",
@@ -2653,13 +2651,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-04-27 تيسيسرمصطلح الحديث.mp4",
    "minutes": 48.0,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T19:52:12.202301Z",
-    "by": "scheduled run 3 Dec"
-   },
+   "claim": null,
    "repair": "fixed 83%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 7,
+   "qa": "focused: 8 fixed (6 R-tags on Urdu, 1 invented gloss, 1 dalil gloss)"
   },
   {
    "id": "taysir-2025-05-04",
@@ -2670,13 +2667,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-05-04 تيسيسرمصطلح الحديث.mp4",
    "minutes": 48.6,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T19:52:12.202301Z",
-    "by": "scheduled run 3 Dec"
-   },
+   "claim": null,
    "repair": "fixed 85%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 10,
+   "qa": "focused: 7 fixed (start, seven-rank attribution, qualifiers)"
   },
   {
    "id": "taysir-2025-05-11",
@@ -2687,13 +2683,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-05-11 تيسيسرمصطلح الحديث.mp4",
    "minutes": 16.8,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-02T19:52:12.202301Z",
-    "by": "scheduled run 3 Dec"
-   },
+   "claim": null,
    "repair": "fixed 84%",
-   "state": "ready",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "state": "done",
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "cards": 4,
+   "qa": "focused: 1 fixed (unattributed ikhtilaf)"
   },
   {
    "id": "taysir-2025-05-18",
