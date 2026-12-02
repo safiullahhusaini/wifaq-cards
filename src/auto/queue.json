@@ -1645,7 +1645,10 @@
    "kind": "eng",
    "book": null,
    "state": "todo",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T20:01:10.126261+00:00",
+    "by": "scheduled run 3 Dec"
+   },
    "created": "2026-12-02",
    "title": "Past-paper marks on EVERY paper's pages (user, 2 Dec: «so we know which topics are important»), from src/data/past_paper_tiers.md (topic level: tier A ≥3 exams, B 1–2, C never; years). For each book with pages (taysir now; tibyan, baydawi, nukhba as their pages appear; hidaya3; Mishkat when its site exists): write src/data/papers_<slug>.json = [{topic, tier, years, gist, headings: [exact toc heading texts or Baydawi ayah ranges or h3 kitab/fasl]}] — match by meaning, list doubtful matches in the note. Site: on the contents page a red chip on each matched heading row «★ A · ۱۴۳۰، ۱۴۳۲، ۱۴۴۷» (like Hidaya 4's «★ n»), on each card under it a small badge «پرچوں میں: ۱۴۳۰، ۱۴۴۷» with the gist on tap; kitab/book tier on the home paper list; a legend line (A/B/C, years 1430–1441 + 1447, 1442–1446 missing). Taysir is in the syllabus only since 1447, so on Taysir headings also show the Nukhba history of the same topic, labelled «نخبہ کے پرچوں میں» (same paper, same subject). C = a heading of a tiered kitab never asked: no chip. Built on every build, so new cards get marks by themselves.",
    "needs": "nothing",
@@ -1695,7 +1698,10 @@
    "kind": "eng",
    "book": "nukhba",
    "state": "todo",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T20:01:10.126274+00:00",
+    "by": "scheduled run 3 Dec"
+   },
    "title": "src/cards/books/nukhba_toc.py from the Nuzhat al-Nazar (Bushra, tahqiq Rahili) contents photos IMG_20261009_150941, 150948, 150952, 151002 (from-me.md; the sheet for book pp. 260–261 is missing: fill that stretch from the lessons' headings and mark it «(فہرست کی تصویر نہیں)»). Same format and rules as eng-toc-tibyan.",
    "needs": "nothing",
    "done_when": "as eng-toc-tibyan",
@@ -1707,7 +1713,10 @@
    "kind": "eng",
    "book": "baydawi",
    "state": "todo",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-02T20:01:10.126277+00:00",
+    "by": "scheduled run 3 Dec"
+   },
    "title": "src/cards/books/baydawi_toc.py for Baydawi (Bushra, syllabus al-Fatiha → al-Baqara 46; no contents page, user 16 Oct): level-1 headings «سورة الفاتحة» and «سورة البقرة», level-2 headings by verse groups as the teacher takes them (fill as lessons are carded); page = the Bushra page when the teacher or a photo gives it (sample photos: Baqara 10–11 = pp. 116–117, 25–26 = pp. 190–191), else None. Cards use `ayah`.",
    "needs": "nothing",
    "done_when": "file exists with the two surahs and the known page anchors",
@@ -1724,9 +1733,10 @@
    "minutes": 28.4,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 81% (3 Dec)"
   },
   {
    "id": "tibyan-2025-03-02",
@@ -1738,9 +1748,10 @@
    "minutes": 31.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 82% (3 Dec)"
   },
   {
    "id": "tibyan-2025-03-08",
@@ -1752,9 +1763,10 @@
    "minutes": 23.8,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 82% (3 Dec)"
   },
   {
    "id": "tibyan-2025-03-09",
@@ -1766,9 +1778,10 @@
    "minutes": 22.2,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 75% (3 Dec)"
   },
   {
    "id": "tibyan-2025-03-15",
@@ -1780,9 +1793,10 @@
    "minutes": 27.0,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 72% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-03-16",
@@ -1794,9 +1808,10 @@
    "minutes": 27.4,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 63% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-04-06",
@@ -1808,9 +1823,10 @@
    "minutes": 28.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 76% (3 Dec)"
   },
   {
    "id": "tibyan-2025-04-12",
@@ -1822,9 +1838,10 @@
    "minutes": 34.3,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 56% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-04-13",
@@ -1836,9 +1853,10 @@
    "minutes": 36.4,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 81% (3 Dec)"
   },
   {
    "id": "tibyan-2025-04-20",
@@ -1850,9 +1868,10 @@
    "minutes": 27.3,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 77% (3 Dec)"
   },
   {
    "id": "tibyan-2025-04-26",
@@ -1864,9 +1883,10 @@
    "minutes": 36.8,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 80% (3 Dec)"
   },
   {
    "id": "tibyan-2025-05-03",
@@ -1878,9 +1898,10 @@
    "minutes": 47.0,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 74% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-05-11",
@@ -1892,9 +1913,10 @@
    "minutes": 34.6,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 73% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-05-17",
@@ -1906,9 +1928,10 @@
    "minutes": 50.7,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 77% (3 Dec)"
   },
   {
    "id": "tibyan-2025-05-24",
@@ -1920,9 +1943,10 @@
    "minutes": 23.1,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 56% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-05-31",
@@ -2542,9 +2566,10 @@
    "minutes": 21.6,
    "source": "last-year",
    "claim": null,
-   "state": "redo",
+   "state": "ready",
    "note": "1 Dec 2026: transcript exists (2025-03-09 تيسيسرمصطلح الحديث.md) but was never repaired (no '- وقت:' line, no timestamp_fix row); put on daily_config redo",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 85% (3 Dec)"
   },
   {
    "id": "taysir-2025-03-15",
