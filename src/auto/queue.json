@@ -1325,7 +1325,7 @@
    "title": "Audio beyond 1 GB: GitHub Pages stays under 1 GB (Hidaya 4 alone ≈ 400 MB; Mishkat ≈ 1.3 GB). Test GitHub Releases assets in this repo (range requests, CORS, phone playback) via a workflow; else ask the user to create extra repos",
    "needs": "nothing for the test",
    "done_when": "decision recorded in HANDOVER section 7, with a tested player path",
-   "note": "2 Dec 2026 (chat, user's decision): extra audio goes to a separate public repo `safiullahhusaini/wifaq-audio` served by GitHub Pages at https://safiullahhusaini.github.io/wifaq-audio/ — the same origin as the site, so the existing player (range requests, blob fallback, download-all) works unchanged; no new accounts. Releases were not used (no CORS for download-all, octet-stream type). Keep each audio repo under ~900 MB; Mishkat (~1.2 GB) will need wifaq-audio-2 (user creates it). Work: eng-audio-books."
+   "note": "2 Dec 2026 (chat, user's decision): extra audio goes to a separate public repo `safiullahhusaini/wifaq-audio` served by GitHub Pages at https://safiullahhusaini.github.io/wifaq-audio/ — the same origin as the site, so the existing player (range requests, blob fallback, download-all) works unchanged; no new accounts. Releases were not used (no CORS for download-all, octet-stream type). Keep each audio repo under ~900 MB; Mishkat (~1.2 GB) will need wifaq-audio-2 (user creates it). Work: eng-audio-books. | 2 Dec, 10:45 pm (user): CHANGED — the four books' audio goes into THIS site repo after all (site 437 MB now; their 64 h of recordings ≈ 380–460 MB at 16 kbps, so ≈ 820–900 MB total). No wifaq-audio repo for now; Mishkat's audio is left for later (that is when a second repo is needed)."
   },
   {
    "id": "eng-mishkat-site",
@@ -1655,12 +1655,12 @@
    "id": "eng-audio-books",
    "kind": "eng",
    "book": null,
-   "state": "blocked",
+   "state": "todo",
    "claim": null,
    "created": "2026-12-02",
-   "title": "In-page audio for Taysir, Tibyan, Baydawi, Nukhba from the separate repo wifaq-audio (decision in eng-audio-host). The Daily makes their Opus copies into wifaq-data audio/ (opus_books, since 2 Dec). Extend .github/workflows/audio.yml + publish_audio.py (or a sibling script): for every carded lesson of these books whose Opus part(s) exist in wifaq-data, copy them to wifaq-audio/<slug>/<key>.ogg (parts <key>-pN.ogg, start seconds in wifaq-audio/<slug>/parts.json), push to wifaq-audio with the WIFAQ_DATA_TOKEN secret (the user adds wifaq-audio to that token). books_site.py: play button at each card's ts + the recordings sheet (listen / light download / download all), audio base https://safiullahhusaini.github.io/wifaq-audio/<slug>/, exactly like Hidaya 4's sheet. Watch the repo size: stop and put a panel note at 900 MB.",
-   "needs": "the user: creates public repo safiullahhusaini/wifaq-audio (with a README), turns on Pages (branch main, root), gives the Claude GitHub app access to it, and adds wifaq-audio to the fine-grained token stored as WIFAQ_DATA_TOKEN (Contents: read and write). Then set this item todo.",
-   "done_when": "Taysir cards play in-page on the phone (check a card's play button and one download); workflow log shows the copies; HANDOVER section 7 updated",
+   "title": "In-page audio for Taysir, Tibyan, Baydawi, Nukhba in THIS repo (user, 2 Dec): extend .github/workflows/audio.yml + src/colab/daily/publish_audio.py so that for every carded lesson of these books whose Opus part(s) exist in wifaq-data audio/, the parts are copied to <slug>/audio/<key>.ogg (split parts <key>-pN.ogg, start seconds in <slug>/audio/parts.json), the pages rebuilt and pushed — exactly as for Hidaya 3/4 (the workflow's own token; nothing copied by a Claude session). books_site.py: play button at each card's ts + the recordings sheet behind the header button (listen / light download / download all), like Hidaya 4. SIZE GUARD: the published site must stay under 1 GB. Before each copy, measure the site (everything but .git, src, .github); if it would pass 950 MB, copy nothing more, log SKIPPED (size), and put a panel note for the user. Mishkat audio is not added here.",
+   "needs": "nothing (the Daily makes the Opus copies into wifaq-data audio/ since 2 Dec; card lessons whose copies exist)",
+   "done_when": "Taysir cards play in-page on the phone (one play button and one download checked); the workflow log shows the copies and the site size; HANDOVER section 7 updated",
    "why": "classmates listen to the teacher at each card"
   },
   {
