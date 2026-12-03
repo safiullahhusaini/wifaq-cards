@@ -1732,7 +1732,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-01 التبيان.mp4",
    "minutes": 28.4,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-03T19:52:52.636527+00:00",
+    "by": "scheduled run 4 Dec 2026"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -1747,7 +1750,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-02 التبيان.mp4",
    "minutes": 31.9,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-03T19:52:52.636527+00:00",
+    "by": "scheduled run 4 Dec 2026"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -1762,7 +1768,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-08 التبيان.mp4",
    "minutes": 23.8,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-03T19:52:52.636527+00:00",
+    "by": "scheduled run 4 Dec 2026"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -1777,7 +1786,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-09 التبيان.mp4",
    "minutes": 22.2,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-03T19:52:52.636527+00:00",
+    "by": "scheduled run 4 Dec 2026"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -1793,10 +1805,10 @@
    "minutes": 27.0,
    "source": "last-year",
    "claim": null,
-   "state": "redo",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 72% (3 Dec, needs 75)"
+   "repair": "fixed 78% (3 Dec Daily)"
   },
   {
    "id": "tibyan-2025-03-16",
@@ -1811,7 +1823,7 @@
    "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 63% (3 Dec, needs 75)"
+   "repair": "fixed 68% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-04-06",
@@ -1841,7 +1853,7 @@
    "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 56% (3 Dec, needs 75)"
+   "repair": "fixed 73% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-04-13",
@@ -1898,10 +1910,10 @@
    "minutes": 47.0,
    "source": "last-year",
    "claim": null,
-   "state": "redo",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 74% (3 Dec, needs 75)"
+   "repair": "fixed 76% (3 Dec Daily)"
   },
   {
    "id": "tibyan-2025-05-11",
@@ -1916,7 +1928,7 @@
    "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 73% (3 Dec, needs 75)"
+   "repair": "fixed 66% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-05-17",
@@ -1946,7 +1958,7 @@
    "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 56% (3 Dec, needs 75)"
+   "repair": "fixed 66% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-05-31",
@@ -1958,9 +1970,10 @@
    "minutes": 46.7,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 74% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-06-14",
@@ -1972,9 +1985,10 @@
    "minutes": 49.1,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 83% (3 Dec Daily)"
   },
   {
    "id": "tibyan-2025-06-21",
@@ -1986,9 +2000,10 @@
    "minutes": 48.1,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 78% (3 Dec Daily) · gap 0:28:53–0:40:00 (rule 3a)"
   },
   {
    "id": "tibyan-2025-06-28",
@@ -2000,9 +2015,10 @@
    "minutes": 40.6,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 73% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-07-05",
@@ -2014,9 +2030,10 @@
    "minutes": 34.8,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 19% (3 Dec, needs 75)"
   },
   {
    "id": "tibyan-2025-07-12",
@@ -2028,9 +2045,10 @@
    "minutes": 27.6,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-tibyan (eng-books-site before publishing)"
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 78% (3 Dec Daily)"
   },
   {
    "id": "tibyan-2025-07-19",
@@ -2565,7 +2583,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-09 تيسيسرمصطلح الحديث.mp4",
    "minutes": 21.6,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-03T19:52:52.636527+00:00",
+    "by": "scheduled run 4 Dec 2026"
+   },
    "state": "ready",
    "note": "1 Dec 2026: transcript exists (2025-03-09 تيسيسرمصطلح الحديث.md) but was never repaired (no '- وقت:' line, no timestamp_fix row); put on daily_config redo",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
