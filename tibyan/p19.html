@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>الفصل الأول: علوم القرآن · التبیان فی علوم القرآن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+/* One kitab of a book. Two views on one page:
+   فہرست (contents, styled like the book's own contents page: title … page) and a unit view (one bab/fasl,
+   its cards, page chips). Recordings live in a bottom sheet behind the header button. */
+:root {
+  --paper: #FDFCFB; --surface: #FFFFFF; --ink: #1F1A1B; --muted: #6E6566; --rule: #E9E3E2;
+  --matn: #A3211A; --matn-tint: #FBEDEB; --teacher: #17624C; --teacher-tint: #E3F2EC;
+  --book: #2B4B7E; --book-tint: #E8EEF8; --note: #545A68; --note-tint: #EDEEF2;
+  --ai: #8A5A00; --ai-tint: #FBF0DA; --focus: #2B4B7E;
+  --shadow: 0 1px 2px rgba(31,26,27,.05), 0 4px 16px rgba(31,26,27,.05);
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;
+  --ui: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+    --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+    --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+    --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+  --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+  --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+  --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 15px; padding-inline: 16px; padding-block: 0 110px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+[lang="ar"] { font-family: var(--arabic); }
+button, input, a.btn { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* header */
+header.top { padding-block: 14px 8px; display: grid; gap: 4px; }
+.topbar { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.homelink { color: var(--book); font-size: 13.5px; font-weight: 600; text-decoration: none; padding-block: 6px; }
+.homelink:hover { text-decoration: underline; }
+.recbtn { margin-inline-start: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--rule);
+  background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 600; }
+.recbtn svg { width: 15px; height: 15px; fill: none; stroke: var(--teacher); stroke-width: 1.7; stroke-linecap: round; }
+.recbtn:hover { border-color: var(--teacher); }
+h1 { margin: 6px 0 0; font-family: var(--arabic); font-weight: 700; color: var(--matn); font-size: clamp(36px, 8vw, 50px); line-height: 1.25; }
+.meta { color: var(--muted); font-size: 13.5px; line-height: 1.9; margin: 0; }
+.meta b { color: var(--ink); font-weight: 600; }
+
+/* contents (فہرست) */
+.tochead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 14px 4px; }
+.tochead h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); }
+form.jump { display: flex; gap: 4px; margin-inline-start: auto; }
+form.jump input { inline-size: 92px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px;
+  padding: 5px 12px; font-size: 14px; font-variant-numeric: tabular-nums; direction: ltr; text-align: center; }
+form.jump button { cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 5px 13px; font-size: 13.5px; }
+.msg { margin: 8px 0 0; color: var(--ink); background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+.msg a { color: var(--book); font-weight: 600; }
+ol.toc { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc li { border-bottom: 1px solid var(--rule); padding-block: 10px 9px; display: grid; gap: 4px; }
+.toc li.lv3 { padding-inline-start: 22px; }
+.toc a.row { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
+.toc .tt { font-family: var(--arabic); line-height: 1.6; }
+.toc li.lv1 .tt { font-size: 23px; color: var(--matn); font-weight: 700; }
+.toc li.lv2 .tt { font-size: 20px; font-weight: 700; }
+.toc li.lv3 .tt { font-size: 18.5px; }
+.toc .dots { flex: 1 1 24px; min-inline-size: 24px; border-bottom: 2px dotted var(--rule); transform: translateY(-5px); }
+.toc .pp { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc a.row:hover .tt, .toc a.row:focus-visible .tt { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.toc .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.toc .sub .n { margin-inline-end: 4px; }
+.toc .sub .none { color: var(--ai); }
+.toc .sub .exn { color: var(--matn); font-weight: 600; margin-inline-end: 4px; }
+.toc .sub .pxn { color: var(--book); font-weight: 600; margin-inline-end: 4px; }
+a.pchip { text-decoration: none; color: var(--ink); border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 0 9px;
+  font-size: 12.5px; line-height: 1.9; font-variant-numeric: tabular-nums; }
+a.pchip:hover { border-color: var(--ink); }
+
+/* unit view */
+.ubar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); margin-inline: -16px; padding: 8px 16px 8px;
+  border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
+.ubar-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back { flex: none; cursor: pointer; text-decoration: none; color: var(--book); font-size: 13.5px; font-weight: 600; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 12px; background: var(--surface); }
+.utitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--arabic); font-size: 19px; font-weight: 700; line-height: 1.6; }
+.pbar { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.pbar::-webkit-scrollbar { display: none; }
+.pbar a { flex: none; text-decoration: none; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 13px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pbar a[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ubar form.jump input { inline-size: 70px; padding: 3px 8px; }
+.ubar form.jump button { padding: 3px 10px; }
+.ubar form.jump { flex: none; }
+body.unit h1 { font-size: 26px; margin-top: 0; }
+body.unit header .meta { display: none; }
+.uhead { padding-block: 16px 0; display: grid; gap: 2px; }
+.uhead .parent { margin: 0; font-family: var(--arabic); color: var(--muted); font-size: 16px; }
+.uhead h2 { margin: 0; font-family: var(--arabic); color: var(--matn); font-size: clamp(26px, 6vw, 32px); line-height: 1.5; }
+.uhead p.meta { margin: 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-block: 12px 0; color: var(--muted); font-size: 12.5px; align-items: center; }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.linkbtn { cursor: pointer; background: none; border: 0; color: var(--book); font-weight: 600; font-size: 13px; padding: 4px 0; margin-inline-start: auto; }
+
+main { display: grid; gap: 18px; padding-block: 14px; }
+article.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); padding: 18px 18px 14px; display: grid; gap: 12px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pg { font-size: 12.5px; font-weight: 600; color: var(--matn); background: var(--matn-tint); border-radius: 6px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.v7 { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cnum { color: var(--muted); font-size: 12.5px; }
+.badge { font-size: 12px; font-weight: 600; color: var(--book); background: var(--book-tint); border-radius: 999px; padding: 1px 9px; }
+.badge.exam { color: var(--matn); background: var(--matn-tint); border: 0; font-family: inherit; line-height: inherit; }
+button.badge.exam { cursor: pointer; }
+.badge.paper { cursor: pointer; font-family: inherit; line-height: inherit; color: var(--book); background: transparent; border: 1px solid var(--book); }
+.badge.paper.hot { color: var(--paper, #fff); background: var(--book); }
+.badge.paper[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--book-tint); }
+.paperq { border-inline-start: 3px solid var(--book); background: var(--book-tint); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.paperq ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.paperq li { display: grid; gap: 1px; }
+.paperq .py { font-size: 12px; color: var(--book); font-weight: 600; }
+.paperq .pt { font-family: var(--arabic); font-size: 17px; line-height: 1.8; }
+.paperq .psrc { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+.les { color: var(--muted); font-size: 12.5px; margin-inline-start: auto; }
+.play { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--teacher); color: var(--teacher); background: transparent;
+  border-radius: 999px; padding: 3px 11px; font-size: 13px; font-variant-numeric: tabular-nums; direction: ltr; }
+.play svg { width: 10px; height: 10px; fill: currentColor; }
+.norec-chip { margin-inline-start: auto; color: var(--ai); background: var(--ai-tint); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; }
+.label { margin: 0; font-family: var(--arabic); color: var(--book); font-size: 15px; line-height: 1.7; }
+h3.title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.7; text-wrap: balance; }
+.start { margin: 0; font-family: var(--arabic); font-size: 21px; line-height: 1.9; color: var(--matn); border-inline-start: 3px solid var(--matn); padding-inline-start: 12px; }
+.ref { margin: -4px 0 0; color: var(--book); font-size: 13px; line-height: 1.9; }
+.start-note { margin: -6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+.norec { margin: 0; background: var(--ai-tint); color: var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; line-height: 1.9; }
+.norec b { color: var(--ai); }
+.sec { display: grid; gap: 6px; }
+.sec h4 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sec li { font-family: var(--urdu); font-size: 16px; line-height: 2.35; }
+.sec.tamheed li { font-size: 16.5px; }
+.sec.masala li { font-weight: 600; }
+.srcs { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin-inline-start: 4px; }
+.chip { font-family: var(--ui); font-size: 11.5px; line-height: 1.6; border-radius: 5px; padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; border: 0; font-weight: 600; }
+.chip.u { background: var(--teacher-tint); color: var(--teacher); cursor: pointer; }
+.chip.k { background: var(--book-tint); color: var(--book); }
+.chip.s { background: var(--note-tint); color: var(--note); }
+.chip.a { background: var(--ai-tint); color: var(--ai); }
+/* in the "سب" view a card opens folded: head, title, Arabic start and the note under it; the rest behind .ctoggle */
+.ctoggle { display: none; cursor: pointer; align-items: center; gap: 6px 10px; inline-size: 100%; background: none; border: 0; border-top: 1px dashed var(--rule);
+  padding: 8px 0 2px; color: var(--book); font-weight: 600; font-size: 13.5px; text-align: start; }
+.ctoggle::before { content: "−"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+.ctoggle[aria-expanded="false"]::before { content: "+"; }
+body.allview .ctoggle { display: flex; }
+.cbody { display: grid; gap: 12px; }
+article.card.folded .cbody { display: none; }
+article.card { scroll-margin-top: 112px; }
+.dlall { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--teacher-tint); }
+.dlall .btns { align-items: center; }
+.dlall .sub { color: var(--muted); font-size: 12.5px; }
+.dlall .dlstat { font-size: 12.5px; color: var(--ink); line-height: 1.9; }
+.btn[disabled] { opacity: .55; cursor: default; }
+details.more { border-top: 1px dashed var(--rule); padding-top: 8px; }
+details.more > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--book); font-weight: 600; font-size: 13.5px; padding-block: 2px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+details.more[open] > summary::before { content: "−"; }
+details.more > summary .hint { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+details.more > .inner { display: grid; gap: 12px; padding-top: 10px; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; }
+.word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-block: 4px; border-bottom: 1px solid var(--rule); }
+.word .ar { font-family: var(--arabic); font-size: 19px; color: var(--matn); }
+.word .ur { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; flex: 1 1 auto; }
+.word .chip { font-size: 10.5px; }
+
+section.gaps { display: grid; gap: 8px; margin-block-start: 6px; border: 1px dashed var(--rule); border-radius: 12px; padding: 12px 14px; }
+section.gaps h3 { margin: 0; font-size: 14.5px; }
+section.gaps p.lead { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.glist { margin: 0; padding: 0; list-style: none; display: grid; }
+.glist li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start; padding-block: 8px; border-top: 1px solid var(--rule); }
+.glist .gp { font-size: 12px; font-weight: 600; color: var(--ai); background: var(--ai-tint); border-radius: 6px; padding: 1px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.glist .gt { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; }
+.glist .gv { grid-column: 2; color: var(--muted); font-size: 12px; }
+
+nav.unav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 18px; }
+nav.unav a { display: grid; gap: 2px; text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+nav.unav a:hover { border-color: var(--ink); }
+nav.unav .k { color: var(--muted); font-size: 12px; }
+nav.unav .t { font-family: var(--arabic); font-size: 17px; line-height: 1.6; }
+nav.unav a.next { text-align: left; grid-column: 2; }
+
+footer { margin-block-start: 28px; color: var(--muted); font-size: 13px; line-height: 2; border-top: 1px solid var(--rule); padding-block-start: 14px; }
+footer p { margin: 0 0 6px; }
+
+/* sheet */
+.backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.38); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); color: var(--ink); inline-size: 100%; max-inline-size: 600px; max-block-size: 88vh; overflow-y: auto; border-radius: 16px 16px 0 0;
+  padding: 16px 18px calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
+.sheet-head { display: flex; align-items: center; gap: 10px; }
+.sheet h3 { margin: 0; font-size: 17px; line-height: 1.7; }
+.sheet .x { margin-inline-start: auto; cursor: pointer; border: 1px solid var(--rule); background: transparent; color: var(--ink); border-radius: 999px; inline-size: 34px; block-size: 34px; font-size: 18px; line-height: 1; }
+.sheet p { margin: 0; font-size: 13.5px; line-height: 1.95; color: var(--muted); }
+.sheet p b { color: var(--ink); }
+.rec { display: grid; gap: 6px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.rec-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rec-top b { font-size: 14.5px; }
+.rec-top .sub { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.state { font-size: 12px; font-weight: 600; border-radius: 5px; padding: 0 7px; }
+.state.on { color: var(--teacher); background: var(--teacher-tint); }
+.state.off { color: var(--muted); border: 1px solid var(--rule); }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--teacher);
+  background: var(--teacher); color: var(--surface); font-weight: 600; font-size: 13.5px; line-height: 1.6; }
+.btn.ghost { background: transparent; color: var(--teacher); }
+.btn svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+
+/* player */
+.player { position: fixed; inset-inline: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--rule); padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; justify-content: center; }
+.player audio { flex: 1 1 280px; max-width: 520px; height: 36px; }
+.speeds { display: flex; gap: 4px; direction: ltr; }
+.speeds button, .pclose { cursor: pointer; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 3px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.speeds button[aria-pressed="true"] { background: var(--teacher); color: var(--surface); border-color: var(--teacher); }
+.now { font-size: 12.5px; color: var(--muted); }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--teacher); } to { box-shadow: var(--shadow); } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+.nolink { cursor: default !important; }
+@media (max-width: 460px) {
+  article.card { padding: 14px 14px 10px; }
+  .start { font-size: 19px; }
+  .sec li { font-size: 15.5px; }
+  .toc li.lv3 { padding-inline-start: 14px; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap" dir="rtl" lang="ur">
+  <header class="top">
+    <div class="topbar">
+      <a class="homelink" id="homeLink" href="./" hidden></a>
+      <button type="button" class="recbtn" id="recBtn" aria-haspopup="dialog" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2"/><path d="M2.5 10h2v4h-2zM11.5 10h2v4h-2z"/></svg><span>ریکارڈنگز</span>
+      </button>
+    </div>
+    <h1 lang="ar" id="kitab"></h1>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <section id="tocView">
+    <div class="tochead">
+      <h2>فہرست</h2>
+      <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ نمبر" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form>
+    </div>
+    <p class="msg" id="tocMsg" hidden></p>
+    <ol class="toc" id="toc"></ol>
+  </section>
+
+  <section id="unitView" hidden>
+    <div class="ubar">
+      <div class="ubar-top"><a class="back" href="#">فہرست</a><span class="utitle" lang="ar" id="ubarTitle"></span>
+        <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form></div>
+      <nav class="pbar" id="pbar" aria-label="صفحات"></nav>
+    </div>
+    <div class="uhead">
+      <p class="parent" lang="ar" id="uParent"></p>
+      <h2 lang="ar" id="uTitle"></h2>
+      <p class="meta" id="uMeta"></p>
+    </div>
+    <p class="msg" id="uMsg" hidden></p>
+    <div class="legend" id="legend" aria-label="ماخذ کی علامتیں">
+      <span class="lg" data-t="u"><span class="chip u">استاد</span><span>ریکارڈنگ کا وقت</span></span>
+      <span class="lg" data-t="r"><span class="chip k">کتاب (استاد کی قراءت)</span><span>متن</span></span>
+      <span class="lg" data-t="s"><span class="chip s">شرح</span><span>حاشیہ یا بین السطور</span></span>
+      <span class="lg" data-t="a"><span class="chip a">AI</span><span>خود جانچیں</span></span>
+      <button type="button" class="linkbtn" id="toggleAll" aria-pressed="false">سب تفصیل کھولیں</button>
+    </div>
+    <main id="cards"></main>
+    <section class="gaps" id="gaps" hidden>
+      <h3 id="gapsTitle"></h3>
+      <p class="lead" id="gapsLead"></p>
+      <ul class="glist" id="gapList"></ul>
+    </section>
+    <nav class="unav" id="unav" aria-label="پچھلا اور اگلا حصہ"></nav>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="backdrop" id="backdrop" dir="rtl" lang="ur" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+</div>
+
+<div class="player" id="player" dir="rtl" lang="ur" hidden>
+  <audio id="audio" controls preload="metadata"></audio>
+  <div class="speeds" id="speeds" role="group" aria-label="رفتار">
+    <button type="button" data-rate="1" aria-pressed="true">1×</button>
+    <button type="button" data-rate="1.25" aria-pressed="false">1.25×</button>
+    <button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
+  </div>
+  <span class="now" id="now"></span>
+  <button type="button" class="pclose" id="pclose" aria-label="آواز بند کریں">✕</button>
+</div>
+
+<script>
+const DATA = {"book": {"book": "التبیان فی علوم القرآن", "kitab": "الفصل الأول: علوم القرآن", "from": 19, "to": 26, "unit": "کارڈ", "unitOne": "کارڈ"}, "home": "./", "homeLabel": "التبیان فی علوم القرآن", "store": "tibyan", "lessons": {"2025-03-01": {"file": "2025-03-01 التبيان.mp4", "minutes": 28.4, "id": "", "size_mb": null, "label": "یکم مارچ 2025، پچھلے سال کی کلاس", "source": "last-year"}, "2025-03-02": {"file": "2025-03-02 التبيان.mp4", "minutes": 31.9, "id": "", "size_mb": null, "label": "2 مارچ 2025، پچھلے سال کی کلاس", "source": "last-year"}, "2025-03-08": {"file": "2025-03-08 التبيان.mp4", "minutes": 23.8, "id": "", "size_mb": null, "label": "8 مارچ 2025، پچھلے سال کی کلاس", "source": "last-year"}, "2025-03-09": {"file": "2025-03-09 التبيان.mp4", "minutes": 22.2, "id": "", "size_mb": null, "label": "9 مارچ 2025، پچھلے سال کی کلاس", "source": "last-year"}}, "units": [{"key": "u0", "level": 1, "title": "الفصل الأول: علوم القرآن", "page": 19, "page_to": 19}, {"key": "u1", "level": 3, "title": "تمهيد، ما المقصود بعلوم القرآن", "page": 19, "page_to": 19}, {"key": "u2", "level": 3, "title": "تعريف القرآن، فضائل القرآن، الآيات الكريمة", "page": 20, "page_to": 20}, {"key": "u3", "level": 3, "title": "الأحاديث الشريفة، أسماء القرآن", "page": 21, "page_to": 21}, {"key": "u4", "level": 3, "title": "وجه التسمية، متى ابتدأ نزول القرآن", "page": 22, "page_to": 22}, {"key": "u5", "level": 3, "title": "رواية البخاري", "page": 23, "page_to": 23}, {"key": "u6", "level": 3, "title": "أول ما نزل وآخر ما نزل", "page": 24, "page_to": 24}, {"key": "u7", "level": 3, "title": "آية المائدة متأخرة في النزول، تنبيه", "page": 24, "page_to": 24}, {"key": "u8", "level": 3, "title": "ويجاب عن هذا الحديث بأجوبة", "page": 25, "page_to": 25}, {"key": "u9", "level": 3, "title": "أول ما نزل في القتال والخمر والأطعمة", "page": 25, "page_to": 26}], "cards": [{"unit": "u1", "pages": [19], "lesson": "2025-03-01", "ts": "0:00:39", "title": "علوم القرآن: تعریف، موضوع، غرض؛ مشہور کتب اور مصنف", "start": "هُوَ الْمَبَاحِثُ الْكُلِّيَّةُ الَّتِي تَتَعَلَّقُ بِالْقُرْآنِ", "tamheed": [{"x": "التبیان علوم القرآن کے بارے میں کتاب ہے؛ پہلے اس اصطلاح کی تعریف۔", "s": [{"t": "u", "v": "0:00:39"}, {"t": "u", "v": "0:00:49"}]}], "masala": [{"x": "تعریف: وہ مباحثِ کلیہ جو قرآن سے متعلق ہیں: نزول، ترتیب، جمع، کتابت، تفسیر، اعجاز، ناسخ و منسوخ وغیرہ کے اعتبار سے۔", "s": [{"t": "u", "v": "0:01:08"}, {"t": "r", "v": "0:00:59"}, {"t": "r", "v": "0:01:21"}, {"t": "r", "v": "0:01:31"}]}, {"x": "اعجاز کی بحث: قرآن میں وجوہِ اعجاز کیا ہیں، کن اعتبارات سے معجز ہے۔", "s": [{"t": "u", "v": "0:01:36"}]}, {"x": "موضوع: قرآن مجید، مگر انہی امور (نزول، ترتیب، کتابت، تفسیر، نسخ) کے لحاظ سے۔", "s": [{"t": "u", "v": "0:02:17"}, {"t": "u", "v": "0:02:28"}]}, {"x": "ابتدائی غرض: قرآن پر ایمان کی تفصیل، فہمِ قرآن میں غلطی سے بچنا اور فہم میں مددگار علوم سیکھنا۔", "s": [{"t": "u", "v": "0:02:41"}, {"t": "u", "v": "0:03:06"}, {"t": "u", "v": "0:03:33"}]}, {"x": "انتہائی غرض: الفوز بالسعادۃ الابدیۃ؛ کتاب اللہ پر ایمان و عمل سے ابدی سعادت۔", "s": [{"t": "u", "v": "0:03:43"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "قدیم کتب: فنون الافنان فی عیون علوم القرآن (ابن جوزی، چھٹی صدی)؛ البرہان فی علوم القرآن (بدر الدین زرکشی، آٹھویں صدی)؛ الاتقان فی علوم القرآن (سیوطی، نویں دسویں صدی)۔", "s": [{"t": "u", "v": "0:04:14"}, {"t": "u", "v": "0:04:27"}, {"t": "u", "v": "0:04:40"}, {"t": "u", "v": "0:04:55"}]}, {"x": "عربی، متاخرین: مناہل العرفان فی علوم القرآن (عبد العظیم الزرقانی، تقریباً ستر اسی سال پہلے): «یہ ضرور یعنی آپ کو دیکھنی چاہیے»؛ نیز شیخ نور الدین عتر کی علوم القرآن الکریم۔", "s": [{"t": "u", "v": "0:05:19"}, {"t": "u", "v": "0:05:38"}, {"t": "u", "v": "0:06:00"}]}, {"x": "اردو: مولانا شمس الحق افغانی اور مولانا تقی عثمانی، دونوں کی علوم القرآن۔", "s": [{"t": "u", "v": "0:06:23"}, {"t": "u", "v": "0:06:31"}]}, {"x": "مشککین و مستشرقین کے شبہات کے دور میں ترتیب: تقی عثمانی (آسان)، پھر افغانی، پھر مناہل العرفان؛ «یہ تین کتابیں تو کم از کم آپ کے پیشِ نظر ضرور ہونی چاہییں»۔", "s": [{"t": "u", "v": "0:06:37"}, {"t": "u", "v": "0:07:10"}, {"t": "u", "v": "0:07:27"}]}, {"x": "مصنف شیخ محمد علی الصابونی: 1930 میں شام میں ولادت، 2021 میں وفات۔", "s": [{"t": "u", "v": "0:07:38"}, {"t": "u", "v": "0:08:03"}, {"t": "u", "v": "0:09:39"}]}, {"x": "تصانیف: التبیان، صفوۃ التفاسیر (تین جلدیں؛ لغات، مختصر تفسیر، بلاغت کے نکات)، المواریث فی الشریعۃ الاسلامیۃ، صحیح بخاری کی مختصر شرح۔ اسلوب: تطویل نہیں، اختصار سے ضروری امور۔", "s": [{"t": "u", "v": "0:08:16"}, {"t": "u", "v": "0:08:24"}, {"t": "u", "v": "0:08:56"}, {"t": "u", "v": "0:09:08"}, {"t": "u", "v": "0:09:14"}, {"t": "u", "v": "0:09:29"}]}], "lughat": [{"ar": "الْمَبَاحِثُ الْكُلِّيَّةُ", "ur": "وہ کلی ابحاث جو قرآن سے متعلق ہیں", "s": [{"t": "u", "v": "0:01:08"}]}, {"ar": "إِعْجَاز", "ur": "قرآن کا معجزہ ہونا، وجوہِ اعجاز", "s": [{"t": "u", "v": "0:01:36"}]}, {"ar": "نَاسِخ وَمَنْسُوخ", "ur": "بعض آیات ناسخ، بعض منسوخ", "s": [{"t": "u", "v": "0:01:55"}]}]}, {"unit": "u1", "pages": [19], "lesson": "2025-03-02", "ts": "0:00:00", "title": "اسلاف کی خدمات اور قرآن: بحرِ زاخر", "start": "يقتضينا علم التفسير أن نلم إلمامة موجزة بعلوم القرآن", "tamheed": [], "masala": [{"x": "علمِ تفسیر تقاضا کرتا ہے کہ ہم مختصراً علوم القرآن سے بھی مشغول ہوں۔", "s": [{"t": "u", "v": "0:00:35"}, {"t": "u", "v": "0:00:54"}, {"t": "u", "v": "0:01:00"}, {"t": "r", "v": "0:00:05"}]}, {"x": "اور جانیں کہ اس کتاب کے ساتھ کیسا اہتمامِ بالغ، وسیع کوششیں اور پھیلی ہوئی ابحاث رہیں، جو بڑے اساتذہ اور علماء نے اس کی خدمت میں خرچ کیں۔", "s": [{"t": "u", "v": "0:01:04"}, {"t": "u", "v": "0:01:23"}, {"t": "u", "v": "0:01:24"}, {"t": "u", "v": "0:01:26"}, {"t": "u", "v": "0:02:01"}, {"t": "r", "v": "0:00:05"}]}, {"x": "انہوں نے نزولِ قرآن کے دور سے آج تک اس میراث کی حفاظت میں عمریں کھپائیں اور ایسی زبردست علمی دولت چھوڑ گئے جس کا جاری پانی خشک نہیں ہوتا اور موتی ختم نہیں ہوتے، زمانوں کے گزرنے کے باوجود۔", "s": [{"t": "u", "v": "0:02:18"}, {"t": "u", "v": "0:02:29"}, {"t": "u", "v": "0:02:38"}, {"t": "u", "v": "0:03:02"}, {"t": "u", "v": "0:03:12"}, {"t": "u", "v": "0:03:27"}, {"t": "u", "v": "0:03:40"}, {"t": "r", "v": "0:02:13"}, {"t": "r", "v": "0:02:44"}, {"t": "r", "v": "0:03:10"}, {"t": "r", "v": "0:03:25"}, {"t": "r", "v": "0:03:29"}]}, {"x": "قدیم و جدید ان سب کوششوں کے باوجود قرآن ایک ایسا سمندر (بحرِ زاخر) رہتا ہے جو ایسے شخص کا محتاج ہے جو اس کی گہرائیوں میں غوطہ زنی کر کے موتی اور جواہر نکالے۔", "s": [{"t": "u", "v": "0:04:04"}, {"t": "u", "v": "0:04:11"}, {"t": "u", "v": "0:04:29"}, {"t": "u", "v": "0:04:42"}, {"t": "u", "v": "0:04:45"}, {"t": "r", "v": "0:03:59"}, {"t": "r", "v": "0:04:08"}, {"t": "r", "v": "0:04:26"}, {"t": "r", "v": "0:04:35"}, {"t": "r", "v": "0:04:44"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "دو باتیں: یہ کہنا غلط ہے کہ قرآن کے سب علوم، نکات اور اسرار جان لیے گئے؛ اور یہ کہنا بھی غلط ہے کہ جو جانا گیا وہ ٹھیک نہیں۔", "s": [{"t": "u", "v": "0:05:19"}, {"t": "u", "v": "0:05:35"}, {"t": "u", "v": "0:05:38"}, {"t": "u", "v": "0:05:45"}]}, {"x": "جو جانا گیا وہ ٹھیک ہے؛ اسی پر بنا کر مزید جانا جا سکتا ہے، اور نئی بات پہلے والی کے موافق ہوگی، اس کی نفی نہیں۔", "s": [{"t": "u", "v": "0:05:49"}, {"t": "u", "v": "0:05:52"}, {"t": "u", "v": "0:06:01"}, {"t": "u", "v": "0:06:08"}]}, {"x": "بعض لوگ اسے گمراہی کا ذریعہ بناتے ہیں کہ اسلاف نہیں سمجھے، اصل مطلب یہ تھا؛ استاد: نہیں۔ نئی بات کی شرط: اسلاف کے مطالب برقرار رہیں، کلامِ عرب اور اصولِ تفسیر میں گنجائش ہو، اور شریعت کے مسلمات کے خلاف نہ ہو۔ «اصل مطلب وہی تھا کہ جو اسلاف نے بیان کیا ہے»۔", "s": [{"t": "u", "v": "0:06:11"}, {"t": "u", "v": "0:06:18"}, {"t": "u", "v": "0:06:22"}, {"t": "u", "v": "0:06:26"}, {"t": "u", "v": "0:06:31"}, {"t": "u", "v": "0:06:38"}]}], "lughat": [{"ar": "أَلَمَّ يُلِمُّ إِلْمَامًا", "ur": "کسی چیز میں مشغول ہو جانا، لگ جانا", "s": [{"t": "u", "v": "0:00:45"}]}, {"ar": "مُوجَزَة", "ur": "مختصر", "s": [{"t": "u", "v": "0:00:54"}]}, {"ar": "عِنَايَة فَائِقَة", "ur": "عنایت: توجہ؛ فائقہ: بلند مرتبہ؛ مراد اہتمامِ بالغ", "s": [{"t": "u", "v": "0:01:17"}, {"t": "u", "v": "0:01:23"}]}, {"ar": "فَطَاحِل", "ur": "فطحل کی جمع: بڑا عالم", "s": [{"t": "u", "v": "0:02:06"}]}, {"ar": "ثَرْوَة هَائِلَة", "ur": "زبردست دولت", "s": [{"t": "u", "v": "0:03:02"}]}, {"ar": "مَعِين / نَضَبَ يَنْضُبُ", "ur": "معین: جاری پانی؛ نضب: خشک ہونا", "s": [{"t": "u", "v": "0:03:15"}, {"t": "u", "v": "0:03:17"}]}, {"ar": "كَرُّ الدُّهُورِ", "ur": "دہور دہر کی جمع، زمانہ؛ زمانوں کا بار بار آنا اور گزرنا", "s": [{"t": "u", "v": "0:03:30"}]}, {"ar": "يَغُوصُ", "ur": "غوطہ زنی کرے", "s": [{"t": "u", "v": "0:04:42"}]}]}, {"unit": "u1", "pages": [19], "lesson": "2025-03-02", "ts": "0:06:42", "title": "قرآن کا بہترین وصف: حدیث «كتاب الله فيه نبأ من قبلكم»", "start": "ولقد تسابق الفصحاء والبلغاء والحكماء والشعراء في وصف هذا القرآن", "tamheed": [], "masala": [{"x": "فصحاء، بلغاء، حکماء اور شعراء نے بڑھ چڑھ کر قرآن کے اوصاف، خوبیاں اور فضائل بیان کیے۔", "s": [{"t": "u", "v": "0:06:43"}, {"t": "u", "v": "0:07:24"}, {"t": "u", "v": "0:07:39"}, {"t": "r", "v": "0:07:13"}, {"t": "r", "v": "0:07:38"}]}, {"x": "لیکن صاحبِ رسالت ﷺ کے وصف سے زیادہ بلیغ اور بلند ہم کسی کا وصف نہیں پاتے۔", "s": [{"t": "u", "v": "0:07:41"}, {"t": "u", "v": "0:08:11"}, {"t": "u", "v": "0:08:17"}, {"t": "u", "v": "0:08:25"}, {"t": "r", "v": "0:07:40"}]}], "dalil": [{"x": "«كتاب الله فيه نبأ من قبلكم، وخبر ما بعدكم، وحكم ما بينكم»: پہلوں کی خبر، بعد والوں کی خبر، اور تمہارے باہمی معاملات کا حکم۔", "s": [{"t": "r", "v": "0:08:36"}, {"t": "u", "v": "0:08:39"}, {"t": "u", "v": "0:08:46"}, {"t": "u", "v": "0:08:50"}]}, {"x": "«هو الفصل ليس بالهزل»: فیصلہ کن بات، کھیل مذاق نہیں۔", "s": [{"t": "r", "v": "0:08:52"}, {"t": "u", "v": "0:08:56"}]}, {"x": "«من تركه من جبار قصمه الله، ومن ابتغى الهدى في غيره أضله الله»: جو سرکش اسے چھوڑے اللہ اسے توڑ دے گا، جو اس کے غیر میں ہدایت ڈھونڈے اللہ اسے گمراہ کر دے گا۔", "s": [{"t": "r", "v": "0:08:58"}, {"t": "r", "v": "0:09:05"}, {"t": "r", "v": "0:09:07"}, {"t": "u", "v": "0:08:59"}, {"t": "u", "v": "0:09:06"}, {"t": "u", "v": "0:09:08"}]}], "ikhtilaf": [{"x": "اہلِ باطل کا اصول: حق کلمہ اور اس سے باطل کا ارادہ۔ کوئی امت اور اسلاف کے فہم سے ہٹ کر اسی جملے سے ائمہ (مالک، شافعی، احمد وغیرہ) اور مفسرین کے اقوال میں ہدایت ڈھونڈنے کو گمراہی کہتا ہے، کوئی اسے انکارِ حدیث کی دلیل بناتا ہے۔", "s": [{"t": "u", "v": "0:09:59"}, {"t": "u", "v": "0:10:04"}, {"t": "u", "v": "0:10:06"}, {"t": "u", "v": "0:10:13"}, {"t": "u", "v": "0:10:27"}, {"t": "u", "v": "0:10:36"}, {"t": "u", "v": "0:10:50"}, {"t": "u", "v": "0:10:55"}, {"t": "r", "v": "0:10:24"}]}, {"x": "جواب: قرآن و حدیث، نبی ﷺ اور صحابہ کا طریقہ، اور اجماعِ امت آپس میں مقابل نہیں؛ ان میں فرق کرنے والا گمراہ ہے (يؤمنون ببعض ويكفرون ببعض)۔ اسلاف کے فہم پر اعتماد کرنے والا تو کتاب اللہ کو صحیح سمجھنا چاہتا ہے۔", "s": [{"t": "u", "v": "0:11:09"}, {"t": "u", "v": "0:11:18"}, {"t": "u", "v": "0:11:35"}, {"t": "u", "v": "0:11:45"}, {"t": "u", "v": "0:11:57"}, {"t": "u", "v": "0:12:00"}]}], "faida": [{"x": "استاد: «اس چیز کو ہمیں بڑی اچھی طرح سمجھنے کی ضرورت ہے»۔", "s": [{"t": "u", "v": "0:11:09"}]}], "lughat": [{"ar": "سَرْد", "ur": "کسی چیز کو ترتیب اور تفصیل سے بیان کرنا", "s": [{"t": "u", "v": "0:07:19"}]}, {"ar": "أَسْمَى", "ur": "زیادہ بلند؛ سما یسمو سموًا: بلند ہونا، اسم تفضیل", "s": [{"t": "u", "v": "0:07:59"}, {"t": "u", "v": "0:08:05"}]}, {"ar": "قَصَمَهُ", "ur": "توڑ دے گا", "s": [{"t": "u", "v": "0:09:06"}]}]}, {"unit": "u1", "pages": [19], "lesson": "2025-03-02", "ts": "0:12:23", "title": "حدیث کا بقیہ: حبل اللہ، لا تلتبس به الألسنة", "start": "وهو حبل الله المتين", "tamheed": [], "masala": [{"x": "قرآن اللہ کی مضبوط رسی، ذکرِ حکیم اور صراطِ مستقیم ہے؛ اسے پکڑنے والا خواہش کی وجہ سے گمراہ نہیں ہوگا۔", "s": [{"t": "u", "v": "0:12:24"}, {"t": "u", "v": "0:12:41"}, {"t": "u", "v": "0:12:52"}, {"t": "u", "v": "0:13:00"}, {"t": "r", "v": "0:12:23"}, {"t": "r", "v": "0:12:37"}, {"t": "r", "v": "0:12:40"}]}, {"x": "علماء اس سے سیر نہیں ہوتے، بار بار دہرانے سے پرانا نہیں ہوتا، اس کے عجائب ختم نہیں ہوتے۔", "s": [{"t": "u", "v": "0:14:44"}, {"t": "u", "v": "0:14:53"}, {"t": "u", "v": "0:14:55"}, {"t": "r", "v": "0:14:41"}, {"t": "r", "v": "0:14:51"}, {"t": "r", "v": "0:15:08"}]}, {"x": "یہی وہ ہے کہ جن سن کر رک نہ سکے اور کہا: إنا سمعنا قرآنا عجبا يهدي إلى الرشد فآمنا به۔", "s": [{"t": "u", "v": "0:15:17"}, {"t": "u", "v": "0:15:27"}, {"t": "r", "v": "0:15:11"}]}, {"x": "جس نے اس کے مطابق کہا سچ کہا، عمل کیا اجر پایا، فیصلہ کیا عدل کیا، اس کی طرف بلایا سیدھے راستے کی رہنمائی کی۔", "s": [{"t": "u", "v": "0:15:43"}, {"t": "u", "v": "0:15:47"}, {"t": "u", "v": "0:16:03"}, {"t": "r", "v": "0:15:38"}, {"t": "r", "v": "0:15:42"}, {"t": "r", "v": "0:15:46"}, {"t": "r", "v": "0:15:56"}]}], "dalil": [{"x": "حبل اللہ: «وَاعْتَصِمُوا بِحَبْلِ اللَّهِ»، اللہ کی رسی کو مضبوطی سے تھامو۔", "s": [{"t": "u", "v": "0:12:27"}]}], "ikhtilaf": [{"x": "«ولا تلتبس به الألسنة» کے دو تین مطلب: (1) لا تتعسر عليه الألسنة: ہر زبان والے کو اس کا پڑھنا مشکل نہیں، عرب و غیر عرب سب پڑھ لیتے ہیں۔", "s": [{"t": "u", "v": "0:13:12"}, {"t": "u", "v": "0:13:14"}, {"t": "u", "v": "0:13:26"}, {"t": "u", "v": "0:13:39"}]}, {"x": "(2) لا يختلط غيره: غیر اس میں خلط ملط نہیں ہوتا، جیسے دیگر کتابوں میں اصل اور غیرِ اصل مل گئے۔", "s": [{"t": "u", "v": "0:13:46"}, {"t": "u", "v": "0:13:51"}, {"t": "u", "v": "0:14:03"}]}, {"x": "(3) یہ کلام غیر کے کلام کے مشابہ نہیں ہوتا، کیونکہ معجز ہے؛ بالکل ممتاز ہے۔", "s": [{"t": "u", "v": "0:14:12"}, {"t": "u", "v": "0:14:22"}, {"t": "u", "v": "0:14:38"}]}], "faida": [{"x": "«ومن دعا إليه هُدِيَ»: استاد کے نسخے میں ہُدِيَ ہے؛ ان کے نزدیک ہُدِيَ بھی ٹھیک ہو سکتا ہے مگر زیادہ صحیح ہَدَى ہے۔", "s": [{"t": "u", "v": "0:15:51"}, {"t": "u", "v": "0:16:00"}]}], "lughat": [{"ar": "لَا تَزِيغُ بِهِ الْأَهْوَاءُ", "ur": "خواہشیں اس کے ساتھ گمراہ نہیں کرتیں", "s": [{"t": "u", "v": "0:12:52"}]}, {"ar": "لَا يَشْبَعُ", "ur": "سیر نہیں ہوتے", "s": [{"t": "u", "v": "0:14:44"}]}, {"ar": "لَا يَخْلَقُ عَلَى كَثْرَةِ الرَّدِّ", "ur": "زیادہ دہرانے سے پرانا نہیں ہوتا", "s": [{"t": "u", "v": "0:14:53"}, {"t": "u", "v": "0:14:55"}]}, {"ar": "الرُّشْد", "ur": "ہدایت، بھلائی", "s": [{"t": "u", "v": "0:15:34"}]}]}, {"unit": "u1", "pages": [19], "lesson": "2025-03-02", "ts": "0:16:07", "title": "ما المقصود بعلوم القرآن اور اس کی غرض", "start": "يقصد بعلوم القرآن الأبحاث التي تتعلق بهذا الكتاب المجيد الخالد", "tamheed": [], "masala": [{"x": "علوم القرآن: وہ ابحاث جو اس کتاب سے متعلق ہیں: نزول، جمع، ترتیب اور تدوین کے اعتبار سے۔", "s": [{"t": "u", "v": "0:16:24"}, {"t": "u", "v": "0:16:30"}, {"t": "r", "v": "0:16:12"}]}, {"x": "اسبابِ نزول، مکی و مدنی، ناسخ و منسوخ، محکم و متشابہ کی معرفت، اور قرآن سے متعلق یا اس سے تعلق رکھنے والی دیگر ابحاث۔", "s": [{"t": "u", "v": "0:16:40"}, {"t": "u", "v": "0:16:47"}, {"t": "u", "v": "0:16:53"}, {"t": "u", "v": "0:16:56"}, {"t": "r", "v": "0:16:36"}, {"t": "r", "v": "0:16:45"}, {"t": "r", "v": "0:16:52"}, {"t": "r", "v": "0:16:54"}]}, {"x": "غرض: اللہ کے کلام کا فہم، اس توضیح و بیان کی روشنی میں جو رسول اللہ ﷺ سے، اور جو صحابہ و تابعین کی تفسیر سے منقول ہے۔", "s": [{"t": "u", "v": "0:17:29"}, {"t": "u", "v": "0:17:35"}, {"t": "u", "v": "0:17:57"}, {"t": "u", "v": "0:18:08"}, {"t": "r", "v": "0:17:16"}, {"t": "r", "v": "0:17:55"}]}, {"x": "نیز مفسرین کے طریقے اور اسالیب، ان کے مشاہیر، ہر مفسر کی خصوصیات، تفسیر کی شروط اور اس علم کی باریکیوں کی معرفت۔", "s": [{"t": "u", "v": "0:18:18"}, {"t": "u", "v": "0:18:22"}, {"t": "u", "v": "0:19:16"}, {"t": "u", "v": "0:19:26"}, {"t": "u", "v": "0:19:35"}, {"t": "u", "v": "0:19:39"}, {"t": "r", "v": "0:18:13"}, {"t": "r", "v": "0:19:24"}]}], "dalil": [{"x": "اسالیب کی مثال: کسی نے لغوی، صرفی، نحوی، بلاغی پہلو پر زور دیا؛ کسی نے فقہی؛ کسی نے اعتقادی؛ کسی نے نبی ﷺ، صحابہ و تابعین کی روایات زیادہ ذکر کیں۔", "s": [{"t": "u", "v": "0:18:32"}, {"t": "u", "v": "0:18:43"}, {"t": "u", "v": "0:18:50"}, {"t": "u", "v": "0:18:58"}, {"t": "u", "v": "0:19:06"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "التَّدْوِين", "ur": "تدوین", "s": [{"t": "u", "v": "0:16:30"}]}, {"ar": "الدِّرَاسَة", "ur": "پڑھنا", "s": [{"t": "u", "v": "0:17:29"}]}, {"ar": "مَشَاهِير", "ur": "مشہور لوگ", "s": [{"t": "u", "v": "0:19:16"}]}, {"ar": "دَقَائِق", "ur": "باریک اور پیچیدہ باتیں", "s": [{"t": "u", "v": "0:19:39"}]}]}, {"unit": "u2", "pages": [20], "lesson": "2025-03-02", "ts": "0:19:50", "title": "تعریفِ قرآن (1): منقول بالتواتر", "start": "هو كلام الله المعجز المنزل على خاتم الأنبياء والمرسلين", "tamheed": [], "masala": [{"x": "قرآن اللہ کا معجز کلام ہے، جو جبرئیلِ امین علیہ السلام کے واسطے سے خاتم الانبیاء ﷺ پر نازل کیا گیا۔", "s": [{"t": "u", "v": "0:20:00"}, {"t": "r", "v": "0:19:52"}, {"t": "r", "v": "0:20:03"}]}, {"x": "مصاحف میں مکتوب، اور ہم تک تواتر کے ساتھ منقول۔", "s": [{"t": "u", "v": "0:20:20"}, {"t": "r", "v": "0:20:14"}]}, {"x": "یہ تواترِ طبقہ ہے: پوری نسل نے اگلی نسل کو منتقل کیا (صحابہ سے تابعین، تابعین سے تبع تابعین)؛ اس میں سند کی ضرورت نہیں، حدیثِ متواتر کی طرح نہیں۔", "s": [{"t": "u", "v": "0:20:31"}, {"t": "u", "v": "0:20:35"}, {"t": "u", "v": "0:20:39"}, {"t": "u", "v": "0:20:48"}, {"t": "u", "v": "0:20:53"}]}, {"x": "اہلِ سنت کے ہاں یہ بالکل مسلم ہے؛ تحریفِ قرآن کا کوئی تصور نہیں۔ جو کہے قرآن محفوظ نہیں رہا یا کچھ حصہ ساقط ہوا، وہ اہلِ سنت کے ہاں بالاتفاق کافر ہے۔", "s": [{"t": "u", "v": "0:21:07"}, {"t": "u", "v": "0:22:32"}, {"t": "u", "v": "0:22:37"}, {"t": "u", "v": "0:22:55"}]}], "dalil": [{"x": "روافض کی طرف سے اہلِ سنت کی کتب سے پیش کی جانے والی روایات: یا بالکل ضعیف ہیں، یا منسوخ التلاوۃ آیات سے متعلق، یا ان کی کوئی توجیہ ہے۔ منسوخ التلاوۃ آیات قرآن کا حصہ نہیں۔", "s": [{"t": "u", "v": "0:22:18"}, {"t": "u", "v": "0:22:24"}, {"t": "u", "v": "0:22:28"}, {"t": "u", "v": "0:22:46"}]}, {"x": "تواتر کے مقابلے میں خبرِ واحد کا اعتبار نہیں؛ بالفرض صحیح خبرِ واحد بھی ہو تو تاویل ہوگی ورنہ رد۔", "s": [{"t": "u", "v": "0:26:04"}, {"t": "u", "v": "0:26:09"}, {"t": "u", "v": "0:26:21"}, {"t": "u", "v": "0:26:27"}]}, {"x": "تنبیہ الحائرین (مولانا عبد الشکور لکھنوی) کا نکتہ: سوال یہ نہیں کہ روافض کا قرآن پر ایمان ہے یا نہیں، بلکہ کیوں ہے؛ جن کے ذریعے قرآن جمع اور منقول ہوا انہیں وہ مرتد و منافق کہتے ہیں، تو تواتر کہاں رہا؟ تواتر کے لیے اتنے ناقل چاہییں جن کا جھوٹ پر اتفاق ممکن نہ ہو۔", "s": [{"t": "u", "v": "0:23:33"}, {"t": "u", "v": "0:23:36"}, {"t": "u", "v": "0:23:57"}, {"t": "u", "v": "0:24:16"}, {"t": "u", "v": "0:24:35"}, {"t": "u", "v": "0:24:47"}, {"t": "u", "v": "0:24:52"}]}], "ikhtilaf": [], "faida": [{"x": "کتاب: مولانا عبد الشکور لکھنوی کی تنبیہ الحائرین، «آپ کو ضرور دیکھنی چاہیے»؛ موضوع: اہلِ سنت کے ہاں قرآن کیسے بالکل محفوظ ہے اور روافض کے ہاں نہیں۔", "s": [{"t": "u", "v": "0:23:06"}, {"t": "u", "v": "0:23:13"}, {"t": "u", "v": "0:23:21"}]}], "lughat": [{"ar": "الْمُعْجِز", "ur": "معجز (کلام)", "s": [{"t": "u", "v": "0:20:00"}]}, {"ar": "بِالتَّوَاتُرِ", "ur": "تواتر کے ساتھ: نسل در نسل منتقل", "s": [{"t": "u", "v": "0:20:20"}, {"t": "u", "v": "0:20:31"}]}]}, {"unit": "u2", "pages": [20], "lesson": "2025-03-02", "ts": "0:26:39", "title": "تعریفِ قرآن (2): المتعبد بتلاوته؛ مقصدِ نزول", "start": "المتعبد بتلاوته", "tamheed": [], "masala": [{"x": "اس کی تلاوت عبادت ہے؛ اسی لیے اسے وحیِ متلو کہا جاتا ہے۔", "s": [{"t": "u", "v": "0:26:41"}, {"t": "u", "v": "0:26:48"}, {"t": "r", "v": "0:26:39"}]}, {"x": "سورۃ الفاتحہ سے شروع اور سورۃ الناس پر ختم۔", "s": [{"t": "u", "v": "0:26:58"}, {"t": "r", "v": "0:26:53"}]}, {"x": "یہ تعریف علماء اور اصولیین کے درمیان متفق علیہ ہے۔", "s": [{"t": "u", "v": "0:27:37"}, {"t": "r", "v": "0:27:33"}]}, {"x": "مقصدِ نزول: امت کے لیے دستور، مخلوق کے لیے ہدایت، رسول ﷺ کی سچائی پر دلیل، نبوت و رسالت پر روشن برہان، اور قیامت تک قائم حجت۔", "s": [{"t": "u", "v": "0:27:44"}, {"t": "u", "v": "0:27:56"}, {"t": "u", "v": "0:28:15"}, {"t": "u", "v": "0:28:23"}, {"t": "r", "v": "0:27:39"}, {"t": "r", "v": "0:27:52"}, {"t": "r", "v": "0:28:22"}]}, {"x": "یہ گواہی دیتا ہے کہ حکیمِ حمید کا نازل کردہ ہے؛ بلکہ معجزۂ خالدہ ہے جو زمانوں کے گزرنے کے باوجود نسلوں اور امتوں کو چیلنج کرتا ہے۔", "s": [{"t": "u", "v": "0:28:49"}, {"t": "u", "v": "0:28:56"}, {"t": "u", "v": "0:29:10"}, {"t": "u", "v": "0:29:24"}, {"t": "r", "v": "0:28:47"}, {"t": "r", "v": "0:29:07"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "احادیث پڑھنے میں برکات ہیں، مگر باقاعدہ عبادت والی تلاوت جس کا اپنا اجر ہے، وہ قرآن کی ہے۔", "s": [{"t": "u", "v": "0:27:12"}, {"t": "u", "v": "0:27:18"}, {"t": "u", "v": "0:27:27"}]}, {"x": "آپ ﷺ کے دور کی طرح آج بھی قرآن رسالت کی دلیل ہے اور قیامت تک رہے گا، یہاں تک کہ قیامت کے قریب اللہ اسے اٹھا لیں گے۔", "s": [{"t": "u", "v": "0:28:29"}, {"t": "u", "v": "0:28:41"}]}], "lughat": [{"ar": "الْمُتَعَبَّدُ بِتِلَاوَتِهِ", "ur": "جس کی تلاوت عبادت ہے", "s": [{"t": "u", "v": "0:26:41"}]}, {"ar": "دُسْتُور", "ur": "قانون، ضابطۂ عمل", "s": [{"t": "u", "v": "0:27:50"}]}, {"ar": "تَنْزِيل", "ur": "بمعنی مُنَزَّل: نازل کردہ", "s": [{"t": "u", "v": "0:28:56"}]}, {"ar": "تَتَحَدَّى", "ur": "چیلنج کرتا ہے", "s": [{"t": "u", "v": "0:29:10"}]}, {"ar": "الْأَجْيَال", "ur": "نسلیں", "s": [{"t": "u", "v": "0:29:17"}]}]}, {"unit": "u2", "pages": [20], "lesson": "2025-03-02", "ts": "0:29:31", "title": "شوقی کے اشعار: کتابٌ غیرُ منصرم", "start": "ولله در شوقي حيث يقول", "tamheed": [{"x": "شوقی ایک شاعر کا نام ہے۔", "s": [{"t": "u", "v": "0:29:33"}]}], "masala": [{"x": "«جاء النبيون بالآيات فانصرمت»: انبیاء معجزات لائے جو ختم ہو گئے، جیسے موسیٰ اور عیسیٰ علیہما السلام کے معجزات ان کا دور گزرنے کے بعد۔", "s": [{"t": "r", "v": "0:29:34"}, {"t": "u", "v": "0:29:37"}, {"t": "u", "v": "0:29:49"}]}, {"x": "«وجئتنا بكتاب غير منصرم»: آپ ﷺ ایسی کتاب لائے جو کبھی ختم ہونے والی نہیں۔", "s": [{"t": "r", "v": "0:29:59"}, {"t": "u", "v": "0:30:02"}]}, {"x": "«آياته كلما طال المدى جدد»: جتنا زمانہ طویل ہو، اس کی آیات پھر بھی نئی ہیں۔", "s": [{"t": "r", "v": "0:30:06"}, {"t": "u", "v": "0:30:46"}, {"t": "u", "v": "0:30:48"}, {"t": "u", "v": "0:30:55"}]}, {"x": "«يزينهن جمال العتق والقدم»: پرانا ہونا بھی ان کی خوبی ہے کہ آپ ﷺ کے دور سے محفوظ وہی ہیں؛ اور نئی بھی ہیں کہ جتنا پڑھو پرانی نہیں ہوتیں۔", "s": [{"t": "r", "v": "0:31:03"}, {"t": "u", "v": "0:30:56"}, {"t": "u", "v": "0:31:12"}, {"t": "u", "v": "0:31:22"}, {"t": "u", "v": "0:31:29"}, {"t": "u", "v": "0:31:38"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "یہاں آیات سے پڑھنے والی آیات بھی مراد لی جا سکتی ہیں اور قرآن کے دلائل بھی؛ آیت دلائل کے معنی میں، کبھی احکام کے معنی میں، اور پڑھنے والی آیت کے لیے آتی ہے۔", "s": [{"t": "u", "v": "0:30:15"}, {"t": "u", "v": "0:30:24"}, {"t": "u", "v": "0:30:29"}]}], "lughat": [{"ar": "انْصَرَمَتْ", "ur": "ختم ہو گئیں", "s": [{"t": "u", "v": "0:29:37"}]}, {"ar": "الْمَدَى", "ur": "زمانہ", "s": [{"t": "u", "v": "0:30:48"}]}, {"ar": "جُدُد", "ur": "نئی", "s": [{"t": "u", "v": "0:31:18"}]}, {"ar": "الْعِتْق / الْقِدَم", "ur": "پرانا ہونا", "s": [{"t": "u", "v": "0:31:05"}]}]}, {"unit": "u2", "pages": [20], "lesson": "2025-03-08", "ts": "0:00:06", "title": "فضائلِ قرآن: آثار کی تین قسمیں اور تین آیات", "start": "وَقَدْ وَرَدَتْ آثَارٌ كَثِيرَةٌ فِي فَضَائِلِ الْقُرْآنِ وَعُلُومِهِ", "tamheed": [{"x": "کتاب کی بہت سی باتیں بالکل واضح ہیں؛ جہاں پیچیدگی ہو وہاں وضاحت ہوگی، باقی ویسے ہی پڑھیں گے۔", "s": [{"t": "u", "v": "0:02:07"}, {"t": "u", "v": "0:02:18"}]}], "masala": [{"x": "قرآن کے فضائل اور علوم کے بارے میں بہت سے آثار آئے ہیں۔", "s": [{"t": "u", "v": "0:00:27"}, {"t": "r", "v": "0:00:07"}]}, {"x": "ان کی تین قسمیں: (1) تعلم و تعلیم کی فضیلت (2) قراءت اور ترتیل یعنی ٹھہر ٹھہر کر پڑھنا (3) حفظ اور ترجیع یعنی دہرانا۔", "s": [{"t": "u", "v": "0:00:42"}, {"t": "u", "v": "0:00:51"}, {"t": "u", "v": "0:00:58"}, {"t": "r", "v": "0:00:13"}, {"t": "r", "v": "0:00:23"}]}, {"x": "بہت سی آیات قرآن میں تدبر، اس کے احکام کی تطبیق، اور تلاوت کے وقت کان لگا کر سننے اور خاموش رہنے کی دعوت دیتی ہیں۔", "s": [{"t": "u", "v": "0:01:36"}, {"t": "u", "v": "0:01:42"}, {"t": "u", "v": "0:01:52"}]}], "dalil": [{"x": "﴿إِنَّ الَّذِينَ يَتْلُونَ كِتَابَ اللَّهِ وَأَقَامُوا الصَّلَاةَ ... يَرْجُونَ تِجَارَةً لَنْ تَبُورَ﴾: تلاوت کرنے والے ایسی تجارت کی امید رکھتے ہیں جس میں گھاٹا نہیں۔", "s": [{"t": "r", "v": "0:02:26"}, {"t": "u", "v": "0:02:47"}, {"t": "u", "v": "0:03:04"}]}, {"x": "﴿وَإِذَا قُرِئَ الْقُرْآنُ فَاسْتَمِعُوا لَهُ وَأَنْصِتُوا لَعَلَّكُمْ تُرْحَمُونَ﴾: غور سے سنو اور خاموش رہو۔", "s": [{"t": "r", "v": "0:03:07"}, {"t": "u", "v": "0:03:08"}, {"t": "u", "v": "0:03:21"}]}, {"x": "﴿أَفَلَا يَتَدَبَّرُونَ الْقُرْآنَ أَمْ عَلَى قُلُوبٍ أَقْفَالُهَا﴾: قرآن میں تدبر کی دعوت۔", "s": [{"t": "r", "v": "0:03:23"}, {"t": "u", "v": "0:03:24"}]}], "ikhtilaf": [], "faida": [{"x": "ترتیب یاد رکھیں: پہلی آیت تلاوت کے بارے میں، دوسری سننے اور خاموش رہنے کے بارے میں، تیسری تدبر کے بارے میں۔", "s": [{"t": "u", "v": "0:03:35"}, {"t": "u", "v": "0:03:42"}, {"t": "u", "v": "0:03:52"}]}], "lughat": [{"ar": "تَرْتِيل", "ur": "ٹھہر ٹھہر کر پڑھنا", "s": [{"t": "u", "v": "0:00:51"}]}, {"ar": "تَرْجِيع", "ur": "لوٹانا، دہرانا", "s": [{"t": "u", "v": "0:01:07"}]}, {"ar": "الْإِنْصَات", "ur": "خاموش رہنا", "s": [{"t": "u", "v": "0:01:52"}]}, {"ar": "تَبُور", "ur": "گھاٹا اور نقصان (والی تجارت)", "s": [{"t": "u", "v": "0:03:04"}]}, {"ar": "أَقْفَال", "ur": "تالے", "s": [{"t": "u", "v": "0:03:33"}]}]}, {"unit": "u3", "pages": [21], "lesson": "2025-03-08", "ts": "0:03:56", "title": "فضائلِ قرآن کی چھ احادیث", "start": "الْأَحَادِيثُ الشَّرِيفَةُ: أَوَّلًا: وَقَالَ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ", "tamheed": [], "masala": [{"x": "قرآن کی فضیلت پر کتاب نے چھ احادیث ذکر کی ہیں: سیکھنا سکھانا، مہارت، حمل، شفاعت، مومن قاری کی مثال، اور قرآن اللہ کا خوان۔", "s": [{"t": "r", "v": "0:03:56"}, {"t": "r", "v": "0:07:00"}]}], "dalil": [{"x": "«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»: سب سے بہتر وہ ہے جو قرآن سیکھے اور سکھائے۔", "s": [{"t": "r", "v": "0:03:56"}, {"t": "u", "v": "0:04:03"}, {"t": "u", "v": "0:04:07"}]}, {"x": "«الْمَاهِرُ بِالْقُرْآنِ مَعَ السَّفَرَةِ الْكِرَامِ الْبَرَرَةِ، وَالَّذِي يَقْرَأُ الْقُرْآنَ وَيَتَتَعْتَعُ فِيهِ ... وَهُوَ عَلَيْهِ شَاقٌّ لَهُ أَجْرَانِ»: ماہر معزز نیک لکھنے والے فرشتوں کے ساتھ ہوگا؛ جو ہکلا کر پڑھے اور قراءت اس پر شاق ہو اسے دو اجر۔", "s": [{"t": "r", "v": "0:04:12"}, {"t": "r", "v": "0:04:15"}, {"t": "r", "v": "0:04:17"}, {"t": "u", "v": "0:05:04"}, {"t": "u", "v": "0:05:22"}, {"t": "u", "v": "0:05:42"}, {"t": "u", "v": "0:05:50"}]}, {"x": "«أَشْرَافُ أُمَّتِي حَمَلَةُ الْقُرْآنِ»: امت کے شرف والے لوگ قرآن کے حاملین ہیں۔", "s": [{"t": "r", "v": "0:05:52"}, {"t": "u", "v": "0:05:56"}, {"t": "u", "v": "0:06:03"}]}, {"x": "«اقْرَءُوا الْقُرْآنَ فَإِنَّهُ يَأْتِي يَوْمَ الْقِيَامَةِ شَفِيعًا لِأَصْحَابِهِ»: قرآن اپنے پڑھنے والوں کا شفیع بن کر آئے گا۔", "s": [{"t": "r", "v": "0:06:06"}, {"t": "u", "v": "0:06:13"}, {"t": "u", "v": "0:06:22"}]}, {"x": "«مَثَلُ الْمُؤْمِنِ الَّذِي يَقْرَأُ الْقُرْآنَ كَمَثَلِ الْأُتْرُجَّةِ، رِيحُهَا طَيِّبٌ وَطَعْمُهَا طَيِّبٌ»: خوشبو بھی اچھی، ذائقہ بھی اچھا۔", "s": [{"t": "r", "v": "0:06:23"}, {"t": "u", "v": "0:06:52"}]}, {"x": "«إِنَّ هَذَا الْقُرْآنَ مَأْدُبَةُ اللَّهِ، فَتَعَلَّمُوا مِنْ مَأْدُبَتِهِ مَا اسْتَطَعْتُمْ»: قرآن اللہ کا خوان ہے، جتنا ہو سکے سیکھو۔", "s": [{"t": "r", "v": "0:06:59"}, {"t": "r", "v": "0:07:00"}, {"t": "u", "v": "0:07:13"}, {"t": "u", "v": "0:07:27"}]}], "ikhtilaf": [], "faida": [{"x": "«يَتَتَعْتَعُ» کی تشریح کتاب نے خود کی: «أَيْ تَصْعُبُ قِرَاءَتُهُ عَلَيْهِ لِعَيِّ لِسَانِهِ»، یعنی زبان کے عجز کی وجہ سے قراءت مشکل ہو۔", "s": [{"t": "r", "v": "0:04:17"}, {"t": "u", "v": "0:05:24"}, {"t": "u", "v": "0:05:33"}]}, {"x": "مأدبہ / مأدَبہ دونوں ضبط کتاب میں مذکور ہیں۔", "s": [{"t": "r", "v": "0:07:00"}]}], "lughat": [{"ar": "السَّفَرَة", "ur": "لکھنے والے فرشتے؛ سافر کی جمع", "s": [{"t": "u", "v": "0:04:38"}, {"t": "u", "v": "0:04:43"}]}, {"ar": "الْكِرَام", "ur": "معزز", "s": [{"t": "u", "v": "0:04:55"}]}, {"ar": "الْبَرَرَة", "ur": "نیکوکار، فرماں بردار؛ بار کی جمع", "s": [{"t": "u", "v": "0:04:58"}, {"t": "u", "v": "0:05:00"}]}, {"ar": "يَتَتَعْتَعُ", "ur": "(قراءت میں) ہکلانا", "s": [{"t": "u", "v": "0:05:18"}, {"t": "u", "v": "0:05:22"}]}, {"ar": "عِيّ اللِّسَان", "ur": "زبان کا عجز، قصور یا فتور", "s": [{"t": "u", "v": "0:05:33"}, {"t": "u", "v": "0:05:36"}]}, {"ar": "الْأُتْرُجَّة", "ur": "سنگترا/نارنگی، کینو جیسا پھل", "s": [{"t": "u", "v": "0:06:43"}]}, {"ar": "مَأْدُبَة", "ur": "دعوت کا کھانا، خوان", "s": [{"t": "u", "v": "0:07:13"}, {"t": "u", "v": "0:07:16"}]}]}, {"unit": "u3", "pages": [21], "lesson": "2025-03-08", "ts": "0:07:33", "title": "علومِ قرآن کے طالب علم کے آداب اور ہجرِ قرآن", "start": "وَيَنْبَغِي لِلدَّارِسِ لِعُلُومِ الْقُرْآنِ أَنْ يَتَأَدَّبَ بِآدَابِ الْقُرْآنِ", "tamheed": [], "masala": [{"x": "علومِ قرآن پڑھنے والا قرآن کے آداب اور اخلاق سے متصف ہو۔", "s": [{"t": "u", "v": "0:07:40"}, {"t": "u", "v": "0:07:53"}, {"t": "r", "v": "0:07:33"}, {"t": "r", "v": "0:07:50"}]}, {"x": "علم سے اس کی غرض اللہ کی رضا اور آخرت کا گھر ہو، دنیا کا حقیر سامان نہیں۔", "s": [{"t": "u", "v": "0:08:09"}, {"t": "u", "v": "0:08:14"}, {"t": "u", "v": "0:08:25"}, {"t": "r", "v": "0:07:57"}, {"t": "r", "v": "0:08:12"}]}, {"x": "قرآن کے احکام پر عمل کرے تاکہ قیامت کے دن قرآن اس کے حق میں حجت ہو۔", "s": [{"t": "u", "v": "0:08:34"}, {"t": "u", "v": "0:08:47"}, {"t": "r", "v": "0:08:30"}, {"t": "r", "v": "0:08:40"}]}], "dalil": [{"x": "حدیث: «الْقُرْآنُ حُجَّةٌ لَكَ أَوْ عَلَيْكَ»: قرآن یا تمہارے حق میں حجت ہے یا تمہارے خلاف۔", "s": [{"t": "r", "v": "0:08:40"}, {"t": "u", "v": "0:08:54"}]}, {"x": "ابن تیمیہؒ: جس نے قرآن نہ پڑھا اس نے اسے چھوڑ دیا؛ جس نے پڑھا مگر معانی میں تدبر نہ کیا اس نے بھی چھوڑا؛ جس نے پڑھا، تدبر کیا مگر عمل نہ کیا اس نے بھی چھوڑا۔", "s": [{"t": "r", "v": "0:09:02"}, {"t": "r", "v": "0:09:08"}, {"t": "u", "v": "0:09:16"}, {"t": "u", "v": "0:09:17"}, {"t": "u", "v": "0:09:36"}]}, {"x": "اشارہ اس آیت کی طرف: ﴿وَقَالَ الرَّسُولُ يَا رَبِّ إِنَّ قَوْمِي اتَّخَذُوا هَذَا الْقُرْآنَ مَهْجُورًا﴾", "s": [{"t": "r", "v": "0:09:14"}, {"t": "u", "v": "0:10:03"}, {"t": "u", "v": "0:10:08"}]}], "ikhtilaf": [], "faida": [{"x": "چھوڑنے (ہجر) کے مختلف درجات اور صورتیں ہیں: نہ پڑھنا، تدبر نہ کرنا، عمل نہ کرنا۔", "s": [{"t": "u", "v": "0:09:43"}]}, {"x": "استاد کی تنبیہ: ابن تیمیہؒ کی کتابوں میں مفید باتیں بھی ہیں اور بعض غلط بھی؛ جو بات جمہورِ امت یا اجماع سے ہٹ کر ہو وہ قبول نہ کریں، باقی صحیح باتیں لے لیں۔", "s": [{"t": "u", "v": "0:10:24"}, {"t": "u", "v": "0:10:37"}, {"t": "u", "v": "0:11:09"}, {"t": "u", "v": "0:11:22"}]}, {"x": "استاد کی مثالیں: سلفیہ معاصرہ کی کتابوں میں ہر دوسرے صفحے پر ابن تیمیہؒ و ابن قیمؒ کا قول، گویا چودہ سو سال میں ایک ہی شیخ الاسلام؛ مولانا یوسف بنوریؒ وغیرہ نے لکھا کہ اچھی باتیں لیں، غلط چھوڑ دیں۔ ان کی اچھی کتابیں: «الصارم المسلول علی شاتم الرسول» (گستاخِ انبیاء کے احکام)، «منہاج السنۃ» (روافض کا رد؛ مجموعی طور پر اچھی، کچھ باتیں غلط)۔", "s": [{"t": "u", "v": "0:11:47"}, {"t": "u", "v": "0:11:57"}, {"t": "u", "v": "0:12:04"}, {"t": "u", "v": "0:12:13"}, {"t": "u", "v": "0:12:19"}, {"t": "u", "v": "0:12:49"}, {"t": "u", "v": "0:12:54"}, {"t": "u", "v": "0:13:02"}]}, {"x": "طالب علم کا منہج: کسی ایک شخصیت کی ہر بات لازم نہ سمجھیں، چاہے استاد ہی ہو؛ اور غلطی پر طعن و تشنیع بھی نہ ہو۔ «یہ دونوں باتیں نہیں ہونی چاہئیں۔»", "s": [{"t": "u", "v": "0:13:11"}, {"t": "u", "v": "0:13:27"}, {"t": "u", "v": "0:14:41"}, {"t": "u", "v": "0:14:53"}]}], "lughat": [{"ar": "الدَّارِس", "ur": "پڑھنے والا، طالب علم", "s": [{"t": "u", "v": "0:07:40"}]}, {"ar": "يَتَخَلَّقَ", "ur": "(اخلاق سے) موصوف ہو", "s": [{"t": "u", "v": "0:07:53"}]}, {"ar": "حُطَام", "ur": "دنیا کا سامان؛ ٹوٹی ہوئی چورا گھاس", "s": [{"t": "u", "v": "0:08:16"}, {"t": "u", "v": "0:08:21"}]}, {"ar": "هَجَرَ / مَهْجُور", "ur": "چھوڑ دینا / چھوڑا ہوا", "s": [{"t": "u", "v": "0:09:17"}, {"t": "u", "v": "0:10:08"}]}]}, {"unit": "u3", "pages": [21], "lesson": "2025-03-08", "ts": "0:14:55", "title": "قرآن کے نام اور اوصاف", "start": "لِلْقُرْآنِ الْكَرِيمِ أَسْمَاءٌ عَدِيدَةٌ كُلُّهَا تَدُلُّ عَلَى رِفْعَةِ شَأْنِهِ", "tamheed": [], "masala": [{"x": "قرآنِ کریم کے بہت سے نام ہیں؛ سب اس کی رفعتِ شان اور بلند مرتبے پر دلالت کرتے ہیں، اور اس پر کہ یہ علی الاطلاق سب سے اشرف آسمانی کتاب ہے۔", "s": [{"t": "u", "v": "0:14:59"}, {"t": "u", "v": "0:15:05"}, {"t": "u", "v": "0:15:26"}, {"t": "r", "v": "0:14:58"}, {"t": "r", "v": "0:15:17"}]}, {"x": "پانچ نام: القرآن، الفرقان، التنزیل، الذکر، الکتاب۔", "s": [{"t": "u", "v": "0:15:33"}, {"t": "u", "v": "0:16:18"}, {"t": "r", "v": "0:15:17"}]}, {"x": "اللہ نے اسے بہت سے عظمت والے اوصاف سے بھی موصوف کیا: نور، ہدی، رحمہ، شفاء، موعظہ، عزیز، مبارک، بشیر، نذیر وغیرہ؛ یہ اس کی عظمت اور پاکیزگی بتاتے ہیں۔", "s": [{"t": "u", "v": "0:15:45"}, {"t": "u", "v": "0:16:28"}, {"t": "u", "v": "0:16:57"}, {"t": "r", "v": "0:15:37"}, {"t": "r", "v": "0:16:44"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "فرق یاد رکھیں: بعض کلمات قرآن کے نام ہیں اور بعض اس کے اوصاف۔", "s": [{"t": "u", "v": "0:16:07"}, {"t": "u", "v": "0:16:13"}]}], "lughat": [{"ar": "عُلُوُّ مَكَانَتِهِ", "ur": "منزلت اور مرتبے کی بلندی", "s": [{"t": "u", "v": "0:15:05"}]}, {"ar": "تُشْعِرُ", "ur": "بتاتے ہیں، مشعر ہیں", "s": [{"t": "u", "v": "0:16:48"}, {"t": "u", "v": "0:16:57"}]}, {"ar": "قُدْسِيَّة", "ur": "پاکیزگی", "s": [{"t": "u", "v": "0:16:57"}]}]}, {"unit": "u4", "pages": [22], "lesson": "2025-03-08", "ts": "0:17:02", "title": "ناموں اور اوصاف کی آیات", "start": "أَمَّا تَسْمِيَتُهُ بِالْقُرْآنِ فَقَدْ جَاءَ فِي آيَاتٍ كَثِيرَةٍ", "tamheed": [{"x": "وجہ التسمیہ یعنی قرآن کے یہ نام کہاں آئے ہیں۔", "s": [{"t": "u", "v": "0:17:03"}]}], "masala": [{"x": "اوصاف متعدد آیات میں وارد ہیں، اور کم ہی کوئی سورت اس کتاب کے شاندار، عظمت والے وصف سے خالی ہے، جسے اللہ نے خاتم الانبیاء کا باقی رہنے والا معجزہ بنایا۔", "s": [{"t": "u", "v": "0:18:32"}, {"t": "u", "v": "0:18:38"}, {"t": "u", "v": "0:19:01"}, {"t": "u", "v": "0:19:11"}, {"t": "r", "v": "0:18:12"}]}], "dalil": [{"x": "القرآن: ﴿ق وَالْقُرْآنِ الْمَجِيدِ﴾، ﴿إِنَّ هَذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ﴾", "s": [{"t": "r", "v": "0:17:08"}, {"t": "r", "v": "0:17:12"}, {"t": "u", "v": "0:17:14"}]}, {"x": "الفرقان: ﴿تَبَارَكَ الَّذِي نَزَّلَ الْفُرْقَانَ عَلَى عَبْدِهِ لِيَكُونَ لِلْعَالَمِينَ نَذِيرًا﴾", "s": [{"t": "r", "v": "0:17:29"}, {"t": "u", "v": "0:17:41"}]}, {"x": "التنزیل: ﴿وَإِنَّهُ لَتَنْزِيلُ رَبِّ الْعَالَمِينَ * نَزَلَ بِهِ الرُّوحُ الْأَمِينُ﴾", "s": [{"t": "r", "v": "0:17:42"}, {"t": "u", "v": "0:17:45"}]}, {"x": "الذکر: ﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾", "s": [{"t": "r", "v": "0:17:59"}, {"t": "u", "v": "0:18:06"}]}, {"x": "الکتاب: ﴿حم * وَالْكِتَابِ الْمُبِينِ * إِنَّا أَنْزَلْنَاهُ فِي لَيْلَةٍ مُبَارَكَةٍ﴾", "s": [{"t": "r", "v": "0:18:08"}]}, {"x": "نور: ﴿يَا أَيُّهَا النَّاسُ قَدْ جَاءَكُمْ بُرْهَانٌ مِنْ رَبِّكُمْ وَأَنْزَلْنَا إِلَيْكُمْ نُورًا مُبِينًا﴾", "s": [{"t": "r", "v": "0:19:35"}, {"t": "u", "v": "0:19:40"}]}, {"x": "شفاء و رحمہ: ﴿وَنُنَزِّلُ مِنَ الْقُرْآنِ مَا هُوَ شِفَاءٌ وَرَحْمَةٌ لِلْمُؤْمِنِينَ ...﴾", "s": [{"t": "r", "v": "0:19:47"}, {"t": "u", "v": "0:19:52"}]}, {"x": "ہدی و شفاء: ﴿قُلْ هُوَ لِلَّذِينَ آمَنُوا هُدًى وَشِفَاءٌ﴾", "s": [{"t": "r", "v": "0:20:04"}, {"t": "u", "v": "0:20:05"}]}, {"x": "موعظہ، شفاء، ہدی، رحمہ ایک ہی آیت میں: ﴿يَا أَيُّهَا النَّاسُ قَدْ جَاءَتْكُمْ مَوْعِظَةٌ مِنْ رَبِّكُمْ وَشِفَاءٌ لِمَا فِي الصُّدُورِ وَهُدًى وَرَحْمَةٌ لِلْمُؤْمِنِينَ﴾", "s": [{"t": "r", "v": "0:20:14"}, {"t": "u", "v": "0:20:27"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "رَائِع", "ur": "شاندار، زبردست", "s": [{"t": "u", "v": "0:18:54"}]}, {"ar": "مَجِيد", "ur": "بزرگی والا، عظمت والا", "s": [{"t": "u", "v": "0:18:54"}]}, {"ar": "خَالِدَة", "ur": "باقی رہنے والا (معجزہ)", "s": [{"t": "u", "v": "0:19:11"}]}]}, {"unit": "u4", "pages": [22], "lesson": "2025-03-08", "ts": "0:20:31", "title": "لفظِ قرآن: مصدر و مشتق یا اسمِ علم؟", "start": "وَالْقُرْآنُ كَالْقِرَاءَةِ مَصْدَرٌ: قَرَأَ قِرَاءَةً وَقُرْآنًا", "tamheed": [{"x": "عموماً ہم کہتے ہیں فعل مصدر سے مشتق ہوتا ہے؛ لیکن بعض علماءِ صرف و نحو کی رائے ہے کہ اشتقاق فعل سے ہوتا ہے، تو اس صورت میں مصدر خود فعل سے مشتق ہوا۔", "s": [{"t": "u", "v": "0:21:57"}, {"t": "u", "v": "0:22:04"}, {"t": "u", "v": "0:22:11"}, {"t": "u", "v": "0:22:14"}, {"t": "u", "v": "0:22:24"}]}], "masala": [{"x": "پہلی رائے: قرآن لغت میں قراءت کی طرح مصدر ہے: قَرَأَ يَقْرَأُ قِرَاءَةً وَقُرْآنًا؛ اس رائے پر یہ مشتق ہے، اسمِ جامد یا علم نہیں۔", "s": [{"t": "u", "v": "0:20:52"}, {"t": "u", "v": "0:21:18"}, {"t": "u", "v": "0:21:41"}, {"t": "u", "v": "0:21:48"}, {"t": "r", "v": "0:20:31"}, {"t": "r", "v": "0:21:16"}]}, {"x": "دوسری رائے: یہ «قرأ» سے مشتق نہیں بلکہ اس بزرگی والی کتاب کا اسمِ علم ہے، جیسے تورات اور انجیل؛ نہ مصدر ہے نہ مشتق۔", "s": [{"t": "u", "v": "0:21:51"}, {"t": "u", "v": "0:22:28"}, {"t": "u", "v": "0:22:39"}, {"t": "u", "v": "0:22:46"}, {"t": "r", "v": "0:21:49"}, {"t": "r", "v": "0:22:25"}, {"t": "r", "v": "0:22:30"}]}], "dalil": [{"x": "پہلی رائے کی دلیل: ﴿إِنَّ عَلَيْنَا جَمْعَهُ وَقُرْآنَهُ * فَإِذَا قَرَأْنَاهُ فَاتَّبِعْ قُرْآنَهُ﴾، یہاں «قُرْآنَهُ» یعنی «قِرَاءَتَهُ»: جب ہم پڑھیں تو آپ اس کی قراءت کی پیروی کیجیے۔", "s": [{"t": "r", "v": "0:20:32"}, {"t": "r", "v": "0:20:57"}, {"t": "u", "v": "0:20:58"}, {"t": "u", "v": "0:21:05"}]}], "ikhtilaf": [{"x": "مصدر و مشتق: «بعض العلماء» کی رائے (کتاب نے نام نہیں لیا)۔", "s": [{"t": "r", "v": "0:20:32"}]}, {"x": "اسمِ علم، مشتق نہیں: امام شافعیؒ کی رائے؛ کتاب نے حوالہ مناع القطان کی «مباحث في علوم القرآن» کا دیا۔", "s": [{"t": "r", "v": "0:22:50"}]}], "faida": [{"x": "استاد: «مباحث فی علوم القرآن» (شیخ مناع القطان) میں مفید مباحث ہیں، لیکن عقائد میں سلفی رجحان ہے اور محکم و متشابہ کی بحث میں گڑبڑ ہے؛ کسی کتاب کے مفید ہونے کا مطلب ہر بات سے اتفاق نہیں۔", "s": [{"t": "u", "v": "0:23:10"}, {"t": "u", "v": "0:23:16"}, {"t": "u", "v": "0:23:20"}, {"t": "u", "v": "0:23:36"}]}], "lughat": [{"ar": "مُشْتَقّ", "ur": "جو کسی دوسرے لفظ سے نکلا ہو، اسمِ جامد نہیں", "s": [{"t": "u", "v": "0:21:32"}, {"t": "u", "v": "0:21:34"}]}, {"ar": "اسْمُ عَلَم", "ur": "خاص نام، جیسے تورات و انجیل", "s": [{"t": "u", "v": "0:22:34"}, {"t": "u", "v": "0:22:39"}]}]}, {"unit": "u4", "pages": [22], "lesson": "2025-03-09", "ts": "0:00:12", "title": "نزولِ قرآن کی ابتدا: 17 رمضان، غارِ حرا", "start": "كان بدء نزول القرآن الكريم في السابع عشر من رمضان", "tamheed": [], "masala": [{"x": "نزولِ قرآن کی ابتدا 17 رمضان کو ہوئی، جب نبی ﷺ کی عمر مبارک 40 سال تھی۔", "s": [{"t": "u", "v": "0:00:44"}, {"t": "u", "v": "0:00:49"}, {"t": "u", "v": "0:00:56"}, {"t": "u", "v": "0:01:02"}, {"t": "r", "v": "0:00:21"}]}, {"x": "آپ ﷺ غارِ حرا میں عبادت (تحنث) کر رہے تھے کہ جبریلِ امین ذکرِ حکیم کی آیات لے کر نازل ہوئے۔", "s": [{"t": "u", "v": "0:01:07"}, {"t": "u", "v": "0:01:27"}, {"t": "u", "v": "0:01:56"}, {"t": "r", "v": "0:01:04"}, {"t": "r", "v": "0:01:26"}]}, {"x": "جبریلؑ نے آپ ﷺ کو سینے سے ملایا پھر چھوڑ دیا؛ تین بار ایسا کیا، ہر بار «اقرأ» کہتے، اور آپ ﷺ فرماتے «ما أنا بقارئ» یعنی میں پڑھنا نہیں جانتا۔", "s": [{"t": "u", "v": "0:02:20"}, {"t": "u", "v": "0:02:32"}, {"t": "u", "v": "0:02:39"}, {"t": "u", "v": "0:02:50"}, {"t": "r", "v": "0:02:10"}, {"t": "r", "v": "0:02:28"}, {"t": "r", "v": "0:02:44"}]}, {"x": "تیسری بار سورۂ علق کی ابتدائی پانچ آیات پڑھیں؛ یہی وحی اور نزولِ قرآن کی ابتدا تھی۔", "s": [{"t": "u", "v": "0:03:11"}, {"t": "u", "v": "0:03:26"}, {"t": "r", "v": "0:03:01"}, {"t": "r", "v": "0:03:24"}]}], "dalil": [{"x": "﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ * خَلَقَ الْإِنسَانَ مِنْ عَلَقٍ * اقْرَأْ وَرَبُّكَ الْأَكْرَمُ * الَّذِي عَلَّمَ بِالْقَلَمِ * عَلَّمَ الْإِنسَانَ مَا لَمْ يَعْلَمْ﴾", "s": [{"t": "r", "v": "0:03:01"}, {"t": "u", "v": "0:03:11"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "يَتَحَنَّثُ", "ur": "عبادت کرنا (کتاب: أي يتعبد)", "s": [{"t": "u", "v": "0:01:07"}, {"t": "r", "v": "0:01:04"}]}, {"ar": "ضَمَّهُ", "ur": "سینے سے ملایا", "s": [{"t": "u", "v": "0:02:20"}]}, {"ar": "أَفْلَتَهُ", "ur": "چھوڑ دیا", "s": [{"t": "u", "v": "0:02:27"}]}, {"ar": "ما أنا بقارئ", "ur": "میں قاری نہیں، قراءت نہیں جانتا", "s": [{"t": "u", "v": "0:02:50"}]}]}, {"unit": "u4", "pages": [22], "lesson": "2025-03-09", "ts": "0:03:27", "title": "نزول سے پہلے کے ارہاصات", "start": "ولقد سبق نزوله بعض الإرهاصات، أي الإشارات والدلائل", "tamheed": [], "masala": [{"x": "قرآن کے نزول سے پہلے کچھ ارہاصات ظاہر ہوئے، یعنی اشارات اور دلائل جو بتاتے تھے کہ وحی قریب ہے اور نبوت متحقق ہونے والی ہے۔", "s": [{"t": "u", "v": "0:03:28"}, {"t": "u", "v": "0:04:20"}, {"t": "u", "v": "0:04:31"}, {"t": "r", "v": "0:03:27"}, {"t": "r", "v": "0:04:13"}]}, {"x": "ان میں سے: (1) نیند میں سچے خواب؛ جو خواب دیکھتے ویسا ہی واقع ہو جاتا۔ (2) عزلت و خلوت کی محبت؛ غارِ حرا میں رب کی عبادت کرتے۔", "s": [{"t": "u", "v": "0:04:55"}, {"t": "u", "v": "0:04:59"}, {"t": "u", "v": "0:05:10"}, {"t": "u", "v": "0:05:19"}, {"t": "r", "v": "0:04:33"}, {"t": "r", "v": "0:04:34"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "ارہاص کی تعریف (استاد): وہ خارقِ عادت امور جو نبی کی بعثت اور دعوائے نبوت سے پہلے اس کے ہاتھ پر ظاہر ہوں۔", "s": [{"t": "u", "v": "0:03:53"}, {"t": "u", "v": "0:03:57"}, {"t": "u", "v": "0:04:04"}, {"t": "u", "v": "0:04:08"}]}], "lughat": [{"ar": "إِرْهَاصَات", "ur": "نبوت سے پہلے کے خارقِ عادت اشارات و دلائل", "s": [{"t": "u", "v": "0:03:28"}, {"t": "u", "v": "0:04:08"}]}, {"ar": "الرُّؤْيَا الصَّادِقَة", "ur": "سچے خواب", "s": [{"t": "u", "v": "0:04:55"}]}, {"ar": "الْعُزْلَة وَالْخَلْوَة", "ur": "گوشہ نشینی اور تنہائی", "s": [{"t": "u", "v": "0:05:10"}]}]}, {"unit": "u5", "pages": [23], "lesson": "2025-03-09", "ts": "0:05:24", "title": "بخاری کی روایت: بدء الوحی (حدیثِ عائشہؓ)", "start": "أول ما بدئ به رسول الله صلى الله عليه وسلم من الوحي الرؤيا الصالحة في النوم", "tamheed": [{"x": "امام بخاری نے باب بدء الوحی میں وہ روایت ذکر کی جو اس (ابتدائے وحی) کی طرف اور نزولِ قرآن کی کیفیت کی طرف اشارہ کرتی ہے؛ اپنی سند سے حضرت عائشہؓ سے۔", "s": [{"t": "u", "v": "0:05:41"}, {"t": "u", "v": "0:05:45"}, {"t": "u", "v": "0:05:52"}, {"t": "u", "v": "0:05:56"}]}], "masala": [{"x": "وحی کی ابتدا سچے خوابوں سے ہوئی؛ جو خواب دیکھتے صبح کی روشنی کی طرح سامنے آ جاتا۔", "s": [{"t": "u", "v": "0:06:22"}, {"t": "u", "v": "0:06:28"}, {"t": "u", "v": "0:06:38"}, {"t": "r", "v": "0:05:59"}]}, {"x": "پھر تنہائی محبوب کر دی گئی؛ غارِ حرا میں کئی راتیں عبادت کرتے، توشہ ساتھ لے جاتے، پھر حضرت خدیجہؓ کے پاس آ کر اتنے ہی دنوں کا توشہ لے کر پھر چلے جاتے۔", "s": [{"t": "u", "v": "0:06:44"}, {"t": "u", "v": "0:07:02"}, {"t": "u", "v": "0:07:20"}, {"t": "u", "v": "0:07:27"}, {"t": "u", "v": "0:07:48"}, {"t": "r", "v": "0:06:42"}, {"t": "r", "v": "0:06:50"}, {"t": "r", "v": "0:07:24"}]}, {"x": "یہاں تک کہ غارِ حرا میں حق آ گیا: فرشتے نے «اقرأ» کہا، آپ ﷺ نے «ما أنا بقارئ» کہا؛ اس نے تین بار دبایا، پھر ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ پڑھا۔", "s": [{"t": "u", "v": "0:08:01"}, {"t": "u", "v": "0:08:13"}, {"t": "r", "v": "0:08:07"}, {"t": "r", "v": "0:09:02"}, {"t": "r", "v": "0:09:04"}]}, {"x": "آپ ﷺ ان آیات کے ساتھ لوٹے اور دل مبارک وحی کے رعب، بوجھ اور ذمہ داری سے مضطرب تھا۔", "s": [{"t": "u", "v": "0:09:31"}, {"t": "u", "v": "0:09:40"}, {"t": "u", "v": "0:09:48"}, {"t": "u", "v": "0:09:52"}, {"t": "u", "v": "0:09:57"}, {"t": "r", "v": "0:09:27"}]}], "dalil": [{"x": "«أول ما بدئ به رسول الله صلى الله عليه وسلم من الوحي الرؤيا الصالحة في النوم، فكان لا يرى رؤيا إلا جاءت مثل فلق الصبح»", "s": [{"t": "r", "v": "0:05:59"}]}, {"x": "«فأخذني فغطني حتى بلغ مني الجهد»", "s": [{"t": "r", "v": "0:08:07"}, {"t": "r", "v": "0:08:31"}]}], "ikhtilaf": [], "faida": [{"x": "ترکیب: «بلغ» کا فاعل «غطني» والا مصدر «غط» بنائیں: یعنی یہ دبانا میری برداشت کی انتہا کو پہنچ گیا۔", "s": [{"t": "u", "v": "0:08:43"}, {"t": "u", "v": "0:08:52"}, {"t": "u", "v": "0:09:00"}]}, {"x": "«فرجع بها» میں «ها» ضمیر آیات کی طرف لوٹتی ہے۔", "s": [{"t": "u", "v": "0:09:38"}]}], "lughat": [{"ar": "فَلَقُ الصُّبْح", "ur": "صبح کی روشنی", "s": [{"t": "u", "v": "0:06:38"}]}, {"ar": "يَنْزِعُ إِلَى أَهْلِهِ", "ur": "اپنے گھر والوں کی طرف لوٹنا", "s": [{"t": "u", "v": "0:07:11"}]}, {"ar": "يَتَزَوَّدُ", "ur": "توشہ (زادِ راہ) ساتھ لینا", "s": [{"t": "u", "v": "0:07:27"}]}, {"ar": "غَطَّنِي", "ur": "اپنے ساتھ چمٹا کر دبایا", "s": [{"t": "u", "v": "0:08:13"}, {"t": "u", "v": "0:08:30"}]}, {"ar": "الْجَهْد", "ur": "برداشت کی انتہا", "s": [{"t": "u", "v": "0:08:40"}]}, {"ar": "يَرْجُفُ فُؤَادُهُ", "ur": "دل مضطرب تھا", "s": [{"t": "u", "v": "0:09:40"}, {"t": "u", "v": "0:09:48"}]}]}, {"unit": "u5", "pages": [23], "lesson": "2025-03-09", "ts": "0:09:59", "title": "نزول رمضان میں، لانے والے جبریلؑ: قرآنی نص", "start": "ونزول القرآن في شهر رمضان وفيه نص صريح واضح في كتاب الله", "tamheed": [], "masala": [{"x": "قرآن کا نزول رمضان میں ہوا؛ اس پر اللہ کی کتاب کی صریح نص موجود ہے۔", "s": [{"t": "u", "v": "0:10:01"}, {"t": "u", "v": "0:10:17"}, {"t": "u", "v": "0:10:24"}, {"t": "r", "v": "0:09:59"}]}, {"x": "وحی لانے والے فرشتے جبریلؑ ہیں؛ یہ بھی قرآن کی نص سے ثابت ہے۔", "s": [{"t": "u", "v": "0:10:36"}, {"t": "u", "v": "0:10:52"}, {"t": "u", "v": "0:10:57"}, {"t": "r", "v": "0:10:35"}]}, {"x": "روح الامین / روح القدس سے مراد باتفاقِ مفسرین جبریلؑ ہیں؛ وہ اللہ کی وحی کے امین ہیں، اور وہی تمام انبیاء و مرسلین پر وحی لے کر نازل ہوئے۔", "s": [{"t": "u", "v": "0:11:31"}, {"t": "u", "v": "0:11:45"}, {"t": "u", "v": "0:11:59"}, {"t": "r", "v": "0:11:23"}, {"t": "r", "v": "0:11:48"}]}], "dalil": [{"x": "﴿شَهْرُ رَمَضَانَ الَّذِي أُنْزِلَ فِيهِ الْقُرْآنُ هُدًى لِلنَّاسِ وَبَيِّنَاتٍ مِنَ الْهُدَى وَالْفُرْقَانِ﴾", "s": [{"t": "r", "v": "0:10:22"}, {"t": "u", "v": "0:10:24"}]}, {"x": "﴿نَزَلَ بِهِ الرُّوحُ الْأَمِينُ * عَلَى قَلْبِكَ لِتَكُونَ مِنَ الْمُنْذِرِينَ * بِلِسَانٍ عَرَبِيٍّ مُبِينٍ﴾", "s": [{"t": "r", "v": "0:10:59"}]}, {"x": "﴿قُلْ نَزَّلَهُ رُوحُ الْقُدُسِ مِنْ رَبِّكَ بِالْحَقِّ لِيُثَبِّتَ الَّذِينَ آمَنُوا وَهُدًى وَبُشْرَى لِلْمُسْلِمِينَ﴾", "s": [{"t": "r", "v": "0:11:00"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "الرُّوحُ الْأَمِين", "ur": "جبریلؑ؛ اللہ کی وحی پر امانت دار", "s": [{"t": "u", "v": "0:11:31"}, {"t": "u", "v": "0:11:45"}]}]}, {"unit": "u6", "pages": [24], "lesson": "2025-03-09", "ts": "0:12:07", "title": "سب سے پہلی اور سب سے آخری نازل ہونے والی آیت", "start": "أول ما نزل من القرآن الكريم الآيات الأولى من سورة العلق", "tamheed": [{"x": "قرآن کی پہلی اور آخری نازل ہونے والی آیات کون سی ہیں؟", "s": [{"t": "u", "v": "0:12:09"}]}], "masala": [{"x": "سب سے پہلے سورۂ علق کی ابتدائی پانچ آیات نازل ہوئیں، جیسا کہ بخاری کی حدیث میں گزرا۔", "s": [{"t": "u", "v": "0:12:46"}, {"t": "r", "v": "0:12:11"}, {"t": "r", "v": "0:12:13"}]}, {"x": "سب سے آخر میں سورۂ بقرہ کی آیت ﴿وَاتَّقُوا يَوْمًا تُرْجَعُونَ فِيهِ إِلَى اللَّهِ ثُمَّ تُوَفَّى كُلُّ نَفْسٍ مَا كَسَبَتْ وَهُمْ لَا يُظْلَمُونَ﴾ نازل ہوئی۔", "s": [{"t": "u", "v": "0:12:16"}, {"t": "r", "v": "0:12:13"}]}, {"x": "اس کے نزول کے بعد نبی ﷺ نو راتیں حیات رہے، پھر پیر کی رات، 3 ربیع الاول کو وفات ہوئی؛ اسی آیت کے ساتھ وحی منقطع ہوئی اور آسمان کا زمین سے آخری اتصال تھا۔", "s": [{"t": "u", "v": "0:14:10"}, {"t": "u", "v": "0:14:20"}, {"t": "u", "v": "0:14:28"}, {"t": "u", "v": "0:16:38"}, {"t": "u", "v": "0:17:08"}, {"t": "r", "v": "0:13:57"}, {"t": "r", "v": "0:14:02"}, {"t": "r", "v": "0:16:35"}]}, {"x": "آپ ﷺ نے امانت ادا کرنے، رسالت پہنچانے اور لوگوں کو اللہ کے دین کی طرف رہنمائی کرنے کے بعد رفیقِ اعلیٰ کی طرف انتقال فرمایا۔", "s": [{"t": "u", "v": "0:18:30"}, {"t": "u", "v": "0:18:39"}, {"t": "u", "v": "0:18:52"}, {"t": "r", "v": "0:18:21"}, {"t": "r", "v": "0:18:35"}]}], "dalil": [{"x": "نسائی: عکرمہ عن ابن عباسؓ: «آخر شيء نزل من القرآن: واتقوا يوما ترجعون فيه إلى الله»", "s": [{"t": "r", "v": "0:12:52"}, {"t": "u", "v": "0:13:35"}]}, {"x": "آیتِ مائدہ آخری کیوں نہیں: وہ حجۃ الوداع میں عرفہ کے وقوف میں نازل ہوئی اور اس کے بعد آپ ﷺ 81 دن حیات رہے؛ جبکہ آیتِ بقرہ وفات سے نو راتیں پہلے اتری، لہٰذا وہی متاخر ہے۔", "s": [{"t": "u", "v": "0:15:31"}, {"t": "u", "v": "0:15:40"}, {"t": "u", "v": "0:15:51"}, {"t": "u", "v": "0:16:11"}, {"t": "u", "v": "0:16:17"}, {"t": "r", "v": "0:15:08"}, {"t": "r", "v": "0:15:55"}]}], "ikhtilaf": [{"x": "آخری آیت ﴿وَاتَّقُوا يَوْمًا﴾ ہے: یہی صحیح و راجح، جسے علماء نے اختیار کیا، ان میں سرِفہرست امام سیوطیؒ؛ اور یہی ابن عباسؓ سے منقول ہے۔", "s": [{"t": "u", "v": "0:13:20"}, {"t": "u", "v": "0:13:30"}, {"t": "u", "v": "0:13:35"}, {"t": "r", "v": "0:12:48"}, {"t": "r", "v": "0:12:50"}]}, {"x": "«بعضهم»: آخری آیت ﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ ...﴾ (المائدہ) ہے؛ کتاب کے نزدیک یہ رائے غیر صحیح ہے۔", "s": [{"t": "u", "v": "0:14:51"}, {"t": "u", "v": "0:15:07"}, {"t": "r", "v": "0:14:33"}, {"t": "r", "v": "0:15:07"}]}, {"x": "«الرفيق الأعلى» کی مراد میں دو قول: (1) انبیاءؑ کی جماعت (2) اللہ تعالیٰ؛ حدیثِ عائشہؓ «إن الله رفيق يحب الرفق»۔", "s": [{"t": "u", "v": "0:17:21"}, {"t": "u", "v": "0:17:31"}, {"t": "u", "v": "0:17:43"}, {"t": "u", "v": "0:17:59"}, {"t": "u", "v": "0:18:15"}]}], "faida": [{"x": "امام سیوطیؒ: تفسیر جلالین والے۔", "s": [{"t": "u", "v": "0:13:35"}]}], "lughat": [{"ar": "حَبْرُ هَذِهِ الْأُمَّةِ", "ur": "(یہاں مراد) حضرت عبداللہ بن عباسؓ", "s": [{"t": "r", "v": "0:12:50"}, {"t": "u", "v": "0:13:35"}]}, {"ar": "الرَّفِيقُ الْأَعْلَى", "ur": "انبیاء کی جماعت، یا اللہ تعالیٰ", "s": [{"t": "u", "v": "0:17:27"}, {"t": "u", "v": "0:17:45"}]}, {"ar": "رَفِيق", "ur": "نرمی فرمانے والا", "s": [{"t": "u", "v": "0:18:11"}]}, {"ar": "خِتَامُ الْقُرْآنِ", "ur": "قرآن کا آخری حصہ", "s": [{"t": "u", "v": "0:18:23"}]}]}, {"unit": "u7", "pages": [24], "lesson": "2025-03-09", "ts": "0:18:57", "title": "آیتِ مائدہ: حجۃ الوداع، عرفہ، جمعہ بعد العصر", "start": "ومما يدل على أن آية المائدة نزلت في حجة الوداع", "tamheed": [], "masala": [{"x": "آیتِ مائدہ ﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ﴾ حجۃ الوداع میں نازل ہوئی؛ اس پر صحیح بخاری کی روایت دلالت کرتی ہے۔", "s": [{"t": "u", "v": "0:19:13"}, {"t": "u", "v": "0:19:18"}, {"t": "r", "v": "0:19:05"}, {"t": "r", "v": "0:19:08"}]}, {"x": "یہ آیت عرفہ کے میدان میں جمعہ کے دن عصر کے بعد اتری: مکان بھی مبارک، وقت بھی مبارک؛ یعنی اسلامی عیدوں میں سب سے بڑے دن، «عید علی عید»۔", "s": [{"t": "u", "v": "0:20:49"}, {"t": "u", "v": "0:20:59"}, {"t": "u", "v": "0:21:04"}, {"t": "u", "v": "0:21:10"}, {"t": "u", "v": "0:21:28"}, {"t": "u", "v": "0:21:50"}, {"t": "r", "v": "0:20:27"}, {"t": "r", "v": "0:21:23"}, {"t": "r", "v": "0:21:48"}]}], "dalil": [{"x": "ایک یہودی نے حضرت عمرؓ سے کہا: «آية في كتابكم لو علينا معشر اليهود نزلت لاتخذنا ذلك اليوم عيدا»؛ عمرؓ نے پوچھا کون سی؟ اس نے ﴿الْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِي وَرَضِيتُ لَكُمُ الْإِسْلَامَ دِينًا﴾ بتائی۔", "s": [{"t": "r", "v": "0:19:24"}, {"t": "r", "v": "0:19:34"}, {"t": "r", "v": "0:19:37"}, {"t": "r", "v": "0:19:45"}, {"t": "r", "v": "0:20:06"}, {"t": "u", "v": "0:19:53"}, {"t": "u", "v": "0:20:04"}]}, {"x": "عمرؓ: «والله إني لأعلم المكان الذي نزلت فيه والساعة التي نزلت فيها، نزلت ... ورسول الله صلى الله عليه وسلم بعرفة في يوم الجمعة بعد العصر»", "s": [{"t": "r", "v": "0:20:19"}, {"t": "r", "v": "0:20:27"}, {"t": "u", "v": "0:20:32"}, {"t": "u", "v": "0:20:34"}]}], "ikhtilaf": [], "faida": [{"x": "حضرت عمرؓ کے جواب کا حاصل: مکان = عرفہ کا میدان، گھڑی = جمعہ کا دن عصر کے بعد۔", "s": [{"t": "u", "v": "0:20:54"}, {"t": "u", "v": "0:20:59"}, {"t": "u", "v": "0:21:01"}, {"t": "u", "v": "0:21:04"}]}, {"x": "استاد: «ہمیں اس کو کوئی علیحدہ سے عید قرار دینے کی ضرورت نہیں ہے۔»", "s": [{"t": "u", "v": "0:21:58"}]}], "lughat": [{"ar": "مَعْشَرُ الْيَهُود", "ur": "یہود کی جماعت", "s": [{"t": "u", "v": "0:19:53"}]}, {"ar": "عِيدٌ عَلَى عِيدٍ", "ur": "عید پر عید (جمعہ اور عرفہ ایک ساتھ)", "s": [{"t": "u", "v": "0:21:20"}, {"t": "u", "v": "0:21:39"}, {"t": "u", "v": "0:21:50"}]}]}], "gaps": [{"unit": "u1", "pages": "19", "page_list": [19], "v7": "", "text": "0:09:26 سے 0:09:59 تک ٹرانسکرپٹ میں خلا؛ اس دوران کی بات کارڈ پر نہیں۔"}, {"unit": "u2", "pages": "20", "page_list": [20], "v7": "", "text": "وجه التسمية (القرآن مصدر كالقراءة): 0:30:02 پر «القرآن مصدر كالقراءة / أخذ من قرأ» کی ع: لائنیں آئی ہیں مگر وقت ٹوٹا ہوا ہے؛ شرح صرف ایک جملہ (دونوں مصدر ہیں، «من فاعل» غلط چھپا ہے، صحیح «من قرأ»)۔ کارڈ نہیں بنایا۔"}, {"unit": "u2", "pages": "20", "page_list": [20], "v7": "", "text": "ریکارڈنگ «فضائل القرآن» سے شروع ہوتی ہے؛ اسی سرخی کے تحت «تعريف القرآن» اور اس سے پہلے کے حصے (ص 3–20: کلمة الناشر، مقدمات، تمہيد) اس درس میں نہیں؛ شاید پچھلے درس میں ہوں جس کے کارڈ ابھی نہیں بنے۔"}, {"unit": "u4", "pages": "22", "page_list": [22], "v7": "", "text": "«الکتاب» والی آیت ﴿حم * وَالْكِتَابِ الْمُبِينِ﴾ (0:18:08) صرف پڑھی گئی، اس پر کوئی وضاحت نہیں۔"}, {"unit": "u5", "pages": "23", "page_list": [23], "v7": "", "text": "حدیث میں دوسری اور تیسری بار دبانے والا حصہ (0:09:02–0:09:04) صرف پڑھا گیا، تشریح نہیں؛ اور «يرجف فؤاده» کے بعد روایت کا باقی حصہ (اگر کتاب میں ہے) ریکارڈنگ میں نہیں آیا، 0:09:59 پر سیدھا نزول فی رمضان شروع ہوتا ہے۔"}, {"unit": "u5", "pages": "23", "page_list": [23], "v7": "", "text": "روح الامین / روح القدس والی دونوں آیات (0:10:59، 0:11:00) پڑھی گئیں، الگ ترجمہ نہیں کیا؛ صرف مراد (جبریلؑ) بیان کی۔"}], "kitabs": [{"title": "كلمة الناشر", "from": 3, "to": 6, "href": null}, {"title": "ترجمة المؤلف رحمه الله", "from": 7, "to": 10, "href": null}, {"title": "مقدمة الطبعة الرابعة للمؤلف", "from": 11, "to": 12, "href": null}, {"title": "مقدمة الطبعة الثالثة للمؤلف", "from": 13, "to": 14, "href": "p13.html"}, {"title": "نظرة عابرة على مباحث الكتاب", "from": 15, "to": 18, "href": null}, {"title": "الفصل الأول: علوم القرآن", "from": 19, "to": 26, "href": "p19.html"}, {"title": "الفصل الثاني: حكمة نزول القرآن مفرقا", "from": 27, "to": 37, "href": null}, {"title": "الفصل الثالث: أسباب النزول", "from": 38, "to": 46, "href": null}, {"title": "الفصل الرابع: نزول القرآن على سبعة أحرف والقراءات المشهورة", "from": 47, "to": 63, "href": null}, {"title": "الفصل الخامس: النسخ في القرآن الكريم وحكمته التشريعية", "from": 63, "to": 69, "href": null}, {"title": "الفصل السادس: جمع القرآن الكريم", "from": 70, "to": 80, "href": null}, {"title": "الفصل السابع: التفسير والمفسرون", "from": 80, "to": 119, "href": null}, {"title": "الفصل الثامن: المفسرون من التابعين", "from": 120, "to": 127, "href": null}, {"title": "الفصل التاسع: إعجاز القرآن", "from": 128, "to": 156, "href": null}, {"title": "الفصل العاشر: معجزات القرآن العلمية", "from": 157, "to": 174, "href": null}, {"title": "الفصل الحادي عشر: في التنبيه على أحاديث وضعت في فضل سور القرآن", "from": 175, "to": 181, "href": null}], "sections": [["tamheed", "تمہید"], ["masala", "اصل بات"], ["dalil", "دلیل و مثال"], ["ikhtilaf", "اختلاف"], ["faida", "فائدہ"]], "quick": ["tamheed", "masala"], "footer": ["صفحہ نمبر مکتبۃ البشریٰ کے نسخے کی فہرست سے ہیں اور عنوان کے ہیں: ہر کارڈ پر اس عنوان کا صفحہ لکھا ہے جس کے تحت وہ آتا ہے، کارڈ کا اپنا صفحہ نہیں۔ اصل جگہ کارڈ کی پہلی عربی سطر سے پہچانیں۔", "«پچھلے سال کی کلاس» = پچھلے سال کی ریکارڈنگ۔ ریکارڈنگ ابھی اس سائٹ پر نہیں لگی؛ ہر سطر کے ساتھ اس کا وقت لکھا ہے۔", "ٹرانسکرپٹ ریکارڈنگ سے Gemini نے بنایا اور اس کے وقت آواز سے ملا کر درست کیے گئے۔ کارڈ اسی ٹرانسکرپٹ سے بنے ہیں؛ ہر سطر کے آخر میں اس کا ماخذ ہے۔", "سبز = استاد کی بات (ریکارڈنگ کا وقت)، نیلا = کتاب کی عبارت جیسے استاد نے پڑھی، پیلا = AI کی لکھی ہوئی سطر، خود جانچیں۔"]};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const secs = (ts) => ts.split(":").map(Number).reduce((a, n) => a * 60 + n, 0);
+const B = DATA.book, LES = DATA.lessons, UNITS = DATA.units || [], CARDS = DATA.cards, GAPS = DATA.gaps || [];
+const PAGED = CARDS.some((c) => c.pages && c.pages.length);
+const ONE = B.unitOne || "کارڈ";
+const audio = $("audio");
+const OPUS_OK = (() => { try { return audio.canPlayType('audio/ogg; codecs="opus"') !== ""; } catch (e) { return false; } })();
+const ICON = {
+  play: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg>',
+  down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h2v5h2.5L6 9.5 2.5 6H5zM1 10.5h10V12H1z"/></svg>',
+};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+const KEY = DATA.store || "cards";
+const toLatin = (v) => String(v).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const LRI = "\u2066", PDI = "\u2069";
+const range = (a, b) => (a === b ? `${a}` : `${LRI}${a}–${b}${PDI}`);
+const iso = (s) => String(s ?? "").replace(/(\d+)\s*[–-]\s*(\d+)/g, `${LRI}$1–$2${PDI}`);
+const sizeMB = (x) => `${LRI}${x >= 10 ? Math.round(x) : Math.round(x * 10) / 10} MB${PDI}`;
+const pagesLabel = (ps) => `ص ${range(ps[0], ps[ps.length - 1])}`;
+
+// ---------- header
+document.title = `${B.kitab} · ${B.book}`;
+if (DATA.home) { $("homeLink").href = DATA.home; $("homeLink").textContent = `→ ${DATA.homeLabel || B.book}`; $("homeLink").hidden = false; }
+$("kitab").textContent = B.kitab;
+const usedLessons = [...new Set(CARDS.map((c) => c.lesson).filter(Boolean))].sort();
+$("meta").innerHTML = (PAGED && B.from ? `صفحات <b class="ltr num">${range(B.from, B.to)}</b>، ` : "") +
+  `<b>${CARDS.length}</b> ${esc(B.unit || "کارڈ")}، <b>${usedLessons.length}</b> اسباق کی ریکارڈنگ سے`;
+
+// ---------- units
+const unitByKey = Object.fromEntries(UNITS.map((u) => [u.key, u]));
+const cardsOf = (k) => CARDS.filter((c) => c.unit === k);
+const pagesOf = (k) => [...new Set(cardsOf(k).flatMap((c) => c.pages || []))].sort((a, b) => a - b);
+const gapsOf = (k) => GAPS.filter((g) => g.unit === k);
+const parentOf = (u) => {
+  const i = UNITS.indexOf(u);
+  for (let j = i - 1; j >= 0; j--) if (UNITS[j].level < u.level) return UNITS[j];
+  return null;
+};
+
+$("toc").innerHTML = UNITS.map((u) => {
+  const n = cardsOf(u.key).length, ps = pagesOf(u.key);
+  const pr = PAGED && u.page ? `<span class="pp">${range(u.page, u.page_to || u.page)}</span>` : "";
+  const ex = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "t").length, 0);
+  const px = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "p").length, 0);
+  const sub = n
+    ? `<span class="n">${n} ${esc(ONE)}</span>` + (ex ? `<span class="exn" title="استاد نے اہم کہا">★ ${ex}</span>` : "") + (px ? `<span class="pxn" title="وفاق کے پرچوں کے سوال">وفاق ${px}</span>` : "") + (PAGED ? ps.map((p) => `<a class="pchip" href="#${u.key}-${p}" aria-label="صفحہ ${p}">${p}</a>`).join("") : "")
+    : `<span class="none">${gapsOf(u.key).length ? "ریکارڈنگ نہیں ملی" : "ابھی کارڈ نہیں"}</span>`;
+  return `<li class="lv${u.level}" id="toc-${u.key}"><a class="row" href="#${u.key}"><span class="tt" lang="ar">${esc(u.title)}</span><span class="dots"></span>${pr}</a>
+    <div class="sub">${sub}</div></li>`;
+}).join("");
+if (!PAGED) document.querySelectorAll("form.jump").forEach((f) => { f.hidden = true; });
+
+// ---------- cards (rendered once; views show and hide them)
+function chip(s, lesson) {
+  if (s.t === "u") return `<span class="chip u nolink" title="ریکارڈنگ میں وقت">استاد ${s.v}</span>`;
+  if (s.t === "k") return `<span class="chip k"${s.v7 ? ` title="بشریٰ ج${s.v7 >= 1000 ? "٨" : "٧"} ص ${s.v7 >= 1000 ? s.v7 - 1000 : s.v7}"` : ""}>کتاب ص ${iso(esc(s.v))}</span>`;
+  if (s.t === "r") return `<span class="chip k" title="استاد ${esc(s.v)} پر پڑھتے ہیں">کتاب (استاد کی قراءت)</span>`;
+  if (s.t === "s") return `<span class="chip s">شرح: ${esc(s.v)}</span>`;
+  return `<span class="chip a">AI · تصدیق طلب</span>`;
+}
+const chips = (arr, l) => `<span class="srcs">${arr.map((s) => chip(s, l)).join("")}</span>`;
+const QUICK = DATA.quick || ["tamheed", "masala"];
+$("cards").innerHTML = CARDS.map((c, i) => {
+  const l = c.lesson;
+  const sec = ([key, label]) => {
+    const items = c[key] || [];
+    if (!items.length) return "";
+    return `<div class="sec ${key}"><h4>${label}</h4><ul>${items.map((it) => `<li>${esc(it.x)} ${chips(it.s, l)}</li>`).join("")}</ul></div>`;
+  };
+  const quick = DATA.sections.filter(([k]) => QUICK.includes(k)).map(sec).join("");
+  const examSecs = DATA.sections.filter(([k]) => !QUICK.includes(k) && (c[k] || []).length);
+  const n = examSecs.reduce((a, [k]) => a + c[k].length, 0);
+  const exam = n ? `<details class="more"><summary>${examSecs.map(([, lb]) => lb).join("، ")} <span class="hint">${n} نکات، امتحان کی تیاری کے لیے</span></summary><div class="inner">${examSecs.map(sec).join("")}</div></details>` : "";
+  const words = (c.lughat || []).length ? `<div class="sec lughat"><h4>مشکل الفاظ</h4><div class="words">${c.lughat.map((w) =>
+    `<div class="word"><span class="ar" lang="ar">${esc(w.ar)}</span><span class="ur">${esc(w.ur)}</span>${chips(w.s, l)}</div>`).join("")}</div></div>` : "";
+  const head = l && c.ts
+    ? `<span class="les">${esc(LES[l].label)}</span><span class="play nolink" title="ریکارڈنگ میں وقت">${c.ts}</span>`
+    : `<span class="norec-chip">ریکارڈنگ نہیں</span>`;
+  const pq = (c.exam || []).filter((x) => x.k === "p").sort((a, b) => a.year - b.year);
+  const pyears = [...new Set(pq.map((x) => x.year))];
+  const badges = (c.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join("")
+    + (c.exam || []).filter((x) => x.k === "t").map((x) =>
+      `<button type="button" class="badge exam" data-ts="${x.ts}" data-l="${x.l}" title="استاد (${x.ts}): «${esc(x.said)}»" aria-label="استاد نے ${esc(x.kind)} کہا، ${x.ts} سے سنیں">★ استاد: ${esc(x.kind)}</button>`).join("")
+    + (pq.length ? `<button type="button" class="badge paper${pyears.length >= 3 ? " hot" : ""}" aria-expanded="false" aria-controls="pq${i + 1}" aria-label="وفاق کے پرچوں میں ${pyears.length} بار آیا، سوال دیکھیں">وفاق ${pyears.length > 2 ? `${pyears.length} بار` : pyears.map((y) => iso(String(y))).join("، ")}</button>` : "");
+  const paperList = pq.length ? `<div class="paperq" id="pq${i + 1}" hidden><ul>${pq.map((x) =>
+    `<li><span class="py">${iso(String(x.year))}ھ · س ${esc(x.n)}</span><span class="pt" lang="ar">«${esc(x.q)}»</span></li>`).join("")}</ul><p class="psrc">الجواب للموقوف علیہ</p></div>` : "";
+  const pg = PAGED && c.pages && c.pages.length ? `<span class="pg">${pagesLabel(c.pages)}</span>` : (c.group ? `<span class="pg">${esc(c.group)}</span>` : "");
+  return `<article class="card" id="c${i + 1}" data-unit="${esc(c.unit || "")}" data-pages="${(c.pages || []).join("|")}" hidden>
+    <div class="card-head">${pg}${c.v7 ? `<span class="v7">${iso(esc(c.v7))}</span>` : ""}<span class="cnum">${esc(ONE)} ${i + 1}</span>${badges}${head}</div>
+    ${paperList}
+    ${c.label ? `<p class="label" lang="ar">(${esc(c.label)})</p>` : ""}
+    <h3 class="title">${esc(c.title)}</h3>
+    <p class="start" lang="ar">«${esc(c.start)}»</p>
+    ${c.ref ? `<p class="ref">${esc(c.ref)}</p>` : ""}
+    ${c.start_note ? `<p class="start-note">${esc(c.start_note)}</p>` : ""}
+    <button type="button" class="ctoggle" aria-expanded="true" aria-controls="cb${i + 1}">تفصیل بند کریں</button>
+    <div class="cbody" id="cb${i + 1}">
+    ${c.norec ? `<p class="norec"><b>توجہ:</b> ${esc(c.norec)}</p>` : ""}
+    ${quick}${words}${exam}
+    </div>
+  </article>`;
+}).join("");
+const ARTS = [...document.querySelectorAll("article.card")];
+const usedT = new Set();
+CARDS.forEach((c) => {
+  DATA.sections.forEach(([k]) => (c[k] || []).forEach((it) => it.s.forEach((x) => usedT.add(x.t))));
+  (c.lughat || []).forEach((w) => w.s.forEach((x) => usedT.add(x.t)));
+});
+document.querySelectorAll(".legend .lg").forEach((el) => { el.hidden = !usedT.has(el.dataset.t); });
+$("foot").innerHTML = (DATA.footer || []).map((p) => `<p>${esc(p)}</p>`).join("");
+
+// ---------- views
+function showToc(msg) {
+  $("tocView").hidden = false; $("unitView").hidden = true; document.body.classList.remove("unit");
+  $("tocMsg").hidden = !msg; if (msg) $("tocMsg").innerHTML = msg;
+  document.title = `${B.kitab} · ${B.book}`;
+  const last = store.get(`${KEY}-unit`, "");
+  const row = last && $(`toc-${last}`);
+  if (row && !msg) row.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
+}
+function showUnit(key, page, msg) {
+  const u = unitByKey[key];
+  $("tocView").hidden = true; $("unitView").hidden = false; document.body.classList.add("unit");
+  const par = u.level > 1 ? parentOf(u) : null;
+  $("ubarTitle").textContent = u.title;
+  $("uParent").textContent = par ? par.title : "";
+  $("uParent").hidden = !par;
+  $("uTitle").textContent = u.title;
+  const ps = pagesOf(key), n = cardsOf(key).length;
+  $("uMeta").innerHTML = (PAGED && u.page ? `ص <span class="ltr num">${range(u.page, u.page_to || u.page)}</span>، ` : "") + (n ? `${n} ${esc(ONE)}` : "ابھی کارڈ نہیں");
+  $("pbar").innerHTML = (ps.length > 1 || page ? [`<a href="#${key}" aria-current="${!page}">سب</a>`, ...ps.map((p) =>
+    `<a href="#${key}-${p}" aria-current="${page === p}">${p}</a>`)].join("") : "");
+  $("pbar").hidden = !$("pbar").innerHTML;
+  const allView = !page && !$("pbar").hidden;   // the «سب» chip is selected: cards start folded
+  document.body.classList.toggle("allview", allView);
+  $("toggleAll").hidden = !allView;
+  let shown = 0;
+  ARTS.forEach((a) => {
+    const on = a.dataset.unit === key && (!page || a.dataset.pages.split("|").includes(String(page)));
+    a.hidden = !on; if (on) shown++;
+    setFold(a, allView);
+  });
+  syncToggleAll();
+  if (page && !shown && !msg) msg = `صفحہ ${page} کا کوئی ${esc(ONE)} ابھی نہیں بنا۔`;
+  $("uMsg").hidden = !msg; if (msg) $("uMsg").innerHTML = msg;
+  const gs = gapsOf(key).filter((g) => !page || (g.page_list || []).includes(page));
+  $("gaps").hidden = !gs.length;
+  $("gapsTitle").textContent = n ? "اس حصے کی وہ عبارت جو استاد نے نہیں سمجھائی" : "اس حصے کی ریکارڈنگ نہیں ملی";
+  $("gapsLead").textContent = n ? "یہ باتیں کارڈوں میں متن اور حاشیے سے لکھی گئی ہیں؛ ریکارڈنگ میں ان کی وضاحت نہیں۔"
+    : "کسی ساتھی کے پاس اس حصے کی ریکارڈنگ ہو تو بھیج دیں، اس کے کارڈ بھی بن جائیں گے۔";
+  $("gapList").innerHTML = gs.map((g) => `<li><span class="gp">${PAGED && g.pages ? "ص " + iso(esc(g.pages)) : ""}</span><span class="gt">${esc(g.text)}</span>${g.v7 ? `<span class="gv">${iso(esc(g.v7))}</span>` : ""}</li>`).join("");
+  const i = UNITS.indexOf(u), prev = UNITS[i - 1], next = UNITS[i + 1];
+  $("unav").innerHTML = (prev ? `<a class="prev" href="#${prev.key}"><span class="k">پچھلا حصہ</span><span class="t" lang="ar">${esc(prev.title)}</span></a>` : "") +
+    (next ? `<a class="next" href="#${next.key}"><span class="k">اگلا حصہ</span><span class="t" lang="ar">${esc(next.title)}</span></a>` : "");
+  document.title = `${u.title} · ${B.kitab}`;
+  store.set(`${KEY}-unit`, key);
+  window.scrollTo(0, 0);
+}
+function findPage(p) {
+  const withCards = UNITS.find((u) => pagesOf(u.key).includes(p));
+  if (withCards) return { unit: withCards.key, page: p };
+  const inRange = [...UNITS].reverse().find((u) => u.page && u.page <= p && p <= (u.page_to || u.page));
+  if (inRange) return { unit: inRange.key, page: p };
+  return null;
+}
+function outsideMsg(p) {
+  const k = (DATA.kitabs || []).find((x) => x.from <= p && p <= x.to);
+  if (!k) return `صفحہ ${p} اس کتاب میں نہیں۔`;
+  if (k.href) return `صفحہ ${p} <a href="${k.href}#p${p}">${esc(k.title)}</a> میں ہے۔`;
+  return `صفحہ ${p} «${esc(k.title)}» میں ہے؛ اس کے کارڈ ابھی نہیں بنے۔`;
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m;
+  if ((m = h.match(/^p(\d+)$/))) {
+    const p = +m[1], f = findPage(p);
+    if (f) { history.replaceState(null, "", `#${f.unit}-${p}`); return showUnit(f.unit, p); }
+    return showToc(outsideMsg(p));
+  }
+  if ((m = h.match(/^(u\d+)(?:-(\d+))?$/)) && unitByKey[m[1]]) return showUnit(m[1], m[2] ? +m[2] : null);
+  if (!h && UNITS.length === 1) return showUnit(UNITS[0].key, null);   // nothing to choose from
+  showToc();
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("form[data-jump]");
+  if (!f) return;
+  e.preventDefault();
+  const v = toLatin(f.querySelector("input").value || "");
+  if (!/^\d+$/.test(v)) return;
+  const p = +v, hit = findPage(p);
+  if (hit) location.hash = `${hit.unit}-${p}`;
+  else showToc(outsideMsg(p));
+});
+// folding: «سب تفصیل» opens or folds every card shown; each card's دلیل/اختلاف (details.more) stays as the reader left it
+function setFold(a, fold) {
+  a.classList.toggle("folded", fold);
+  const t = a.querySelector(".ctoggle");
+  t.setAttribute("aria-expanded", String(!fold));
+  t.textContent = fold ? "تمہید اور تفصیل" : "تفصیل بند کریں";
+}
+function syncToggleAll() {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  $("toggleAll").setAttribute("aria-pressed", String(!anyFolded));
+  $("toggleAll").textContent = anyFolded ? "سب تفصیل کھولیں" : "سب تفصیل بند کریں";
+}
+$("toggleAll").addEventListener("click", () => {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  ARTS.forEach((a) => { if (!a.hidden) setFold(a, !anyFolded); });
+  syncToggleAll();
+});
+$("cards").addEventListener("click", (e) => {
+  const pb = e.target.closest("button.badge.paper");
+  if (pb) {
+    const box = $(pb.getAttribute("aria-controls"));
+    const open = pb.getAttribute("aria-expanded") !== "true";
+    pb.setAttribute("aria-expanded", String(open));
+    if (box) box.hidden = !open;
+    return;
+  }
+  const t = e.target.closest(".ctoggle");
+  if (!t) return;
+  const a = t.closest("article.card");
+  const wasOpen = !a.classList.contains("folded");
+  setFold(a, wasOpen);
+  if (wasOpen && a.getBoundingClientRect().top < 0) a.scrollIntoView({ block: "start" });   // folding a long card: keep it in view
+  syncToggleAll();
+});
+route();
+
+// ---------- recordings: light (Opus) copies on this site
+const hasWeb = (l) => !!(LES[l] && LES[l].web && LES[l].web.length);
+const webOk = (l) => hasWeb(l) && (OPUS_OK || !/\.ogg$/i.test(LES[l].web[0].src));
+const NO_OPUS = "یہ براؤزر یہاں کی ہلکی فائلیں (Opus) نہیں چلاتا۔ آئی فون پر iOS 18.4 یا نیا ورژن چاہیے؛ اینڈرائیڈ پر Chrome میں کھولیں۔";
+let current = null, sheetMode = null;
+const blobUrls = {}, triedBlob = {};
+let curPart = null, lastOffset = 0, pendingSeek = null;
+function webPart(l, sec) {
+  let p = LES[l].web[0];
+  for (const x of LES[l].web) if (x.start <= sec + 0.5) p = x;
+  return p;
+}
+function recRow(l) {
+  const L = LES[l], btns = [];
+  if (webOk(l)) btns.push(`<button type="button" class="btn" data-ts="0:00:00" data-l="${l}">${ICON.play}شروع سے سنیں</button>`);
+  if (hasWeb(l)) {   // one button per lesson, whatever the number of parts
+    const mb = L.web.reduce((a, p) => a + (p.mb || 0), 0);
+    btns.push(`<button type="button" class="btn ghost" data-dl="${l}">${ICON.down}ڈاؤن لوڈ${L.web.length > 1 ? ` (${L.web.length} حصے)` : ""}${mb ? ` ${sizeMB(mb)}` : ""}</button>`);
+  }
+  const mins = L.minutes ? `${Math.round(L.minutes)} منٹ` : "";
+  const state = webOk(l) ? `<span class="state on">یہیں چلتی ہے</span>` : (hasWeb(l) ? "" : `<span class="state off">ابھی نہیں لگی</span>`);
+  return `<div class="rec" id="rec-${l}"><div class="rec-top"><b>${esc(L.label)}</b><span class="sub">${mins}</span>${state}</div>
+    ${btns.length ? `<div class="btns">${btns.join("")}</div>` : ""}</div>`;
+}
+function sheetAll() {
+  sheetMode = "all";
+  const anyWeb = usedLessons.some(hasWeb);
+  const hint = anyWeb && !OPUS_OK ? NO_OPUS : "کسی سبز وقت پر ٹیپ کریں تو استاد کی آواز اسی صفحے پر وہیں سے چلتی ہے۔";
+  const missing = usedLessons.filter((l) => !hasWeb(l)).length;
+  const all = filesOf(usedLessons.filter(hasWeb));
+  const mb = all.reduce((a, f) => a + (f.mb || 0), 0);
+  const dlAll = all.length > 1 ? `<div class="dlall"><div class="btns"><button type="button" class="btn" data-dl="*">${ICON.down}سب ڈاؤن لوڈ کریں</button>
+      <span class="sub">${usedLessons.filter(hasWeb).length} اسباق، ${all.length} فائلیں، کل ${sizeMB(mb)}</span></div>
+      <span class="dlstat" id="dlstat" hidden></span></div>` : "";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">ریکارڈنگز</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${hint}${missing ? ` ${missing} اسباق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔` : ""}</p>
+    ${dlAll}
+    <div>${usedLessons.map(recRow).join("")}</div>`;
+  if (dlBusy) markBusy();
+  $("backdrop").hidden = false;
+}
+function sheetOne(l, ts) {
+  sheetMode = "one";
+  const L = LES[l];
+  const why = hasWeb(l) && !OPUS_OK ? NO_OPUS : "اس سبق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">یہ حصہ ${esc(L.label)} کی ریکارڈنگ میں <span class="ltr">${ts}</span> پر ہے</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${why}</p>
+    <button type="button" class="linkbtn" data-allrecs style="margin-inline-start:0">سب ریکارڈنگز</button>`;
+  $("backdrop").hidden = false;
+  $("sheet").querySelector("[data-close]").focus();
+}
+function closeSheet() { $("backdrop").hidden = true; sheetMode = null; }
+
+// downloads: every part of a lesson, or every lesson of this kitab, one after another.
+// Phones ask once to allow several downloads from this site.
+function filesOf(ls) {
+  return ls.flatMap((l) => LES[l].web.map((p, i, all) => {
+    const ext = (p.src.match(/\.\w+$/) || [".ogg"])[0];
+    return { src: p.src, mb: p.mb, name: `${l} ${B.book}${all.length > 1 ? ` - حصہ ${i + 1}` : ""}${ext}` };
+  }));
+}
+let dlBusy = false;
+function markBusy() { $("sheet").querySelectorAll("[data-dl]").forEach((b) => { b.disabled = dlBusy; }); }
+function dlStatus(html) { const s = $("dlstat"); if (s) { s.hidden = !html; s.innerHTML = html || ""; } }
+async function runDownloads(files) {
+  if (dlBusy || !files.length) return;
+  dlBusy = true; markBusy();
+  const allow = files.length > 1 ? " براؤزر «کئی فائلیں ڈاؤن لوڈ کریں؟» پوچھے تو Allow دبائیں۔" : "";
+  for (let i = 0; i < files.length; i++) {
+    dlStatus(`فائل <span class="ltr num">${i + 1} / ${files.length}</span> ڈاؤن لوڈ کے لیے بھیجی جا رہی ہے…${allow}`);
+    const a = document.createElement("a");
+    a.href = files[i].src; a.download = files[i].name; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+  dlBusy = false; markBusy();
+  dlStatus(files.length > 1
+    ? `${files.length} فائلیں بھیج دی گئیں؛ فون کے Downloads میں دیکھیں۔ اگر کم آئیں تو براؤزر کی سیٹنگ میں اس سائٹ کو <span class="ltr">Automatic downloads</span> کی اجازت دے کر دوبارہ دبائیں۔`
+    : "");
+}
+$("recBtn").addEventListener("click", sheetAll);
+$("backdrop").addEventListener("click", (e) => {
+  if (e.target === $("backdrop") || e.target.closest("[data-close]")) closeSheet();
+  else if (e.target.closest("[data-allrecs]")) sheetAll();
+  else if (e.target.closest("[data-dl]")) {
+    const k = e.target.closest("[data-dl]").dataset.dl;
+    runDownloads(filesOf(k === "*" ? usedLessons.filter(hasWeb) : [k]));
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("backdrop").hidden) closeSheet(); });
+
+function playAt(l, ts) {
+  if (!l || !LES[l]) return;
+  const sec = secs(ts);
+  if (!webOk(l)) { sheetOne(l, ts); return; }
+  const p = webPart(l, sec), src = blobUrls[p.src] || p.src, offset = sec - p.start;
+  curPart = p;
+  closeSheet();
+  current = l; lastOffset = Math.max(0, offset);
+  $("player").hidden = false;
+  if (audio.dataset.src !== src) { audio.dataset.src = src; audio.src = src; pendingSeek = lastOffset; }
+  else if (audio.readyState >= 1) {
+    if (!blobUrls[curPart.src] && !canSeekTo(lastOffset)) { pendingSeek = lastOffset; useBlob(); return; }
+    try { audio.currentTime = lastOffset; } catch (e) {}
+  } else pendingSeek = lastOffset;
+  audio.play().catch(() => {});
+  $("now").innerHTML = `${esc(LES[l].label)} · <span class="ltr">${ts}</span>`;
+}
+function canSeekTo(o) { const r = audio.seekable; return o < 1 || (r && r.length && r.end(r.length - 1) >= o - 1); }
+audio.addEventListener("loadedmetadata", () => {
+  const on = document.querySelector("#speeds button[aria-pressed='true']");
+  if (on) audio.playbackRate = +on.dataset.rate;
+  if (pendingSeek === null) return;
+  const o = pendingSeek;
+  if (curPart && !blobUrls[curPart.src] && !canSeekTo(o)) { useBlob(); return; }
+  pendingSeek = null;
+  try { audio.currentTime = o; } catch (e) {}
+  audio.play().catch(() => {});
+});
+audio.addEventListener("error", () => useBlob());
+async function useBlob() {   // the server can't jump to the time (or the stream failed): fetch the light copy whole
+  const p = curPart;
+  if (!p || blobUrls[p.src] || triedBlob[p.src]) return;
+  triedBlob[p.src] = true;
+  const label = $("now").innerHTML;
+  $("now").textContent = "آواز لوڈ ہو رہی ہے…";
+  try {
+    const r = await fetch(p.src);
+    if (!r.ok) throw new Error(r.status);
+    blobUrls[p.src] = URL.createObjectURL(await r.blob());
+    if (curPart !== p) return;
+    audio.dataset.src = blobUrls[p.src]; audio.src = blobUrls[p.src]; pendingSeek = lastOffset;
+    audio.play().catch(() => {});
+    $("now").innerHTML = label;
+  } catch (e) { $("now").textContent = "یہ آواز نہیں چل سکی؛ انٹرنیٹ دیکھ کر دوبارہ ٹیپ کریں۔"; }
+}
+$("pclose").addEventListener("click", () => { audio.pause(); $("player").hidden = true; });
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ts]");
+  if (!b) return;
+  playAt(b.dataset.l, b.dataset.ts);
+  const card = b.closest("article.card");
+  if (card) { card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+});
+$("speeds").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-rate]");
+  if (!b) return;
+  audio.playbackRate = +b.dataset.rate;
+  document.querySelectorAll("#speeds button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+// files people picked on earlier versions of this page: free the space on their phone
+try { if (window.indexedDB) indexedDB.deleteDatabase(`${KEY}-audio`); } catch (e) {}
+try { localStorage.removeItem(`${KEY}-remember`); } catch (e) {}
+</script>
+
+</body>
+</html>

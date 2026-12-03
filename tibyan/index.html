@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>التبیان فی علوم القرآن · تمہیدی کارڈ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+:root {
+  --paper: #FDFCFB; --surface: #FFFFFF; --ink: #1F1A1B; --muted: #6E6566; --rule: #E9E3E2;
+  --matn: #A3211A; --teacher: #17624C; --teacher-tint: #E3F2EC; --book: #2B4B7E; --ai: #8A5A00; --ai-tint: #FBF0DA; --focus: #2B4B7E;
+  --ui: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif; --arabic: "Amiri", "Noto Naskh Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { color-scheme: dark; --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+    --matn: #F07B6F; --teacher: #5CC7A2; --teacher-tint: #173229; --book: #93B2EA; --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; }
+}
+:root[data-theme="dark"] { color-scheme: dark; --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+  --matn: #F07B6F; --teacher: #5CC7A2; --teacher-tint: #173229; --book: #93B2EA; --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 15px; padding-inline: 16px; padding-block: 0 48px; }
+.wrap { max-width: 720px; margin: 0 auto; }
+[lang="ar"] { font-family: var(--arabic); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+header { padding-block: 14px 6px; display: grid; gap: 4px; }
+.homelink { justify-self: start; color: var(--book); font-size: 13.5px; font-weight: 600; text-decoration: none; padding-block: 6px; }
+h1 { margin: 6px 0 0; font-family: var(--arabic); color: var(--matn); font-size: clamp(34px, 8vw, 46px); line-height: 1.3; }
+.lead { margin: 0; color: var(--muted); font-size: 14px; line-height: 2; max-width: 62ch; }
+.tochead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 16px 4px; }
+.tochead h2 { margin: 0; font-size: 15px; color: var(--muted); }
+form.jump { display: flex; gap: 4px; margin-inline-start: auto; }
+form.jump input { inline-size: 92px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 14px; direction: ltr; text-align: center; }
+form.jump button { cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 5px 13px; font: inherit; font-size: 13.5px; }
+.msg { margin: 8px 0 0; background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+ol.toc { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc li { border-bottom: 1px solid var(--rule); padding-block: 11px 10px; display: grid; gap: 3px; }
+.toc .row { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
+.toc .tt { font-family: var(--arabic); font-size: 22px; line-height: 1.6; color: var(--muted); }
+.toc a.row .tt { color: var(--matn); font-weight: 700; }
+.toc a.row:hover .tt, .toc a.row:focus-visible .tt { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.toc .dots { flex: 1 1 24px; min-inline-size: 24px; border-bottom: 2px dotted var(--rule); transform: translateY(-5px); }
+.toc .pp { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc .sub { font-size: 12.5px; color: var(--muted); }
+.toc .sub b { color: var(--teacher); font-weight: 600; }
+.toc .sub .ex { color: var(--matn); font-weight: 600; margin-inline-start: 10px; }
+details.exw { font-size: 13px; }
+.toc .sub .pe { color: var(--muted); margin-inline-start: 10px; white-space: nowrap; }
+.toc .sub .pe.hot { color: var(--book); font-weight: 600; }
+details.exw.pw summary { color: var(--book); }
+details.exw.pw li { border-inline-start-color: var(--book); }
+details.exw.pw .ar { color: var(--ink); }
+details.exw summary { cursor: pointer; color: var(--matn); padding-block: 4px; }
+details.exw ul { list-style: none; margin: 4px 0 2px; padding: 0; display: grid; gap: 8px; }
+details.exw li { display: grid; gap: 1px; border-inline-start: 3px solid var(--matn); padding-inline-start: 10px; }
+details.exw .ar { font-family: var(--arabic); font-size: 18px; line-height: 1.8; color: var(--matn); }
+details.exw .said { line-height: 1.9; }
+details.exw .when { color: var(--muted); font-size: 12px; }
+.ltr { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+section.how { margin-block-start: 26px; border-top: 1px solid var(--rule); padding-block-start: 14px; display: grid; gap: 6px; }
+section.how h2 { margin: 0; font-size: 15px; }
+section.how ul { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 13.5px; line-height: 2.1; }
+
+.toc li.lv2 { padding-inline-start: 16px; }
+.toc li.lv3 { padding-inline-start: 32px; }
+.toc li.lv2 .tt { font-size: 19px; }
+.toc li.lv3 .tt { font-size: 17.5px; }
+.toc li.lv1 .tt { font-weight: 700; }
+.note { margin: 6px 0 0; background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+@media (max-width: 460px) { .toc li.lv2 { padding-inline-start: 10px; } .toc li.lv3 { padding-inline-start: 20px; } }</style>
+</head>
+<body>
+
+<div class="wrap" dir="rtl" lang="ur">
+  <header>
+    <a class="homelink" href="../">→ تمام پرچے</a>
+    <h1>التبیان فی علوم القرآن</h1>
+    <p class="lead">عنوانات اسی ترتیب سے جیسے کتاب کی فہرست میں ہیں، ہر عنوان کے ساتھ اس کا صفحہ اور کارڈوں کی تعداد۔ اب تک 24 کارڈ، 4 اسباق (پچھلے سال کی کلاس) سے۔</p>
+    <p class="note">صفحہ نمبر مکتبۃ البشریٰ کے نسخے کی فہرست سے ہیں اور عنوان کے ہیں: ہر کارڈ پر اس عنوان کا صفحہ لکھا ہے جس کے تحت وہ آتا ہے، کارڈ کا اپنا صفحہ نہیں۔ اصل جگہ کارڈ کی پہلی عربی سطر سے پہچانیں۔</p>
+  </header>
+  <div class="tochead">
+    <h2>فہرست</h2>
+    <form class="jump" id="jump" role="search"><input inputmode="numeric" placeholder="صفحہ نمبر" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form>
+  </div>
+  <p class="msg" id="msg" hidden></p>
+  <ol class="toc">
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">كلمة الناشر</span><span class="dots"></span><span class="pp">3</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">ترجمة المؤلف رحمه الله</span><span class="dots"></span><span class="pp">7</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">مقدمة الطبعة الرابعة للمؤلف</span><span class="dots"></span><span class="pp">11</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><a class="row" href="p13.html#u0"><span class="tt" lang="ar">مقدمة الطبعة الثالثة للمؤلف</span><span class="dots"></span><span class="pp">13</span></a><div class="sub"><b>4 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">نظرة عابرة على مباحث الكتاب</span><span class="dots"></span><span class="pp">15</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل الأول: علوم القرآن</span><span class="dots"></span><span class="pp">19</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><a class="row" href="p19.html#u1"><span class="tt" lang="ar">تمهيد، ما المقصود بعلوم القرآن</span><span class="dots"></span><span class="pp">19</span></a><div class="sub"><b>5 کارڈ</b>، 2 اسباق</div></li>
+    <li class="lv3"><a class="row" href="p19.html#u2"><span class="tt" lang="ar">تعريف القرآن، فضائل القرآن، الآيات الكريمة</span><span class="dots"></span><span class="pp">20</span></a><div class="sub"><b>4 کارڈ</b>، 2 اسباق</div></li>
+    <li class="lv3"><a class="row" href="p19.html#u3"><span class="tt" lang="ar">الأحاديث الشريفة، أسماء القرآن</span><span class="dots"></span><span class="pp">21</span></a><div class="sub"><b>3 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p19.html#u4"><span class="tt" lang="ar">وجه التسمية، متى ابتدأ نزول القرآن</span><span class="dots"></span><span class="pp">22</span></a><div class="sub"><b>4 کارڈ</b>، 2 اسباق</div></li>
+    <li class="lv3"><a class="row" href="p19.html#u5"><span class="tt" lang="ar">رواية البخاري</span><span class="dots"></span><span class="pp">23</span></a><div class="sub"><b>2 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p19.html#u6"><span class="tt" lang="ar">أول ما نزل وآخر ما نزل</span><span class="dots"></span><span class="pp">24</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><a class="row" href="p19.html#u7"><span class="tt" lang="ar">آية المائدة متأخرة في النزول، تنبيه</span><span class="dots"></span><span class="pp">24</span></a><div class="sub"><b>1 کارڈ</b>، 1 سبق</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">ويجاب عن هذا الحديث بأجوبة</span><span class="dots"></span><span class="pp">25</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أول ما نزل في القتال والخمر والأطعمة</span><span class="dots"></span><span class="pp">25</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل الثاني: حكمة نزول القرآن مفرقا</span><span class="dots"></span><span class="pp">27</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">نزول القرآن الكريم، كيف نزل القرآن الكريم</span><span class="dots"></span><span class="pp">27</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حكمة نزول القرآن منجما</span><span class="dots"></span><span class="pp">29</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المرحلة الأولى</span><span class="dots"></span><span class="pp">31</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">المرحلة الثانية، والثالثة، والرابعة</span><span class="dots"></span><span class="pp">32</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">كيف تلقى النبي ﷺ القرآن</span><span class="dots"></span><span class="pp">36</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل السنة النبوية بوحي من الله</span><span class="dots"></span><span class="pp">37</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل الثالث: أسباب النزول</span><span class="dots"></span><span class="pp">38</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">فوائد معرفة أسباب النزول</span><span class="dots"></span><span class="pp">39</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أمثلة على فوائد معرفة أسباب النزول</span><span class="dots"></span><span class="pp">39</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">توضيح لمعنى الآية الكريمة</span><span class="dots"></span><span class="pp">41</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">ما هو سبب النزول، كيف يعرف سبب النزول</span><span class="dots"></span><span class="pp">42</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل يتعدد سبب النزول</span><span class="dots"></span><span class="pp">43</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل العبرة بعموم اللفظ أم بخصوص السبب</span><span class="dots"></span><span class="pp">46</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل الرابع: نزول القرآن على سبعة أحرف والقراءات المشهورة</span><span class="dots"></span><span class="pp">47</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تمهيد، أدلة نزول القرآن على سبعة أحرف</span><span class="dots"></span><span class="pp">47</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الحكمة من نزول القرآن على سبعة أحرف</span><span class="dots"></span><span class="pp">49</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">معنى نزول القرآن على سبعة أحرف</span><span class="dots"></span><span class="pp">50</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">اختلاف العلماء في تفسير الأحرف الواردة في الحديث</span><span class="dots"></span><span class="pp">51</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل الأحرف السبعة موجودة في المصاحف الآن</span><span class="dots"></span><span class="pp">53</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">حجتهم (جماعة من الفقهاء والقراء)</span><span class="dots"></span><span class="pp">53</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مناقشة مذهب الطبري، الرد عليه</span><span class="dots"></span><span class="pp">54</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">بعض الشبهات الواردة على نزول القرآن على سبعة أحرف والرد عليها</span><span class="dots"></span><span class="pp">55</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">القراءات المشهورة، تعريف القراءات، هل كان في عهد الصحابة قراء، ونعود ونقول كيف نشأت القراءات</span><span class="dots"></span><span class="pp">57</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">عدد القراءات وأنواعها</span><span class="dots"></span><span class="pp">58</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أول من صنف في القراءات، متى اشتهرت قراءة السبعة</span><span class="dots"></span><span class="pp">60</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">متى دونت القراءات، طريقته</span><span class="dots"></span><span class="pp">60</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">القراء السبعة المشهورون</span><span class="dots"></span><span class="pp">61</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">ابن عامر، ابن كثير</span><span class="dots"></span><span class="pp">61</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">عاصم الكوفي، أبو عمرو، حمزة الكوفي، نافع</span><span class="dots"></span><span class="pp">62</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الكسائي</span><span class="dots"></span><span class="pp">63</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل الخامس: النسخ في القرآن الكريم وحكمته التشريعية</span><span class="dots"></span><span class="pp">63</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">كلمة لطيفة في النسخ للقاسمي</span><span class="dots"></span><span class="pp">64</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تعريف النسخ لغة واصطلاحا</span><span class="dots"></span><span class="pp">64</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">سبب النزول لآية النسخ</span><span class="dots"></span><span class="pp">65</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل النسخ واقع في الشرائع السماوية</span><span class="dots"></span><span class="pp">65</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أدلة الجمهور</span><span class="dots"></span><span class="pp">66</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">كلام الإمام القرطبي في جامع الأحكام</span><span class="dots"></span><span class="pp">67</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أقسام النسخ في القرآن الكريم</span><span class="dots"></span><span class="pp">67</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الحكمة من نسخ الحكم مع بقاء التلاوة</span><span class="dots"></span><span class="pp">68</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل يُنسخ القرآن بالسنة النبوية المطهرة</span><span class="dots"></span><span class="pp">69</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل يقع النسخ في الأخبار</span><span class="dots"></span><span class="pp">69</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل السادس: جمع القرآن الكريم</span><span class="dots"></span><span class="pp">70</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جمع القرآن في عهد النبوة، جمع القرآن في الصدور</span><span class="dots"></span><span class="pp">70</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جمع القرآن في السطور، طريقة الكتابة</span><span class="dots"></span><span class="pp">73</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جمع القرآن في عهد أبي بكر رضي الله عنه، رواية البخاري</span><span class="dots"></span><span class="pp">74</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تساؤلات حول جمع القرآن</span><span class="dots"></span><span class="pp">75</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الخطة الرشيدة في جمع القرآن</span><span class="dots"></span><span class="pp">76</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مزايا مصحف أبي بكر الصديق رضي الله عنه</span><span class="dots"></span><span class="pp">77</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">لماذا لم يجمع القرآن في مصحف واحد</span><span class="dots"></span><span class="pp">78</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">جمع القرآن في عهد عثمان رضي الله عنه</span><span class="dots"></span><span class="pp">78</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">سبب جمع عثمان للقرآن الكريم</span><span class="dots"></span><span class="pp">79</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الفرق بين جمع أبي بكر وجمع عثمان رضي الله عنهما</span><span class="dots"></span><span class="pp">80</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل السابع: التفسير والمفسرون</span><span class="dots"></span><span class="pp">80</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">لماذا نفسر القرآن</span><span class="dots"></span><span class="pp">81</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الفرق بين التفسير والتأويل، معنى التأويل</span><span class="dots"></span><span class="pp">82</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أقسام التفسير</span><span class="dots"></span><span class="pp">83</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">القسم الأول: التفسير بالرواية «المأثور»</span><span class="dots"></span><span class="pp">83</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أسباب ضعف الرواية بالمأثور</span><span class="dots"></span><span class="pp">86</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">رأي الزّرقاني في مناهل العرفان</span><span class="dots"></span><span class="pp">86</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر المفسرين من الصحابة، عبد الله بن عباس رضي الله عنهما</span><span class="dots"></span><span class="pp">87</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">رواية البخاري</span><span class="dots"></span><span class="pp">88</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">شيوخ ابن عباس، تلامذة ابن عباس، عبد الله بن مسعود</span><span class="dots"></span><span class="pp">89</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">القسم الثاني: التفسير بالدراية أو بالرأي</span><span class="dots"></span><span class="pp">90</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">معنى التفسير بالرأي</span><span class="dots"></span><span class="pp">90</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أنواع التفسير بالرأي</span><span class="dots"></span><span class="pp">91</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أمهات التفسير، العلوم التي يحتاجها المفسر</span><span class="dots"></span><span class="pp">92</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">قصة لطيفة</span><span class="dots"></span><span class="pp">93</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مراتب التفسير، المرتبة الدنيا، أوجه التفسير</span><span class="dots"></span><span class="pp">96</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أقوال العلماء في جواز التفسير بالرأي</span><span class="dots"></span><span class="pp">96</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أدلة المانعين، أدلة المجيزين للتفسير بالرأي</span><span class="dots"></span><span class="pp">97</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الرد على أدلة المانعين</span><span class="dots"></span><span class="pp">98</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">كلمة الإمام الغزالي، كلمة الراغب الأصفهاني</span><span class="dots"></span><span class="pp">99</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">كلمة الإمام القرطبي</span><span class="dots"></span><span class="pp">99</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">القسم الثالث: التفسير الإشاري وغرائب التفسير</span><span class="dots"></span><span class="pp">100</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">معنى التفسير الإشاري</span><span class="dots"></span><span class="pp">100</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">آراء العلماء في التفسير الإشاري، أدلة المجيزين</span><span class="dots"></span><span class="pp">101</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">طائفة من أقوال العلماء، كلمة الزركشي في البرهان</span><span class="dots"></span><span class="pp">102</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">كلمة النسفي والتفتازاني</span><span class="dots"></span><span class="pp">102</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">كلام السيوطي في الإتقان</span><span class="dots"></span><span class="pp">103</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">معنى الحديث الوارد في التفسير الإشاري</span><span class="dots"></span><span class="pp">104</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">شروط قبول التفسير الإشاري</span><span class="dots"></span><span class="pp">104</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">كلمة قيمة للشيخ الزّرقاني، كلمة حجة الإسلام الغزالي</span><span class="dots"></span><span class="pp">105</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أمثلة على التأويل الإشاري الفاسد</span><span class="dots"></span><span class="pp">106</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">خلاصة البحث، غرائب التفسير، أمثلة على هذه الغرائب</span><span class="dots"></span><span class="pp">107</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">نماذج عن تفسير الشيعة</span><span class="dots"></span><span class="pp">108</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">من تفسيرات الشيعة الاثنا عشرية، من تفسيرات السبئية</span><span class="dots"></span><span class="pp">109</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تفسيرات الباطنية، وهم فرق متعددة نذكر أهمها</span><span class="dots"></span><span class="pp">110</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">نماذج عن تفسير الباطنية</span><span class="dots"></span><span class="pp">110</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر كتب التفسير، بالرواية والدراية والإشارة</span><span class="dots"></span><span class="pp">111</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر كتب التفسير بالمأثور</span><span class="dots"></span><span class="pp">111</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">التعريف بكتب التفسير بالمأثور، تفسير ابن جرير</span><span class="dots"></span><span class="pp">112</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مزايا هذا التفسير، تفسير السمرقندي، تفسير الثعلبي</span><span class="dots"></span><span class="pp">112</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تفسير البغوي، تفسير ابن عطية، تفسير ابن كثير</span><span class="dots"></span><span class="pp">113</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تفسير الجواهر</span><span class="dots"></span><span class="pp">114</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تفسير السيوطي، مشاهير كتب التفسير بالدراية</span><span class="dots"></span><span class="pp">115</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر كتب التفسير بالدراية «بالرأي»</span><span class="dots"></span><span class="pp">115</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">التعريف بكتب التفسير بالرأي</span><span class="dots"></span><span class="pp">116</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تفسير الفخر الرازي، تفسير البيضاوي</span><span class="dots"></span><span class="pp">116</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تفسير الخازن، تفسير النسفي</span><span class="dots"></span><span class="pp">116</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تفسير النيسابوري، تفسير أبي السعود</span><span class="dots"></span><span class="pp">117</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تفسير أبي حيان، تفسير الآلوسي</span><span class="dots"></span><span class="pp">117</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر تفاسير آيات الأحكام، أشهر كتب التفسير الإشاري، أشهر تفاسير المعتزلة والشيعة</span><span class="dots"></span><span class="pp">118</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أشهر كتب التفسير في العصر الحديث</span><span class="dots"></span><span class="pp">119</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل الثامن: المفسرون من التابعين</span><span class="dots"></span><span class="pp">120</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الطبقة الأولى، مجاهد بن جبر</span><span class="dots"></span><span class="pp">120</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">عطاء بن أبي رباح، عكرمة مولى ابن عباس</span><span class="dots"></span><span class="pp">121</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">طاوس بن كيسان اليماني، سعيد بن جبير</span><span class="dots"></span><span class="pp">122</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">طبقة أهل المدينة، محمد بن كعب القرظي</span><span class="dots"></span><span class="pp">123</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أبو العالية الرياحي، زيد بن أسلم</span><span class="dots"></span><span class="pp">124</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">طبقة أهل العراق، الحسن البصري</span><span class="dots"></span><span class="pp">124</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مسروق بن الأجدع</span><span class="dots"></span><span class="pp">125</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">قتادة بن دعامة</span><span class="dots"></span><span class="pp">126</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">عطاء الخراساني، مرة الهمذاني، تنبيه</span><span class="dots"></span><span class="pp">127</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل التاسع: إعجاز القرآن</span><span class="dots"></span><span class="pp">128</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">العناية بدراسة القرآن العظيم، القرآن معجزة محمد الخالدة</span><span class="dots"></span><span class="pp">128</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">معنى إعجاز القرآن، متى يتحقق الإعجاز</span><span class="dots"></span><span class="pp">131</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أسلوب القرآن في التحدي</span><span class="dots"></span><span class="pp">132</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أنواع التحدي</span><span class="dots"></span><span class="pp">133</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مثل على إعجاز القرآن</span><span class="dots"></span><span class="pp">135</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">شروط المعجزة الإلهية</span><span class="dots"></span><span class="pp">136</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">بم كان إعجاز القرآن</span><span class="dots"></span><span class="pp">137</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">مذهب أهل الصرفة</span><span class="dots"></span><span class="pp">138</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">آراء العلماء في الإعجاز</span><span class="dots"></span><span class="pp">139</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">وجوه إعجاز القرآن الكريم، النظم البديع</span><span class="dots"></span><span class="pp">140</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أمثلة من التاريخ</span><span class="dots"></span><span class="pp">140</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الأسلوب العجيب</span><span class="dots"></span><span class="pp">142</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">خصائص أسلوب القرآن</span><span class="dots"></span><span class="pp">143</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أمثلة توضيحية على خصائص أسلوب القرآن</span><span class="dots"></span><span class="pp">143</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الإيجاز الرائع، قصة الجارية والأصمعي</span><span class="dots"></span><span class="pp">147</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">التشريع الإلهي الكامل</span><span class="dots"></span><span class="pp">149</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أمثلة من واقع الحياة</span><span class="dots"></span><span class="pp">151</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">الإخبار عن المغيبات</span><span class="dots"></span><span class="pp">152</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">عدم التعارض مع العلم بالحديث</span><span class="dots"></span><span class="pp">156</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل العاشر: معجزات القرآن العلمية</span><span class="dots"></span><span class="pp">157</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أولًا وحدة الكون</span><span class="dots"></span><span class="pp">157</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">ثانيًا نشأة الكون، ثالثًا تقسيم الذرة</span><span class="dots"></span><span class="pp">158</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">رابعًا نقص الأوكسجين</span><span class="dots"></span><span class="pp">159</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">خامسًا الزوجية منبثة في كل شيء</span><span class="dots"></span><span class="pp">159</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">سادسًا أغشية الجنين، سابعًا التلقيح بواسطة الرياح</span><span class="dots"></span><span class="pp">160</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">ثامنًا الحيوان المنوي</span><span class="dots"></span><span class="pp">160</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تاسعًا اختلاف بصمات الإنسان، الوفاء بالوعد</span><span class="dots"></span><span class="pp">161</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">العلوم والمعارف</span><span class="dots"></span><span class="pp">162</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">العقيدة الإسلامية</span><span class="dots"></span><span class="pp">163</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">العقيدة اليهودية، العقيدة النصرانية</span><span class="dots"></span><span class="pp">164</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">وفاؤه بحاجات البشر</span><span class="dots"></span><span class="pp">165</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">تأثير القرآن في القلوب</span><span class="dots"></span><span class="pp">166</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">سلامته من التناقض</span><span class="dots"></span><span class="pp">167</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">دفع شبهة القول بالصرفة</span><span class="dots"></span><span class="pp">168</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل حاول أحد معارضة القرآن</span><span class="dots"></span><span class="pp">169</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">قول مسيلمة معارضا سورة العاديات</span><span class="dots"></span><span class="pp">170</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">شبهات حول إعجاز القرآن والرد عليها</span><span class="dots"></span><span class="pp">172</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv1"><div class="row"><span class="tt" lang="ar">الفصل الحادي عشر: في التنبيه على أحاديث وضعت في فضل سور القرآن</span><span class="dots"></span><span class="pp">175</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">هل في القرآن ألفاظ غير عربية</span><span class="dots"></span><span class="pp">177</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">أدلة الجمهور</span><span class="dots"></span><span class="pp">178</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv2"><div class="row"><span class="tt" lang="ar">بحث ترجمة القرآن</span><span class="dots"></span><span class="pp">179</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">معنى الترجمة، أنواع الترجمة</span><span class="dots"></span><span class="pp">179</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">شروط الترجمة، هل تجوز الترجمة الحرفية للقرآن</span><span class="dots"></span><span class="pp">180</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+    <li class="lv3"><div class="row"><span class="tt" lang="ar">ترجمة القرآن بالمعنى</span><span class="dots"></span><span class="pp">181</span></div><div class="sub">ابھی کارڈ نہیں</div></li>
+  </ol>
+</div>
+<script>
+const KITABS = [{"t": "كلمة الناشر", "f": 3, "to": 6, "h": ""}, {"t": "ترجمة المؤلف رحمه الله", "f": 7, "to": 10, "h": ""}, {"t": "مقدمة الطبعة الرابعة للمؤلف", "f": 11, "to": 12, "h": ""}, {"t": "مقدمة الطبعة الثالثة للمؤلف", "f": 13, "to": 14, "h": "p13.html"}, {"t": "نظرة عابرة على مباحث الكتاب", "f": 15, "to": 18, "h": ""}, {"t": "الفصل الأول: علوم القرآن", "f": 19, "to": 26, "h": "p19.html"}, {"t": "الفصل الثاني: حكمة نزول القرآن مفرقا", "f": 27, "to": 37, "h": ""}, {"t": "الفصل الثالث: أسباب النزول", "f": 38, "to": 46, "h": ""}, {"t": "الفصل الرابع: نزول القرآن على سبعة أحرف والقراءات المشهورة", "f": 47, "to": 63, "h": ""}, {"t": "الفصل الخامس: النسخ في القرآن الكريم وحكمته التشريعية", "f": 63, "to": 69, "h": ""}, {"t": "الفصل السادس: جمع القرآن الكريم", "f": 70, "to": 80, "h": ""}, {"t": "الفصل السابع: التفسير والمفسرون", "f": 80, "to": 119, "h": ""}, {"t": "الفصل الثامن: المفسرون من التابعين", "f": 120, "to": 127, "h": ""}, {"t": "الفصل التاسع: إعجاز القرآن", "f": 128, "to": 156, "h": ""}, {"t": "الفصل العاشر: معجزات القرآن العلمية", "f": 157, "to": 174, "h": ""}, {"t": "الفصل الحادي عشر: في التنبيه على أحاديث وضعت في فضل سور القرآن", "f": 175, "to": 181, "h": ""}];
+const toLatin = (v) => String(v).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const J = document.getElementById("jump");
+if (J) J.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const v = toLatin(e.target.querySelector("input").value || ""), msg = document.getElementById("msg");
+  if (!/^\d+$/.test(v)) return;
+  const p = +v, k = [...KITABS].reverse().find((x) => x.f <= p && p <= x.to);
+  if (k && k.h) { location.href = `${k.h}#p${p}`; return; }
+  msg.hidden = false;
+  msg.textContent = k ? `صفحہ ${p} «${k.t}» میں ہے؛ اس کے کارڈ ابھی نہیں بنے۔` : `صفحہ ${p} اس فہرست میں نہیں۔`;
+});
+</script>
+
+</body>
+</html>

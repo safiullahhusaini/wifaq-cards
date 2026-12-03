@@ -41,7 +41,7 @@
    "parallel_draft_agents": 2,
    "qa": "focused (full for a book's first 3 lessons)",
    "screenshots": "only when a book's page is first built or its layout changes",
-   "next_qa_note": "taysir/tibyan: 8 wrong lines in 2 lessons on 3 Dec (focused) -> next batch of the book gets full QA"
+   "next_qa_note": "4 Dec: tibyan first 4 lessons + taysir 03-09 got full QA, 7-17 wrong lines each (mostly untraceable glosses, R/U tags on wrong lines): keep FULL for tibyan until 3 batches pass with <3 wrong lines"
   },
   "updated_note": "1 Dec 2026: book_order + lean settings for the four books"
  },
@@ -1732,14 +1732,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-01 التبيان.mp4",
    "minutes": 28.4,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-03T19:52:52.636527+00:00",
-    "by": "scheduled run 4 Dec 2026"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 81% (3 Dec)"
+   "repair": "fixed 81% (3 Dec)",
+   "cards": 5,
+   "qa": "full: 9 wrong lines fixed"
   },
   {
    "id": "tibyan-2025-03-02",
@@ -1750,14 +1749,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-02 التبيان.mp4",
    "minutes": 31.9,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-03T19:52:52.636527+00:00",
-    "by": "scheduled run 4 Dec 2026"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 82% (3 Dec)"
+   "repair": "fixed 82% (3 Dec)",
+   "cards": 7,
+   "qa": "full: ~15 wrong lines fixed (1 warn: start paraphrased)"
   },
   {
    "id": "tibyan-2025-03-08",
@@ -1768,14 +1766,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-08 التبيان.mp4",
    "minutes": 23.8,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-03T19:52:52.636527+00:00",
-    "by": "scheduled run 4 Dec 2026"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 82% (3 Dec)"
+   "repair": "fixed 82% (3 Dec)",
+   "cards": 6,
+   "qa": "full: 8 wrong lines fixed"
   },
   {
    "id": "tibyan-2025-03-09",
@@ -1786,14 +1783,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-09 التبيان.mp4",
    "minutes": 22.2,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-03T19:52:52.636527+00:00",
-    "by": "scheduled run 4 Dec 2026"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 75% (3 Dec)"
+   "repair": "fixed 75% (3 Dec)",
+   "cards": 6,
+   "qa": "full: 7 wrong lines fixed"
   },
   {
    "id": "tibyan-2025-03-15",
@@ -2583,14 +2579,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-03-09 تيسيسرمصطلح الحديث.mp4",
    "minutes": 21.6,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-03T19:52:52.636527+00:00",
-    "by": "scheduled run 4 Dec 2026"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "1 Dec 2026: transcript exists (2025-03-09 تيسيسرمصطلح الحديث.md) but was never repaired (no '- وقت:' line, no timestamp_fix row); put on daily_config redo",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 85% (3 Dec)"
+   "repair": "fixed 85% (3 Dec)",
+   "cards": 12,
+   "qa": "full: 17 wrong lines fixed"
   },
   {
    "id": "taysir-2025-03-15",
