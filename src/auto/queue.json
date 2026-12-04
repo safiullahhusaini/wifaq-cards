@@ -1646,8 +1646,8 @@
    "book": null,
    "state": "todo",
    "claim": {
-    "run": "2026-12-02T20:01:10.126261+00:00",
-    "by": "scheduled run 3 Dec"
+    "run": "2026-12-04T19:54:44.829240+00:00",
+    "by": "scheduled run 5 Dec"
    },
    "created": "2026-12-02",
    "title": "Past-paper marks on EVERY paper's pages (user, 2 Dec: «so we know which topics are important»), from src/data/past_paper_tiers.md (topic level: tier A ≥3 exams, B 1–2, C never; years). For each book with pages (taysir now; tibyan, baydawi, nukhba as their pages appear; hidaya3; Mishkat when its site exists): write src/data/papers_<slug>.json = [{topic, tier, years, gist, headings: [exact toc heading texts or Baydawi ayah ranges or h3 kitab/fasl]}] — match by meaning, list doubtful matches in the note. Site: on the contents page a red chip on each matched heading row «★ A · ۱۴۳۰، ۱۴۳۲، ۱۴۴۷» (like Hidaya 4's «★ n»), on each card under it a small badge «پرچوں میں: ۱۴۳۰، ۱۴۴۷» with the gist on tap; kitab/book tier on the home paper list; a legend line (A/B/C, years 1430–1441 + 1447, 1442–1446 missing). Taysir is in the syllabus only since 1447, so on Taysir headings also show the Nukhba history of the same topic, labelled «نخبہ کے پرچوں میں» (same paper, same subject). C = a heading of a tiered kitab never asked: no chip. Built on every build, so new cards get marks by themselves.",
@@ -1834,7 +1834,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-06 التبيان.mp4",
    "minutes": 28.9,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-04T19:54:44.829240+00:00",
+    "by": "scheduled run 5 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -1864,7 +1867,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-13 التبيان.mp4",
    "minutes": 36.4,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-04T19:54:44.829240+00:00",
+    "by": "scheduled run 5 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -1879,7 +1885,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-20 التبيان.mp4",
    "minutes": 27.3,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-04T19:54:44.829240+00:00",
+    "by": "scheduled run 5 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -1894,7 +1903,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-26 التبيان.mp4",
    "minutes": 36.8,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-04T19:54:44.829240+00:00",
+    "by": "scheduled run 5 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
