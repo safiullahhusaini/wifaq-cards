@@ -5,7 +5,7 @@ name: audio
 on:
   push:
     branches: [main]
-    paths: ['src/cards/h4/h4_*.py', 'src/cards/h3/h3_*.py']
+    paths: ['src/cards/h4/h4_*.py', 'src/cards/h3/h3_*.py', 'src/cards/books/*/*.py']
   workflow_run:
     workflows: [daily]
     types: [completed]
@@ -53,6 +53,7 @@ jobs:
             grep -q 'changed=true' /tmp/out.txt || exit 0
             (cd src/cards && python3 build_site.py | tail -2)
             git add -A hidaya4 hidaya3 index.html src/cards/h4_pagemap_cache.json src/cards/h3_pagemap_cache.json
+            for b in tibyan taysir nukhba baydawi; do [ -d "$b" ] && git add -A "$b" || true; done
             git commit -qm "audio: new lessons (audio.yml)"
             git push -q origin main && exit 0
             # someone pushed meanwhile: start again from the new main (the script is idempotent)

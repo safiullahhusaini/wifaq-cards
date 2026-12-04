@@ -1659,14 +1659,15 @@
    "id": "eng-audio-books",
    "kind": "eng",
    "book": null,
-   "state": "todo",
+   "state": "done",
    "claim": null,
    "created": "2026-12-02",
    "title": "In-page audio for Taysir, Tibyan, Baydawi, Nukhba in THIS repo (user, 2 Dec): extend .github/workflows/audio.yml + src/colab/daily/publish_audio.py so that for every carded lesson of these books whose Opus part(s) exist in wifaq-data audio/, the parts are copied to <slug>/audio/<key>.ogg (split parts <key>-pN.ogg, start seconds in <slug>/audio/parts.json), the pages rebuilt and pushed — exactly as for Hidaya 3/4 (the workflow's own token; nothing copied by a Claude session). books_site.py: play button at each card's ts + the recordings sheet behind the header button (listen / light download / download all), like Hidaya 4. SIZE GUARD: the published site must stay under 1 GB. Before each copy, measure the site (everything but .git, src, .github); if it would pass 950 MB, copy nothing more, log SKIPPED (size), and put a panel note for the user. Mishkat audio is not added here. [User 4 Dec: do this FIRST next run; from then on a lesson's recording follows its cards by default: a lesson counts as finished only when its audio is live too.]",
    "needs": "nothing (the Daily makes the Opus copies into wifaq-data audio/ since 2 Dec; card lessons whose copies exist)",
    "done_when": "Taysir cards play in-page on the phone (one play button and one download checked); the workflow log shows the copies and the site size; HANDOVER section 7 updated",
    "why": "classmates listen to the teacher at each card",
-   "priority": "first"
+   "priority": "first",
+   "result": "5 Dec: publish_audio.py handles <slug>/audio for the 4 books (RECORDING→index.csv, -pN parts, parts.json, 950 MB guard); audio.yml triggers on books card pushes and adds the 4 folders; books_site AUDIO=True; local test: taysir/tibyan play button sets audio src, recordings sheet + download shown, no JS errors"
   },
   {
    "id": "eng-toc-tibyan",

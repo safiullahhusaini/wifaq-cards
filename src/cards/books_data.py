@@ -10,7 +10,7 @@ Baydawi cards are ordered by `ayah` ("2:8-9") within their heading. Key = record
 
 build(slug) -> {"slug", "name", "lessons", "heads", "tops": [{slug, title, page_from, page_to, units, cards}], "cards", "gaps", "notes"}
 """
-import glob, os, re, runpy, unicodedata
+import glob, json, os, re, runpy, unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BOOKS_DIR = os.path.join(HERE, "books")
@@ -55,6 +55,27 @@ def headings(slug):
     return [(pg, int(lv), nfc(t)) for pg, lv, t in d.get("HEADINGS", [])], d.get("SLUGS", {})
 
 
+REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
+
+
+def web_parts(slug, key):
+    """Opus copies of a lesson on this site: <slug>/audio/<key>.ogg, or <key>-p1.ogg, <key>-p2.ogg ... (starts in
+    <slug>/audio/parts.json, written by src/colab/daily/publish_audio.py). -> [(file name, start seconds, path)]"""
+    adir = os.path.join(REPO, slug, "audio")
+    one = os.path.join(adir, f"{key}.ogg")
+    if os.path.exists(one):
+        return [(f"{key}.ogg", 0.0, one)]
+    pat = re.compile(re.escape(key) + r"-p(\d{1,2})\.ogg$")
+    parts = sorted((p for p in glob.glob(os.path.join(adir, f"{key}-p*.ogg")) if pat.search(os.path.basename(p))),
+                   key=lambda p: int(pat.search(os.path.basename(p)).group(1)))
+    known = {}
+    pj = os.path.join(adir, "parts.json")
+    if os.path.exists(pj):
+        with open(pj, encoding="utf-8") as f:
+            known = json.load(f)
+    return [(os.path.basename(p), round(float(known.get(os.path.basename(p), 0.0)), 2), p) for p in parts]
+
+
 def lesson_files(slug):
     return sorted(glob.glob(os.path.join(BOOKS_DIR, slug, f"{slug}_20*.py")))
 
@@ -92,6 +113,10 @@ def build(slug):
         D["lessons"][key] = {"file": d.get("RECORDING") or f"{key}.m4a",
                              "minutes": float(d["MINUTES"]) if d.get("MINUTES") else None,
                              "id": "", "size_mb": None, "label": label_of(key), "source": "last-year"}
+        wp = web_parts(slug, key)
+        if wp:
+            D["lessons"][key]["web"] = [{"src": f"audio/{n}", "start": st, "mb": round(os.path.getsize(fp) / 1e6, 1)} for n, st, fp in wp]
+            D["lessons"][key]["web_mb"] = round(sum(os.path.getsize(fp) for _, _, fp in wp) / 1e6, 1)
         for n, c in enumerate(d["CARDS"]):
             hits = by_title.get(nfc(c.get("topic")))
             if not hits:

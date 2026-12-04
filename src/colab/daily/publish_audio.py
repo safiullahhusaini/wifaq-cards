@@ -132,11 +132,87 @@ for key, rec in h3_keys():
         if n >= 2:
             parts_json3[name] = float(p["start_sec"])
     added3.append((key, len(parts)))
+# ---- Tibyan, Taysir, Nukhba, Baydawi (<slug>/audio): card files src/cards/books/<slug>/<slug>_<key>.py with RECORDING = "<file>.mp4"
+# (user 2 Dec / 4 Dec 2026: a lesson is finished only when its recording is live). Single recording: <key>.ogg; split: <key>-p1.ogg, <key>-p2.ogg
+# (starts in <slug>/audio/parts.json). SIZE GUARD: the published site (everything but .git, src, .github) stays under SITE_LIMIT_MB.
+BOOK_NAMES = {"tibyan": "التبیان فی علوم القرآن", "taysir": "تیسیر مصطلح الحدیث", "nukhba": "شرح نخبۃ الفکر", "baydawi": "بیضاوی"}
+SITE_LIMIT_MB = 950
+
+
+def site_mb():
+    tot = 0
+    for dp, dn, fn in os.walk(repo):
+        rel = os.path.relpath(dp, repo)
+        if rel == ".":
+            dn[:] = [d for d in dn if d not in (".git", "src", ".github", ".cache")]
+        for f in fn:
+            try:
+                tot += os.path.getsize(os.path.join(dp, f))
+            except OSError:
+                pass
+    return tot / 1e6
+
+
+added_b, SIZE_STOP = [], False
+for slug, bname in BOOK_NAMES.items():
+    bdir = os.path.join(repo, "src", "cards", "books", slug)
+    brows = {}
+    for r in rows:
+        if r["book"].strip().startswith(bname):
+            brows.setdefault(r["file"], []).append(r)
+    bnorm = {norm_name(f): f for f in brows}
+    bdate = {}
+    for f in brows:
+        m = re.match(r"(\d{4}-\d\d-\d\d)", f)
+        if m:
+            bdate.setdefault(m[1], []).append(f)
+    aud = os.path.join(repo, slug, "audio")
+    pjb_path = os.path.join(aud, "parts.json")
+    pjb = json.load(open(pjb_path, encoding="utf-8")) if os.path.exists(pjb_path) else {}
+    for f in sorted(glob.glob(os.path.join(bdir, f"{slug}_20*.py"))):
+        key = os.path.basename(f)[len(slug) + 1:-3]
+        txt = open(f, encoding="utf-8").read()
+        if '"start":' not in txt:
+            continue
+        if os.path.exists(os.path.join(aud, key + ".ogg")) or glob.glob(os.path.join(aud, key + "-p[0-9].ogg")) or glob.glob(os.path.join(aud, key + "-p[0-9][0-9].ogg")):
+            continue
+        m = re.search(r'^RECORDING\s*=\s*"([^"]+)"', txt, re.M)
+        rec = bnorm.get(norm_name(m[1])) if m else None
+        if rec is None:
+            cand = bdate.get(key[:10], [])
+            if len(cand) == 1 or (len(cand) > 1 and not re.search(r"-\d+$", key)):
+                rec = cand[0] if len(cand) == 1 else None
+            elif len(cand) > 1:
+                rec = sorted(cand)[int(key.rsplit("-", 1)[1]) - 1] if int(key.rsplit("-", 1)[1]) <= len(cand) else None
+        if rec is None:
+            skipped.append((f"{slug}/{key}", "recording not found in audio/index.csv (Daily has not made its Opus copy?)")); continue
+        parts = sorted(brows[rec], key=lambda r: int(r["part"]))
+        srcs = [os.path.join(data, "audio", p["web_file"]) for p in parts]
+        if NEED:
+            for p in parts:
+                print(os.path.join("audio", p["web_file"]))
+            continue
+        miss = [x for x in srcs if not os.path.exists(x)]
+        if miss:
+            skipped.append((f"{slug}/{key}", "audio file not in wifaq-data yet (Opus copy not made)")); continue
+        add_mb = sum(os.path.getsize(x) for x in srcs) / 1e6
+        if SIZE_STOP or site_mb() + add_mb > SITE_LIMIT_MB:
+            SIZE_STOP = True
+            skipped.append((f"{slug}/{key}", f"SKIPPED (size): site {site_mb():.0f} MB + {add_mb:.1f} MB would pass {SITE_LIMIT_MB} MB")); continue
+        os.makedirs(aud, exist_ok=True)
+        for n, (p, x) in enumerate(zip(parts, srcs), 1):
+            name = key + ".ogg" if len(parts) == 1 else f"{key}-p{n}.ogg"
+            shutil.copyfile(x, os.path.join(aud, name))
+            if n >= 2:
+                pjb[name] = float(p["start_sec"])
+        added_b.append((f"{slug}/{key}", len(parts)))
+    if any(a.startswith(slug + "/") for a, _ in added_b) and pjb:
+        json.dump(pjb, open(pjb_path, "w", encoding="utf-8"), ensure_ascii=False)
 if NEED:
     sys.exit(0)
 if added3:
     json.dump(parts_json3, open(pj3_path, "w", encoding="utf-8"), ensure_ascii=False)
-added = added + added3
+added = added + added3 + added_b
 if added:
     json.dump(parts_json, open(pj_path, "w", encoding="utf-8"), ensure_ascii=False)
 for k, n in added:

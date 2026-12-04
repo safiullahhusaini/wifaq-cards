@@ -4,14 +4,14 @@ heading (<slug>/<top>.html), its cards grouped by `topic` under the headings it 
 
 pages() -> ({"taysir/index.html": html, "taysir/p11.html": html, ...}, {}, {slug: D})
 A book with no card files gets no page and no home link (build_site removes its old pages).
-No audio yet (eng-audio-host): AUDIO = False hides the play button and the recordings button; times show as text.
+Audio: lessons whose Opus copy is in <slug>/audio play in the page (AUDIO = False would hide the buttons again).
 The template is not changed on disk (Hidaya pages stay byte-identical): the few differences are string edits below.
 """
 import html, json, os
 import books_data
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-AUDIO = False
+AUDIO = True    # Opus copies live in <slug>/audio (publish_audio.py); a lesson without one shows «ابھی نہیں لگی»
 from h4_site import PAPER_CSS
 
 
@@ -24,7 +24,7 @@ def footer(slug):
                  "کارڈ کا اپنا صفحہ نہیں۔ اصل جگہ کارڈ کی پہلی عربی سطر سے پہچانیں۔")
     return [
         pages,
-        "«پچھلے سال کی کلاس» = پچھلے سال کی ریکارڈنگ۔ ریکارڈنگ ابھی اس سائٹ پر نہیں لگی؛ ہر سطر کے ساتھ اس کا وقت لکھا ہے۔",
+        "«پچھلے سال کی کلاس» = پچھلے سال کی ریکارڈنگ۔ سبز وقت پر ٹیپ کریں تو استاد کی آواز وہیں سے چلتی ہے؛ جس سبق کی ریکارڈنگ ابھی نہیں لگی اس کا وقت صرف لکھا ہوتا ہے۔",
         "ٹرانسکرپٹ ریکارڈنگ سے Gemini نے بنایا اور اس کے وقت آواز سے ملا کر درست کیے گئے۔ کارڈ اسی ٹرانسکرپٹ سے بنے ہیں؛ ہر سطر کے آخر میں اس کا ماخذ ہے۔",
         "سبز = استاد کی بات (ریکارڈنگ کا وقت)، نیلا = کتاب کی عبارت جیسے استاد نے پڑھی، پیلا = AI کی لکھی ہوئی سطر، خود جانچیں۔",
     ]
