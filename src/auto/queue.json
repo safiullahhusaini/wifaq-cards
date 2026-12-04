@@ -41,7 +41,7 @@
    "parallel_draft_agents": 2,
    "qa": "focused (full for a book's first 3 lessons)",
    "screenshots": "only when a book's page is first built or its layout changes",
-   "next_qa_note": "4 Dec: tibyan first 4 lessons + taysir 03-09 got full QA, 7-17 wrong lines each (mostly untraceable glosses, R/U tags on wrong lines): keep FULL for tibyan until 3 batches pass with <3 wrong lines"
+   "next_qa_note": "5 Dec: tibyan 04-06..04-26 full QA: 3, 6, 2, 10 wrong lines (untraceable Arabic, glosses, R tags). Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
   },
   "updated_note": "1 Dec 2026: book_order + lean settings for the four books"
  },
@@ -1644,16 +1644,14 @@
    "id": "eng-papers-all",
    "kind": "eng",
    "book": null,
-   "state": "todo",
-   "claim": {
-    "run": "2026-12-04T19:54:44.829240+00:00",
-    "by": "scheduled run 5 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "created": "2026-12-02",
    "title": "Past-paper marks on EVERY paper's pages (user, 2 Dec: «so we know which topics are important»), from src/data/past_paper_tiers.md (topic level: tier A ≥3 exams, B 1–2, C never; years). For each book with pages (taysir now; tibyan, baydawi, nukhba as their pages appear; hidaya3; Mishkat when its site exists): write src/data/papers_<slug>.json = [{topic, tier, years, gist, headings: [exact toc heading texts or Baydawi ayah ranges or h3 kitab/fasl]}] — match by meaning, list doubtful matches in the note. Site: on the contents page a red chip on each matched heading row «★ A · ۱۴۳۰، ۱۴۳۲، ۱۴۴۷» (like Hidaya 4's «★ n»), on each card under it a small badge «پرچوں میں: ۱۴۳۰، ۱۴۴۷» with the gist on tap; kitab/book tier on the home paper list; a legend line (A/B/C, years 1430–1441 + 1447, 1442–1446 missing). Taysir is in the syllabus only since 1447, so on Taysir headings also show the Nukhba history of the same topic, labelled «نخبہ کے پرچوں میں» (same paper, same subject). C = a heading of a tiered kitab never asked: no chip. Built on every build, so new cards get marks by themselves.",
    "needs": "nothing",
    "done_when": "marks visible on taysir and hidaya3 pages (screenshots 390×844 of one contents view and one card), papers_<slug>.json for every book in the tiers file, a build step that applies them to future cards; HANDOVER note",
-   "why": "students should see at a glance which topics the exam keeps asking"
+   "why": "students should see at a glance which topics the exam keeps asking",
+   "result": "5 Dec: papers.py + src/data/papers_<slug>.json; marks on taysir, tibyan, hidaya3; baydawi/nukhba/mishkat/aina data waiting for headings or cards"
   },
   {
    "id": "eng-audio-books",
@@ -1834,14 +1832,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-06 التبيان.mp4",
    "minutes": 28.9,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-04T19:54:44.829240+00:00",
-    "by": "scheduled run 5 Dec"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 76% (3 Dec)"
+   "repair": "fixed 76% (3 Dec)",
+   "cards": 6,
+   "qa": "full QA: 3 wrong lines fixed (attribution, 2 untraceable lines)"
   },
   {
    "id": "tibyan-2025-04-12",
@@ -1867,14 +1864,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-13 التبيان.mp4",
    "minutes": 36.4,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-04T19:54:44.829240+00:00",
-    "by": "scheduled run 5 Dec"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 81% (3 Dec)"
+   "repair": "fixed 81% (3 Dec)",
+   "cards": 6,
+   "qa": "full QA: 6 wrong lines fixed"
   },
   {
    "id": "tibyan-2025-04-20",
@@ -1885,14 +1881,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-20 التبيان.mp4",
    "minutes": 27.3,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-04T19:54:44.829240+00:00",
-    "by": "scheduled run 5 Dec"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 77% (3 Dec)"
+   "repair": "fixed 77% (3 Dec)",
+   "cards": 5,
+   "qa": "full QA: 2 wrong lines fixed"
   },
   {
    "id": "tibyan-2025-04-26",
@@ -1903,14 +1898,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-26 التبيان.mp4",
    "minutes": 36.8,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-04T19:54:44.829240+00:00",
-    "by": "scheduled run 5 Dec"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 80% (3 Dec)"
+   "repair": "fixed 80% (3 Dec)",
+   "cards": 7,
+   "qa": "full QA: 10 wrong lines fixed (Arabic not read, R tags); gap 0:33:14-0:34:01"
   },
   {
    "id": "tibyan-2025-05-03",
