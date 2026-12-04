@@ -9,6 +9,7 @@ The template is not changed on disk (Hidaya pages stay byte-identical): the few 
 """
 import html, json, os
 import books_data
+import papers
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 AUDIO = True    # Opus copies live in <slug>/audio (publish_audio.py); a lesson without one shows «ابھی نہیں لگی»
@@ -52,15 +53,41 @@ NO_AUDIO_EDITS = [
 
 def template():
     tpl = open(os.path.join(HERE, "kitab_template.html"), encoding="utf-8").read()
-    for old, new in EDITS + ([] if AUDIO else NO_AUDIO_EDITS):
+    for old, new in EDITS + papers.EDITS + ([] if AUDIO else NO_AUDIO_EDITS):
         if tpl.count(old) != 1:
             raise ValueError(f"kitab_template.html changed: cannot apply the books edit for {old[:60]!r}")
         tpl = tpl.replace(old, new)
     return tpl
 
 
-def card_json(c, slug):
+def card_marks(c, slug, cmarks):
+    """past-paper marks of a card: its heading's (and the headings above it), or for Baydawi its ayah's"""
+    return papers.ayah_marks(slug, c.get("ayah")) if slug == "baydawi" else cmarks.get(c["head"], [])
+
+
+def unit_marks(slug, u, rmarks, cards):
+    """marks for a contents row: the headings named in papers_<slug>.json; Baydawi: those of the row's cards"""
+    if slug != "baydawi":
+        return rmarks.get(u["i"], [])
+    seen, out = set(), []
+    for c in cards:
+        if c["unit"] == u["key"]:
+            for m in papers.ayah_marks(slug, c.get("ayah")):
+                if m["n"] not in seen:
+                    seen.add(m["n"])
+                    out.append(m)
+    return out
+
+
+def js_marks(ms):
+    return [{"k": m["k"], "t": m["t"], "y": [papers.udigits(y) for y in m["y"]], "n": m["n"], "g": m["g"]} for m in ms]
+
+
+def card_json(c, slug, cmarks=None):
     d = {k: c.get(k) for k in ("unit", "pages", "lesson", "ts", "title", "start")}
+    pm = papers.merge(card_marks(c, slug, cmarks or {}))
+    if pm:
+        d["pm"] = pm
     if slug == "baydawi" and books_data.ayah_label(c.get("ayah")):
         d["badges"] = [books_data.ayah_label(c["ayah"])]
     for key, _ in books_data.sections(slug):
@@ -83,6 +110,9 @@ def book_pages(slug, tpl):
     if not D["cards"]:
         return out, D
     name = D["name"]
+    rmarks, cmarks = papers.heads_marks(slug, D["heads"])
+    D["pm_rows"] = rmarks
+    marked = bool(rmarks) or any(card_marks(c, slug, cmarks) for c in D["cards"])
     kit_index = [{"title": t["title"], "from": t["page_from"] or 0, "to": t["page_to"] or 0,
                   "href": f"{t['slug']}.html" if t["cards"] else None} for t in D["tops"]]
     for t in D["tops"]:
@@ -93,10 +123,13 @@ def book_pages(slug, tpl):
             "book": {"book": name, "kitab": t["title"], "from": t["page_from"], "to": t["page_to"], "unit": "کارڈ", "unitOne": "کارڈ"},
             "home": "./", "homeLabel": name, "store": slug,
             "lessons": {k: D["lessons"][k] for k in used},
-            "units": [{x: u[x] for x in ("key", "level", "title", "page", "page_to")} for u in t["units"]],
-            "cards": [card_json(c, slug) for c in t["cards"]],
+            "units": [dict({x: u[x] for x in ("key", "level", "title", "page", "page_to")},
+                           **({"pm": js_marks(unit_marks(slug, u, rmarks, t["cards"]))} if unit_marks(slug, u, rmarks, t["cards"]) else {}))
+                      for u in t["units"]],
+            "cards": [card_json(c, slug, cmarks) for c in t["cards"]],
             "gaps": [gap_json(g, D) for g in t["gaps"]],
-            "kitabs": kit_index, "sections": books_data.sections(slug), "quick": ["tamheed", "masala"], "footer": footer(slug),
+            "kitabs": kit_index, "sections": books_data.sections(slug), "quick": ["tamheed", "masala"],
+            "footer": footer(slug) + ([papers.LEGEND] if marked else []),
         }
         out[f"{slug}/{t['slug']}.html"] = tpl.replace("__TITLE__", html.escape(f"{t['title']} · {name}")).replace(
             "__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
@@ -114,12 +147,22 @@ def pages():
     return out, {}, Ds
 
 
+def book_tier(slug):
+    """«★ A · ۱۳/۱۳ امتحان» for the whole book (from papers_<slug>.json), or "" """
+    P = papers.load(slug)
+    if not P or not P.get("tier"):
+        return ""
+    return f'<p class="pmlegend">پچھلے پرچوں میں یہ کتاب: {papers.tier_chip_html(P["tier"], P["exams"])}</p>'
+
+
 def home_link(D):
     """(href, title, description, tags) for the home page's paper list, or None for a book without cards."""
     if not D["cards"]:
         return None
     n, les = len(D["cards"]), len(D["lessons"])
-    return (f"{D['slug']}/", D["name"], f"فہرست · {n} کارڈ · {les} {'سبق' if les == 1 else 'اسباق'} (پچھلے سال کی کلاس)", [])
+    P = papers.load(D["slug"])
+    tags = [("tier", f"پرچوں میں: <bdi dir=rtl>{'★ A' if P['tier'] == 'A' else P['tier']}</bdi> · {papers.udigits(P['exams'])} امتحان")] if P and P.get("tier") else []
+    return (f"{D['slug']}/", D["name"], f"فہرست · {n} کارڈ · {les} {'سبق' if les == 1 else 'اسباق'} (پچھلے سال کی کلاس)", tags)
 
 
 CONTENTS_CSS = """
@@ -135,17 +178,22 @@ CONTENTS_CSS = """
 def contents_page(D):
     slug, name = D["slug"], D["name"]
     rows = []
+    rmarks = D.get("pm_rows") or {}
+    any_pm = False
     for t in D["tops"]:
         for u in t["units"]:
             cs = [c for c in t["cards"] if c["unit"] == u["key"]]
+            pms = unit_marks(slug, u, rmarks, t["cards"])
+            any_pm = any_pm or bool(pms)
+            pmc = "".join(papers.chip_html(m) for m in pms)
             pg = f'<span class="pp">{u["page"]}</span>' if u["page"] is not None else ""
             tt = f'<span class="tt" lang="ar">{html.escape(u["title"])}</span><span class="dots"></span>{pg}'
             if cs:
                 les = len({c["lesson"] for c in cs})
                 sub = f"<b>{len(cs)} کارڈ</b>، {les} {'سبق' if les == 1 else 'اسباق'}"
-                rows.append(f'<li class="lv{u["level"]}"><a class="row" href="{t["slug"]}.html#{u["key"]}">{tt}</a><div class="sub">{sub}</div></li>')
+                rows.append(f'<li class="lv{u["level"]}"><a class="row" href="{t["slug"]}.html#{u["key"]}">{tt}</a><div class="sub">{sub}{pmc}</div></li>')
             else:
-                rows.append(f'<li class="lv{u["level"]}"><div class="row">{tt}</div><div class="sub">ابھی کارڈ نہیں</div></li>')
+                rows.append(f'<li class="lv{u["level"]}"><div class="row">{tt}</div><div class="sub">ابھی کارڈ نہیں{pmc}</div></li>')
     kit = json.dumps([{"t": t["title"], "f": t["page_from"], "to": t["page_to"], "h": f'{t["slug"]}.html' if t["cards"] else ""}
                       for t in D["tops"] if t["page_from"] is not None], ensure_ascii=False)
     paged = any(t["page_from"] is not None for t in D["tops"])
@@ -156,13 +204,14 @@ def contents_page(D):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
-<style>{PAPER_CSS}{CONTENTS_CSS}</style>
+<style>{PAPER_CSS}{CONTENTS_CSS}{papers.CHIP_CSS if any_pm else ""}</style>
 <div class="wrap" dir="rtl" lang="ur">
   <header>
     <a class="homelink" href="../">→ تمام پرچے</a>
     <h1>{name}</h1>
     <p class="lead">عنوانات اسی ترتیب سے جیسے کتاب کی فہرست میں ہیں، ہر عنوان کے ساتھ اس کا صفحہ اور کارڈوں کی تعداد۔ اب تک {total} کارڈ، {nles} {'سبق' if nles == 1 else 'اسباق'} (پچھلے سال کی کلاس) سے۔</p>
-    <p class="note">{html.escape(footer(slug)[0])}</p>
+    <p class="note">{html.escape(footer(slug)[0])}</p>{book_tier(slug) if any_pm else ""}
+    {f'<p class="pmlegend">{html.escape(papers.LEGEND)}</p>' if any_pm else ""}
   </header>
   <div class="tochead">
     <h2>فہرست</h2>

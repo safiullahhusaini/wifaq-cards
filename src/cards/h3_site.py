@@ -6,6 +6,8 @@ Page numbers are the colleagues' 4-vol edition (since 6 Nov 2026, from its conte
 """
 import html, json, os
 import h3_data
+import h3_toc
+import papers
 from h4_site import SECTIONS, PAPER_CSS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,8 +22,20 @@ FOOTER = [
 ]
 
 
-def card_json(c):
+HEADS = [(t[2], t[0], t[1]) for t in h3_toc.TOC]      # (v5 page, level, title) in TOC order, for papers.heads_marks
+TOC_I = {t[1]: i for i, t in enumerate(h3_toc.TOC)}
+
+
+def js_marks(ms):
+    return [{"k": m["k"], "t": m["t"], "y": [papers.udigits(y) for y in m["y"]], "n": m["n"], "g": m["g"]} for m in ms]
+
+
+def card_json(c, units=None, cmarks=None):
     d = {k: c.get(k) for k in ("unit", "pages", "lesson", "ts", "label", "title", "start", "start_note", "norec", "badges", "exam")}
+    u = next((u for u in units or [] if u["key"] == c.get("unit")), None)
+    pm = papers.merge((cmarks or {}).get(TOC_I.get(u["title"]), [])) if u else []
+    if pm:
+        d["pm"] = pm
     d["v7"] = h3_data.v5_label(c["v5a"], c.get("v5b") or c["v5a"])     # the template's Bushra-page field
     for key, _ in SECTIONS:
         d[key] = [{"x": t, "s": s} for t, s in (c.get(key) or [])]
@@ -33,7 +47,9 @@ def pages():
     D = h3_data.build()
     if not any(k["cards"] for k in D["kitabs"]):
         return {}, {}, D
-    tpl = open(os.path.join(HERE, "kitab_template.html"), encoding="utf-8").read()
+    tpl = papers.apply_edits(open(os.path.join(HERE, "kitab_template.html"), encoding="utf-8").read(), papers.EDITS)
+    rmarks, cmarks = papers.heads_marks("hidaya3", HEADS)
+    D["pm_rows"] = rmarks
     kit_index = [{"title": k["title"], "from": k["page_from"], "to": k["page_to"],
                   "href": f"{k['slug']}.html" if k["cards"] else None} for k in D["kitabs"]]
     out, audio = {}, {}
@@ -49,9 +65,11 @@ def pages():
         data = {
             "book": {"book": BOOK, "kitab": k["title"], "from": k["page_from"], "to": k["page_to"], "unit": "کارڈ", "unitOne": "کارڈ"},
             "home": "./", "homeLabel": BOOK, "store": "h3",
-            "lessons": lessons, "units": k["units"], "cards": [card_json(c) for c in k["cards"]],
+            "lessons": lessons,
+            "units": [dict(u, **({"pm": js_marks(rmarks[TOC_I[u["title"]]])} if rmarks.get(TOC_I.get(u["title"])) else {})) for u in k["units"]],
+            "cards": [card_json(c, k["units"], cmarks) for c in k["cards"]],
             "gaps": [{x: g[x] for x in ("unit", "pages", "page_list", "v7", "text")} for g in k["gaps"]],
-            "kitabs": kit_index, "sections": SECTIONS, "quick": ["tamheed", "masala"], "footer": FOOTER,
+            "kitabs": kit_index, "sections": SECTIONS, "quick": ["tamheed", "masala"], "footer": FOOTER + ([papers.LEGEND] if rmarks else []),
         }
         page = tpl.replace("__TITLE__", html.escape(f"{k['title']} · {BOOK}")).replace(
             "__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
@@ -68,9 +86,15 @@ def summary(D):
 
 def paper_page(D):
     rows, total = [], 0
+    P = papers.load("hidaya3") or {}
+    parts = {x["title"]: x for x in P.get("parts", [])}
+    rmarks = D.get("pm_rows") or {}
     for k in D["kitabs"]:
         n = len(k["cards"])
         total += n
+        pt = parts.get(k["title"])
+        pmc = (f'<span class="pmc {pt["tier"].lower()}">کتاب: <bdi dir="rtl">{"★ A" if pt["tier"] == "A" else pt["tier"]}</bdi></span>' if pt else "") + "".join(
+            papers.chip_html(m) for m in rmarks.get(TOC_I.get(k["title"]), []))
         rng = f'<span class="pp">⁦{k["page_from"]}–{k["page_to"]}⁩</span>'
         tt = f'<span class="tt" lang="ar">{html.escape(k["title"])}</span><span class="dots"></span>{rng}'
         if n:
@@ -80,9 +104,9 @@ def paper_page(D):
             ly = len(les) - ty
             yrs = "، ".join(x for x in (f"اس سال کی کلاس {ty}" if ty else "", f"پچھلے سال کی کلاس {ly}" if ly else "") if x)
             sub = f"<b>{n} کارڈ</b>، {len(les)} اسباق ({yrs})" + (f"، {units + 1} حصے" if units else "")
-            rows.append(f'<li><a class="row" href="{k["slug"]}.html">{tt}</a><div class="sub">{sub}</div></li>')
+            rows.append(f'<li><a class="row" href="{k["slug"]}.html">{tt}</a><div class="sub">{sub} {pmc}</div></li>')
         else:
-            rows.append(f'<li><div class="row">{tt}</div><div class="sub">ابھی کارڈ نہیں</div></li>')
+            rows.append(f'<li><div class="row">{tt}</div><div class="sub">ابھی کارڈ نہیں {pmc}</div></li>')
     kit = json.dumps([{"t": k["title"], "f": k["page_from"], "to": k["page_to"], "h": f'{k["slug"]}.html' if k["cards"] else ""}
                       for k in D["kitabs"]], ensure_ascii=False)
     first, last = D["kitabs"][0]["page_from"], D["kitabs"][-1]["page_to"]
@@ -91,13 +115,15 @@ def paper_page(D):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
 <style>{PAPER_CSS}
-.note {{ margin: 6px 0 0; background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }}</style>
+.note {{ margin: 6px 0 0; background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }}{papers.CHIP_CSS}
+.toc .sub .pmc {{ margin-inline-start: 4px; }}</style>
 <div class="wrap" dir="rtl" lang="ur">
   <header>
     <a class="homelink" href="../">→ تمام پرچے</a>
     <h1>{BOOK}</h1>
     <p class="lead">کتابیں اسی ترتیب سے جیسے کتاب کی فہرست میں ہیں۔ کسی کتاب کو کھولیں تو اس کے باب اور فصلیں آتی ہیں، ہر فصل کے نیچے اس کے صفحات۔ اب تک {total} کارڈ۔</p>
     <p class="note">{PAGES_NOTE}</p>
+    <p class="pmlegend">{papers.LEGEND} «کتاب: ★ A» = اس کتاب سے تین یا زیادہ امتحانوں میں سوال آیا؛ کتاب کھولیں تو اس کے باب اور فصل پر بھی نشان ہیں۔</p>
   </header>
   <div class="tochead">
     <h2>فہرست</h2>

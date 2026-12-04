@@ -81,6 +81,7 @@ ul.links .tag { font-size: 12px; font-weight: 600; border-radius: 999px; padding
 .tag.sample { color: var(--ai); background: var(--ai-tint); }
 .tag.audio { color: var(--teacher); background: var(--teacher-tint); }
 .tag.hifz { color: var(--matn); background: #FBEDEB; }
+.tag.tier { color: var(--matn); border: 1px solid var(--matn); }
 .soon { margin: 0; color: var(--muted); font-size: 13px; }
 section.how { margin-block-start: 26px; border-top: 1px solid var(--rule); padding-block-start: 14px; display: grid; gap: 6px; }
 section.how h2 { margin: 0; font-size: 15px; }
@@ -133,7 +134,8 @@ def home_html(h4_links, h3_links=(), book_links=None):
         if links:
             lis = "".join(
                 f'<li><a href="{href}"><span class="t" lang="ar">{t}</span><span class="d">{d}</span>'
-                + "".join(f'<span class="tag {tg}">{TAGS[tg]}</span>' for tg in tags) + "</a></li>"
+                + "".join(f'<span class="tag {tg[0]}">{tg[1]}</span>' if isinstance(tg, tuple) else f'<span class="tag {tg}">{TAGS[tg]}</span>'
+                          for tg in tags) + "</a></li>"
                 for href, t, d, tags in links)
             body = f'<ul class="links">{lis}</ul>'
         else:

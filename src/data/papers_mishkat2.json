@@ -1,0 +1,380 @@
+{
+ "book": "مشکوٰۃ المصابیح جلد دوم",
+ "paper": "4",
+ "exams": "12",
+ "note": "No site yet: headings empty; kitab tiers are in past_paper_tiers.md.",
+ "topics": [
+  {
+   "topic": "مخطوبہ کو دیکھنا، پردہ",
+   "tier": "A",
+   "years": [
+    1430,
+    1431,
+    1432,
+    1437,
+    1438
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "مہر",
+   "tier": "A",
+   "years": [
+    1431,
+    1435,
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "ولی اور اجازت",
+   "tier": "A",
+   "years": [
+    1432,
+    1434,
+    1437
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "طلاق",
+   "tier": "A",
+   "years": [
+    1430,
+    1432,
+    1433
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "قسم بین الازواج",
+   "tier": "B",
+   "years": [
+    1435,
+    1438
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "ولیمہ، اعلان نکاح",
+   "tier": "B",
+   "years": [
+    1431,
+    1438
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "متعہ، محرمات",
+   "tier": "B",
+   "years": [
+    1430,
+    1431
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "حضانت",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "لعان، نسب، قیافہ",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "عدت، سوگ",
+   "tier": "B",
+   "years": [
+    1440
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "ترغیب نکاح",
+   "tier": "B",
+   "years": [
+    1438
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "رضاعت",
+   "tier": "B",
+   "years": [
+    1434
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "خیار عتق",
+   "tier": "B",
+   "years": [
+    1433
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "عزل",
+   "tier": "B",
+   "years": [
+    1431
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "ام ولد",
+   "tier": "B",
+   "years": [
+    1432
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "قصاص",
+   "tier": "A",
+   "years": [
+    1430,
+    1431,
+    1435
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "مرتد، زندیق، عکل",
+   "tier": "B",
+   "years": [
+    1430,
+    1438
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "جنین",
+   "tier": "B",
+   "years": [
+    1434,
+    1435
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "قسامہ",
+   "tier": "B",
+   "years": [
+    1433
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "حد خمر",
+   "tier": "B",
+   "years": [
+    1433
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "محارم سے نکاح",
+   "tier": "B",
+   "years": [
+    1432
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "یمین",
+   "tier": "B",
+   "years": [
+    1437
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "شہادت",
+   "tier": "B",
+   "years": [
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "غنیمت، جہاد",
+   "tier": "B",
+   "years": [
+    1434,
+    1440
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "کفار کو خطوط",
+   "tier": "B",
+   "years": [
+    1440
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "گھوڑے",
+   "tier": "B",
+   "years": [
+    1435
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "عقیقہ",
+   "tier": "B",
+   "years": [
+    1439,
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "حلال و حرام جانور",
+   "tier": "B",
+   "years": [
+    1433,
+    1440
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "آداب طعام",
+   "tier": "B",
+   "years": [
+    1434,
+    1439
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "زینت، لباس",
+   "tier": "B",
+   "years": [
+    1434
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "عدویٰ، طیرہ، رقیہ",
+   "tier": "B",
+   "years": [
+    1435,
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "خواب",
+   "tier": "B",
+   "years": [
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "حسن خلق، غیبت",
+   "tier": "B",
+   "years": [
+    1437,
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "فتن، رفع امانت",
+   "tier": "A",
+   "years": [
+    1433,
+    1438,
+    1440,
+    1441,
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "دنیا بالدین",
+   "tier": "B",
+   "years": [
+    1437,
+    1439
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "منافقین",
+   "tier": "B",
+   "years": [
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "حلیہ مبارک",
+   "tier": "B",
+   "years": [
+    1439
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "حق المملوک",
+   "tier": "B",
+   "years": [
+    1440
+   ],
+   "gist": "",
+   "headings": []
+  }
+ ],
+ "doubtful": [],
+ "source": "src/data/past_paper_tiers.md (copied 2 Dec 2026 from the project doc claude/past-paper-tiers.md; «الجواب للموقوف علیہ», papers 1430–1441, + the 1447 paper)"
+}

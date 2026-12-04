@@ -1,0 +1,218 @@
+{
+ "book": "شرح نخبۃ الفکر",
+ "paper": "1",
+ "tier": "A",
+ "exams": "13/13",
+ "note": "No contents list (books/nukhba_toc.py) yet: `headings` stay empty until it exists; `taysir_headings` put the same topics on Taysir as «نخبہ کے پرچوں میں».",
+ "topics": [
+  {
+   "topic": "صحیح",
+   "tier": "A",
+   "years": [
+    1433,
+    1437,
+    1438,
+    1439
+   ],
+   "gist": "اما رجحانه من حيث الاتصال",
+   "headings": [],
+   "taysir_headings": [
+    "الصحيح",
+    "مراتب الصحيح"
+   ]
+  },
+  {
+   "topic": "غریب، فرد",
+   "tier": "A",
+   "years": [
+    1431,
+    1434,
+    1447
+   ],
+   "gist": "غریب، فرد مطلق و نسبی، عزیز",
+   "headings": [],
+   "taysir_headings": [
+    "المطلب الثالث: الغريب"
+   ]
+  },
+  {
+   "topic": "متواتر",
+   "tier": "A",
+   "years": [
+    1430,
+    1431,
+    1441
+   ],
+   "gist": "وتمسك كل قائل بدليل… متواتر",
+   "headings": [],
+   "taysir_headings": [
+    "المبحث الأول: الخبر المتواتر"
+   ]
+  },
+  {
+   "topic": "تدلیس، مرسل خفی",
+   "tier": "A",
+   "years": [
+    1434,
+    1438,
+    1439
+   ],
+   "gist": "اعتبار اللقي في التدليس",
+   "headings": [],
+   "taysir_headings": [
+    "المدلس",
+    "المرسل الخفي"
+   ]
+  },
+  {
+   "topic": "اقسام خبر: مشہور، عزیز، غریب",
+   "tier": "A",
+   "years": [
+    1431,
+    1432,
+    1435
+   ],
+   "gist": "الخبر اما ان يكون له طرق… متواتر، مشہور، عزیز، غریب",
+   "headings": [],
+   "taysir_headings": [
+    "المبحث الأول: تقسيم خبر الآحاد بالنسبة إلى عدد طرقه، وفيه ثلاثة مطالب",
+    "المطلب الأول: المشهور",
+    "المطلب الثاني: العزيز"
+   ]
+  },
+  {
+   "topic": "موضوع",
+   "tier": "B",
+   "years": [
+    1432,
+    1441
+   ],
+   "gist": "الطعن بكذب الراوي… موضوع",
+   "headings": [],
+   "taysir_headings": [
+    "الموضوع"
+   ]
+  },
+  {
+   "topic": "مختلف الحدیث، محکم",
+   "tier": "B",
+   "years": [
+    1432,
+    1433
+   ],
+   "gist": "مختلف الحديث وطرق دفع التعارض",
+   "headings": [],
+   "taysir_headings": [
+    "المحكم ومختلف الحديث"
+   ]
+  },
+  {
+   "topic": "صحابی",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "صحابی کی تعریف، تخلل ردت",
+   "headings": [],
+   "taysir_headings": [
+    "1- معرفة الصحابة"
+   ]
+  },
+  {
+   "topic": "حسن",
+   "tier": "B",
+   "years": [
+    1440
+   ],
+   "gist": "حسن صحيح، حسن غريب (ترمذی)",
+   "headings": [],
+   "taysir_headings": [
+    "الحسن",
+    "معنى قول الترمذي وغيره: «حديث حسن صحيح»"
+   ]
+  },
+  {
+   "topic": "علو و نزول سند",
+   "tier": "B",
+   "years": [
+    1440
+   ],
+   "gist": "موافقہ، بدل، مساوات، مصافحہ",
+   "headings": [],
+   "taysir_headings": [
+    "الإسناد العالي والنازل"
+   ]
+  },
+  {
+   "topic": "روایت بالمعنی",
+   "tier": "B",
+   "years": [
+    1437
+   ],
+   "gist": "واما الرواية بالمعنى",
+   "headings": [],
+   "taysir_headings": [
+    "رواية الحديث بالمعنى وشروطها"
+   ]
+  },
+  {
+   "topic": "جرح و تعدیل",
+   "tier": "B",
+   "years": [
+    1436
+   ],
+   "gist": "والآفة تدخل في هذا تارة من الهوى",
+   "headings": [],
+   "taysir_headings": [
+    "الفصل الثالث: مراتب الجرح والتعديل"
+   ]
+  },
+  {
+   "topic": "مقدمہ، تصانیف",
+   "tier": "B",
+   "years": [
+    1436
+   ],
+   "gist": "فان التصانيف في اصطلاح اهل الحديث",
+   "headings": [],
+   "taysir_headings": [
+    "2- أشهر المصنفات في علم المصطلح"
+   ]
+  },
+  {
+   "topic": "اقران، مدبج، سابق و لاحق",
+   "tier": "B",
+   "years": [
+    1435
+   ],
+   "gist": "وان اشترك اثنان عن شيخ… السابق واللاحق",
+   "headings": [],
+   "taysir_headings": [
+    "المدبج ورواية الأقران",
+    "السابق واللاحق"
+   ]
+  },
+  {
+   "topic": "شاذ، منکر، محفوظ",
+   "tier": "B",
+   "years": [
+    1430
+   ],
+   "gist": "عرف المحفوظ والشاذ والمعروف والمنكر",
+   "headings": [],
+   "taysir_headings": [
+    "المنكر",
+    "الفرق بينه وبين الشاذ",
+    "المعروف",
+    "الشاذ والمحفوظ"
+   ]
+  }
+ ],
+ "doubtful": [
+  "جرح و تعدیل (1436, «والآفة تدخل في هذا تارة من الهوى»: caution and bias in جرح) put on Taysir «الفصل الثالث: مراتب الجرح والتعديل» like the Taysir topic; the Nukhba passage is closer to «الفصل الأول: في الراوي وشروط قبوله».",
+  "اقسام خبر: مشہور، عزیز، غریب: on Taysir the المبحث (number of طرق) + المشهور + العزيز; الغريب carries the separate «غریب، فرد» topic. The «… متواتر» in the example wording is not marked again (متواتر has its own topic).",
+  "مقدمہ، تصانیف («فان التصانيف في اصطلاح اهل الحديث» = Nukhba's opening on books of the فن): Taysir «2- أشهر المصنفات في علم المصطلح».",
+  "علو و نزول سند («موافقہ، بدل، مساوات، مصافحہ»): Taysir «الإسناد العالي والنازل» (its sub-lines أقسام العلو/النزول inherit on cards)."
+ ],
+ "source": "src/data/past_paper_tiers.md (copied 2 Dec 2026 from the project doc claude/past-paper-tiers.md; «الجواب للموقوف علیہ», papers 1430–1441, + the 1447 paper)"
+}

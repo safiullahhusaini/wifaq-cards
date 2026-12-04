@@ -1,0 +1,83 @@
+{
+ "book": "تیسیر مصطلح الحدیث",
+ "paper": "1",
+ "tier": "B",
+ "exams": "1/13",
+ "note": "In the syllabus only since 1447; Taysir headings also show the Nukhba history of the same topic (papers_nukhba.json → taysir_headings).",
+ "topics": [
+  {
+   "topic": "جرح و تعدیل",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "مراتب جرح اور الفاظ",
+   "headings": [
+    "الفصل الثالث: مراتب الجرح والتعديل",
+    "مراتب الجرح وألفاظها"
+   ]
+  },
+  {
+   "topic": "حدیث قدسی",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "حدیث قدسی، قرآن سے فرق",
+   "headings": [
+    "المطلب الأول: الحديث القدسي",
+    "الفرق بينه وبين القرآن"
+   ]
+  },
+  {
+   "topic": "زیادۃ الثقات",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "زیادۃ الثقات، زیادہ فی المتن",
+   "headings": [
+    "المطلب الثالث: زيادات الثقات",
+    "حكم الزيادة في المتن"
+   ]
+  },
+  {
+   "topic": "ضعیف",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "ضعیف پر عمل (جمہور)",
+   "headings": [
+    "المقصد الأول: الضعيف",
+    "حكم العمل به"
+   ]
+  },
+  {
+   "topic": "متواتر",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "متواتر: تعریف، شرائط، حکم، اقسام",
+   "headings": [
+    "المبحث الأول: الخبر المتواتر"
+   ]
+  },
+  {
+   "topic": "مختلف الحدیث، محکم",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "دو مقبول متعارض حدیثیں",
+   "headings": [
+    "المحكم ومختلف الحديث"
+   ]
+  }
+ ],
+ "doubtful": [
+  "جرح و تعدیل («مراتب جرح اور الفاظ»): marked الفصل الثالث (its sub-lines get the card badge) and «مراتب الجرح وألفاظها»; «جدول مراتب الجرح والتعديل» (p. 146, in الفصل الثاني) not marked."
+ ],
+ "source": "src/data/past_paper_tiers.md (copied 2 Dec 2026 from the project doc claude/past-paper-tiers.md; «الجواب للموقوف علیہ», papers 1430–1441, + the 1447 paper)"
+}

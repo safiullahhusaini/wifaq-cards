@@ -1,0 +1,430 @@
+{
+ "book": "مشکوٰۃ المصابیح جلد اول",
+ "paper": "3",
+ "exams": "12",
+ "note": "No contents list yet (the Mishkat pages are built by m1_*.py): headings empty; kitab tiers are in past_paper_tiers.md.",
+ "topics": [
+  {
+   "topic": "مقدمہ: مصنف و کتاب کا تعارف",
+   "tier": "A",
+   "years": [
+    1430,
+    1431,
+    1432
+   ],
+   "gist": "مؤلف مشکوٰۃ کا نام و لقب",
+   "headings": []
+  },
+  {
+   "topic": "الایمان: کبائر اور ایمان",
+   "tier": "A",
+   "years": [
+    1430,
+    1431,
+    1439,
+    1447
+   ],
+   "gist": "لا يزني الزاني حين يزني وهو مؤمن",
+   "headings": []
+  },
+  {
+   "topic": "الایمان: اعتصام بالکتاب و السنۃ",
+   "tier": "A",
+   "years": [
+    1431,
+    1434,
+    1440
+   ],
+   "gist": "ثلاثة رهط… فمن رغب عن سنتي",
+   "headings": []
+  },
+  {
+   "topic": "الایمان: محبت رسول ﷺ",
+   "tier": "B",
+   "years": [
+    1441
+   ],
+   "gist": "لا يؤمن احدكم حتى اكون احب اليه",
+   "headings": []
+  },
+  {
+   "topic": "شعب ایمان، حیا",
+   "tier": "B",
+   "years": [
+    1437
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "وسوسہ",
+   "tier": "B",
+   "years": [
+    1437
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "تقدیر",
+   "tier": "B",
+   "years": [
+    1435
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "غلبہ اسلام",
+   "tier": "B",
+   "years": [
+    1434
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "بیعت، حدود کفارات",
+   "tier": "B",
+   "years": [
+    1433
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "حدیث جبرئیل، علامات قیامت",
+   "tier": "B",
+   "years": [
+    1432
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "العلم و فضائل القرآن: سبعہ احرف",
+   "tier": "A",
+   "years": [
+    1431,
+    1435,
+    1441
+   ],
+   "gist": "سبعة احرف، لكل آية ظهر وبطن",
+   "headings": []
+  },
+  {
+   "topic": "فضائل و آداب قرآن",
+   "tier": "B",
+   "years": [
+    1440
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "مسح خفین",
+   "tier": "B",
+   "years": [
+    1433,
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "آداب خلاء",
+   "tier": "B",
+   "years": [
+    1438,
+    1439
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "فضیلت وضو",
+   "tier": "B",
+   "years": [
+    1438
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "نواقض وضو (نیند)",
+   "tier": "B",
+   "years": [
+    1435
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "سؤر کلب",
+   "tier": "B",
+   "years": [
+    1434
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "مسواک",
+   "tier": "B",
+   "years": [
+    1434
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "وضو مما مست النار",
+   "tier": "B",
+   "years": [
+    1433
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "مواقیت، اسفار و تغلیس",
+   "tier": "A",
+   "years": [
+    1432,
+    1437,
+    1438,
+    1440
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "جمعہ",
+   "tier": "B",
+   "years": [
+    1433,
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "اذان و اقامت",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "امامت",
+   "tier": "B",
+   "years": [
+    1440
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "سجدہ تلاوت",
+   "tier": "B",
+   "years": [
+    1434
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "سجدہ کی کیفیت",
+   "tier": "B",
+   "years": [
+    1431
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "آمین بالجہر",
+   "tier": "B",
+   "years": [
+    1430
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "لحد و شق",
+   "tier": "B",
+   "years": [
+    1438,
+    1439
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "شہید کا غسل و نماز",
+   "tier": "B",
+   "years": [
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "عشر، نصاب",
+   "tier": "A",
+   "years": [
+    1431,
+    1440,
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "زکوٰۃ کی ادائیگی",
+   "tier": "B",
+   "years": [
+    1437,
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "مال مستفاد",
+   "tier": "B",
+   "years": [
+    1435
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "نیابت: صوم و حج عن المیت",
+   "tier": "A",
+   "years": [
+    1433,
+    1438,
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "حج بدل",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "اشتراط فی الحج",
+   "tier": "B",
+   "years": [
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "رمی جمار، سعی",
+   "tier": "B",
+   "years": [
+    1437
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "مساقات، مزارعت",
+   "tier": "B",
+   "years": [
+    1438,
+    1439
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "احیاء موات",
+   "tier": "B",
+   "years": [
+    1432,
+    1435
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "مصراۃ",
+   "tier": "B",
+   "years": [
+    1432,
+    1435
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "افلاس، شفعہ",
+   "tier": "B",
+   "years": [
+    1441
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "بیعتین فی بیعۃ، شرط",
+   "tier": "B",
+   "years": [
+    1437
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "محاقلہ، مزابنہ، عرایا",
+   "tier": "B",
+   "years": [
+    1434
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "رہن",
+   "tier": "B",
+   "years": [
+    1433
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "ثمن کلب، کسب",
+   "tier": "B",
+   "years": [
+    1430
+   ],
+   "gist": "",
+   "headings": []
+  },
+  {
+   "topic": "حفظ احادیث (۱۵ نمبر)",
+   "tier": "B",
+   "years": [
+    1447
+   ],
+   "gist": "پانچ احادیث لکھیں",
+   "headings": []
+  }
+ ],
+ "doubtful": [],
+ "source": "src/data/past_paper_tiers.md (copied 2 Dec 2026 from the project doc claude/past-paper-tiers.md; «الجواب للموقوف علیہ», papers 1430–1441, + the 1447 paper)"
+}

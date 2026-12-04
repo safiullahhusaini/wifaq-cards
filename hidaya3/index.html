@@ -64,7 +64,13 @@ section.how { margin-block-start: 26px; border-top: 1px solid var(--rule); paddi
 section.how h2 { margin: 0; font-size: 15px; }
 section.how ul { margin: 0; padding-inline-start: 18px; color: var(--muted); font-size: 13.5px; line-height: 2.1; }
 
-.note { margin: 6px 0 0; background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }</style>
+.note { margin: 6px 0 0; background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+.pmc { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.7; border-radius: 999px; padding: 0 9px; white-space: nowrap;
+  font-family: var(--ui, inherit); color: var(--matn); border: 1px solid var(--matn); background: transparent; }
+.pmc.a { color: #fff; background: var(--matn); }
+.pmc.nk { font-weight: 600; border-style: dashed; }
+.pmlegend { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.toc .sub .pmc { margin-inline-start: 4px; }</style>
 </head>
 <body>
 
@@ -74,6 +80,7 @@ section.how ul { margin: 0; padding-inline-start: 18px; color: var(--muted); fon
     <h1>ہدایہ جلد ثالث</h1>
     <p class="lead">کتابیں اسی ترتیب سے جیسے کتاب کی فہرست میں ہیں۔ کسی کتاب کو کھولیں تو اس کے باب اور فصلیں آتی ہیں، ہر فصل کے نیچے اس کے صفحات۔ اب تک 115 کارڈ۔</p>
     <p class="note">صفحہ نمبر ساتھیوں والے نسخے (مسلسل صفحات، جلد ثالث ص 1019 سے) کے ہیں۔ باب اور فصل کے صفحے اس نسخے کی فہرست سے ہیں؛ کارڈوں کے صفحے بشریٰ کے آٹھ جلدی نسخے (جلد ٥) سے حساب لگا کر، اس لیے کہیں کہیں ایک صفحہ آگے پیچھے ہو سکتا ہے۔</p>
+    <p class="pmlegend">پچھلے پرچوں کے نشان: «★ A» = تین یا زیادہ امتحانوں میں آیا، «B» = ایک دو بار، جس عنوان پر نشان نہیں وہ کبھی نہیں آیا (C)۔ سال 1430–1441 اور 1447 کے پرچوں سے («الجواب للموقوف علیہ» اور 1447 کا پرچہ)؛ 1442–1446 کے پرچے دستیاب نہیں۔ «کتاب: ★ A» = اس کتاب سے تین یا زیادہ امتحانوں میں سوال آیا؛ کتاب کھولیں تو اس کے باب اور فصل پر بھی نشان ہیں۔</p>
   </header>
   <div class="tochead">
     <h2>فہرست</h2>
@@ -81,13 +88,13 @@ section.how ul { margin: 0; padding-inline-start: 18px; color: var(--muted); fon
   </div>
   <p class="msg" id="msg" hidden></p>
   <ol class="toc">
-    <li><a class="row" href="sarf.html"><span class="tt" lang="ar">كتاب الصرف</span><span class="dots"></span><span class="pp">⁦1171–1180⁩</span></a><div class="sub"><b>15 کارڈ</b>، 2 اسباق (اس سال کی کلاس 2)</div></li>
-    <li><a class="row" href="kafala.html"><span class="tt" lang="ar">كتاب الكفالة</span><span class="dots"></span><span class="pp">⁦1181–1203⁩</span></a><div class="sub"><b>4 کارڈ</b>، 1 اسباق (اس سال کی کلاس 1)، 4 حصے</div></li>
-    <li><a class="row" href="hawala.html"><span class="tt" lang="ar">كتاب الحوالة</span><span class="dots"></span><span class="pp">⁦1204–1207⁩</span></a><div class="sub"><b>6 کارڈ</b>، 1 اسباق (اس سال کی کلاس 1)</div></li>
-    <li><a class="row" href="adab-qadi.html"><span class="tt" lang="ar">كتاب أدب القاضي</span><span class="dots"></span><span class="pp">⁦1208–1238⁩</span></a><div class="sub"><b>16 کارڈ</b>، 3 اسباق (اس سال کی کلاس 3)، 8 حصے</div></li>
-    <li><a class="row" href="shahada.html"><span class="tt" lang="ar">كتاب الشهادة</span><span class="dots"></span><span class="pp">⁦1239–1266⁩</span></a><div class="sub"><b>42 کارڈ</b>، 5 اسباق (اس سال کی کلاس 5)، 7 حصے</div></li>
-    <li><a class="row" href="rujoo.html"><span class="tt" lang="ar">كتاب الرجوع عن الشهادة</span><span class="dots"></span><span class="pp">⁦1267–1272⁩</span></a><div class="sub"><b>11 کارڈ</b>، 1 اسباق (اس سال کی کلاس 1)</div></li>
-    <li><a class="row" href="wakala.html"><span class="tt" lang="ar">كتاب الوكالة</span><span class="dots"></span><span class="pp">⁦1273–1303⁩</span></a><div class="sub"><b>21 کارڈ</b>، 3 اسباق (اس سال کی کلاس 3)، 8 حصے</div></li>
+    <li><a class="row" href="sarf.html"><span class="tt" lang="ar">كتاب الصرف</span><span class="dots"></span><span class="pp">⁦1171–1180⁩</span></a><div class="sub"><b>15 کارڈ</b>، 2 اسباق (اس سال کی کلاس 2) <span class="pmc a">کتاب: <bdi dir="rtl">★ A</bdi></span><span class="pmc a" title="صرف: وعقد الصرف ما وقع على جنس الاثمان"><bdi dir='rtl'>★ A</bdi> · ۱۴۳۲، ۱۴۳۶، ۱۴۳۹</span></div></li>
+    <li><a class="row" href="kafala.html"><span class="tt" lang="ar">كتاب الكفالة</span><span class="dots"></span><span class="pp">⁦1181–1203⁩</span></a><div class="sub"><b>4 کارڈ</b>، 1 اسباق (اس سال کی کلاس 1)، 4 حصے <span class="pmc b">کتاب: <bdi dir="rtl">B</bdi></span><span class="pmc b" title="کفالہ: ولا تكفل عن البائع بالثمن"><bdi dir='rtl'>B</bdi> · ۱۴۴۰</span></div></li>
+    <li><a class="row" href="hawala.html"><span class="tt" lang="ar">كتاب الحوالة</span><span class="dots"></span><span class="pp">⁦1204–1207⁩</span></a><div class="sub"><b>6 کارڈ</b>، 1 اسباق (اس سال کی کلاس 1) <span class="pmc a">کتاب: <bdi dir="rtl">★ A</bdi></span><span class="pmc a" title="حوالہ: واذا طالب المحيل المحتال"><bdi dir='rtl'>★ A</bdi> · ۱۴۳۰، ۱۴۳۸، ۱۴۳۹</span></div></li>
+    <li><a class="row" href="adab-qadi.html"><span class="tt" lang="ar">كتاب أدب القاضي</span><span class="dots"></span><span class="pp">⁦1208–1238⁩</span></a><div class="sub"><b>16 کارڈ</b>، 3 اسباق (اس سال کی کلاس 3)، 8 حصے <span class="pmc a">کتاب: <bdi dir="rtl">★ A</bdi></span><span class="pmc a" title="قاضی کے فیصلے: ويجلس للحكم جلوسا ظاهرا في المسجد"><bdi dir='rtl'>★ A</bdi> · ۱۴۳۱، ۱۴۳۲، ۱۴۳۵</span></div></li>
+    <li><a class="row" href="shahada.html"><span class="tt" lang="ar">كتاب الشهادة</span><span class="dots"></span><span class="pp">⁦1239–1266⁩</span></a><div class="sub"><b>42 کارڈ</b>، 5 اسباق (اس سال کی کلاس 5)، 7 حصے <span class="pmc a">کتاب: <bdi dir="rtl">★ A</bdi></span><span class="pmc b" title="شہادت (حدود و قصاص میں عورتوں کی شہادت): "><bdi dir='rtl'>B</bdi> · ۱۴۳۴، ۱۴۳۷</span></div></li>
+    <li><a class="row" href="rujoo.html"><span class="tt" lang="ar">كتاب الرجوع عن الشهادة</span><span class="dots"></span><span class="pp">⁦1267–1272⁩</span></a><div class="sub"><b>11 کارڈ</b>، 1 اسباق (اس سال کی کلاس 1) </div></li>
+    <li><a class="row" href="wakala.html"><span class="tt" lang="ar">كتاب الوكالة</span><span class="dots"></span><span class="pp">⁦1273–1303⁩</span></a><div class="sub"><b>21 کارڈ</b>، 3 اسباق (اس سال کی کلاس 3)، 8 حصے <span class="pmc b">کتاب: <bdi dir="rtl">B</bdi></span><span class="pmc b" title="وکالت: الوكالة بالخصومة… الا في الحدود والقصاص"><bdi dir='rtl'>B</bdi> · ۱۴۳۷، ۱۴۴۷</span></div></li>
   </ol>
   <section class="how">
     <h2>استعمال</h2>

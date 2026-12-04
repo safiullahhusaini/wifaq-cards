@@ -1,0 +1,63 @@
+{
+ "book": "آئینہ قادیانیت",
+ "paper": "1",
+ "tier": "A",
+ "exams": "10/13",
+ "note": "No contents list or cards yet: headings empty.",
+ "topics": [
+  {
+   "topic": "حیات و نزول عیسیٰؑ",
+   "tier": "A",
+   "years": [
+    1433,
+    1434,
+    1435,
+    1436,
+    1437,
+    1438,
+    1439,
+    1440,
+    1441,
+    1447
+   ],
+   "gist": "حیات مسیح پر عقلی شبہات؛ وجوہ تکفیر",
+   "headings": []
+  },
+  {
+   "topic": "ختم نبوت",
+   "tier": "A",
+   "years": [
+    1433,
+    1434,
+    1435,
+    1437,
+    1438,
+    1439,
+    1441,
+    1447
+   ],
+   "gist": "خاتم النبیین میں تحریف؛ لاہوری و قادیانی فرق",
+   "headings": []
+  },
+  {
+   "topic": "مرزا کے دعوے، تکفیر",
+   "tier": "B",
+   "years": [
+    1440
+   ],
+   "gist": "مرزا کے دعووں کے مراحل، وجوہ کفر",
+   "headings": []
+  },
+  {
+   "topic": "وحی، الہام، کشف",
+   "tier": "B",
+   "years": [
+    1436
+   ],
+   "gist": "وحی، الہام، کشف؛ قادیانی استدلال",
+   "headings": []
+  }
+ ],
+ "doubtful": [],
+ "source": "src/data/past_paper_tiers.md (copied 2 Dec 2026 from the project doc claude/past-paper-tiers.md; «الجواب للموقوف علیہ», papers 1430–1441, + the 1447 paper)"
+}
