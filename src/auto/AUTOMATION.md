@@ -102,6 +102,10 @@ The user (1 Dec): "we need more cards in a given time, but do not compromise qua
 9. **Audio**: in this site repo, `<slug>/audio/`, published by `audio.yml` like Hidaya's (`eng-audio-books`; the Daily makes the Opus copies). The site must stay under 1 GB: the workflow stops at 950 MB and leaves a panel note. Mishkat audio waits for a second repo later. Until `eng-audio-books` is done, cards show the timestamp only.
 10. **Past papers**: `eng-papers-all` puts the exam-history marks on every paper's pages from `src/data/past_paper_tiers.md`; once done, every build marks new cards by itself, so lessons never wait for it. Do it before more lessons when it is still `todo` (it is the user's priority, 2 Dec).
 
+## 5c. Recordings follow the cards (user, 4 Dec 2026, standing)
+
+For Tibyan, Baydawi, Taysir and Nukhba, a lesson is finished only when its recording is live next to its cards, as for Hidaya. First do `eng-audio-books` (it is first in the queue, and covers every lesson carded so far: tibyan 03-01, 03-02, 03-08, 03-09, 03-15 and all of taysir), then after each batch confirm the audio commit landed and say so in the runs line. Never leave carded lessons without audio.
+
 ## 6. Engineering items
 
 `eng` items in the queue say what they need (`needs`) and what done means (`done_when`). Work on one only when its needs are met. Test like the earlier sessions did (local build, Playwright, byte-compare of pages that should not change). Record the result in HANDOVER and close the item.
