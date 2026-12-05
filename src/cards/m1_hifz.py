@@ -14,9 +14,14 @@ assert sorted(SHARH) == sorted(n for _, n, *_ in H), "every hifz hadith needs a 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.environ.get("CARDS_HOME", "")
 
+# Number printed in the user's Bushra Mishkat: same as al-Albani's except باب حفظ اللسان, where it is one less (4811–4829).
+def bushra_no(g, n):
+    return n - 1 if g == "lisan" else n
+
+
 data = {
     "groups": [{"k": k, "t": t, "d": d} for k, t, d in GROUPS],
-    "h": [{"g": g, "n": n, "s": s, "i": i, "m": m, "t": t, "note": note, "ai": ai, "tr": TR[n],
+    "h": [{"g": g, "n": n, "b": bushra_no(g, n), "s": s, "i": i, "m": m, "t": t, "note": note, "ai": ai, "tr": TR[n],
            "sh": {"v": SHARH[n][0], "p": SHARH[n][1], "h": SHARH[n][2], "pts": SHARH[n][3]}}
           for g, n, s, i, m, t, note, ai in H],
 }
@@ -153,7 +158,7 @@ footer { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 12px;
 
   <footer>
     <div>«یاد ہو گئی» دبائیں تو دہرائی خود بتائی جائے گی: 2 دن، پھر 7 دن، پھر 21 دن بعد۔ یہ حساب صرف اسی فون کے براؤزر میں رہتا ہے۔</div>
-    <div>متن: مشکوٰۃ المصابیح، مظاہر حق جدید (دار الاشاعت) میں چھپے متن کے مطابق؛ جہاں البانی کے نسخے میں فرق ہے وہ اسی حدیث کے نوٹ میں لکھا ہے۔ کتاب الایمان کی حدیثیں بشریٰ کے نسخے سے بھی ملا لی گئی ہیں؛ اسی کی طرح ہر صحابی کے نام کے ساتھ «رضي الله عنه» لکھا ہے۔ نمبر البانی کے نسخے کے۔ «تشریح» مظاہر حق کی شرح کا مختصر خلاصہ ہے، ہر جگہ جلد اور صفحہ لکھا ہے۔ پہلی تین فصلوں کے اعراب sunnah.com سے؛ باب حفظ اللسان کے اعراب AI نے لگائے ہیں — اپنے نسخے سے ملا لیں۔ ہر حدیث کا «ترجمہ» بٹن اردو ترجمہ کھولتا ہے؛ یہ ترجمہ AI کا ہے، کسی چھپے ہوئے ترجمے سے نہیں لیا گیا۔</div>
+    <div>متن: مشکوٰۃ المصابیح، مظاہر حق جدید (دار الاشاعت) میں چھپے متن کے مطابق؛ جہاں البانی کے نسخے میں فرق ہے وہ اسی حدیث کے نوٹ میں لکھا ہے۔ تمام 38 حدیثیں بشریٰ کے نسخے سے بھی ملا لی گئی ہیں اور جہاں فرق تھا وہاں بشریٰ کے مطابق ہیں؛ اسی کی طرح ہر صحابی کے نام کے ساتھ «رضي الله عنه» لکھا ہے۔ نمبر بشریٰ کے نسخے کے (باب حفظ اللسان میں البانی کے نسخے سے ایک کم)۔ «تشریح» مظاہر حق کی شرح کا مختصر خلاصہ ہے، ہر جگہ جلد اور صفحہ لکھا ہے۔ پہلی تین فصلوں کے اعراب sunnah.com سے؛ باب حفظ اللسان کے اعراب AI نے لگائے ہیں — اپنے نسخے سے ملا لیں۔ ہر حدیث کا «ترجمہ» بٹن اردو ترجمہ کھولتا ہے؛ یہ ترجمہ AI کا ہے، کسی چھپے ہوئے ترجمے سے نہیں لیا گیا۔</div>
   </footer>
 </div>
 
@@ -219,7 +224,7 @@ function cardHtml(h, idx) {
   else acts += '<span class="next">تینوں دہرائیاں مکمل</span>';
   if (I.k !== "todo") acts += '<button type="button" class="undo" data-undo="' + h.n + '">دوبارہ شروع</button>';
   return '<article id="h' + h.n + '" class="' + (I.k === "todo" ? "" : "done") + '">' +
-    '<div class="head"><span class="n">' + idx + '</span><span class="sah">' + esc(h.s) + '</span><span class="mno">مشکوٰۃ ' + h.n + '</span>' +
+    '<div class="head"><span class="n">' + idx + '</span><span class="sah">' + esc(h.s) + '</span><span class="mno">مشکوٰۃ ' + h.b + '</span>' +
     (stTxt ? '<span class="st ' + I.k + '">' + stTxt + '</span>' : "") + '</div>' +
     body + (notes.length ? '<div class="notes">' + notes.join("") + '</div>' : "") + trans + sharh + '<div class="acts">' + acts + '</div></article>';
 }
