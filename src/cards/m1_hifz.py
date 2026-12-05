@@ -5,20 +5,23 @@ Progress is kept in this phone's browser only (localStorage), like the tracker's
 """
 import json, os
 from m1_hifz_data import GROUPS, H
+from m1_hifz_tr import TR
+
+assert sorted(TR) == sorted(n for _, n, *_ in H), "every hifz hadith needs a translation"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.environ.get("CARDS_HOME", "")
 
 data = {
     "groups": [{"k": k, "t": t, "d": d} for k, t, d in GROUPS],
-    "h": [{"g": g, "n": n, "s": s, "i": i, "m": m, "t": t, "note": note, "ai": ai}
+    "h": [{"g": g, "n": n, "s": s, "i": i, "m": m, "t": t, "note": note, "ai": ai, "tr": TR[n]}
           for g, n, s, i, m, t, note, ai in H],
 }
 
 PAGE = r"""<title>حفظِ احادیث</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
 <style>
 :root {
   --paper: #FDFCFB; --surface: #FFFFFF; --ink: #1F1A1B; --muted: #6E6566; --rule: #E9E3E2;
@@ -26,6 +29,7 @@ PAGE = r"""<title>حفظِ احادیث</title>
   --book: #2B4B7E; --book-tint: #E8EEF8; --ai: #8A5A00; --ai-tint: #FBF0DA; --focus: #2B4B7E;
   --shadow: 0 1px 2px rgba(31,26,27,.05), 0 4px 16px rgba(31,26,27,.05);
   --ui: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;
   --arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -100,6 +104,12 @@ article.done { border-color: color-mix(in srgb, var(--teacher) 35%, var(--rule))
 .btn.main { border-color: var(--teacher); color: var(--teacher); }
 .btn.main.due { border-color: var(--matn); color: var(--matn); }
 .btn.show { border-color: var(--book); color: var(--book); }
+.btn.tr { border-color: var(--ai); color: var(--ai); }
+.btn.tr[aria-expanded="true"] { background: var(--ai-tint); }
+.trans { margin: 0; background: var(--paper); border: 1px solid var(--rule); border-inline-start: 3px solid var(--ai); border-radius: 8px;
+  padding: 6px 12px 10px; display: grid; gap: 2px; }
+.trans p { margin: 0; font-family: var(--urdu); font-size: 16px; line-height: 2.3; text-align: justify; text-align-last: right; }
+.trans p.note.ai { font-family: var(--ui); font-size: 12px; line-height: 1.9; text-align: start; text-align-last: auto; margin-top: 4px; }
 .next { color: var(--muted); font-size: 12.5px; }
 .undo { cursor: pointer; border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; margin-inline-start: auto; padding: 4px 0; }
 .empty { color: var(--muted); font-size: 14px; padding-block: 24px; text-align: center; }
@@ -132,7 +142,7 @@ footer { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 12px;
 
   <footer>
     <div>«یاد ہو گئی» دبائیں تو دہرائی خود بتائی جائے گی: 2 دن، پھر 7 دن، پھر 21 دن بعد۔ یہ حساب صرف اسی فون کے براؤزر میں رہتا ہے۔</div>
-    <div>متن: مشکوٰۃ المصابیح (تحقیق البانی)، نمبر اسی نسخے کے۔ پہلی تین فصلوں کے اعراب sunnah.com سے؛ باب حفظ اللسان کے اعراب AI نے لگائے ہیں — اپنے نسخے سے ملا لیں۔ جہاں کتاب میں تخریج نہیں لکھی وہاں «بخاری و مسلم» اردو میں لکھا ہے۔</div>
+    <div>متن: مشکوٰۃ المصابیح (تحقیق البانی)، نمبر اسی نسخے کے۔ پہلی تین فصلوں کے اعراب sunnah.com سے؛ باب حفظ اللسان کے اعراب AI نے لگائے ہیں — اپنے نسخے سے ملا لیں۔ ہر حدیث کا «ترجمہ» بٹن اردو ترجمہ کھولتا ہے؛ یہ ترجمہ AI کا ہے، کسی چھپے ہوئے ترجمے سے نہیں لیا گیا۔ جہاں کتاب میں تخریج نہیں لکھی وہاں «بخاری و مسلم» اردو میں لکھا ہے۔</div>
   </footer>
 </div>
 
@@ -160,6 +170,7 @@ function info(n) {
   return { k: due <= today() ? "due" : "ok", due };
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const trOpen = new Set();
 const NO_TAK = "بخاری و مسلم";
 
 function hintHtml(h) {
@@ -180,8 +191,11 @@ function cardHtml(h, idx) {
   if (open && h.t === "~") notes.push('<p class="note">تخریج: ' + NO_TAK + ' (کتاب میں لکھی نہیں)</p>');
   if (open && h.note) notes.push('<p class="note">' + esc(h.note) + '</p>');
   if (open && h.ai) notes.push('<p class="note ai">اعراب AI کے — اپنے نسخے سے ملا لیں</p>');
+  const tOpen = trOpen.has(h.n);
+  const trans = tOpen ? '<div class="trans" id="t' + h.n + '"><p class="note ai">ترجمہ AI کا — استاد یا کسی معتبر ترجمے سے ملا لیں</p><p>' + esc(h.tr) + '</p></div>' : "";
   let acts = "";
   if (!open) acts += '<button type="button" class="btn show" data-show="' + h.n + '">متن دکھائیں</button>';
+  acts += '<button type="button" class="btn tr" data-tr="' + h.n + '" aria-expanded="' + tOpen + '" aria-controls="t' + h.n + '">' + (tOpen ? "ترجمہ چھپائیں" : "ترجمہ") + '</button>';
   if (I.k === "todo") acts += '<button type="button" class="btn main" data-mark="' + h.n + '">یاد ہو گئی</button>';
   else if (I.k === "due") acts += '<button type="button" class="btn main due" data-rev="' + h.n + '">دہرائی کر لی</button>';
   else if (I.k === "ok") acts += '<span class="next">اگلی دہرائی: ' + fmt(I.due) + '</span>';
@@ -190,7 +204,7 @@ function cardHtml(h, idx) {
   return '<article id="h' + h.n + '" class="' + (I.k === "todo" ? "" : "done") + '">' +
     '<div class="head"><span class="n">' + idx + '</span><span class="sah">' + esc(h.s) + '</span><span class="mno">مشکوٰۃ ' + h.n + '</span>' +
     (stTxt ? '<span class="st ' + I.k + '">' + stTxt + '</span>' : "") + '</div>' +
-    body + (notes.length ? '<div class="notes">' + notes.join("") + '</div>' : "") + '<div class="acts">' + acts + '</div></article>';
+    body + (notes.length ? '<div class="notes">' + notes.join("") + '</div>' : "") + trans + '<div class="acts">' + acts + '</div></article>';
 }
 function render() {
   let done = 0, due = 0;
@@ -221,6 +235,7 @@ document.addEventListener("click", e => {
   if (d.mode) { mode = d.mode; shown.clear(); try { localStorage.setItem(KEY + "-mode", mode); } catch (x) {} render(); return; }
   if (d.f) { filt = d.f; render(); return; }
   if (d.show) { shown.add(+d.show); render(); return; }
+  if (d.tr) { const n = +d.tr; trOpen.has(n) ? trOpen.delete(n) : trOpen.add(n); render(); const nb = document.querySelector('[data-tr="' + n + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
   if (d.mark) { st[d.mark] = { m: iso(today()), r: 0 }; }
   else if (d.rev) { const s = st[d.rev]; s.r += 1; s.m = iso(today()); }
   else if (d.undo) { if (!confirm("اس حدیث کا حساب صاف کر دیں؟")) return; delete st[d.undo]; }
