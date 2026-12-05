@@ -92,7 +92,7 @@ article.done { border-color: color-mix(in srgb, var(--teacher) 35%, var(--rule))
 .st.due { color: var(--matn); background: var(--matn-tint); }
 .st.firm { color: var(--book); background: var(--book-tint); }
 .txt { font-family: var(--arabic); font-size: 21px; line-height: 2.05; margin: 0; text-align: justify; text-align-last: right; }
-.txt .isnad { color: var(--muted); font-size: 18px; }
+.txt .isnad { color: var(--ink); }
 .txt .tak { color: var(--book); font-size: 17px; white-space: nowrap; }
 .hint { font-family: var(--arabic); font-size: 21px; line-height: 2; margin: 0; }
 .hint .rest { color: transparent; text-shadow: 0 0 9px color-mix(in srgb, var(--ink) 55%, transparent); user-select: none; }
@@ -142,7 +142,7 @@ footer { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 12px;
 
   <footer>
     <div>«یاد ہو گئی» دبائیں تو دہرائی خود بتائی جائے گی: 2 دن، پھر 7 دن، پھر 21 دن بعد۔ یہ حساب صرف اسی فون کے براؤزر میں رہتا ہے۔</div>
-    <div>متن: مشکوٰۃ المصابیح (تحقیق البانی)، نمبر اسی نسخے کے۔ پہلی تین فصلوں کے اعراب sunnah.com سے؛ باب حفظ اللسان کے اعراب AI نے لگائے ہیں — اپنے نسخے سے ملا لیں۔ ہر حدیث کا «ترجمہ» بٹن اردو ترجمہ کھولتا ہے؛ یہ ترجمہ AI کا ہے، کسی چھپے ہوئے ترجمے سے نہیں لیا گیا۔ جہاں کتاب میں تخریج نہیں لکھی وہاں «بخاری و مسلم» اردو میں لکھا ہے۔</div>
+    <div>متن: مشکوٰۃ المصابیح (تحقیق البانی)، نمبر اسی نسخے کے۔ پہلی تین فصلوں کے اعراب sunnah.com سے؛ باب حفظ اللسان کے اعراب AI نے لگائے ہیں — اپنے نسخے سے ملا لیں۔ ہر حدیث کا «ترجمہ» بٹن اردو ترجمہ کھولتا ہے؛ یہ ترجمہ AI کا ہے، کسی چھپے ہوئے ترجمے سے نہیں لیا گیا۔</div>
   </footer>
 </div>
 
