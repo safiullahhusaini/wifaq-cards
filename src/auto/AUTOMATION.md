@@ -106,6 +106,19 @@ The user (1 Dec): "we need more cards in a given time, but do not compromise qua
 
 For Tibyan, Baydawi, Taysir and Nukhba, a lesson is finished only when its recording is live next to its cards, as for Hidaya. First do `eng-audio-books` (it is first in the queue, and covers every lesson carded so far: tibyan 03-01, 03-02, 03-08, 03-09, 03-15 and all of taysir), then after each batch confirm the audio commit landed and say so in the runs line. Never leave carded lessons without audio.
 
+## 5d. Mishkat 1 and 2 from Mazahir Haq (since 5 Dec 2026, the user's decision)
+
+The user (5 Dec): make the Mishkat cards from **مظاہر حق جدید** (Dar ul Isha'at, 5 vols, scanned, in wifaq-data `refs/mazahir-haq/`), not from the class recordings: a card per hadith with the hadith (Arabic), its translation, a short تشریح (like the hifz page's «تشریح») and the hard words with meanings (like Hidaya's لغات), arranged كتاب → باب → الفصل الأول/الثاني/الثالث with the running hadith number, and the past-paper marks (`src/data/past_paper_tiers.md`). **Gemini does the bulk for free in GitHub Actions; Claude only checks and builds** (the weekly Claude limit is the constraint: 10% used on the first day of the 5 Dec week).
+
+**Copyright (decided 5 Dec):** the book's imprint says «جملہ حقوق ملکیت بحق دار الاشاعت کراچی محفوظ ہیں» and the site is public. So the public cards never carry Mazahir Haq's translation or commentary verbatim beyond a short quoted phrase: translation and تشریح are written fresh, faithful to Mazahir Haq's meaning and keeping its key terms, each card citing «مظاہر حق ج N ص M» so students can read the original. Its full OCR text stays in the private wifaq-data. The Arabic hadith text comes from the digital Mishkat used for the hifz page (public domain), not from the scans.
+
+1. **OCR (Gemini, `eng-mishkat-ocr`)**: pages of Mazahir Haq → `wifaq-data/refs/mazahir-haq/ocr/v<N>/p<NNNN>.md` (Urdu and Arabic exactly, with the book's hadith numbers, باب/فصل headings and the labels ترجمہ/تشریح/لغات kept). A daily page budget that leaves the transcription of the four books its quota first.
+2. **Draft (Gemini, `eng-mishkat-cards`)**: one request per باب (or part of it): the OCR pages of that باب + the Arabic hadith with numbers → JSON per hadith `{n, kitab, bab, fasl, title, tarjuma, tashreeh (≤ 4 short lines), lughat: [[ar, ur], …], ref: "ج1 ص86", notes}` in wifaq-data `mishkat/cards/`. The prompt states the copyright rule above.
+3. **Check (Claude, night run)**: a script checks every card (number sequence vs the digital Mishkat, every field, length limits, ref page inside the باب's OCR pages, no run of 12+ words copied from the OCR). Then one Opus agent per batch compares cards with the OCR pages: **every** hadith in an A-tier past-paper topic, and **1 in 10** of the rest (more if it finds errors: ≥ 2 wrong cards in a sample → check that whole باب). It fixes what it finds.
+4. **Publish**: copy checked cards into `src/cards/mishkat/` and build `mishkat1/`, `mishkat2/` pages (كتاب → باب → فصل, page/number jump, past-paper chips per باب; the hifz page stays). No Mishkat audio yet (5c of the books doesn't apply; a second repo later).
+5. **Order**: first the one-باب test (`eng-mishkat-test`), shown to the user before scaling; then A-tier kitabs (Mishkat 1: الإيمان، الصلاة، البيوع، الطهارة، الزكاة; Mishkat 2: النكاح، الفتن، القصاص), then the rest in book order.
+6. **Budget**: the Mishkat check takes at most a third of a night run; the four books keep priority.
+
 ## 6. Engineering items
 
 `eng` items in the queue say what they need (`needs`) and what done means (`done_when`). Work on one only when its needs are met. Test like the earlier sessions did (local build, Playwright, byte-compare of pages that should not change). Record the result in HANDOVER and close the item.

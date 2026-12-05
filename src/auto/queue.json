@@ -1,5 +1,5 @@
 {
- "updated": "2 Dec 2026, 11:15 pm (chat: eng-papers-all, eng-audio-books; audio host decided)",
+ "updated": "5 Dec 2026, 9:15 pm (chat: Mishkat from Mazahir Haq, AUTOMATION 5d)",
  "settings": {
   "paused": false,
   "max_lessons_per_run": 3,
@@ -1331,11 +1331,11 @@
   {
    "id": "eng-mishkat-site",
    "kind": "eng",
-   "state": "blocked",
+   "state": "done",
    "title": "Mishkat pages: كتاب → باب → الفصل الأول/الثاني/الثالث, running hadith number on every card, hadith-card brief (teacher's additions + hard words, background only when given)",
    "needs": "user's answer on the classmates' Mishkat edition and its numbering (q-mishkat-edition) + book text source",
    "done_when": "m1 sample rebuilt in the new layout with hadith numbers; BRIEF_mishkat.md written; Mishkat lessons added to the queue",
-   "note": "11 Oct: user dropped Mishkat title + contents photos (Bushra 3rd ed., Saharanpuri hashiya; vol 1 الإيمان–الفرائض, vol 2 النكاح–الفتن); catalogue in src/auto/from-me.md. Still missing: a text page showing the hadith numbering (asked on the panel note reply 12 Oct)."
+   "note": "11 Oct: user dropped Mishkat title + contents photos (Bushra 3rd ed., Saharanpuri hashiya; vol 1 الإيمان–الفرائض, vol 2 النكاح–الفتن); catalogue in src/auto/from-me.md. Still missing: a text page showing the hadith numbering (asked on the panel note reply 12 Oct). | 5 Dec 2026: replaced by the Mazahir Haq flow, AUTOMATION 5d (eng-mishkat-ocr, -test, -cards, -pages)."
   },
   {
    "id": "eng-other-books",
@@ -1666,6 +1666,42 @@
    "why": "classmates listen to the teacher at each card",
    "priority": "first",
    "result": "5 Dec: publish_audio.py handles <slug>/audio for the 4 books (RECORDING→index.csv, -pN parts, parts.json, 950 MB guard); audio.yml triggers on books card pushes and adds the 4 folders; books_site AUDIO=True; local test: taysir/tibyan play button sets audio src, recordings sheet + download shown, no JS errors"
+  },
+  {
+   "id": "eng-mishkat-ocr",
+   "kind": "eng",
+   "book": "mishkat",
+   "state": "todo",
+   "claim": null,
+   "created": "2026-12-05",
+   "title": "OCR of مظاہر حق جدید (wifaq-data refs/mazahir-haq, vols 1–5; vols 2–3 fetched 5 Dec by fetch_refs.yml) with Gemini in a GitHub workflow (`mishkat.yml`, reuse retx_core's Gemini lanes and keys): one page image per request (pdftoppm 150 dpi), prompt: exact Urdu and Arabic, keep hadith numbers, باب/فصل headings, the ترجمہ/تشریح/لغات labels, no added words; output wifaq-data refs/mazahir-haq/ocr/v<N>/p<NNNN>.md + an index (page → first/last hadith number). First TEST models on 6 pages of vol 1 (pp. 86–91, كتاب الإيمان, the hifz pages): a Flash-Lite model (own quota) vs the Flash models the transcription uses; one Opus agent compares with the page images and picks the cheapest model that is accurate. Daily page budget in daily_config `mishkat.ocr_pages_per_day`, run after the transcription so the four books keep their quota.",
+   "needs": "nothing",
+   "done_when": "model chosen (recorded with the test result in HANDOVER), workflow running daily, كتاب الإيمان pages OCR'd",
+   "why": "the Mishkat cards come from this text, for free"
+  },
+  {
+   "id": "eng-mishkat-test",
+   "kind": "eng",
+   "book": "mishkat",
+   "state": "todo",
+   "claim": null,
+   "created": "2026-12-05",
+   "title": "One-باب test of the Mishkat flow (AUTOMATION 5d): كتاب الإيمان الفصل الأول (Mishkat 1): Gemini drafts the cards from the OCR pages + the digital Mishkat Arabic; mechanical checks; Opus checks ALL of them against the page images; build a test page mishkat1/iman.html; compare its تشریح with the hifz page's for the overlapping hadith. Put a panel question with the link: «Mishkat test: OK to scale? Anything to change?» and wait for the user's answer before eng-mishkat-cards scales up (other work continues).",
+   "needs": "eng-mishkat-ocr (Iman pages)",
+   "done_when": "test page live, Opus error count recorded, panel question asked",
+   "why": "the user approves the format before thousands of cards"
+  },
+  {
+   "id": "eng-mishkat-cards",
+   "kind": "eng",
+   "book": "mishkat",
+   "state": "blocked",
+   "claim": null,
+   "created": "2026-12-05",
+   "title": "Scale the Mishkat flow (AUTOMATION 5d) kitab by kitab: A-tier kitabs first, then book order; Gemini drafts daily as OCR arrives; each night run checks (script + Opus sample) and publishes what is ready.",
+   "needs": "the user's OK on eng-mishkat-test (panel)",
+   "done_when": "all of Mishkat 1 and 2 carded",
+   "why": "two of the six papers"
   },
   {
    "id": "eng-toc-tibyan",
