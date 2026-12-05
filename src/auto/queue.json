@@ -41,7 +41,7 @@
    "parallel_draft_agents": 2,
    "qa": "focused (full for a book's first 3 lessons)",
    "screenshots": "only when a book's page is first built or its layout changes",
-   "next_qa_note": "5 Dec: tibyan 04-06..04-26 full QA: 3, 6, 2, 10 wrong lines (untraceable Arabic, glosses, R tags). Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
+   "next_qa_note": "6 Dec: tibyan 05-03/05-17/06-14 full QA: 10, 8, 11 fixes (0 wrong rulings; glosses/tags/quotes). Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
   },
   "updated_note": "1 Dec 2026: book_order + lean settings for the four books"
  },
@@ -1951,14 +1951,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-05-03 التبيان.mp4",
    "minutes": 47.0,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-05T19:52:19.481074+00:00",
-    "by": "scheduled run 6 Dec"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 76% (3 Dec Daily)"
+   "repair": "fixed 76% (3 Dec Daily)",
+   "cards": 10,
+   "qa": "full QA: 10 wrong lines fixed (attribution, quote, tags, untraceable glosses), 0 left"
   },
   {
    "id": "tibyan-2025-05-11",
@@ -1984,14 +1983,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-05-17 التبيان.mp4",
    "minutes": 50.7,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-05T19:52:19.481074+00:00",
-    "by": "scheduled run 6 Dec"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 77% (3 Dec)"
+   "repair": "fixed 77% (3 Dec)",
+   "cards": 6,
+   "qa": "full QA: 8 wrong lines fixed (tags on Urdu lines, 2 quotes not read, one report stated flat), 0 left"
   },
   {
    "id": "tibyan-2025-05-24",
@@ -2032,14 +2030,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-06-14 التبيان.mp4",
    "minutes": 49.1,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-05T19:52:19.481074+00:00",
-    "by": "scheduled run 6 Dec"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 83% (3 Dec Daily)"
+   "repair": "fixed 83% (3 Dec Daily)",
+   "cards": 9,
+   "qa": "full QA: 0 wrong rulings/attributions, 11 smaller fixes (glosses, timestamps, 2 claims beyond source), 0 left"
   },
   {
    "id": "tibyan-2025-06-21",
