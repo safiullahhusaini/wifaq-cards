@@ -6,15 +6,18 @@ Progress is kept in this phone's browser only (localStorage), like the tracker's
 import json, os
 from m1_hifz_data import GROUPS, H
 from m1_hifz_tr import TR
+from m1_hifz_sharh import SHARH
 
 assert sorted(TR) == sorted(n for _, n, *_ in H), "every hifz hadith needs a translation"
+assert sorted(SHARH) == sorted(n for _, n, *_ in H), "every hifz hadith needs a تشریح"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HOME = os.environ.get("CARDS_HOME", "")
 
 data = {
     "groups": [{"k": k, "t": t, "d": d} for k, t, d in GROUPS],
-    "h": [{"g": g, "n": n, "s": s, "i": i, "m": m, "t": t, "note": note, "ai": ai, "tr": TR[n]}
+    "h": [{"g": g, "n": n, "s": s, "i": i, "m": m, "t": t, "note": note, "ai": ai, "tr": TR[n],
+           "sh": {"v": SHARH[n][0], "p": SHARH[n][1], "h": SHARH[n][2], "pts": SHARH[n][3]}}
           for g, n, s, i, m, t, note, ai in H],
 }
 
@@ -110,6 +113,14 @@ article.done { border-color: color-mix(in srgb, var(--teacher) 35%, var(--rule))
   padding: 6px 12px 10px; display: grid; gap: 2px; }
 .trans p { margin: 0; font-family: var(--urdu); font-size: 16px; line-height: 2.3; text-align: justify; text-align-last: right; }
 .trans p.note.ai { font-family: var(--ui); font-size: 12px; line-height: 1.9; text-align: start; text-align-last: auto; margin-top: 4px; }
+.btn.sh { border-color: var(--book); color: var(--book); }
+.btn.sh[aria-expanded="true"] { background: var(--book-tint); }
+.sharh { margin: 0; background: var(--paper); border: 1px solid var(--rule); border-inline-start: 3px solid var(--book); border-radius: 8px;
+  padding: 6px 12px 10px; display: grid; gap: 4px; }
+.sharh h3 { margin: 4px 0 0; font-family: var(--urdu); font-weight: 600; font-size: 16px; line-height: 2.1; color: var(--book); }
+.sharh p { margin: 0; font-family: var(--urdu); font-size: 15.5px; line-height: 2.3; text-align: justify; text-align-last: right; }
+.sharh p.src { font-family: var(--ui); font-size: 12px; line-height: 1.9; color: var(--muted); text-align: start; text-align-last: auto; }
+.sharh p.note.ai { font-family: var(--ui); font-size: 12px; line-height: 1.9; text-align: start; text-align-last: auto; justify-self: start; }
 .next { color: var(--muted); font-size: 12.5px; }
 .undo { cursor: pointer; border: 0; background: none; color: var(--muted); font-size: 12px; text-decoration: underline; margin-inline-start: auto; padding: 4px 0; }
 .empty { color: var(--muted); font-size: 14px; padding-block: 24px; text-align: center; }
@@ -142,7 +153,7 @@ footer { margin-top: 28px; border-top: 1px solid var(--rule); padding-top: 12px;
 
   <footer>
     <div>«یاد ہو گئی» دبائیں تو دہرائی خود بتائی جائے گی: 2 دن، پھر 7 دن، پھر 21 دن بعد۔ یہ حساب صرف اسی فون کے براؤزر میں رہتا ہے۔</div>
-    <div>متن: مشکوٰۃ المصابیح (تحقیق البانی)، نمبر اسی نسخے کے۔ پہلی تین فصلوں کے اعراب sunnah.com سے؛ باب حفظ اللسان کے اعراب AI نے لگائے ہیں — اپنے نسخے سے ملا لیں۔ ہر حدیث کا «ترجمہ» بٹن اردو ترجمہ کھولتا ہے؛ یہ ترجمہ AI کا ہے، کسی چھپے ہوئے ترجمے سے نہیں لیا گیا۔</div>
+    <div>متن: مشکوٰۃ المصابیح، مظاہر حق جدید (دار الاشاعت) میں چھپے متن کے مطابق؛ جہاں البانی کے نسخے میں فرق ہے وہ اسی حدیث کے نوٹ میں لکھا ہے۔ نمبر البانی کے نسخے کے۔ «تشریح» مظاہر حق کی شرح کا مختصر خلاصہ ہے، ہر جگہ جلد اور صفحہ لکھا ہے۔ پہلی تین فصلوں کے اعراب sunnah.com سے؛ باب حفظ اللسان کے اعراب AI نے لگائے ہیں — اپنے نسخے سے ملا لیں۔ ہر حدیث کا «ترجمہ» بٹن اردو ترجمہ کھولتا ہے؛ یہ ترجمہ AI کا ہے، کسی چھپے ہوئے ترجمے سے نہیں لیا گیا۔</div>
   </footer>
 </div>
 
@@ -170,7 +181,7 @@ function info(n) {
   return { k: due <= today() ? "due" : "ok", due };
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const trOpen = new Set();
+const trOpen = new Set(), shOpen = new Set();
 const NO_TAK = "بخاری و مسلم";
 
 function hintHtml(h) {
@@ -192,10 +203,16 @@ function cardHtml(h, idx) {
   if (open && h.note) notes.push('<p class="note">' + esc(h.note) + '</p>');
   if (open && h.ai) notes.push('<p class="note ai">اعراب AI کے — اپنے نسخے سے ملا لیں</p>');
   const tOpen = trOpen.has(h.n);
-  const trans = tOpen ? '<div class="trans" id="t' + h.n + '"><p class="note ai">ترجمہ AI کا — استاد یا کسی معتبر ترجمے سے ملا لیں</p><p>' + esc(h.tr) + '</p></div>' : "";
+  const trans = tOpen ? '<div class="trans" id="t' + h.n + '"><p class="note ai">ترجمہ AI کا — مظاہر حق کے ترجمے سے معنی ملا لیے گئے ہیں</p><p>' + esc(h.tr) + '</p></div>' : "";
+  const sOpen = shOpen.has(h.n);
+  const sh = h.sh;
+  const sharh = sOpen ? '<div class="sharh" id="s' + h.n + '"><p class="note ai">خلاصہ AI نے مظاہر حق سے لکھا ہے — تفصیل کتاب میں دیکھیں</p>' +
+    (sh.h ? '<h3>' + esc(sh.h) + '</h3>' : '') + sh.pts.map(t => '<p>' + esc(t) + '</p>').join('') +
+    '<p class="src">ماخذ: مظاہر حق جدید (دار الاشاعت)، جلد ' + sh.v + '، صفحہ ' + sh.p + '</p></div>' : "";
   let acts = "";
   if (!open) acts += '<button type="button" class="btn show" data-show="' + h.n + '">متن دکھائیں</button>';
   acts += '<button type="button" class="btn tr" data-tr="' + h.n + '" aria-expanded="' + tOpen + '" aria-controls="t' + h.n + '">' + (tOpen ? "ترجمہ چھپائیں" : "ترجمہ") + '</button>';
+  acts += '<button type="button" class="btn sh" data-sh="' + h.n + '" aria-expanded="' + sOpen + '" aria-controls="s' + h.n + '">' + (sOpen ? "تشریح چھپائیں" : "تشریح") + '</button>';
   if (I.k === "todo") acts += '<button type="button" class="btn main" data-mark="' + h.n + '">یاد ہو گئی</button>';
   else if (I.k === "due") acts += '<button type="button" class="btn main due" data-rev="' + h.n + '">دہرائی کر لی</button>';
   else if (I.k === "ok") acts += '<span class="next">اگلی دہرائی: ' + fmt(I.due) + '</span>';
@@ -204,7 +221,7 @@ function cardHtml(h, idx) {
   return '<article id="h' + h.n + '" class="' + (I.k === "todo" ? "" : "done") + '">' +
     '<div class="head"><span class="n">' + idx + '</span><span class="sah">' + esc(h.s) + '</span><span class="mno">مشکوٰۃ ' + h.n + '</span>' +
     (stTxt ? '<span class="st ' + I.k + '">' + stTxt + '</span>' : "") + '</div>' +
-    body + (notes.length ? '<div class="notes">' + notes.join("") + '</div>' : "") + trans + '<div class="acts">' + acts + '</div></article>';
+    body + (notes.length ? '<div class="notes">' + notes.join("") + '</div>' : "") + trans + sharh + '<div class="acts">' + acts + '</div></article>';
 }
 function render() {
   let done = 0, due = 0;
@@ -235,6 +252,7 @@ document.addEventListener("click", e => {
   if (d.mode) { mode = d.mode; shown.clear(); try { localStorage.setItem(KEY + "-mode", mode); } catch (x) {} render(); return; }
   if (d.f) { filt = d.f; render(); return; }
   if (d.show) { shown.add(+d.show); render(); return; }
+  if (d.sh) { const n = +d.sh; shOpen.has(n) ? shOpen.delete(n) : shOpen.add(n); render(); const nb = document.querySelector('[data-sh="' + n + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
   if (d.tr) { const n = +d.tr; trOpen.has(n) ? trOpen.delete(n) : trOpen.add(n); render(); const nb = document.querySelector('[data-tr="' + n + '"]'); if (nb) nb.focus({ preventScroll: true }); return; }
   if (d.mark) { st[d.mark] = { m: iso(today()), r: 0 }; }
   else if (d.rev) { const s = st[d.rev]; s.r += 1; s.m = iso(today()); }
