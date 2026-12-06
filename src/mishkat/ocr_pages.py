@@ -17,9 +17,9 @@ Copy the page's text EXACTLY as printed: Urdu in Urdu script, Arabic in Arabic s
 def clients():
     cl = []
     k = os.environ.get("GEMINI_API_KEY")
-    if k: cl.append(("", genai.Client(api_key=k, http_options=types.HttpOptions(timeout=240000))))
+    if k: cl.append(("", genai.Client(api_key=k, http_options=types.HttpOptions(timeout=100000))))
     k = os.environ.get("VERTEX_API_KEY")
-    if k: cl.append(("vx:", genai.Client(vertexai=True, api_key=k, http_options=types.HttpOptions(timeout=240000))))
+    if k: cl.append(("vx:", genai.Client(vertexai=True, api_key=k, http_options=types.HttpOptions(timeout=100000))))
     return cl
 
 def render(pdf, page, tmp):
@@ -33,10 +33,10 @@ def ocr(cls, models, img, dead):
         for lab, c in cls:
             who = lab + m
             if who in dead: continue
-            for attempt in range(3):
+            for attempt in range(2):
                 try:
                     r = c.models.generate_content(model=m, contents=[PROMPT, types.Part.from_bytes(data=img, mime_type="image/jpeg")],
-                                                  config=types.GenerateContentConfig(temperature=0.0, max_output_tokens=16384))
+                                                  config=types.GenerateContentConfig(temperature=0.0, max_output_tokens=16384, thinking_config=types.ThinkingConfig(thinking_budget=0)))
                     t = (r.text or "").strip()
                     if t: return t, who
                     break
@@ -44,7 +44,8 @@ def ocr(cls, models, img, dead):
                     s = str(e)
                     if "429" in s[:60] or "RESOURCE_EXHAUSTED" in s or any(x in s[:60] for x in ("400", "401", "403", "404")) or "NOT_FOUND" in s:
                         print(f"  {who}: unavailable ({s[:90]})", flush=True); dead.add(who); break
-                    time.sleep(20 * (attempt + 1))
+                    print(f"  {who}: error {s[:140]} (attempt {attempt+1})", flush=True)
+                    time.sleep(10)
     return None, None
 
 def main():
