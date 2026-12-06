@@ -56,6 +56,8 @@ The user is on the Pro plan; his own chats share the allowance with these runs, 
 
 ## 4. Choose and claim work
 
+- If `settings.first_job` is set, do that first (the user's standing order until it is removed), then the usual order below.
+
 - Order: `settings.book_order` (h4, then h3 since 3 Nov: card Hidaya 3 whenever Hidaya 4 has nothing ready; blocked/redo Hidaya 4 lessons don't hold it up); since 1 Dec 2026 then tibyan, baydawi, taysir, nukhba with the lean flow of section 5b, whenever the books before them have nothing ready, and inside a book the queue order (book order of kitabs, then date). Prefer finishing a kitab before starting the next, but don't wait: if a lesson is blocked on re-transcription, card the next ready one and note the hole (`GAPS` already shows unrecorded/unexplained parts on the site).
 - At most `settings.max_lessons_per_run` lessons per run (and none started after `settings.stop_new_lesson_after` on a nightly run), plus at most one `eng` item whose `needs` are met. Do an `eng` item first when ready lessons depend on it (for example the vol-8 page map before الوصايا).
 - `retime` items (re-time an already carded lesson after its transcript was redone) are cheap: do them when ready, they don't count against the lesson limit.

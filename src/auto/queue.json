@@ -1,5 +1,5 @@
 {
- "updated": "5 Dec 2026, 9:15 pm (chat: Mishkat from Mazahir Haq, AUTOMATION 5d)",
+ "updated": "6 Dec 2026, 9:20 am (chat: Mishkat setup first tonight)",
  "settings": {
   "paused": false,
   "max_lessons_per_run": 3,
@@ -43,7 +43,8 @@
    "screenshots": "only when a book's page is first built or its layout changes",
    "next_qa_note": "6 Dec: tibyan 05-03/05-17/06-14 full QA: 10, 8, 11 fixes (0 wrong rulings; glosses/tags/quotes). Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
   },
-  "updated_note": "1 Dec 2026: book_order + lean settings for the four books"
+  "updated_note": "1 Dec 2026: book_order + lean settings for the four books",
+  "first_job": "6 Dec 2026 (user, chat): tonight's run starts with eng-mishkat-ocr (model test on vol 1 pp. 86–91 + the mishkat.yml workflow), then eng-mishkat-test as far as the OCR allows; only then lessons, with the audio budget cut to 100 min for this run. Remove this key once both items are done or waiting on the user."
  },
  "books": {
   "h4": "ہدایہ جلد رابع",
@@ -1677,7 +1678,8 @@
    "title": "OCR of مظاہر حق جدید (wifaq-data refs/mazahir-haq, vols 1–5; vols 2–3 fetched 5 Dec by fetch_refs.yml) with Gemini in a GitHub workflow (`mishkat.yml`, reuse retx_core's Gemini lanes and keys): one page image per request (pdftoppm 150 dpi), prompt: exact Urdu and Arabic, keep hadith numbers, باب/فصل headings, the ترجمہ/تشریح/لغات labels, no added words; output wifaq-data refs/mazahir-haq/ocr/v<N>/p<NNNN>.md + an index (page → first/last hadith number). First TEST models on 6 pages of vol 1 (pp. 86–91, كتاب الإيمان, the hifz pages): a Flash-Lite model (own quota) vs the Flash models the transcription uses; one Opus agent compares with the page images and picks the cheapest model that is accurate. Daily page budget in daily_config `mishkat.ocr_pages_per_day`, run after the transcription so the four books keep their quota.",
    "needs": "nothing",
    "done_when": "model chosen (recorded with the test result in HANDOVER), workflow running daily, كتاب الإيمان pages OCR'd",
-   "why": "the Mishkat cards come from this text, for free"
+   "why": "the Mishkat cards come from this text, for free",
+   "priority": "first (user, 6 Dec)"
   },
   {
    "id": "eng-mishkat-test",
@@ -1689,7 +1691,8 @@
    "title": "One-باب test of the Mishkat flow (AUTOMATION 5d): كتاب الإيمان الفصل الأول (Mishkat 1): Gemini drafts the cards from the OCR pages + the digital Mishkat Arabic; mechanical checks; Opus checks ALL of them against the page images; build a test page mishkat1/iman.html; compare its تشریح with the hifz page's for the overlapping hadith. Put a panel question with the link: «Mishkat test: OK to scale? Anything to change?» and wait for the user's answer before eng-mishkat-cards scales up (other work continues).",
    "needs": "eng-mishkat-ocr (Iman pages)",
    "done_when": "test page live, Opus error count recorded, panel question asked",
-   "why": "the user approves the format before thousands of cards"
+   "why": "the user approves the format before thousands of cards",
+   "priority": "first (user, 6 Dec)"
   },
   {
    "id": "eng-mishkat-cards",
