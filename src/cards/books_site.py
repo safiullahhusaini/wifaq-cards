@@ -160,8 +160,7 @@ def home_link(D):
     if not D["cards"]:
         return None
     n, les = len(D["cards"]), len(D["lessons"])
-    P = papers.load(D["slug"])
-    tags = [("tier", f"پرچوں میں: <bdi dir=rtl>{'★ A' if P['tier'] == 'A' else P['tier']}</bdi> · {papers.udigits(P['exams'])} امتحان")] if P and P.get("tier") else []
+    tags = []   # no past-paper chip on the home page (user, 6 Dec 2026): the marks live inside the book pages only
     return (f"{D['slug']}/", D["name"], f"فہرست · {n} کارڈ · {les} {'سبق' if les == 1 else 'اسباق'} (پچھلے سال کی کلاس)", tags)
 
 
