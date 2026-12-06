@@ -1,0 +1,43 @@
+name: mishkat
+# Mazahir Haq OCR with Gemini (AUTOMATION 5d). Output goes to the PRIVATE repo wifaq-data (refs/mazahir-haq/ocr...). Never into this public repo.
+# Manual: gh workflow run mishkat.yml -f vol=1 -f pages=86-91 -f models=a,b -f out=refs/mazahir-haq/ocr_test
+# Test mode = several models (each writes <out>/<model>/v<N>/); daily mode = one model, skips pages already done.
+on:
+  workflow_dispatch:
+    inputs:
+      vol: {description: 'volume 1-5', required: true}
+      pages: {description: 'PDF page range a-b', required: true}
+      models: {description: 'comma list of models', required: true}
+      out: {description: 'folder in wifaq-data', required: true, default: 'refs/mazahir-haq/ocr'}
+      budget: {description: 'max new pages', required: false, default: '300'}
+permissions:
+  contents: read
+jobs:
+  ocr:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+      WIFAQ_DATA_TOKEN: ${{ secrets.WIFAQ_DATA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install
+        run: |
+          sudo apt-get install -y -qq poppler-utils >/dev/null
+          pip -q install google-genai
+      - name: Clone wifaq-data (sparse)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${WIFAQ_DATA_TOKEN}@github.com/safiullahhusaini/wifaq-data" /tmp/wd
+          git -C /tmp/wd sparse-checkout set --no-cone "/refs/mazahir-haq/"
+      - name: OCR
+        run: python3 src/mishkat/ocr_pages.py --data /tmp/wd --vol "${{ inputs.vol }}" --pages "${{ inputs.pages }}" --models "${{ inputs.models }}" --out "${{ inputs.out }}" --budget "${{ inputs.budget }}"
+      - name: Push to wifaq-data
+        if: always()
+        run: |
+          cd /tmp/wd
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add refs/mazahir-haq
+          git diff --cached --quiet && { echo nothing; exit 0; }
+          git commit -qm "mishkat ocr: vol ${{ inputs.vol }} pp ${{ inputs.pages }} (mishkat.yml)"
+          git pull -q --rebase origin main; git push -q origin HEAD
