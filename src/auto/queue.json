@@ -1737,10 +1737,7 @@
    "kind": "eng",
    "book": "nukhba",
    "state": "todo",
-   "claim": {
-    "run": "2026-12-02T20:01:10.126274+00:00",
-    "by": "scheduled run 3 Dec"
-   },
+   "claim": null,
    "title": "src/cards/books/nukhba_toc.py from the Nuzhat al-Nazar (Bushra, tahqiq Rahili) contents photos IMG_20261009_150941, 150948, 150952, 151002 (from-me.md; the sheet for book pp. 260–261 is missing: fill that stretch from the lessons' headings and mark it «(فہرست کی تصویر نہیں)»). Same format and rules as eng-toc-tibyan.",
    "needs": "nothing",
    "done_when": "as eng-toc-tibyan",
@@ -1752,10 +1749,7 @@
    "kind": "eng",
    "book": "baydawi",
    "state": "todo",
-   "claim": {
-    "run": "2026-12-02T20:01:10.126277+00:00",
-    "by": "scheduled run 3 Dec"
-   },
+   "claim": null,
    "title": "src/cards/books/baydawi_toc.py for Baydawi (Bushra, syllabus al-Fatiha → al-Baqara 46; no contents page, user 16 Oct): level-1 headings «سورة الفاتحة» and «سورة البقرة», level-2 headings by verse groups as the teacher takes them (fill as lessons are carded); page = the Bushra page when the teacher or a photo gives it (sample photos: Baqara 10–11 = pp. 116–117, 25–26 = pp. 190–191), else None. Cards use `ayah`.",
    "needs": "nothing",
    "done_when": "file exists with the two surahs and the known page anchors",
@@ -2051,10 +2045,12 @@
    "minutes": 48.1,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 78% (3 Dec Daily) · gap 0:28:53–0:40:00 (rule 3a)"
+   "repair": "fixed 78% (3 Dec Daily) · gap 0:28:53–0:40:00 (rule 3a)",
+   "cards": 6,
+   "qa": "full QA: 11 wrong lines fixed (unread quote, untraceable glosses, tags, teacher slip vs book), 0 left; gap 0:28:53-0:40:00 in GAPS"
   },
   {
    "id": "tibyan-2025-06-28",
@@ -2096,10 +2092,12 @@
    "minutes": 27.6,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 78% (3 Dec Daily)"
+   "repair": "fixed 78% (3 Dec Daily)",
+   "cards": 6,
+   "qa": "full QA: 6 wrong lines fixed (ts, untraceable glosses, misquote), 0 left"
   },
   {
    "id": "tibyan-2025-07-19",
