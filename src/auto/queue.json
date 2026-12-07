@@ -44,7 +44,7 @@
    "next_qa_note": "8 Dec: tibyan 07-19/07-26/08-11 full QA: 15, 15, 6 fixes. Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
   },
   "updated_note": "1 Dec 2026: book_order + lean settings for the four books",
-  "first_job": "7 Dec 2026: eng-mishkat-ocr is running (model chosen: vx:gemini-3.7-flash, 7 Dec test; first 150 pages of vol 1 started from PDF p. 20 = book p. 18, offset +2). Next run: check wifaq-data refs/mazahir-haq/ocr/v1, extend daily budget, then eng-mishkat-test as far as the Iman OCR allows; then lessons with the normal audio budget (150 min)."
+  "first_job": "8 Dec 2026: Mishkat OCR runs daily (mishkat.yml). Check wifaq-data refs/mazahir-haq/ocr/v1 grows; then eng-mishkat-test as far as the Iman OCR allows; then lessons with the normal audio budget (150 min)."
  },
  "books": {
   "h4": "ہدایہ جلد رابع",
@@ -1680,7 +1680,7 @@
    "done_when": "model chosen (recorded with the test result in HANDOVER), workflow running daily, كتاب الإيمان pages OCR'd",
    "why": "the Mishkat cards come from this text, for free",
    "priority": "first (user, 6 Dec)",
-   "note": "7 Dec: src/mishkat/ocr_pages.py + .github/workflows/mishkat.yml built. Test on vol 1 PDF pp. 100-102 (book pp. 98-100): AI Studio lane 429 / timeouts for 3.8-flash; flash-lite names (3.8/2.5) 404; vx:gemini-3.7-flash works, Opus check: ~5 small errors in 2000 words (a sukun, an invented honorific phrase, a split word) -> verdict yes with spot-check. First OCR batch of 150 pages dispatched. Todo: daily schedule/budget in daily_config, index file, strip header line, later vols."
+   "note": "7 Dec: src/mishkat/ocr_pages.py + .github/workflows/mishkat.yml built. Test on vol 1 PDF pp. 100-102 (book pp. 98-100): AI Studio lane 429 / timeouts for 3.8-flash; flash-lite names (3.8/2.5) 404; vx:gemini-3.7-flash works, Opus check: ~5 small errors in 2000 words (a sukun, an invented honorific phrase, a split word) -> verdict yes with spot-check. First OCR batch of 150 pages dispatched. Todo: daily schedule/budget in daily_config, index file, strip header line, later vols. | 8 Dec: per-minute vx 429 now waited out; mishkat.yml scheduled 2:40 am PKT, 150 pages/day of vol 1; dispatched pp.20-170."
   },
   {
    "id": "eng-mishkat-test",
@@ -1749,13 +1749,14 @@
    "id": "eng-toc-baydawi",
    "kind": "eng",
    "book": "baydawi",
-   "state": "todo",
+   "state": "done",
    "claim": null,
    "title": "src/cards/books/baydawi_toc.py for Baydawi (Bushra, syllabus al-Fatiha → al-Baqara 46; no contents page, user 16 Oct): level-1 headings «سورة الفاتحة» and «سورة البقرة», level-2 headings by verse groups as the teacher takes them (fill as lessons are carded); page = the Bushra page when the teacher or a photo gives it (sample photos: Baqara 10–11 = pp. 116–117, 25–26 = pp. 190–191), else None. Cards use `ayah`.",
    "needs": "nothing",
    "done_when": "file exists with the two surahs and the known page anchors",
    "why": "grouping of Baydawi cards",
-   "created": "2026-12-01"
+   "created": "2026-12-01",
+   "note": "8 Dec: two surah headings, pages None; verse-group anchors added as lessons are carded"
   },
   {
    "id": "tibyan-2025-03-01",
