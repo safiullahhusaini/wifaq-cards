@@ -41,7 +41,7 @@
    "parallel_draft_agents": 2,
    "qa": "focused (full for a book's first 3 lessons)",
    "screenshots": "only when a book's page is first built or its layout changes",
-   "next_qa_note": "6 Dec: tibyan 05-03/05-17/06-14 full QA: 10, 8, 11 fixes (0 wrong rulings; glosses/tags/quotes). Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
+   "next_qa_note": "8 Dec: tibyan 07-19/07-26/08-11 full QA: 15, 15, 6 fixes. Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
   },
   "updated_note": "1 Dec 2026: book_order + lean settings for the four books",
   "first_job": "7 Dec 2026: eng-mishkat-ocr is running (model chosen: vx:gemini-3.7-flash, 7 Dec test; first 150 pages of vol 1 started from PDF p. 20 = book p. 18, offset +2). Next run: check wifaq-data refs/mazahir-haq/ocr/v1, extend daily budget, then eng-mishkat-test as far as the Iman OCR allows; then lessons with the normal audio budget (150 min)."
@@ -2109,14 +2109,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-07-19 التبيان.mp4",
    "minutes": 49.3,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-07T19:55:00Z",
-    "by": "https://claude.ai/code/session_018ayvLoR6wsBGhdnyryifuV"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 82% (5 Dec Daily)"
+   "repair": "fixed 82% (5 Dec Daily)",
+   "cards": 9,
+   "qa": "full: 15 wrong lines (ts, glosses, tags, attribution, quote), all fixed"
   },
   {
    "id": "tibyan-2025-07-26",
@@ -2127,14 +2126,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-07-26 التبيان.mp4",
    "minutes": 51.9,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-07T19:55:00Z",
-    "by": "https://claude.ai/code/session_018ayvLoR6wsBGhdnyryifuV"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 81% (5 Dec Daily)"
+   "repair": "fixed 81% (5 Dec Daily)",
+   "cards": 7,
+   "qa": "full: 15 wrong lines (glosses, tags, quotes, 1 qil stated flat), all fixed"
   },
   {
    "id": "tibyan-2025-08-11",
@@ -2145,14 +2143,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-08-11 التبيان.mp4",
    "minutes": 33.2,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-07T19:55:00Z",
-    "by": "https://claude.ai/code/session_018ayvLoR6wsBGhdnyryifuV"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 80% (5 Dec Daily)"
+   "repair": "fixed 80% (5 Dec Daily)",
+   "cards": 5,
+   "qa": "full: 6 wrong lines (tags, attribution, gloss), all fixed"
   },
   {
    "id": "tibyan-2025-08-20",
