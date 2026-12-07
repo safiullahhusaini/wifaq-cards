@@ -3,6 +3,8 @@ name: mishkat
 # Manual: gh workflow run mishkat.yml -f vol=1 -f pages=86-91 -f models=a,b -f out=refs/mazahir-haq/ocr_test
 # Test mode = several models (each writes <out>/<model>/v<N>/); daily mode = one model, skips pages already done.
 on:
+  schedule:
+    - cron: '40 21 * * *'   # 2:40 am PKT, after the daily transcription; next 150 pages of vol 1
   workflow_dispatch:
     inputs:
       vol: {description: 'volume 1-5', required: true}
@@ -31,7 +33,7 @@ jobs:
           git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${WIFAQ_DATA_TOKEN}@github.com/safiullahhusaini/wifaq-data" /tmp/wd
           git -C /tmp/wd sparse-checkout set --no-cone "/refs/mazahir-haq/"
       - name: OCR
-        run: python3 src/mishkat/ocr_pages.py --data /tmp/wd --vol "${{ inputs.vol }}" --pages "${{ inputs.pages }}" --models "${{ inputs.models }}" --out "${{ inputs.out }}" --budget "${{ inputs.budget }}"
+        run: python3 src/mishkat/ocr_pages.py --data /tmp/wd --vol "${{ inputs.vol || '1' }}" --pages "${{ inputs.pages || '20-1000' }}" --models "${{ inputs.models || 'gemini-3.7-flash' }}" --out "${{ inputs.out || 'refs/mazahir-haq/ocr' }}" --budget "${{ inputs.budget || '150' }}"
       - name: Push to wifaq-data
         if: always()
         run: |
@@ -39,5 +41,5 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add refs/mazahir-haq
           git diff --cached --quiet && { echo nothing; exit 0; }
-          git commit -qm "mishkat ocr: vol ${{ inputs.vol }} pp ${{ inputs.pages }} (mishkat.yml)"
+          git commit -qm "mishkat ocr: vol ${{ inputs.vol || '1' }} pp ${{ inputs.pages || '20-1000' }} (mishkat.yml)"
           git pull -q --rebase origin main; git push -q origin HEAD

@@ -33,7 +33,7 @@ def ocr(cls, models, img, dead):
         for lab, c in cls:
             who = lab + m
             if who in dead: continue
-            for attempt in range(2):
+            for attempt in range(5):
                 try:
                     r = c.models.generate_content(model=m, contents=[PROMPT, types.Part.from_bytes(data=img, mime_type="image/jpeg")],
                                                   config=types.GenerateContentConfig(temperature=0.0, max_output_tokens=16384, thinking_config=types.ThinkingConfig(thinking_budget=0)))
@@ -42,9 +42,12 @@ def ocr(cls, models, img, dead):
                     break
                 except Exception as e:
                     s = str(e)
+                    if lab == "vx:" and "429" in s[:60] and "try again" in s.lower() and attempt < 4:  # per-minute limit, not the day's quota
+                        time.sleep(45 * (attempt + 1)); continue
                     if "429" in s[:60] or "RESOURCE_EXHAUSTED" in s or any(x in s[:60] for x in ("400", "401", "403", "404")) or "NOT_FOUND" in s:
                         print(f"  {who}: unavailable ({s[:90]})", flush=True); dead.add(who); break
                     print(f"  {who}: error {s[:140]} (attempt {attempt+1})", flush=True)
+                    if attempt >= 1 and "429" not in s[:60]: break
                     time.sleep(10)
     return None, None
 
@@ -66,6 +69,7 @@ def main():
                       [(None, os.path.join(a.data, a.out, f"v{a.vol}", f"p{p:04d}.md"))]
             if not test and os.path.exists(targets[0][1]): continue
             if done >= a.budget: break
+            if all(lab + m in dead for m in models for lab, _ in cls): print(f"all lanes used up at p{p}", flush=True); break
             img = render(pdf, p, tmp)
             for m, path in targets:
                 t, who = ocr(cls, [m] if m else models, img, dead)
