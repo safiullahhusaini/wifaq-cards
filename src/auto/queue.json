@@ -41,7 +41,7 @@
    "parallel_draft_agents": 2,
    "qa": "focused (full for a book's first 3 lessons)",
    "screenshots": "only when a book's page is first built or its layout changes",
-   "next_qa_note": "8 Dec: tibyan 07-19/07-26/08-11 full QA: 15, 15, 6 fixes. Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
+   "next_qa_note": "9 Dec: tibyan 09-04/09-10 full QA: 7, 10 fixes. Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
   },
   "updated_note": "1 Dec 2026: book_order + lean settings for the four books",
   "first_job": "8 Dec 2026: Mishkat OCR runs daily (mishkat.yml). Check wifaq-data refs/mazahir-haq/ocr/v1 grows; then eng-mishkat-test as far as the Iman OCR allows; then lessons with the normal audio budget (150 min)."
@@ -2176,14 +2176,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-09-04 التبيان.mp4",
    "minutes": 51.6,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-08T20:05:00Z",
-    "by": "https://claude.ai/code/session_018ayvLo5XiGcGgWLYMGVi6x"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 79% (5 Dec Daily)"
+   "repair": "fixed 79% (5 Dec Daily)",
+   "cards": 6,
+   "qa": "full: 7 wrong lines (tags, glosses, attribution), all fixed"
   },
   {
    "id": "tibyan-2025-09-10",
@@ -2194,14 +2193,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-09-10 التبيان.mp4",
    "minutes": 64.2,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-08T20:05:00Z",
-    "by": "https://claude.ai/code/session_018ayvLo5XiGcGgWLYMGVi6x"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 80% (5 Dec Daily)"
+   "repair": "fixed 80% (5 Dec Daily)",
+   "cards": 13,
+   "qa": "full: 10 wrong lines (tags, ts, glosses, 1 view stated flat), all fixed"
   },
   {
    "id": "tibyan-2025-09-17",
