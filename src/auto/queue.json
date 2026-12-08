@@ -1680,7 +1680,7 @@
    "done_when": "model chosen (recorded with the test result in HANDOVER), workflow running daily, كتاب الإيمان pages OCR'd",
    "why": "the Mishkat cards come from this text, for free",
    "priority": "first (user, 6 Dec)",
-   "note": "7 Dec: src/mishkat/ocr_pages.py + .github/workflows/mishkat.yml built. Test on vol 1 PDF pp. 100-102 (book pp. 98-100): AI Studio lane 429 / timeouts for 3.8-flash; flash-lite names (3.8/2.5) 404; vx:gemini-3.7-flash works, Opus check: ~5 small errors in 2000 words (a sukun, an invented honorific phrase, a split word) -> verdict yes with spot-check. First OCR batch of 150 pages dispatched. Todo: daily schedule/budget in daily_config, index file, strip header line, later vols. | 8 Dec: per-minute vx 429 now waited out; mishkat.yml scheduled 2:40 am PKT, 150 pages/day of vol 1; dispatched pp.20-170."
+   "note": "7 Dec: src/mishkat/ocr_pages.py + .github/workflows/mishkat.yml built. Test on vol 1 PDF pp. 100-102 (book pp. 98-100): AI Studio lane 429 / timeouts for 3.8-flash; flash-lite names (3.8/2.5) 404; vx:gemini-3.7-flash works, Opus check: ~5 small errors in 2000 words (a sukun, an invented honorific phrase, a split word) -> verdict yes with spot-check. First OCR batch of 150 pages dispatched. Todo: daily schedule/budget in daily_config, index file, strip header line, later vols. | 8 Dec: per-minute vx 429 now waited out; mishkat.yml scheduled 2:40 am PKT, 150 pages/day of vol 1; dispatched pp.20-170. | 9 Dec: 27 pages done (pp.20-51), 504/429 stop it; scheduled range now starts at PDF 86 (كتاب الإيمان first)."
   },
   {
    "id": "eng-mishkat-test",
@@ -2176,7 +2176,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-09-04 التبيان.mp4",
    "minutes": 51.6,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-08T20:05:00Z",
+    "by": "https://claude.ai/code/session_018ayvLo5XiGcGgWLYMGVi6x"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -2191,7 +2194,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-09-10 التبيان.mp4",
    "minutes": 64.2,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-08T20:05:00Z",
+    "by": "https://claude.ai/code/session_018ayvLo5XiGcGgWLYMGVi6x"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -2474,9 +2480,10 @@
    "minutes": 20.7,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 84% (8 Dec Daily)"
   },
   {
    "id": "baydawi-2025-11-22",
@@ -2488,9 +2495,10 @@
    "minutes": 23.6,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 80% (8 Dec Daily)"
   },
   {
    "id": "baydawi-2025-11-23",
@@ -2502,9 +2510,10 @@
    "minutes": 16.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 90% (8 Dec Daily)"
   },
   {
    "id": "baydawi-2025-11-29",
@@ -2516,9 +2525,10 @@
    "minutes": 25.6,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 81% (8 Dec Daily)"
   },
   {
    "id": "baydawi-2025-11-30",
@@ -2530,9 +2540,10 @@
    "minutes": 18.7,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 84% (8 Dec Daily)"
   },
   {
    "id": "baydawi-2025-12-06",
@@ -2544,9 +2555,10 @@
    "minutes": 16.0,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 80% (8 Dec Daily)"
   },
   {
    "id": "baydawi-2025-12-07",

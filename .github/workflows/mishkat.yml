@@ -33,7 +33,7 @@ jobs:
           git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${WIFAQ_DATA_TOKEN}@github.com/safiullahhusaini/wifaq-data" /tmp/wd
           git -C /tmp/wd sparse-checkout set --no-cone "/refs/mazahir-haq/"
       - name: OCR
-        run: python3 src/mishkat/ocr_pages.py --data /tmp/wd --vol "${{ inputs.vol || '1' }}" --pages "${{ inputs.pages || '20-1000' }}" --models "${{ inputs.models || 'gemini-3.7-flash' }}" --out "${{ inputs.out || 'refs/mazahir-haq/ocr' }}" --budget "${{ inputs.budget || '150' }}"
+        run: python3 src/mishkat/ocr_pages.py --data /tmp/wd --vol "${{ inputs.vol || '1' }}" --pages "${{ inputs.pages || '86-1000' }}" --models "${{ inputs.models || 'gemini-3.7-flash' }}" --out "${{ inputs.out || 'refs/mazahir-haq/ocr' }}" --budget "${{ inputs.budget || '150' }}"
       - name: Push to wifaq-data
         if: always()
         run: |
@@ -41,5 +41,5 @@ jobs:
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add refs/mazahir-haq
           git diff --cached --quiet && { echo nothing; exit 0; }
-          git commit -qm "mishkat ocr: vol ${{ inputs.vol || '1' }} pp ${{ inputs.pages || '20-1000' }} (mishkat.yml)"
+          git commit -qm "mishkat ocr: vol ${{ inputs.vol || '1' }} pp ${{ inputs.pages || '86-1000' }} (mishkat.yml)"
           git pull -q --rebase origin main; git push -q origin HEAD
