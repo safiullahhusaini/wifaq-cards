@@ -41,7 +41,7 @@
    "parallel_draft_agents": 2,
    "qa": "focused (full for a book's first 3 lessons)",
    "screenshots": "only when a book's page is first built or its layout changes",
-   "next_qa_note": "9 Dec: tibyan 09-04/09-10 full QA: 7, 10 fixes. Keep FULL for tibyan until 3 batches pass with <3 wrong lines."
+   "next_qa_note": "10 Dec: tibyan 09-17/09-24/10-09 full QA: 27, 19, 14 fixes. Keep FULL for tibyan."
   },
   "updated_note": "1 Dec 2026: book_order + lean settings for the four books",
   "first_job": "8 Dec 2026: Mishkat OCR runs daily (mishkat.yml). Check wifaq-data refs/mazahir-haq/ocr/v1 grows; then eng-mishkat-test as far as the Iman OCR allows; then lessons with the normal audio budget (150 min)."
@@ -2210,14 +2210,12 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-09-17 التبيان.mp4",
    "minutes": 41.1,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-10T00:51",
-    "by": "scheduled run 10 Dec"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 75% (2026-12-05 Daily)"
+   "repair": "fixed 75% (2026-12-05 Daily)",
+   "cards": 10,
+   "qa": "full QA: 27 wrong lines (tags, ts, attribution, glosses), all fixed"
   },
   {
    "id": "tibyan-2025-09-24",
@@ -2228,14 +2226,12 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-09-24 التبيان.mp4",
    "minutes": 41.3,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-10T00:51",
-    "by": "scheduled run 10 Dec"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 77% (2026-12-05 Daily)"
+   "repair": "fixed 77% (2026-12-05 Daily)",
+   "cards": 6,
+   "qa": "full QA: 19 wrong lines (R/U tags, ts, glosses), all fixed"
   },
   {
    "id": "tibyan-2025-10-09",
@@ -2246,14 +2242,12 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-10-09 التبيان.mp4",
    "minutes": 37.6,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-10T00:51",
-    "by": "scheduled run 10 Dec"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 77% (2026-12-05 Daily)"
+   "repair": "fixed 77% (2026-12-05 Daily)",
+   "cards": 8,
+   "qa": "full QA: 14 wrong lines (tags, invented quote, glosses), all fixed"
   },
   {
    "id": "tibyan-2025-10-11",
