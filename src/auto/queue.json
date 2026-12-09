@@ -2318,14 +2318,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-07-27 تفسير البيضاوي.mp4",
    "minutes": 25.3,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-10T00:59",
-    "by": "scheduled run 10 Dec"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 81% (2026-12-06 Daily)"
+   "repair": "fixed 81% (2026-12-06 Daily)",
+   "cards": 6,
+   "qa": "full QA: 9 wrong lines (quote, gloss, tags, ts, attribution), all fixed"
   },
   {
    "id": "baydawi-2025-08-03",
