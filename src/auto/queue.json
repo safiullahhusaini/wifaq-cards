@@ -2210,7 +2210,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-09-17 التبيان.mp4",
    "minutes": 41.1,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-10T00:51",
+    "by": "scheduled run 10 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -2225,7 +2228,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-09-24 التبيان.mp4",
    "minutes": 41.3,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-10T00:51",
+    "by": "scheduled run 10 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -2240,7 +2246,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-10-09 التبيان.mp4",
    "minutes": 37.6,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-10T00:51",
+    "by": "scheduled run 10 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
