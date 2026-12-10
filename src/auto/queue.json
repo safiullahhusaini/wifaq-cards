@@ -2258,7 +2258,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-10-11 التبيان.mp4",
    "minutes": 45.9,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-11T00:55+05:00",
+    "by": "scheduled run 11 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -2273,7 +2276,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-10-12 التبيان.mp4",
    "minutes": 49.3,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-11T00:55+05:00",
+    "by": "scheduled run 11 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -2288,7 +2294,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-10-29 التبيان.mp4",
    "minutes": 39.1,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-11T00:55+05:00",
+    "by": "scheduled run 11 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -2334,7 +2343,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-08-03 تفسير البيضاوي.mp4",
    "minutes": 17.3,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-11T00:55+05:00",
+    "by": "scheduled run 11 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -2395,9 +2407,10 @@
    "minutes": 27.2,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 74% (2026-12-06 Daily, needs 75)"
   },
   {
    "id": "baydawi-2025-09-14",
@@ -2409,9 +2422,10 @@
    "minutes": 16.7,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 74% (2026-12-06 Daily, needs 75)"
   },
   {
    "id": "baydawi-2025-09-21",
@@ -2453,9 +2467,10 @@
    "minutes": 37.4,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 63% (2026-12-06 Daily, needs 75)"
   },
   {
    "id": "baydawi-2025-11-15",
@@ -2572,9 +2587,10 @@
    "minutes": 11.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 73% (2026-12-08 Daily, needs 75)"
   },
   {
    "id": "baydawi-2025-12-13",
@@ -2586,9 +2602,10 @@
    "minutes": 24.7,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "not aligned % (2026-12-10 Daily, needs 75)"
   },
   {
    "id": "baydawi-2025-12-14",
@@ -2600,9 +2617,10 @@
    "minutes": 19.1,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 79% (2026-12-09 Daily, needs 75)"
   },
   {
    "id": "baydawi-2025-12-21",
@@ -2614,9 +2632,10 @@
    "minutes": 15.4,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-baydawi (eng-books-site before publishing)"
+   "needs": "eng-toc-baydawi (eng-books-site before publishing)",
+   "repair": "fixed 86% (2026-12-09 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-03-01",
@@ -2837,9 +2856,10 @@
    "minutes": 41.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 81% (2026-12-09 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-05-25",
@@ -2851,9 +2871,10 @@
    "minutes": 41.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 84% (2026-12-09 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-06-01",
@@ -2865,9 +2886,10 @@
    "minutes": 48.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 84% (2026-12-09 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-06-15",
@@ -2879,9 +2901,10 @@
    "minutes": 43.4,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 85% (2026-12-09 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-06-22",
@@ -2893,9 +2916,10 @@
    "minutes": 44.4,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 86% (2026-12-09 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-07-05",
@@ -2907,9 +2931,10 @@
    "minutes": 40.7,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 77% (2026-12-10 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-07-13",
@@ -2921,9 +2946,10 @@
    "minutes": 50.1,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 83% (2026-12-10 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-07-20",
@@ -2935,9 +2961,10 @@
    "minutes": 54.6,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 79% (2026-12-10 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-07-27",
@@ -2949,9 +2976,10 @@
    "minutes": 45.5,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 80% (2026-12-10 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-08-12",
@@ -2963,9 +2991,10 @@
    "minutes": 45.6,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 68% (2026-12-10 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-08-21",
@@ -2977,9 +3006,10 @@
    "minutes": 41.3,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 80% (2026-12-10 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-09-04",
@@ -2991,9 +3021,10 @@
    "minutes": 46.2,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 77% (2026-12-10 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-09-11",
@@ -3005,9 +3036,10 @@
    "minutes": 50.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "redo",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 74% (2026-12-10 Daily, needs 75)"
   },
   {
    "id": "taysir-2025-09-20",
