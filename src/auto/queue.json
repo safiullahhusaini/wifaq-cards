@@ -2258,14 +2258,12 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-10-11 التبيان.mp4",
    "minutes": 45.9,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-11T00:55+05:00",
-    "by": "scheduled run 11 Dec"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 78% (2026-12-06 Daily)"
+   "repair": "fixed 78% (2026-12-06 Daily)",
+   "cards": 10,
+   "qa": "full QA: 18 wrong lines (quotes not read, glosses, tags, ts), all fixed"
   },
   {
    "id": "tibyan-2025-10-12",
@@ -2276,14 +2274,12 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-10-12 التبيان.mp4",
    "minutes": 49.3,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-11T00:55+05:00",
-    "by": "scheduled run 11 Dec"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 82% (2026-12-06 Daily)"
+   "repair": "fixed 82% (2026-12-06 Daily)",
+   "cards": 7,
+   "qa": "full QA: 21 wrong lines (R tags, attribution not in transcript, glosses, riwaya flat, slip), all fixed"
   },
   {
    "id": "tibyan-2025-10-29",
@@ -2294,14 +2290,12 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-10-29 التبيان.mp4",
    "minutes": 39.1,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-11T00:55+05:00",
-    "by": "scheduled run 11 Dec"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 81% (2026-12-06 Daily)"
+   "repair": "fixed 81% (2026-12-06 Daily)",
+   "cards": 8,
+   "qa": "full QA: 13 wrong lines (R/U tags, glosses), all fixed; 2 gaps noted"
   },
   {
    "id": "tibyan-2026-01-11",
@@ -2343,14 +2337,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-08-03 تفسير البيضاوي.mp4",
    "minutes": 17.3,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-11T00:55+05:00",
-    "by": "scheduled run 11 Dec"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 82% (2026-12-06 Daily)"
+   "repair": "fixed 82% (2026-12-06 Daily)",
+   "cards": 4,
+   "qa": "full QA: 10 wrong lines (qila flat, teacher slip, glosses, ts), all fixed"
   },
   {
    "id": "baydawi-2025-08-10",
