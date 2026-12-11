@@ -2306,7 +2306,10 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2026-01-11 التبيان تكرار.m4a",
    "minutes": 90.1,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-11T19:52:19.618884Z",
+    "by": "scheduled run 12 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
@@ -2353,7 +2356,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-08-10 تفسير البيضاوي.mp4",
    "minutes": 20.2,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-11T19:52:19.618884Z",
+    "by": "scheduled run 12 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -2368,7 +2374,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-08-17 تفسير البيضاوي.mp4",
    "minutes": 16.5,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-11T19:52:19.618884Z",
+    "by": "scheduled run 12 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -2383,7 +2392,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-08-24 تفسير البيضاوي.mp4",
    "minutes": 15.9,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-11T19:52:19.618884Z",
+    "by": "scheduled run 12 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -3043,9 +3055,10 @@
    "minutes": 41.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 76% (11 Dec Daily)"
   },
   {
    "id": "taysir-2025-09-25",
@@ -3057,9 +3070,10 @@
    "minutes": 44.0,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 79% (11 Dec Daily)"
   },
   {
    "id": "taysir-2025-10-02",
@@ -3071,9 +3085,10 @@
    "minutes": 52.1,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 80% (11 Dec Daily)"
   },
   {
    "id": "taysir-2025-10-08",
@@ -3085,9 +3100,10 @@
    "minutes": 42.4,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 81% (11 Dec Daily)"
   },
   {
    "id": "taysir-2025-10-16",
@@ -3099,9 +3115,10 @@
    "minutes": 46.1,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 80% (11 Dec Daily)"
   },
   {
    "id": "taysir-2025-10-18",
