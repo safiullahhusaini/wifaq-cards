@@ -1680,20 +1680,21 @@
    "done_when": "model chosen (recorded with the test result in HANDOVER), workflow running daily, كتاب الإيمان pages OCR'd",
    "why": "the Mishkat cards come from this text, for free",
    "priority": "first (user, 6 Dec)",
-   "note": "7 Dec: src/mishkat/ocr_pages.py + .github/workflows/mishkat.yml built. Test on vol 1 PDF pp. 100-102 (book pp. 98-100): AI Studio lane 429 / timeouts for 3.8-flash; flash-lite names (3.8/2.5) 404; vx:gemini-3.7-flash works, Opus check: ~5 small errors in 2000 words (a sukun, an invented honorific phrase, a split word) -> verdict yes with spot-check. First OCR batch of 150 pages dispatched. Todo: daily schedule/budget in daily_config, index file, strip header line, later vols. | 8 Dec: per-minute vx 429 now waited out; mishkat.yml scheduled 2:40 am PKT, 150 pages/day of vol 1; dispatched pp.20-170. | 9 Dec: 27 pages done (pp.20-51), 504/429 stop it; scheduled range now starts at PDF 86 (كتاب الإيمان first)."
+   "note": "7 Dec: src/mishkat/ocr_pages.py + .github/workflows/mishkat.yml built. Test on vol 1 PDF pp. 100-102 (book pp. 98-100): AI Studio lane 429 / timeouts for 3.8-flash; flash-lite names (3.8/2.5) 404; vx:gemini-3.7-flash works, Opus check: ~5 small errors in 2000 words (a sukun, an invented honorific phrase, a split word) -> verdict yes with spot-check. First OCR batch of 150 pages dispatched. Todo: daily schedule/budget in daily_config, index file, strip header line, later vols. | 8 Dec: per-minute vx 429 now waited out; mishkat.yml scheduled 2:40 am PKT, 150 pages/day of vol 1; dispatched pp.20-170. | 9 Dec: 27 pages done (pp.20-51), 504/429 stop it; scheduled range now starts at PDF 86 (كتاب الإيمان first). | 13 Dec: vol 1 has 74 pages (20-51, 86-132); quota stops each night."
   },
   {
    "id": "eng-mishkat-test",
    "kind": "eng",
    "book": "mishkat",
-   "state": "todo",
+   "state": "blocked",
    "claim": null,
    "created": "2026-12-05",
    "title": "One-باب test of the Mishkat flow (AUTOMATION 5d): كتاب الإيمان الفصل الأول (Mishkat 1): Gemini drafts the cards from the OCR pages + the digital Mishkat Arabic; mechanical checks; Opus checks ALL of them against the page images; build a test page mishkat1/iman.html; compare its تشریح with the hifz page's for the overlapping hadith. Put a panel question with the link: «Mishkat test: OK to scale? Anything to change?» and wait for the user's answer before eng-mishkat-cards scales up (other work continues).",
-   "needs": "eng-mishkat-ocr (Iman pages)",
+   "needs": "the user's answer to q-mishkat-test (panel)",
    "done_when": "test page live, Opus error count recorded, panel question asked",
    "why": "the user approves the format before thousands of cards",
-   "priority": "first (user, 6 Dec)"
+   "priority": "first (user, 6 Dec)",
+   "note": "13 Dec: tested on hadith 2-10 (src/mishkat/draft_cards.py, mishkat.yml task=cards; gemini-3.8-flash). Opus check vs scans: tashreeh ~1 line in 5 wrong, key point missing in 7 of 9 cards, 5 tarjumas had 12+ word runs; all fixed (wifaq-data mishkat/cards/iman-test.json). Private test page https://claude.ai/artifact/Ex7MVbybFxwZSrYXhYk2ud. Auto mode stopped the copy into the public repo: publish only after the user's clear OK. Before scaling, draft prompt: one hadith's pages at a time, anchor quote per tashreeh line, keep attributions, include the book's main conclusion, own-words translation."
   },
   {
    "id": "eng-mishkat-cards",
