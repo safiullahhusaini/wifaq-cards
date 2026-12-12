@@ -12,10 +12,37 @@ on:
       models: {description: 'comma list of models', required: true}
       out: {description: 'folder in wifaq-data', required: true, default: 'refs/mazahir-haq/ocr'}
       budget: {description: 'max new pages', required: false, default: '300'}
+      task: {description: 'ocr or cards (test batch, src/mishkat/draft_cards.py)', required: false, default: 'ocr'}
 permissions:
   contents: read
 jobs:
+  cards:
+    if: inputs.task == 'cards'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      VERTEX_API_KEY: ${{ secrets.VERTEX_API_KEY }}
+      WIFAQ_DATA_TOKEN: ${{ secrets.WIFAQ_DATA_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip -q install google-genai
+      - name: Clone wifaq-data (sparse)
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${WIFAQ_DATA_TOKEN}@github.com/safiullahhusaini/wifaq-data" /tmp/wd
+          git -C /tmp/wd sparse-checkout set --no-cone "/refs/mazahir-haq/ocr/" "/mishkat/"
+      - name: Draft
+        run: python3 src/mishkat/draft_cards.py --data /tmp/wd --pages "${{ inputs.pages }}"
+      - name: Push to wifaq-data
+        run: |
+          cd /tmp/wd
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mishkat
+          git diff --cached --quiet && { echo nothing; exit 0; }
+          git commit -qm "mishkat cards: iman test (mishkat.yml)"
+          git pull -q --rebase origin main; git push -q origin HEAD
   ocr:
+    if: inputs.task != 'cards'
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
