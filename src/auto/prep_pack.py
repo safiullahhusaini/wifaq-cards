@@ -53,12 +53,12 @@ def split(text):
 
 
 def stamps(body):
-    """{ts: line text} for body lines '[h:mm:ss] text' (first line wins)."""
+    """{ts: line text} for body lines '[h:mm:ss] text' (lines sharing a ts are joined, so an «ع:» line is not lost)."""
     out = {}
     for l in body:
         m = TS_LINE.match(l.strip())
         if m:
-            out.setdefault(m.group(1), m.group(2))
+            out[m.group(1)] = f"{out[m.group(1)]} / {m.group(2)}" if m.group(1) in out else m.group(2)
     return out
 
 
