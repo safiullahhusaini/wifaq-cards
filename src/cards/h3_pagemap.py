@@ -15,7 +15,7 @@ from rapidfuzz import fuzz
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE_FILE = os.path.join(HERE, "h3_pagemap_cache.json")
-FIRST_PAGE, LAST_PAGE = 253, 541        # كتاب الصرف … end of vol 5's matn (PDF 542); raise/lower with h3_toc
+FIRST_PAGE, LAST_PAGE = 3, 541          # كتاب البيوع … end of vol 5's matn (PDF 542); raise/lower with h3_toc
 
 
 def _ocr_dir():
