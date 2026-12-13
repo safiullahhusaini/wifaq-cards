@@ -115,6 +115,11 @@ for key, rec in h3_keys():
         d = key[:10]
         cand = [f for f in by_file3 if f.startswith(d)]
         rec = cand[0] if len(cand) == 1 else None
+    if rec is not None and rec not in by_file3:
+        # a Hidaya 3 class filed under another book (2025-07-06 is under Hidaya 4): take that row by exact file name
+        other = [r for r in rows if r["file"] == rec]
+        if other:
+            by_file3[rec] = other
     if rec is None or rec not in by_file3:
         skipped.append((key, "Hidaya 3: recording not found in audio/index.csv")); continue
     parts = sorted(by_file3[rec], key=lambda r: int(r["part"]))
