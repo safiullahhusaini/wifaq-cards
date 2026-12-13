@@ -1863,14 +1863,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-16 التبيان.mp4",
    "minutes": 27.4,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 68% (ready at 65, 13 Dec)"
+   "repair": "fixed 68% (ready at 65, 13 Dec)",
+   "cards": 4,
+   "qa": "full: 15 lines fixed (3 substantive, broken timestamps 0:19:55)"
   },
   {
    "id": "tibyan-2025-04-06",
@@ -1898,14 +1897,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-12 التبيان.mp4",
    "minutes": 34.3,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 73% (ready at 65, 13 Dec)"
+   "repair": "fixed 73% (ready at 65, 13 Dec)",
+   "cards": 5,
+   "qa": "full: 6 fixed (1 attribution)"
   },
   {
    "id": "tibyan-2025-04-13",
@@ -1984,14 +1982,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-05-11 التبيان.mp4",
    "minutes": 34.6,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 66% (ready at 65, 13 Dec)"
+   "repair": "fixed 66% (ready at 65, 13 Dec)",
+   "cards": 6,
+   "qa": "full: 7 fixed, 0 substantive"
   },
   {
    "id": "tibyan-2025-05-17",
@@ -2019,14 +2016,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-05-24 التبيان.mp4",
    "minutes": 23.1,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 66% (ready at 65, 13 Dec)"
+   "repair": "fixed 66% (ready at 65, 13 Dec)",
+   "cards": 5,
+   "qa": "full: 12 fixed (1 definition)"
   },
   {
    "id": "tibyan-2025-05-31",
