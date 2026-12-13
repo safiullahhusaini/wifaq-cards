@@ -4,7 +4,7 @@ name: mishkat
 # Test mode = several models (each writes <out>/<model>/v<N>/); daily mode = one model, skips pages already done.
 on:
   schedule:
-    - cron: '40 21 * * *'   # 2:40 am PKT, after the daily transcription; next 150 pages of vol 1
+    - cron: '40 21 * * *'   # 2:40 am PKT, after the daily transcription; next 300 pages (gemini-3.1-flash-lite since 13 Dec, own quota)
   workflow_dispatch:
     inputs:
       vol: {description: 'volume 1-5', required: true}
@@ -60,7 +60,7 @@ jobs:
           git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${WIFAQ_DATA_TOKEN}@github.com/safiullahhusaini/wifaq-data" /tmp/wd
           git -C /tmp/wd sparse-checkout set --no-cone "/refs/mazahir-haq/"
       - name: OCR
-        run: python3 src/mishkat/ocr_pages.py --data /tmp/wd --vol "${{ inputs.vol || '1' }}" --pages "${{ inputs.pages || '86-1000' }}" --models "${{ inputs.models || 'gemini-3.7-flash' }}" --out "${{ inputs.out || 'refs/mazahir-haq/ocr' }}" --budget "${{ inputs.budget || '150' }}"
+        run: python3 src/mishkat/ocr_pages.py --data /tmp/wd --vol "${{ inputs.vol || '1' }}" --pages "${{ inputs.pages || '86-1000' }}" --models "${{ inputs.models || 'gemini-3.1-flash-lite' }}" --out "${{ inputs.out || 'refs/mazahir-haq/ocr' }}" --budget "${{ inputs.budget || '300' }}"
       - name: Push to wifaq-data
         if: always()
         run: |
