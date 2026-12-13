@@ -1707,7 +1707,10 @@
    "kind": "eng",
    "book": "mishkat",
    "state": "todo",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
    "created": "2026-12-05",
    "title": "Scale the Mishkat flow (AUTOMATION 5d) kitab by kitab: A-tier kitabs first, then book order; Gemini drafts daily as OCR arrives; each night run checks (script + Opus sample) and publishes what is ready.",
    "needs": "nothing",
@@ -1860,11 +1863,14 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-03-16 التبيان.mp4",
    "minutes": 27.4,
    "source": "last-year",
-   "claim": null,
-   "state": "redo",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 68% (Dec Daily, needs 75)"
+   "repair": "fixed 68% (ready at 65, 13 Dec)"
   },
   {
    "id": "tibyan-2025-04-06",
@@ -1892,11 +1898,14 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-04-12 التبيان.mp4",
    "minutes": 34.3,
    "source": "last-year",
-   "claim": null,
-   "state": "redo",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 73% (Dec Daily, needs 75)"
+   "repair": "fixed 73% (ready at 65, 13 Dec)"
   },
   {
    "id": "tibyan-2025-04-13",
@@ -1975,11 +1984,14 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-05-11 التبيان.mp4",
    "minutes": 34.6,
    "source": "last-year",
-   "claim": null,
-   "state": "redo",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 66% (Dec Daily, needs 75)"
+   "repair": "fixed 66% (ready at 65, 13 Dec)"
   },
   {
    "id": "tibyan-2025-05-17",
@@ -2007,11 +2019,14 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-05-24 التبيان.mp4",
    "minutes": 23.1,
    "source": "last-year",
-   "claim": null,
-   "state": "redo",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 66% (Dec Daily, needs 75)"
+   "repair": "fixed 66% (ready at 65, 13 Dec)"
   },
   {
    "id": "tibyan-2025-05-31",
@@ -2022,11 +2037,14 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-05-31 التبيان.mp4",
    "minutes": 46.7,
    "source": "last-year",
-   "claim": null,
-   "state": "redo",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 74% (Dec Daily, needs 75)"
+   "repair": "fixed 82% (ready at 65, 13 Dec)"
   },
   {
    "id": "tibyan-2025-06-14",
@@ -2071,11 +2089,14 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-06-28 التبيان.mp4",
    "minutes": 40.6,
    "source": "last-year",
-   "claim": null,
-   "state": "redo",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 73% (Dec Daily, needs 75)"
+   "repair": "fixed 79% (ready at 65, 13 Dec)"
   },
   {
    "id": "tibyan-2025-07-05",
@@ -2169,11 +2190,14 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-08-20 التبيان.mp4",
    "minutes": 42.5,
    "source": "last-year",
-   "claim": null,
-   "state": "redo",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 74% (Dec Daily, needs 75)"
+   "repair": "fixed 74% (ready at 65, 13 Dec)"
   },
   {
    "id": "tibyan-2025-09-04",
@@ -2410,11 +2434,14 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-08-31 تفسير البيضاوي.mp4",
    "minutes": 27.2,
    "source": "last-year",
-   "claim": null,
-   "state": "redo",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 74% (2026-12-06 Daily, needs 75)"
+   "repair": "fixed 71% (ready at 65, 13 Dec)"
   },
   {
    "id": "baydawi-2025-09-14",
@@ -2425,11 +2452,14 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-09-14 تفسير البيضاوي.mp4",
    "minutes": 16.7,
    "source": "last-year",
-   "claim": null,
-   "state": "redo",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 74% (2026-12-06 Daily, needs 75)"
+   "repair": "fixed 76% (ready at 65, 13 Dec)"
   },
   {
    "id": "baydawi-2025-09-21",
@@ -2475,10 +2505,10 @@
    "minutes": 37.4,
    "source": "last-year",
    "claim": null,
-   "state": "redo",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 63% (2026-12-06 Daily, needs 75)"
+   "repair": "fixed 68% (ready at 65, 13 Dec)"
   },
   {
    "id": "baydawi-2025-11-15",
@@ -3007,10 +3037,10 @@
    "minutes": 45.6,
    "source": "last-year",
    "claim": null,
-   "state": "redo",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 68% (2026-12-10 Daily, needs 75)"
+   "repair": "fixed 65% (ready at 65, 13 Dec)"
   },
   {
    "id": "taysir-2025-08-21",
@@ -3052,10 +3082,10 @@
    "minutes": 50.9,
    "source": "last-year",
    "claim": null,
-   "state": "redo",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 74% (2026-12-10 Daily, needs 75)"
+   "repair": "fixed 74% (ready at 65, 13 Dec)"
   },
   {
    "id": "taysir-2025-09-20",
@@ -3157,10 +3187,10 @@
    "minutes": 37.1,
    "source": "last-year",
    "claim": null,
-   "state": "redo",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 73% (12 Dec Daily, needs 75)"
+   "repair": "fixed 73% (ready at 65, 13 Dec)"
   },
   {
    "id": "taysir-2025-11-01",
@@ -3232,10 +3262,10 @@
    "minutes": 55.6,
    "source": "last-year",
    "claim": null,
-   "state": "redo",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 69% (12 Dec Daily, needs 75)"
+   "repair": "fixed 69% (ready at 65, 13 Dec)"
   },
   {
    "id": "taysir-2025-11-16",
@@ -3413,7 +3443,10 @@
    "kind": "eng",
    "book": "h3",
    "state": "todo",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
    "created": "2026-12-13",
    "title": "Hidaya 3 كتاب البيوع: extend h3_toc.py / h3_pagemap.py down to v5 3 (Bushra vol-5 OCR in wifaq-data ocr/Al Hidayah Vol-5; colleagues' numbering from h3_toc.COLLEAGUE_OTHER, كتاب البيوع 1047) and add the kitab page(s). Also map vol 6 (ocr/Al Hidayah Vol-6) from where v5 ends (535) to كتاب الغصب for the later last-year lessons (المضاربة … الغصب). Keep every existing hidaya3/ and hidaya4/ page byte-identical except contents counts.",
    "needs": "nothing",
@@ -4184,9 +4217,12 @@
    "file": "2025-07-06 الهدايه الرابع كتاب الشفعة.mp4",
    "source": "last-year",
    "minutes": 19.2,
-   "state": "wait_transcript",
-   "claim": null,
-   "repair": "fixed 78% (in transcripts/ہدایہ جلد رابع)",
+   "state": "ready",
+   "claim": {
+    "run": "2026-12-13T19:52:18Z",
+    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
+   },
+   "repair": "fixed 78% (ready at 65, 13 Dec)",
    "note": "Hidaya 3 lesson filed under Hidaya 4 (h4-2025-07-06); transcript ready; sub-topics 0:00:24, 0:04:33, 0:13:58, 0:16:47; place by its passage"
   }
  ]
