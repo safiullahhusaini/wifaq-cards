@@ -1707,16 +1707,13 @@
    "kind": "eng",
    "book": "mishkat",
    "state": "todo",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
+   "claim": null,
    "created": "2026-12-05",
    "title": "Scale the Mishkat flow (AUTOMATION 5d) kitab by kitab: A-tier kitabs first, then book order; Gemini drafts daily as OCR arrives; each night run checks (script + Opus sample) and publishes what is ready.",
    "needs": "nothing",
    "done_when": "all of Mishkat 1 and 2 carded",
    "why": "two of the six papers",
-   "note": "13 Dec (user OK in chat): first copy the checked Iman 2-10 cards (wifaq-data mishkat/cards/iman-test.json) into the site and build the page; then A-tier kitabs (M1: الإيمان، الصلاة، البيوع، الطهارة، الزكاة; M2: النكاح، الفتن، القصاص). Apply the 13 Dec prompt changes before drafting more (one hadith's pages at a time, anchor quote per tashreeh line, keep attributions, include the book's main conclusion, own-words translation). Full Opus check while the error rate stays high."
+   "note": "14 Dec: Iman 2-10 published (mishkat1/iman.html, src/cards/m1_mazahir.py + mishkat/iman.json). Next: scale the drafter. Missing piece: the digital Mishkat Arabic beyond the 38 hifz hadith is in neither repo (m1_hifz_data has only those), so src/mishkat/draft_cards.py cannot draft other hadith yet; get the full text (OpenITI, as for the hifz page) into wifaq-data, then apply the 13 Dec prompt changes, make it kitab-by-kitab, schedule it in mishkat.yml. Mazahir Haq vol 1 OCR reaches PDF p. 1000. | 13 Dec (user OK in chat): first copy the checked Iman 2-10 cards (wifaq-data mishkat/cards/iman-test.json) into the site and build the page; then A-tier kitabs (M1: الإيمان، الصلاة، البيوع، الطهارة، الزكاة; M2: النكاح، الفتن، القصاص). Apply the 13 Dec prompt changes before drafting more (one hadith's pages at a time, anchor quote per tashreeh line, keep attributions, include the book's main conclusion, own-words translation). Full Opus check while the error rate stays high."
   },
   {
    "id": "eng-toc-tibyan",
