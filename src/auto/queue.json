@@ -2184,14 +2184,13 @@
    "path": "/content/drive/MyDrive/سابعہ/التبيان/2025-08-20 التبيان.mp4",
    "minutes": 42.5,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-tibyan (eng-books-site before publishing)",
-   "repair": "fixed 74% (ready at 65, 13 Dec)"
+   "repair": "fixed 74% (ready at 65, 13 Dec)",
+   "cards": 8,
+   "qa": "full: 10 lines fixed (4 substantive)"
   },
   {
    "id": "tibyan-2025-09-04",
@@ -2428,14 +2427,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-08-31 تفسير البيضاوي.mp4",
    "minutes": 27.2,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 71% (ready at 65, 13 Dec)"
+   "repair": "fixed 71% (ready at 65, 13 Dec)",
+   "cards": 6,
+   "qa": "focused: 1 minor fixed"
   },
   {
    "id": "baydawi-2025-09-14",
@@ -2446,14 +2444,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-09-14 تفسير البيضاوي.mp4",
    "minutes": 16.7,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 76% (ready at 65, 13 Dec)"
+   "repair": "fixed 76% (ready at 65, 13 Dec)",
+   "cards": 6,
+   "qa": "focused: 5 fixed (3 substantive)"
   },
   {
    "id": "baydawi-2025-09-21",
