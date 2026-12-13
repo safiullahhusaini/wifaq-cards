@@ -4217,13 +4217,12 @@
    "file": "2025-07-06 الهدايه الرابع كتاب الشفعة.mp4",
    "source": "last-year",
    "minutes": 19.2,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
+   "state": "done",
+   "claim": null,
    "repair": "fixed 78% (ready at 65, 13 Dec)",
-   "note": "Hidaya 3 lesson filed under Hidaya 4 (h4-2025-07-06); transcript ready; sub-topics 0:00:24, 0:04:33, 0:13:58, 0:16:47; place by its passage"
+   "note": "Hidaya 3 lesson filed under Hidaya 4 (h4-2025-07-06); transcript ready; sub-topics 0:00:24, 0:04:33, 0:13:58, 0:16:47; place by its passage",
+   "cards": 4,
+   "qa": "focused: 5 fixed (2 substantive: footnote attribution)"
   }
  ]
 }
