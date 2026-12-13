@@ -3433,16 +3433,25 @@
    "id": "eng-h3-buyu-map",
    "kind": "eng",
    "book": "h3",
-   "state": "todo",
-   "claim": {
-    "run": "2026-12-13T19:52:18Z",
-    "by": "https://claude.ai/code/session_018ayvLoAqSxALHe4UrfSW8r"
-   },
+   "state": "done",
+   "claim": null,
    "created": "2026-12-13",
    "title": "Hidaya 3 كتاب البيوع: extend h3_toc.py / h3_pagemap.py down to v5 3 (Bushra vol-5 OCR in wifaq-data ocr/Al Hidayah Vol-5; colleagues' numbering from h3_toc.COLLEAGUE_OTHER, كتاب البيوع 1047) and add the kitab page(s). Also map vol 6 (ocr/Al Hidayah Vol-6) from where v5 ends (535) to كتاب الغصب for the later last-year lessons (المضاربة … الغصب). Keep every existing hidaya3/ and hidaya4/ page byte-identical except contents counts.",
    "needs": "nothing",
    "done_when": "البيوع and vol-6 kitabs mapped; build unchanged for existing cards",
-   "why": "last-year Hidaya 3 lessons start with كتاب البيوع (user, 13 Dec)"
+   "why": "last-year Hidaya 3 lessons start with كتاب البيوع (user, 13 Dec)",
+   "result": "14 Dec: البيوع (v5 pp. 3-252) mapped, kitab slug buyu, colleagues 1047-1170; existing card pages unchanged (only the kitab index gained a row). Vol 6 split off to eng-h3-vol6-map."
+  },
+  {
+   "id": "eng-h3-vol6-map",
+   "kind": "eng",
+   "book": "h3",
+   "state": "todo",
+   "claim": null,
+   "created": "2026-12-14",
+   "title": "Hidaya 3 vol 6 (ocr/Al Hidayah Vol-6): map from كتاب الدعوى to كتاب الغصب (colleagues' numbering in h3_toc.COLLEAGUE_OTHER). Needs multi-volume positions in h3_pagemap/h3_data (e.g. vol-6 pages offset by 1000, Bushra label ج٦). Keep existing hidaya3/ card pages unchanged.",
+   "needs": "nothing",
+   "done_when": "vol-6 kitabs mapped; needed only before the first last-year lesson past كتاب الوكالة"
   },
   {
    "id": "h3-2025-02-22",
