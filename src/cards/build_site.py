@@ -28,7 +28,7 @@ def build(script, out_name, env_home="../"):
 
 PAGES = [   # kitab-template books are built in main(): h4_site, h3_site, books_site (Tibyan, Baydawi, Taysir, Nukhba)
     # (folder, file, builder, built html, audio files {site path: source})
-    ("mishkat1", "iman.html", "m1_build.py", "mishkat1_cards.html", {}),
+    ("mishkat1", "iman.html", "m1_mazahir.py", "mishkat1_mazahir.html", {}),
     ("mishkat1", "hifz.html", "m1_hifz.py", "mishkat1_hifz.html", {}),
 ]
 REMOVE = ["hidaya4/audio/2025-05-18.mp4"]   # superseded files
@@ -114,7 +114,7 @@ PAPERS = [
     ("2", "بیضاوی (ربع پارہ اول)", "", "__B2__"),
     ("3", "مشکوٰۃ المصابیح جلد اول", "پیر 11 جنوری",
      [("mishkat1/hifz.html", "حفظ الأحاديث", "نصاب کی 38 احادیث · یاد کرنے کی مشق اور دہرائی", ["hifz"]),
-      ("mishkat1/iman.html", "كتاب الإيمان", "الفصل الأول · 2 حدیثیں", ["sample"])]),
+      ("mishkat1/iman.html", "كتاب الإيمان", "الفصل الأول · 9 حدیثیں (2–10)", [])]),
     ("4", "مشکوٰۃ المصابیح جلد دوم", "", []),
     ("5", "ہدایہ جلد ثالث", "", "__H3__"),   # linked only once Hidaya 3 has cards (h3_site)
     ("6", "ہدایہ جلد رابع", "", "__H4__"),
