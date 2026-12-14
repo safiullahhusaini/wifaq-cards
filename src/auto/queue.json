@@ -2495,14 +2495,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-11-09 تفسير البيضاوي.mp4",
    "minutes": 37.4,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 68% (ready at 65, 13 Dec)"
+   "repair": "fixed 68% (ready at 65, 13 Dec)",
+   "cards": 5,
+   "qa": "full: 11 wrong lines, all fixed"
   },
   {
    "id": "baydawi-2025-11-15",
@@ -2581,14 +2580,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-11-29 تفسير البيضاوي.m4a",
    "minutes": 25.6,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 81% (8 Dec Daily)"
+   "repair": "fixed 81% (8 Dec Daily)",
+   "cards": 5,
+   "qa": "full: 9 fixed"
   },
   {
    "id": "baydawi-2025-11-30",
@@ -2599,14 +2597,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-11-30 تفسير البيضاوي.m4a",
    "minutes": 18.7,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 84% (8 Dec Daily)"
+   "repair": "fixed 84% (8 Dec Daily)",
+   "cards": 7,
+   "qa": "full: 6 fixed"
   },
   {
    "id": "baydawi-2025-12-06",
@@ -2617,14 +2614,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-12-06 تفسير البيضاوي.m4a",
    "minutes": 16.0,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 80% (8 Dec Daily)"
+   "repair": "fixed 80% (8 Dec Daily)",
+   "cards": 6,
+   "qa": "full: 1 fixed"
   },
   {
    "id": "baydawi-2025-12-07",
@@ -2665,14 +2661,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-12-14 تفسير البيضاوي.m4a",
    "minutes": 19.1,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 79% (2026-12-09 Daily, needs 75)"
+   "repair": "fixed 79% (2026-12-09 Daily, needs 75)",
+   "cards": 5,
+   "qa": "full: 4 fixed"
   },
   {
    "id": "baydawi-2025-12-21",
@@ -2683,14 +2678,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-12-21 تفسير البيضاوي.m4a",
    "minutes": 15.4,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
-   "repair": "fixed 86% (2026-12-09 Daily, needs 75)"
+   "repair": "fixed 86% (2026-12-09 Daily, needs 75)",
+   "cards": 5,
+   "qa": "full: 0 wrong"
   },
   {
    "id": "taysir-2025-03-01",
