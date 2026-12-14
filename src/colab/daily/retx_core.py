@@ -1,7 +1,7 @@
 # Wifaq 1448 · re-transcription functions (shared by the Wifaq Daily notebook and, later, the GitHub pipeline).
 # Made from cell_retranscribe.py (5 Oct, used for the الذبائح lessons): same prompt, same checks, same file handling.
 # The caller sets OUT_DIR and TX_DIR, calls setup_lanes(get_secret), then redo(name) for each transcript file name.
-import os, re, glob, time, shutil, subprocess, datetime, unicodedata
+import os, re, glob, json, time, shutil, hashlib, subprocess, datetime, unicodedata
 from zoneinfo import ZoneInfo
 from google import genai
 from google.genai import types
@@ -229,21 +229,68 @@ def transcribe_part(path, part, parts, book, clip_sec):
     return None, None, f"part {part}: no answer"
 
 
+# 14 Dec 2026: when the quota ran out on the last part of a recording, the parts already done were thrown away and
+# the next run paid for them again (2025-12-20 Nukhba: 3 of 4 parts lost). Every finished part is now kept in
+# transcripts/_partial/<key>/ (folders starting with _ are skipped by the transcript search and the wifaq-data sync)
+# and reused by the next run; the folder is removed once the transcript is saved.
+STOPPED = {}                     # last transcribe_audio() that gave up: {"done": parts kept, "parts": parts in all}
+
+
+def _partial_dir(src):
+    key = hashlib.md5(f"{nfc(src)}|{CHUNK_MIN}".encode("utf-8")).hexdigest()[:12]
+    return os.path.join(TX_DIR, "_partial", key)
+
+
+def _load_part(src, i, n_parts):
+    try:
+        with open(os.path.join(_partial_dir(src), f"part_{i:03d}.json"), encoding="utf-8") as f:
+            d = json.load(f)
+        return d if d.get("parts") == n_parts and d.get("src") == nfc(src) and d.get("text") else None
+    except (OSError, ValueError):
+        return None
+
+
+def _save_part(src, i, n_parts, text, who, note):
+    d = _partial_dir(src)
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, f"part_{i:03d}.json")
+    with open(path + ".part", "w", encoding="utf-8") as f:
+        json.dump({"src": nfc(src), "parts": n_parts, "text": text, "who": who, "note": note,
+                   "saved": datetime.datetime.now(PK).isoformat(timespec="minutes")}, f, ensure_ascii=False)
+    os.replace(path + ".part", path)
+
+
+def clear_partial(src):
+    shutil.rmtree(_partial_dir(src), ignore_errors=True)
+
+
 def transcribe_audio(src, book, only=None):
     """Transcribe a recording in CHUNK_MIN parts (all, or just the part numbers in `only`, counted from 1).
-    Returns (body, models, checks, chunks, seconds) or None."""
+    Parts finished by an earlier run that stopped are reused. Returns (body, models, checks, chunks, seconds),
+    or None (then STOPPED says how many parts are kept for next time)."""
+    STOPPED.clear()
     chunks, total = split_audio(src)
     say(f"  {len(chunks)} parts of up to {CHUNK_MIN} min, {mmss(total)} in all"
         + (f"; only part(s) {', '.join(map(str, sorted(only)))} this time" if only else ""))
     texts, used, checks = [], [], []
+    wanted = [i for i in range(len(chunks)) if not only or i + 1 in only]
     for i, ch in enumerate(chunks):
         if only and i + 1 not in only:
             continue
-        clip = probe(ch)
-        text, who, note = transcribe_part(ch, i + 1, len(chunks), book, clip)
-        if text is None:
-            say(f"  ✗ stopped: part {i + 1} got no answer from any model (quota?).")
-            return None
+        kept = _load_part(src, i + 1, len(chunks))
+        if kept:
+            text, who, note = kept["text"], kept["who"], kept["note"]
+            say(f"   part {i + 1}/{len(chunks)}: kept from an earlier run ({who})")
+        else:
+            clip = probe(ch)
+            text, who, note = transcribe_part(ch, i + 1, len(chunks), book, clip)
+            if text is None:
+                done = sum(1 for j in wanted if _load_part(src, j + 1, len(chunks)))
+                STOPPED.update(done=done, parts=len(wanted))
+                say(f"  ✗ stopped: part {i + 1} got no answer from any model (quota?). "
+                    f"{done} of {len(wanted)} parts are kept for the next run.")
+                return None
+            _save_part(src, i + 1, len(chunks), text, who, note)
         off = i * CHUNK_MIN * 60
         texts.append(TS_ANY.sub(lambda m: "[" + hms(off + seconds(m)) + "]", text))
         used.append(who); checks.append(note)
@@ -292,6 +339,7 @@ def redo(name):
     with open(tmp, "w", encoding="utf-8") as f:
         f.write(out)
     os.replace(tmp, path)
+    clear_partial(src)
     say(f"  ✓ saved ({len(body.splitlines())} lines, models: {', '.join(dict.fromkeys(used))}); old copy in _replaced/{book}/")
     return True
 
@@ -483,6 +531,12 @@ def transcript_for_audio(src):
     return None
 
 
+def waiting_note(name):
+    """daily_done.md line for a recording that stopped because the quota or time budget ran out."""
+    kept = f", {STOPPED['done']} of {STOPPED['parts']} parts kept" if STOPPED.get("parts") else ""
+    return f"⏳ {name} (waiting: Gemini quota ran out{kept}; the next run finishes it)"
+
+
 def transcribe_new(src, book, date, year="1448"):
     """First transcript of a new class recording. Returns (transcript file name, minutes), or None."""
     say(f"▶ new recording: {os.path.basename(src)} ({book}, {date})")
@@ -506,5 +560,6 @@ def transcribe_new(src, book, date, year="1448"):
     with open(path + ".part", "w", encoding="utf-8") as f:
         f.write("\n".join(head) + "\n\n---\n\n" + body + "\n")
     os.replace(path + ".part", path)
+    clear_partial(src)
     say(f"  ✓ saved {book}/{name} ({len(body.splitlines())} lines)")
     return name, round(total / 60, 1)

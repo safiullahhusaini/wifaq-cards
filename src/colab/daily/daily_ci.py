@@ -778,8 +778,9 @@ else:
     rx.say(f"{len(todo)} to re-transcribe · lanes: {', '.join('Vertex express' if l else 'AI Studio' for l, _ in rx.LANES)}")
     for t in todo:
         ok = rx.redo(t["file"])
-        DONE_LOG.append(("✓" if ok else "✗") + " " + t["file"])
-        if not ok and (len(rx.DEAD) >= len(rx.COMBOS) or rx.out_of_time()):
+        quota_out = not ok and (len(rx.DEAD) >= len(rx.COMBOS) or rx.out_of_time())
+        DONE_LOG.append(("✓ " + t["file"]) if ok else rx.waiting_note(t["file"]) if quota_out else ("✗ " + t["file"]))
+        if quota_out:
             rx.say("All models are out of quota for today; the rest waits for tomorrow.")
             break
     print(f"\n{sum(1 for x in DONE_LOG if x.startswith('✓'))} of {len(todo)} re-transcribed.")
@@ -834,10 +835,12 @@ else:
     rx.say(f"{len(new_todo)} new class recording(s) to transcribe")
     for t in new_todo:
         got = rx.transcribe_new(t["path"], t["book"], t["date"], t["year"])
-        NEW_DONE.append(("✓ " + got[0]) if got else ("✗ " + os.path.basename(t["path"])))
+        quota_out = not got and (len(rx.DEAD) >= len(rx.COMBOS) or rx.out_of_time())
+        NEW_DONE.append(("✓ " + got[0]) if got else
+                        rx.waiting_note(os.path.basename(t["path"])) if quota_out else ("✗ " + os.path.basename(t["path"])))
         if got:
             _inventory_row(t, got[1])
-        elif len(rx.DEAD) >= len(rx.COMBOS) or rx.out_of_time():
+        elif quota_out:
             rx.say("All models are out of quota for today; the rest waits for tomorrow.")
             break
 for t in NEW_ALL:   # the transcription notebook rewrites the inventory without these books: put them back
