@@ -1707,7 +1707,10 @@
    "kind": "eng",
    "book": "mishkat",
    "state": "todo",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "created": "2026-12-05",
    "title": "Scale the Mishkat flow (AUTOMATION 5d) kitab by kitab: A-tier kitabs first, then book order; Gemini drafts daily as OCR arrives; each night run checks (script + Opus sample) and publishes what is ready.",
    "needs": "nothing",
@@ -2492,7 +2495,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-11-09 تفسير البيضاوي.mp4",
    "minutes": 37.4,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -2575,7 +2581,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-11-29 تفسير البيضاوي.m4a",
    "minutes": 25.6,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -2590,7 +2599,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-11-30 تفسير البيضاوي.m4a",
    "minutes": 18.7,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -2605,7 +2617,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-12-06 تفسير البيضاوي.m4a",
    "minutes": 16.0,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -2650,7 +2665,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-12-14 تفسير البيضاوي.m4a",
    "minutes": 19.1,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -2665,7 +2683,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تفسير البيضاوي/2025-12-21 تفسير البيضاوي.m4a",
    "minutes": 15.4,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-baydawi (eng-books-site before publishing)",
@@ -2889,7 +2910,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-05-18 تيسيسرمصطلح الحديث.mp4",
    "minutes": 41.9,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
@@ -2904,7 +2928,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-05-25 تيسيسرمصطلح الحديث.mp4",
    "minutes": 41.9,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
@@ -2919,7 +2946,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-06-01 تيسيسرمصطلح الحديث.mp4",
    "minutes": 48.9,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:00:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
@@ -3265,10 +3295,10 @@
    "minutes": 35.3,
    "source": "last-year",
    "claim": null,
-   "state": "redo",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed, text missing 79% (12 Dec Daily; heals on next Daily, AUTOMATION 3a)"
+   "repair": "fixed 70% (14 Dec Daily)"
   },
   {
    "id": "taysir-2025-11-22",
@@ -3310,9 +3340,10 @@
    "minutes": 129.2,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-taysir (eng-books-site before publishing)"
+   "needs": "eng-toc-taysir (eng-books-site before publishing)",
+   "repair": "fixed 74% (14 Dec Daily)"
   },
   {
    "id": "nukhba-2025-12-06",
@@ -3324,9 +3355,10 @@
    "minutes": 47.6,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-nukhba (eng-books-site before publishing)"
+   "needs": "eng-toc-nukhba (eng-books-site before publishing)",
+   "repair": "fixed 86%"
   },
   {
    "id": "nukhba-2025-12-07",
@@ -3338,9 +3370,10 @@
    "minutes": 47.7,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-nukhba (eng-books-site before publishing)"
+   "needs": "eng-toc-nukhba (eng-books-site before publishing)",
+   "repair": "fixed 90%"
   },
   {
    "id": "nukhba-2025-12-13",
@@ -3352,9 +3385,10 @@
    "minutes": 47.2,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-nukhba (eng-books-site before publishing)"
+   "needs": "eng-toc-nukhba (eng-books-site before publishing)",
+   "repair": "fixed 83%"
   },
   {
    "id": "nukhba-2025-12-14",
@@ -3366,9 +3400,10 @@
    "minutes": 48.5,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-nukhba (eng-books-site before publishing)"
+   "needs": "eng-toc-nukhba (eng-books-site before publishing)",
+   "repair": "fixed 86%"
   },
   {
    "id": "nukhba-2025-12-20",
