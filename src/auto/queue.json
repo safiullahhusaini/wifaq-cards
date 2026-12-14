@@ -1707,10 +1707,7 @@
    "kind": "eng",
    "book": "mishkat",
    "state": "todo",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
+   "claim": null,
    "created": "2026-12-05",
    "title": "Scale the Mishkat flow (AUTOMATION 5d) kitab by kitab: A-tier kitabs first, then book order; Gemini drafts daily as OCR arrives; each night run checks (script + Opus sample) and publishes what is ready.",
    "needs": "nothing",
@@ -1749,7 +1746,10 @@
    "kind": "eng",
    "book": "nukhba",
    "state": "todo",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-15T01:20:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
+   },
    "title": "src/cards/books/nukhba_toc.py from the Nuzhat al-Nazar (Bushra, tahqiq Rahili) contents photos IMG_20261009_150941, 150948, 150952, 151002 (from-me.md; the sheet for book pp. 260–261 is missing: fill that stretch from the lessons' headings and mark it «(فہرست کی تصویر نہیں)»). Same format and rules as eng-toc-tibyan.",
    "needs": "nothing",
    "done_when": "as eng-toc-tibyan",
@@ -2904,14 +2904,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-05-18 تيسيسرمصطلح الحديث.mp4",
    "minutes": 41.9,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 81% (2026-12-09 Daily, needs 75)"
+   "repair": "fixed 81% (2026-12-09 Daily, needs 75)",
+   "cards": 9,
+   "qa": "full: 2 wrong lines fixed"
   },
   {
    "id": "taysir-2025-05-25",
@@ -2922,14 +2921,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-05-25 تيسيسرمصطلح الحديث.mp4",
    "minutes": 41.9,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 84% (2026-12-09 Daily, needs 75)"
+   "repair": "fixed 84% (2026-12-09 Daily, needs 75)",
+   "cards": 8,
+   "qa": "full: 10 fixed (glosses, ts)"
   },
   {
    "id": "taysir-2025-06-01",
@@ -2940,14 +2938,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-06-01 تيسيسرمصطلح الحديث.mp4",
    "minutes": 48.9,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-15T01:00:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 84% (2026-12-09 Daily, needs 75)"
+   "repair": "fixed 84% (2026-12-09 Daily, needs 75)",
+   "cards": 9,
+   "qa": "full: 8 fixed (ts, attribution, 1 gloss)"
   },
   {
    "id": "taysir-2025-06-15",
