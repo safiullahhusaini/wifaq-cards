@@ -1713,7 +1713,7 @@
    "needs": "nothing",
    "done_when": "all of Mishkat 1 and 2 carded",
    "why": "two of the six papers",
-   "note": "14 Dec: Iman 2-10 published (mishkat1/iman.html, src/cards/m1_mazahir.py + mishkat/iman.json). Next: scale the drafter. Missing piece: the digital Mishkat Arabic beyond the 38 hifz hadith is in neither repo (m1_hifz_data has only those), so src/mishkat/draft_cards.py cannot draft other hadith yet; get the full text (OpenITI, as for the hifz page) into wifaq-data, then apply the 13 Dec prompt changes, make it kitab-by-kitab, schedule it in mishkat.yml. Mazahir Haq vol 1 OCR reaches PDF p. 1000. | 13 Dec (user OK in chat): first copy the checked Iman 2-10 cards (wifaq-data mishkat/cards/iman-test.json) into the site and build the page; then A-tier kitabs (M1: الإيمان، الصلاة، البيوع، الطهارة، الزكاة; M2: النكاح، الفتن، القصاص). Apply the 13 Dec prompt changes before drafting more (one hadith's pages at a time, anchor quote per tashreeh line, keep attributions, include the book's main conclusion, own-words translation). Full Opus check while the error rate stays high."
+   "note": "15 Dec: waiting for panel q-mishkat-arabic (may a workflow download the OpenITI Mishkat text into wifaq-data). | 14 Dec: Iman 2-10 published (mishkat1/iman.html, src/cards/m1_mazahir.py + mishkat/iman.json). Next: scale the drafter. Missing piece: the digital Mishkat Arabic beyond the 38 hifz hadith is in neither repo (m1_hifz_data has only those), so src/mishkat/draft_cards.py cannot draft other hadith yet; get the full text (OpenITI, as for the hifz page) into wifaq-data, then apply the 13 Dec prompt changes, make it kitab-by-kitab, schedule it in mishkat.yml. Mazahir Haq vol 1 OCR reaches PDF p. 1000. | 13 Dec (user OK in chat): first copy the checked Iman 2-10 cards (wifaq-data mishkat/cards/iman-test.json) into the site and build the page; then A-tier kitabs (M1: الإيمان، الصلاة، البيوع، الطهارة، الزكاة; M2: النكاح، الفتن، القصاص). Apply the 13 Dec prompt changes before drafting more (one hadith's pages at a time, anchor quote per tashreeh line, keep attributions, include the book's main conclusion, own-words translation). Full Opus check while the error rate stays high."
   },
   {
    "id": "eng-toc-tibyan",
@@ -1745,16 +1745,14 @@
    "id": "eng-toc-nukhba",
    "kind": "eng",
    "book": "nukhba",
-   "state": "todo",
-   "claim": {
-    "run": "2026-12-15T01:20:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnWLgzfV7X9oeqrWhR"
-   },
+   "state": "done",
+   "claim": null,
    "title": "src/cards/books/nukhba_toc.py from the Nuzhat al-Nazar (Bushra, tahqiq Rahili) contents photos IMG_20261009_150941, 150948, 150952, 151002 (from-me.md; the sheet for book pp. 260–261 is missing: fill that stretch from the lessons' headings and mark it «(فہرست کی تصویر نہیں)»). Same format and rules as eng-toc-tibyan.",
    "needs": "nothing",
    "done_when": "as eng-toc-tibyan",
    "why": "as eng-toc-tibyan",
-   "created": "2026-12-01"
+   "created": "2026-12-01",
+   "note": "15 Dec: src/cards/books/nukhba_toc.py written from the 4 photos; papers_nukhba.json headings filled. Gap pp. 151-183 (contents sheet not photographed) has one placeholder heading; صحابی، علو و نزول، اقران have no heading yet. Nukhba cards file under the toc headings."
   },
   {
    "id": "eng-toc-baydawi",
