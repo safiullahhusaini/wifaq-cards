@@ -2953,14 +2953,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-06-15 تيسيسرمصطلح الحديث.mp4",
    "minutes": 43.4,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-16T00:54",
-    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 85% (2026-12-09 Daily, needs 75)"
+   "repair": "fixed 85% (2026-12-09 Daily, needs 75)",
+   "cards": 9,
+   "qa": "QA 3 wrong lines fixed"
   },
   {
    "id": "taysir-2025-06-22",
@@ -2971,14 +2969,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-06-22 تيسيسرمصطلح الحديث.mp4",
    "minutes": 44.4,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-16T00:54",
-    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 86% (2026-12-09 Daily, needs 75)"
+   "repair": "fixed 86% (2026-12-09 Daily, needs 75)",
+   "cards": 8,
+   "qa": "QA 4 wrong lines fixed"
   },
   {
    "id": "taysir-2025-07-05",
@@ -2989,14 +2985,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-07-05 تيسيسرمصطلح الحديث.mp4",
    "minutes": 40.7,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-16T00:54",
-    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 77% (2026-12-10 Daily, needs 75)"
+   "repair": "fixed 77% (2026-12-10 Daily, needs 75)",
+   "cards": 8,
+   "qa": "QA 2 wrong lines fixed"
   },
   {
    "id": "taysir-2025-07-13",
@@ -3007,14 +3001,12 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-07-13 تيسيسرمصطلح الحديث.mp4",
    "minutes": 50.1,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-16T00:54",
-    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
-   },
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 83% (2026-12-10 Daily, needs 75)"
+   "repair": "fixed 83% (2026-12-10 Daily, needs 75)",
+   "cards": 11,
+   "qa": "QA 4 wrong lines fixed"
   },
   {
    "id": "taysir-2025-07-20",
@@ -3025,7 +3017,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-07-20 تيسيسرمصطلح الحديث.mp4",
    "minutes": 54.6,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-16T01:01",
+    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
@@ -3040,7 +3035,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-07-27 تيسيسرمصطلح الحديث.mp4",
    "minutes": 45.5,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-16T01:01",
+    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
