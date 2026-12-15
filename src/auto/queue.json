@@ -3500,10 +3500,11 @@
    "file": "2025-02-23 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 46.7,
-   "state": "ready",
-   "claim": null,
+   "state": "done",
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 78% (15 Dec Daily)"
+   "repair": "fixed 78% (15 Dec Daily)",
+   "cards": 7,
+   "qa": "full: 8 wrong/unsupported lines fixed (1 slip as fact, 1 wrong-case example, 3 start texts, citation, tags)"
   },
   {
    "id": "h3-2025-03-02",
