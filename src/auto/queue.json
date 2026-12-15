@@ -2953,7 +2953,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-06-15 تيسيسرمصطلح الحديث.mp4",
    "minutes": 43.4,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-16T00:54",
+    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
@@ -2968,7 +2971,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-06-22 تيسيسرمصطلح الحديث.mp4",
    "minutes": 44.4,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-16T00:54",
+    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
@@ -2983,7 +2989,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-07-05 تيسيسرمصطلح الحديث.mp4",
    "minutes": 40.7,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-16T00:54",
+    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
@@ -2998,7 +3007,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-07-13 تيسيسرمصطلح الحديث.mp4",
    "minutes": 50.1,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-16T00:54",
+    "by": "session_018ayvLmZDYxsdCx3VKu9NVR"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
@@ -3494,9 +3506,10 @@
    "file": "2025-02-23 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 46.7,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
+   "repair": "fixed 78% (15 Dec Daily)"
   },
   {
    "id": "h3-2025-03-02",
@@ -3506,9 +3519,10 @@
    "file": "2025-03-02 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 23.3,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
+   "repair": "fixed 73% (15 Dec Daily)"
   },
   {
    "id": "h3-2025-03-08",
@@ -3518,9 +3532,10 @@
    "file": "2025-03-08 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 48.2,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
+   "repair": "fixed 77% (15 Dec Daily)"
   },
   {
    "id": "h3-2025-03-09",
@@ -3530,9 +3545,10 @@
    "file": "2025-03-09 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 53.2,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
+   "repair": "fixed 73% (15 Dec Daily)"
   },
   {
    "id": "h3-2025-03-16",
@@ -3542,9 +3558,10 @@
    "file": "2025-03-16 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 52.7,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
+   "repair": "fixed 74% (15 Dec Daily)"
   },
   {
    "id": "h3-2025-04-05",
@@ -3554,9 +3571,10 @@
    "file": "2025-04-05 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 37.8,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
+   "repair": "fixed 81% (15 Dec Daily)"
   },
   {
    "id": "h3-2025-04-06",
