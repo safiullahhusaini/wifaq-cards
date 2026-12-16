@@ -5,6 +5,7 @@ name: mishkat
 on:
   schedule:
     - cron: '40 21 * * *'   # 2:40 am PKT, after the daily transcription; next 300 pages (gemini-3.1-flash-lite since 13 Dec, own quota)
+    - cron: '10 23 * * *'   # 4:10 am PKT: card drafts (task=cards) with what is left of the day's Gemini quota
   workflow_dispatch:
     inputs:
       vol: {description: 'volume 1-5', required: true}
@@ -12,12 +13,15 @@ on:
       models: {description: 'comma list of models', required: true}
       out: {description: 'folder in wifaq-data', required: true, default: 'refs/mazahir-haq/ocr'}
       budget: {description: 'max new pages', required: false, default: '300'}
-      task: {description: 'ocr or cards (test batch, src/mishkat/draft_cards.py)', required: false, default: 'ocr'}
+      task: {description: 'ocr or cards (src/mishkat/draft_cards.py)', required: false, default: 'ocr'}
+      kitab: {description: 'cards: kitab heading as in the Arabic text', required: false, default: 'كتاب الإيمان'}
+      slug: {description: 'cards: file name under mishkat/cards', required: false, default: 'iman'}
+      first: {description: 'cards: first hadith number', required: false, default: '11'}
 permissions:
   contents: read
 jobs:
   cards:
-    if: inputs.task == 'cards'
+    if: inputs.task == 'cards' || github.event.schedule == '10 23 * * *'
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -26,23 +30,29 @@ jobs:
       WIFAQ_DATA_TOKEN: ${{ secrets.WIFAQ_DATA_TOKEN }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip -q install google-genai
+      - run: pip -q install google-genai rapidfuzz
       - name: Clone wifaq-data (sparse)
         run: |
           git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${WIFAQ_DATA_TOKEN}@github.com/safiullahhusaini/wifaq-data" /tmp/wd
-          git -C /tmp/wd sparse-checkout set --no-cone "/refs/mazahir-haq/ocr/" "/mishkat/"
+          git -C /tmp/wd sparse-checkout set --no-cone "/refs/mazahir-haq/ocr/" "/refs/mishkat-arabic/" "/mishkat/"
       - name: Draft
-        run: python3 src/mishkat/draft_cards.py --data /tmp/wd --pages "${{ inputs.pages }}"
+        env:
+          KITAB: ${{ inputs.kitab || 'كتاب الإيمان' }}
+          SLUG: ${{ inputs.slug || 'iman' }}
+          FIRST: ${{ inputs.first || '11' }}
+          BUDGET: ${{ inputs.budget || '30' }}
+        run: python3 src/mishkat/draft_cards.py --data /tmp/wd --kitab "$KITAB" --slug "$SLUG" --first "$FIRST" --budget "$BUDGET"
       - name: Push to wifaq-data
+        if: always()
         run: |
           cd /tmp/wd
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add mishkat
+          git add mishkat 2>/dev/null || true
           git diff --cached --quiet && { echo nothing; exit 0; }
-          git commit -qm "mishkat cards: iman test (mishkat.yml)"
+          git commit -qm "mishkat cards: drafts (mishkat.yml)"
           git pull -q --rebase origin main; git push -q origin HEAD
   ocr:
-    if: inputs.task != 'cards'
+    if: inputs.task != 'cards' && github.event.schedule != '10 23 * * *'
     runs-on: ubuntu-24.04
     timeout-minutes: 300
     env:
