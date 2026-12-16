@@ -41,12 +41,12 @@ dt { font-family:var(--ar); font-size:19px; color:var(--matn); } dd { margin:0; 
 
 
 def card(c):
-    isnad, matn, takhrij = ARABIC[c["n"]]
+    isnad, matn, takhrij = ARABIC.get(c["n"]) or ("", c["ar"], "")
     mark = f'<span class="pm">★ پرچوں میں: {e(MARKS[c["n"]])}</span>' if c["n"] in MARKS else ""
     return (f'<article id="h{c["n"]}"><h2><span class="n">{c["n"]}</span> {e(c["title"])}</h2>{mark}\n'
             f'<p class="ar" lang="ar">{e(isnad)} {e(matn)} <small>{e(takhrij)}</small></p>\n'
-            f'<h3>ترجمہ</h3><p>{e(c["tarjuma"])}</p>\n'
-            '<h3>تشریح</h3><ul>' + "".join(f"<li>{e(t)}</li>" for t in c["tashreeh"]) + "</ul>\n"
+            f'<h3>ترجمہ</h3><p>{e(c["tarjuma"])}</p>\n'            + ('<h3>تشریح</h3><ul>' + "".join(f"<li>{e(t)}</li>" for t in c["tashreeh"]) + "</ul>\n" if c["tashreeh"]
+               else '<p class="ref">مظاہر حق میں اس روایت کی الگ تشریح نہیں۔</p>\n') +
             '<h3>لغات</h3><dl>' + "".join(f'<div><dt lang="ar">{e(a)}</dt><dd>{e(u)}</dd></div>' for a, u in c["lughat"]) + "</dl>\n"
             f'<p class="ref">مظاہر حق {e(c["ref"].replace("مظاہر حق", "").strip())}</p></article>')
 
@@ -57,7 +57,7 @@ def main():
     jump = "".join(f'<a href="#h{c["n"]}">{c["n"]}</a>' for c in cards)
     page = (STYLE + '<div class="wrap" dir="rtl" lang="ur">\n'
             f'<nav><a href="{e(home)}">تمام پرچے</a><a href="hifz.html">حفظ الأحاديث</a></nav>\n'
-            f'<h1>كتاب الإيمان · الفصل الأول · حدیث {cards[0]["n"]} تا {cards[-1]["n"]}</h1>\n'
+            f'<h1>كتاب الإيمان · حدیث {cards[0]["n"]} تا {cards[-1]["n"]}</h1>\n'
             '<p class="note">ترجمہ اور تشریح AI نے مظاہر حق جدید سے اپنے الفاظ میں لکھے ہیں اور دوسرے AI نے اصل صفحات سے ملا کر درست کیے ہیں۔ امتحان سے پہلے اصل کتاب سے ملا لیں۔</p>\n'
             '<p class="pm">کتاب الإيمان پرچوں میں: ★ A (۳ یا زیادہ بار)</p>\n'
             f'<div class="jump">{jump}</div>\n' + "\n".join(map(card, cards)) + "\n</div>\n")

@@ -24,7 +24,7 @@ Return a JSON array with one object per hadith in (A), in order:
  "lughat": [["hard Arabic word from the hadith", "Urdu meaning"]],
  "ref": "ج1 ص<printed page or range>", "notes": "anything doubtful: OCR unclear, hadith not found in these pages; else empty"}
 Rules:
-- COPYRIGHT: the book is in print and the cards are public. Write tarjuma and tashreeh lines freshly in your own words; never copy more than a short phrase (under 10 words in a row) into them.
+- COPYRIGHT: the book is in print and the cards are public. Translate tarjuma from the Arabic in (A) yourself; do NOT copy or lightly reword the book's translation. Translate every sentence, adding nothing. Write tarjuma and tashreeh lines freshly in your own words; never copy more than a short phrase (under 10 words in a row) into them.
 - At most 4 tashreeh lines and 3 to 8 lughat. Include the book's main conclusion about the hadith.
 - Faithful only: every point must come from the commentary under that hadith. Add nothing from your own knowledge.
 - Keep every attribution exactly as the book gives it (who holds which view); never state one scholar's view as settled.
