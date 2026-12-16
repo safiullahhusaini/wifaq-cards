@@ -1,0 +1,38 @@
+name: fetch_openiti
+# Downloads the Arabic text of Mishkat al-Masabih (OpenITI, public) into the PRIVATE repo wifaq-data under refs/mishkat-arabic/.
+# Needed to draft Mishkat cards beyond the 38 hifz hadith (queue eng-mishkat-cards). Approved by the user on the panel
+# (q-mishkat-arabic, 15 Dec 2026). Runs when this file is pushed, or by hand. Secret: WIFAQ_DATA_TOKEN.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/fetch_openiti.yml']
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      WIFAQ_DATA_TOKEN: ${{ secrets.WIFAQ_DATA_TOKEN }}
+      DEST: refs/mishkat-arabic
+    steps:
+      - name: Download from OpenITI
+        run: |
+          mkdir -p /tmp/dl
+          base=https://api.github.com/repos/OpenITI/0750AH/contents/data/0741KhatibTabrizi/0741KhatibTabrizi.MishkatMasabih
+          curl -sf "$base" | jq -r '.[] | select(.name|test("Shamela0008360|JK007045")) | .download_url' > /tmp/urls
+          test -s /tmp/urls
+          while read -r u; do curl -sfL "$u" -o "/tmp/dl/$(basename "$u")"; done < /tmp/urls
+          wc -c /tmp/dl/*
+      - name: Commit into wifaq-data
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${WIFAQ_DATA_TOKEN}@github.com/safiullahhusaini/wifaq-data" /tmp/wd
+          cd /tmp/wd
+          git sparse-checkout set --no-cone "/$DEST/"
+          mkdir -p "$DEST" && cp /tmp/dl/* "$DEST/"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -qm "refs: Mishkat Arabic from OpenITI (fetch_openiti.yml)"
+          git push -q origin HEAD
