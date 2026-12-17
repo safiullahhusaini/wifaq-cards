@@ -1713,7 +1713,7 @@
    "needs": "nothing",
    "done_when": "all of Mishkat 1 and 2 carded",
    "why": "two of the six papers",
-   "note": "17 Dec: full Arabic downloaded (fetch_openiti.yml → wifaq-data refs/mishkat-arabic); draft_cards.py now drafts kitab by kitab (3 hadith per request), mishkat.yml runs it daily (schedule 4:10 am PKT) or by dispatch (task=cards, kitab, slug, first, budget). Iman 2-40 published. Night run: check new drafts in wifaq-data mishkat/cards/<slug>.json with src/qa/mech_mishkat.py <json> <data> <first> and one Opus agent (17 Dec: 7 of 30 had meaning errors, so check ALL), then append to src/cards/mishkat/<slug>.json. Next hadith: 41. Card 20 'ar' was corrupt in Shamela (fixed from JK007045): watch 'ar' fields. A new kitab needs its own page in m1_mazahir.py."
+   "note": "17 Dec: full Arabic downloaded (fetch_openiti.yml → wifaq-data refs/mishkat-arabic); draft_cards.py now drafts kitab by kitab (3 hadith per request), mishkat.yml runs it daily (schedule 4:10 am PKT) or by dispatch (task=cards, kitab, slug, first, budget). Iman 2-40 published. Night run: check new drafts in wifaq-data mishkat/cards/<slug>.json with src/qa/mech_mishkat.py <json> <data> <first> and one Opus agent (17 Dec: 7 of 30 had meaning errors, so check ALL), then append to src/cards/mishkat/<slug>.json. Next hadith: 41. Card 20 'ar' was corrupt in Shamela (fixed from JK007045): watch 'ar' fields. A new kitab needs its own page in m1_mazahir.py. | 18 Dec: 41-115 checked (13 of 75 had meaning errors) and published; Iman 2-115 live. Next hadith: 116 (no drafts beyond 115 yet at this run)."
   },
   {
    "id": "eng-toc-tibyan",
@@ -3151,14 +3151,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-10-02 تيسيسرمصطلح الحديث.mp4",
    "minutes": 52.1,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 80% (11 Dec Daily)"
+   "repair": "fixed 80% (11 Dec Daily)",
+   "cards": 10,
+   "qa": "focused QA: 4 wrong lines fixed"
   },
   {
    "id": "taysir-2025-10-08",
@@ -3169,14 +3168,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-10-08 تيسيسرمصطلح الحديث.mp4",
    "minutes": 42.4,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 81% (11 Dec Daily)"
+   "repair": "fixed 81% (11 Dec Daily)",
+   "cards": 10,
+   "qa": "focused QA: 2 wrong lines fixed"
   },
   {
    "id": "taysir-2025-10-16",
@@ -3187,14 +3185,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-10-16 تيسيسرمصطلح الحديث.mp4",
    "minutes": 46.1,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 80% (11 Dec Daily)"
+   "repair": "fixed 80% (11 Dec Daily)",
+   "cards": 11,
+   "qa": "focused QA: 4 wrong lines fixed"
   },
   {
    "id": "taysir-2025-10-18",
@@ -3205,14 +3202,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-10-18 تيسيسرمصطلح الحديث.mp4",
    "minutes": 35.5,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 75% (12 Dec Daily)"
+   "repair": "fixed 75% (12 Dec Daily)",
+   "cards": 8,
+   "qa": "focused QA: 2 wrong lines fixed"
   },
   {
    "id": "taysir-2025-10-19",
@@ -3223,14 +3219,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-10-19 تيسيسرمصطلح الحديث.mp4",
    "minutes": 37.1,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 73% (ready at 65, 13 Dec)"
+   "repair": "fixed 73% (ready at 65, 13 Dec)",
+   "cards": 11,
+   "qa": "focused QA: 3 wrong lines fixed"
   },
   {
    "id": "taysir-2025-11-01",
@@ -3241,14 +3236,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-11-01 تيسيسرمصطلح الحديث.mp4",
    "minutes": 38.2,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 79% (12 Dec Daily)"
+   "repair": "fixed 79% (12 Dec Daily)",
+   "cards": 8,
+   "qa": "focused QA: 2 wrong lines fixed"
   },
   {
    "id": "taysir-2025-11-02",
@@ -3259,14 +3253,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2025-11-02 تيسيسرمصطلح الحديث.mp4",
    "minutes": 33.8,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 83% (12 Dec Daily)"
+   "repair": "fixed 83% (12 Dec Daily)",
+   "cards": 10,
+   "qa": "focused QA: 4 wrong lines fixed"
   },
   {
    "id": "taysir-2025-11-08",
@@ -3521,13 +3514,12 @@
    "file": "2025-02-22 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 54.4,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 84% (17 Dec Daily)"
+   "repair": "fixed 84% (17 Dec Daily)",
+   "cards": 10,
+   "qa": "full QA: 12 wrong lines fixed"
   },
   {
    "id": "h3-2025-02-23",
@@ -3596,13 +3588,12 @@
    "file": "2025-03-16 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 52.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 74% (15 Dec Daily)"
+   "repair": "fixed 74% (15 Dec Daily)",
+   "cards": 6,
+   "qa": "full QA: 12 wrong lines fixed"
   },
   {
    "id": "h3-2025-04-05",
@@ -3612,13 +3603,12 @@
    "file": "2025-04-05 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 37.8,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-18T00:53+05:00",
-    "by": "https://claude.ai/code/session_018ayvLp2TTAaMPfCAy9S17y"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 81% (15 Dec Daily)"
+   "repair": "fixed 81% (15 Dec Daily)",
+   "cards": 6,
+   "qa": "full QA: 9 wrong lines fixed (incl. 1 reversed ruling)"
   },
   {
    "id": "h3-2025-04-06",

@@ -51,6 +51,10 @@ The Daily (step 5, `retx_core.class_recording` / `transcribe_new`) scans `daily_
 
 `.github/workflows/daily.yml` runs every day at 1:20 pm PKT (08:20 UTC) and by hand (Actions → daily → Run workflow; inputs `max_hours`, `skip_steps`, `test_lesson`). It mounts Drive with rclone (secret `RCLONE_CONF`, remote name `gdrive`, the user's own Google OAuth client; the app is **published**, so the token does not expire after 7 days; if a run ever fails with `invalid_grant`, the user redoes `rclone config reconnect gdrive:` and re-pastes the secret) and runs `src/colab/daily/daily_ci.py` = the Daily notebook's steps 2-9 unchanged, Whisper `large-v3-turbo` int8 on the 4-core CPU (about 0.45x real time; a 60-min lesson ≈ 27 min). Secrets: `RCLONE_CONF`, `GEMINI_API_KEY`, `VERTEX_API_KEY`, `WIFAQ_DATA_TOKEN` (= Colab's `GITHUB_DATA_TOKEN`; GitHub forbids GITHUB_ names). Edit the pieces (`retx_core.py`, `tsfix/*`, `cell7_opus_audio.py`, `build_daily_nb.py`) and run `python3 build_daily_nb.py` in `src/colab/daily` to regenerate both the notebook and `daily_ci.py`. A push to branch `ci-daily` runs a safe test (scratch repair of 18 Oct Sayd compared with Colab's result, nothing on Drive changes). Do not run Colab and the workflow at the same time. Night runs should look at the latest `daily` run (mcp github actions_list) and put a panel note if it failed.
 
+## 0g. audio.yml fix (18 Dec 2026)
+
+The GitHub runner has no `ffprobe`, so `build_site` inside audio.yml crashed and the error was hidden by `| tail`: recordings were committed without their pages being rebuilt. The workflow now installs ffmpeg when missing and uses `pipefail`. Mishkat 1 الإيمان is live through hadith 115 (`src/cards/mishkat/iman.json`).
+
 ## 1. What this is
 
 Syed (Khanpur, Haripur) is preparing for the Wifaq ul Madaris Alamiya year-1 exam (Mauquf Alaih), Sat 9 – Thu 14 Jan 2027, six papers. The app is a public website of **تمہیدی کارڈ**: study cards built from last year's class recordings, shared with classmates who need no sign-in.
