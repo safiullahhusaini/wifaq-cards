@@ -184,7 +184,14 @@ def setup_lanes(get_secret):
     return bool(LANES)
 
 
+# 17 Dec 2026: part 5 of 2025-07-10 Hidaya 3 got "503 high demand" / "504 deadline" on all three tries of the one model
+# still in quota, so the recording was marked ✗ as if it were broken. Why the last transcribe_part() got no answer:
+# "busy" (only server errors: worth trying again later the same day) or "quota" (every model out of quota or time).
+LAST_FAIL = {"why": ""}
+
+
 def transcribe_part(path, part, parts, book, clip_sec):
+    LAST_FAIL["why"] = "quota"
     data = open(path, "rb").read()
     prompt = PROMPT.format(part=part, parts=parts, book=book, clip=mmss(clip_sec))
     best = None                                        # (n_lines, text, who, why) of the best rejected answer
@@ -214,6 +221,8 @@ def transcribe_part(path, part, parts, book, clip_sec):
                 wait = 30 * (attempt + 1)
                 say(f"   {who}: {msg[:100]} — retrying in {wait}s")
                 time.sleep(wait); text = None
+        if who not in DEAD and text is None:
+            LAST_FAIL["why"] = "busy"                  # three server errors in a row: the model is busy, not used up
         if who in DEAD or text is None:
             continue
         ok, n, last, why = judge(text, clip_sec)
@@ -278,7 +287,16 @@ def transcribe_audio(src, book, only=None):
         if only and i + 1 not in only:
             continue
         kept = _load_part(src, i + 1, len(chunks))
-        if kept:
+        if kept and kept["note"].startswith(f"part {i + 1}: weak"):
+            # 17 Dec 2026: a part kept only as the best of rejected answers is asked once more; the weak one stays
+            # the fallback if this try gets nothing or nothing better
+            say(f"   part {i + 1}/{len(chunks)}: kept answer was weak ({kept['who']}); asking once more")
+            text, who, note = transcribe_part(ch, i + 1, len(chunks), book, probe(ch))
+            if text is not None and not note.startswith(f"part {i + 1}: weak"):
+                _save_part(src, i + 1, len(chunks), text, who, note)
+            else:
+                text, who, note = kept["text"], kept["who"], kept["note"]
+        elif kept:
             text, who, note = kept["text"], kept["who"], kept["note"]
             say(f"   part {i + 1}/{len(chunks)}: kept from an earlier run ({who})")
         else:
@@ -286,9 +304,10 @@ def transcribe_audio(src, book, only=None):
             text, who, note = transcribe_part(ch, i + 1, len(chunks), book, clip)
             if text is None:
                 done = sum(1 for j in wanted if _load_part(src, j + 1, len(chunks)))
-                STOPPED.update(done=done, parts=len(wanted))
-                say(f"  ✗ stopped: part {i + 1} got no answer from any model (quota?). "
-                    f"{done} of {len(wanted)} parts are kept for the next run.")
+                STOPPED.update(done=done, parts=len(wanted), why=LAST_FAIL["why"])
+                cause = "Google's servers were busy" if LAST_FAIL["why"] == "busy" else "quota?"
+                say(f"  ⏸ stopped: part {i + 1} got no answer from any model ({cause}). "
+                    f"{done} of {len(wanted)} parts are kept for the next try.")
                 return None
             _save_part(src, i + 1, len(chunks), text, who, note)
         off = i * CHUNK_MIN * 60
@@ -298,6 +317,7 @@ def transcribe_audio(src, book, only=None):
 
 
 def redo(name):
+    STOPPED.clear()
     say(f"▶ {name}")
     path = find_transcript(name)
     if not path:
@@ -532,13 +552,16 @@ def transcript_for_audio(src):
 
 
 def waiting_note(name):
-    """daily_done.md line for a recording that stopped because the quota or time budget ran out."""
+    """daily_done.md line for a recording that stopped because the quota or time budget ran out, or Google's servers
+    stayed busy (STOPPED["why"] == "busy")."""
     kept = f", {STOPPED['done']} of {STOPPED['parts']} parts kept" if STOPPED.get("parts") else ""
-    return f"⏳ {name} (waiting: Gemini quota ran out{kept}; the next run finishes it)"
+    cause = "Google's servers were busy" if STOPPED.get("why") == "busy" else "Gemini quota ran out"
+    return f"⏳ {name} (waiting: {cause}{kept}; the next run finishes it)"
 
 
 def transcribe_new(src, book, date, year="1448"):
     """First transcript of a new class recording. Returns (transcript file name, minutes), or None."""
+    STOPPED.clear()
     say(f"▶ new recording: {os.path.basename(src)} ({book}, {date})")
     got = transcribe_audio(src, book)
     if got is None:

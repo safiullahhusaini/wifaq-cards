@@ -138,7 +138,8 @@ else:
     for t in todo:
         ok = rx.redo(t["file"])
         quota_out = not ok and (len(rx.DEAD) >= len(rx.COMBOS) or rx.out_of_time())
-        DONE_LOG.append(("✓ " + t["file"]) if ok else rx.waiting_note(t["file"]) if quota_out else ("✗ " + t["file"]))
+        waits = quota_out or (not ok and rx.STOPPED.get("why") == "busy")   # 17 Dec: busy servers are not a failure
+        DONE_LOG.append(("✓ " + t["file"]) if ok else rx.waiting_note(t["file"]) if waits else ("✗ " + t["file"]))
         if quota_out:
             rx.say("All models are out of quota for today; the rest waits for tomorrow.")
             break
@@ -192,16 +193,32 @@ elif not (rx.LANES or rx.setup_lanes(_secret)):
     print("No API key: new class recordings wait.")
 else:
     rx.say(f"{len(new_todo)} new class recording(s) to transcribe")
-    for t in new_todo:
-        got = rx.transcribe_new(t["path"], t["book"], t["date"], t["year"])
-        quota_out = not got and (len(rx.DEAD) >= len(rx.COMBOS) or rx.out_of_time())
-        NEW_DONE.append(("✓ " + got[0]) if got else
-                        rx.waiting_note(os.path.basename(t["path"])) if quota_out else ("✗ " + os.path.basename(t["path"])))
-        if got:
-            _inventory_row(t, got[1])
-        elif quota_out:
-            rx.say("All models are out of quota for today; the rest waits for tomorrow.")
-            break
+    # 17 Dec 2026: a recording stopped only because Google's servers stayed busy (503/504) is marked ⏳, not ✗, and
+    # gets one more try after the others; its finished parts are kept, so that try asks only for the missing ones.
+    busy = []
+    for rnd in (1, 2):
+        for t in (new_todo if rnd == 1 else busy):
+            if rnd == 2:
+                rx.say(f"Second try for a recording the busy servers stopped: {os.path.basename(t['path'])}")
+            got = rx.transcribe_new(t["path"], t["book"], t["date"], t["year"])
+            quota_out = not got and (len(rx.DEAD) >= len(rx.COMBOS) or rx.out_of_time())
+            waits = quota_out or (not got and rx.STOPPED.get("why") == "busy")
+            line = (("✓ " + got[0]) if got else
+                    rx.waiting_note(os.path.basename(t["path"])) if waits else ("✗ " + os.path.basename(t["path"])))
+            if rnd == 1:
+                NEW_DONE.append(line)
+            else:
+                NEW_DONE[t["_slot"]] = line
+            if got:
+                _inventory_row(t, got[1])
+            elif quota_out:
+                rx.say("All models are out of quota for today; the rest waits for tomorrow.")
+                break
+            elif waits and rnd == 1:
+                busy.append(dict(t, _slot=len(NEW_DONE) - 1))
+        else:
+            continue
+        break
 for t in NEW_ALL:   # the transcription notebook rewrites the inventory without these books: put them back
     if t not in new_todo and rx.transcript_for_audio(t["path"]):
         _inventory_row(t, "")
