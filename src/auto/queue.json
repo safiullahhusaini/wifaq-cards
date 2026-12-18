@@ -3271,10 +3271,12 @@
    "minutes": 43.1,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 82% (12 Dec Daily)"
+   "repair": "fixed 82% (12 Dec Daily)",
+   "cards": 11,
+   "qa": "focused QA: 3 wrong lines (slip as fact, missing attribution, quote), fixed"
   },
   {
    "id": "taysir-2025-11-09",
@@ -3286,10 +3288,12 @@
    "minutes": 40.1,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 82% (12 Dec Daily)"
+   "repair": "fixed 82% (12 Dec Daily)",
+   "cards": 8,
+   "qa": "focused QA: 2 wrong lines, fixed"
   },
   {
    "id": "taysir-2025-11-15",
@@ -3301,10 +3305,12 @@
    "minutes": 55.6,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 69% (ready at 65, 13 Dec)"
+   "repair": "fixed 69% (ready at 65, 13 Dec)",
+   "cards": 14,
+   "qa": "focused QA: 1 wrong line (vowel), fixed"
   },
   {
    "id": "taysir-2025-11-16",
@@ -3316,10 +3322,12 @@
    "minutes": 35.3,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 70% (14 Dec Daily)"
+   "repair": "fixed 70% (14 Dec Daily)",
+   "cards": 10,
+   "qa": "focused QA: 0 wrong lines"
   },
   {
    "id": "taysir-2025-11-22",
@@ -3331,10 +3339,12 @@
    "minutes": 48.4,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 79% (12 Dec Daily)"
+   "repair": "fixed 79% (12 Dec Daily)",
+   "cards": 8,
+   "qa": "focused QA: 3 wrong lines, fixed"
   },
   {
    "id": "taysir-2025-11-23",
@@ -3346,8 +3356,8 @@
    "minutes": 39.7,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
-   "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
+   "state": "blocked",
+   "note": "19 Dec: recording is NOT Taysir: it is the التفسير الإشاري chapter (looks like Tibyan). Re-file under Tibyan before carding; Taysir types 1-16 of الفصل الثاني are covered by 11-08..11-16, 11-22 starts at type 17.",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
    "repair": "fixed 76% (12 Dec Daily)"
   },
@@ -3618,10 +3628,12 @@
    "file": "2025-04-06 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 50.3,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 67% (17 Dec Daily)"
+   "repair": "fixed 67% (17 Dec Daily)",
+   "cards": 6,
+   "qa": "full QA: 9 lines fixed (timestamps, flat qila, missing ikhtilaf, teacher claim kept off cards)"
   },
   {
    "id": "h3-2025-04-19",
@@ -3631,10 +3643,12 @@
    "file": "2025-04-19 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 34.8,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 81% (16 Dec Daily)"
+   "repair": "fixed 81% (16 Dec Daily)",
+   "cards": 5,
+   "qa": "full QA: 2 flat qila lines fixed"
   },
   {
    "id": "h3-2025-04-20",
@@ -3644,10 +3658,12 @@
    "file": "2025-04-20 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 40.5,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 73% (16 Dec Daily)"
+   "repair": "fixed 73% (16 Dec Daily)",
+   "cards": 6,
+   "qa": "full QA: 5 lines fixed (wording, tags)"
   },
   {
    "id": "h3-2025-04-26",
