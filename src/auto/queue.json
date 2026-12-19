@@ -3385,14 +3385,13 @@
    "path": "/content/drive/MyDrive/سابعہ/نزهة النظرفي توضيح نخبة الفكر/2025-12-06 نزهة النظرفي توضيح نخبة الفكر.m4a",
    "minutes": 47.6,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-20T00:55+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkQdLaYNLcZw6oAhit"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-nukhba (eng-books-site before publishing)",
-   "repair": "fixed 86%"
+   "repair": "fixed 86%",
+   "cards": 14,
+   "qa": "full QA: 2 wrong + 3 tag fixes"
   },
   {
    "id": "nukhba-2025-12-07",
@@ -3403,14 +3402,13 @@
    "path": "/content/drive/MyDrive/سابعہ/نزهة النظرفي توضيح نخبة الفكر/2025-12-07 نزهة النظرفي توضيح نخبة الفكر.m4a",
    "minutes": 47.7,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-20T00:55+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkQdLaYNLcZw6oAhit"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-nukhba (eng-books-site before publishing)",
-   "repair": "fixed 90%"
+   "repair": "fixed 90%",
+   "cards": 16,
+   "qa": "full QA: 7 wrong lines fixed"
   },
   {
    "id": "nukhba-2025-12-13",
@@ -3422,10 +3420,12 @@
    "minutes": 47.2,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-nukhba (eng-books-site before publishing)",
-   "repair": "fixed 83%"
+   "repair": "fixed 83%",
+   "cards": 18,
+   "qa": "full QA: 8 wrong lines fixed"
   },
   {
    "id": "nukhba-2025-12-14",
@@ -3437,10 +3437,12 @@
    "minutes": 48.5,
    "source": "last-year",
    "claim": null,
-   "state": "ready",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-nukhba (eng-books-site before publishing)",
-   "repair": "fixed 86%"
+   "repair": "fixed 86%",
+   "cards": 15,
+   "qa": "full QA: 6 wrong lines fixed"
   },
   {
    "id": "nukhba-2025-12-20",
@@ -3679,13 +3681,12 @@
    "file": "2025-04-26 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 32.3,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-20T00:55+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkQdLaYNLcZw6oAhit"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 72% (16 Dec Daily)"
+   "repair": "fixed 72% (16 Dec Daily)",
+   "cards": 6,
+   "qa": "full QA: 7 wrong lines (3 attribution, 4 other), fixed"
   },
   {
    "id": "h3-2025-05-03",
@@ -3695,13 +3696,12 @@
    "file": "2025-05-03 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 49.6,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-20T00:55+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkQdLaYNLcZw6oAhit"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 69% (16 Dec Daily) · text gap, card with GAPS (rule 3a)"
+   "repair": "fixed 69% (16 Dec Daily) · text gap, card with GAPS (rule 3a)",
+   "cards": 5,
+   "qa": "full QA: 2 wrong lines (ts, attribution), fixed"
   },
   {
    "id": "h3-2025-05-10",
@@ -3711,13 +3711,12 @@
    "file": "2025-05-10 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 26.1,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-20T00:55+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkQdLaYNLcZw6oAhit"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 74% (16 Dec Daily)"
+   "repair": "fixed 74% (16 Dec Daily)",
+   "cards": 3,
+   "qa": "full QA: 7 wrong lines (1 S tag, 6 other), fixed; v5 77 last matn line OCR garbled"
   },
   {
    "id": "h3-2025-05-11",
@@ -4358,6 +4357,12 @@
    "note": "Hidaya 3 lesson filed under Hidaya 4 (h4-2025-07-06); transcript ready; sub-topics 0:00:24, 0:04:33, 0:13:58, 0:16:47; place by its passage",
    "cards": 4,
    "qa": "focused: 5 fixed (2 substantive: footnote attribution)"
+  },
+  {
+   "id": "eng-mishkat-reocr",
+   "state": "todo",
+   "needs": "nothing",
+   "note": "20 Dec: Mazahir Haq vol 1 OCR pages p0179, p0194, p0196, p0198, p0206, p0209, p0224 came back blank/junk; Mishkat cards 143, 148, 163, 168, 194 were checked without them (tashreeh written by the checker from the PDF or missing). Re-OCR these pages, then re-check those cards."
   }
  ]
 }
