@@ -8,7 +8,8 @@ def words(s):
     return re.findall(r"\w+", re.sub(r"[\u064B-\u065F\u0670]", "", s))
 
 def main(path, data, first=1, last=10**6):
-    cards = [c for c in json.load(open(path, encoding="utf-8"))["cards"] if first <= c["n"] <= last]
+    raw = json.load(open(path, encoding="utf-8")); raw = raw["cards"] if isinstance(raw, dict) else raw
+    cards = [c for c in raw if first <= c["n"] <= last]
     errs, prev = [], None
     for c in cards:
         n = c["n"]
