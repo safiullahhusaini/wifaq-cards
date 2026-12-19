@@ -1,0 +1,728 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>بقية مباحث الإسناد (ص 151–183: فہرست کی تصویر نہیں) · شرح نخبۃ الفکر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+/* One kitab of a book. Two views on one page:
+   فہرست (contents, styled like the book's own contents page: title … page) and a unit view (one bab/fasl,
+   its cards, page chips). Recordings live in a bottom sheet behind the header button. */
+:root {
+  --paper: #FDFCFB; --surface: #FFFFFF; --ink: #1F1A1B; --muted: #6E6566; --rule: #E9E3E2;
+  --matn: #A3211A; --matn-tint: #FBEDEB; --teacher: #17624C; --teacher-tint: #E3F2EC;
+  --book: #2B4B7E; --book-tint: #E8EEF8; --note: #545A68; --note-tint: #EDEEF2;
+  --ai: #8A5A00; --ai-tint: #FBF0DA; --focus: #2B4B7E;
+  --shadow: 0 1px 2px rgba(31,26,27,.05), 0 4px 16px rgba(31,26,27,.05);
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;
+  --ui: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+    --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+    --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+    --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+  --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+  --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+  --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 15px; padding-inline: 16px; padding-block: 0 110px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+[lang="ar"] { font-family: var(--arabic); }
+button, input, a.btn { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* header */
+header.top { padding-block: 14px 8px; display: grid; gap: 4px; }
+.topbar { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.homelink { color: var(--book); font-size: 13.5px; font-weight: 600; text-decoration: none; padding-block: 6px; }
+.homelink:hover { text-decoration: underline; }
+.recbtn { margin-inline-start: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--rule);
+  background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 600; }
+.recbtn svg { width: 15px; height: 15px; fill: none; stroke: var(--teacher); stroke-width: 1.7; stroke-linecap: round; }
+.recbtn:hover { border-color: var(--teacher); }
+h1 { margin: 6px 0 0; font-family: var(--arabic); font-weight: 700; color: var(--matn); font-size: clamp(36px, 8vw, 50px); line-height: 1.25; }
+.meta { color: var(--muted); font-size: 13.5px; line-height: 1.9; margin: 0; }
+.meta b { color: var(--ink); font-weight: 600; }
+
+/* contents (فہرست) */
+.tochead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 14px 4px; }
+.tochead h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); }
+form.jump { display: flex; gap: 4px; margin-inline-start: auto; }
+form.jump input { inline-size: 92px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px;
+  padding: 5px 12px; font-size: 14px; font-variant-numeric: tabular-nums; direction: ltr; text-align: center; }
+form.jump button { cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 5px 13px; font-size: 13.5px; }
+.msg { margin: 8px 0 0; color: var(--ink); background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+.msg a { color: var(--book); font-weight: 600; }
+ol.toc { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc li { border-bottom: 1px solid var(--rule); padding-block: 10px 9px; display: grid; gap: 4px; }
+.toc li.lv3 { padding-inline-start: 22px; }
+.toc a.row { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
+.toc .tt { font-family: var(--arabic); line-height: 1.6; }
+.toc li.lv1 .tt { font-size: 23px; color: var(--matn); font-weight: 700; }
+.toc li.lv2 .tt { font-size: 20px; font-weight: 700; }
+.toc li.lv3 .tt { font-size: 18.5px; }
+.toc .dots { flex: 1 1 24px; min-inline-size: 24px; border-bottom: 2px dotted var(--rule); transform: translateY(-5px); }
+.toc .pp { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc a.row:hover .tt, .toc a.row:focus-visible .tt { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.toc .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.toc .sub .n { margin-inline-end: 4px; }
+.toc .sub .none { color: var(--ai); }
+.toc .sub .exn { color: var(--matn); font-weight: 600; margin-inline-end: 4px; }
+.pmc { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.7; border-radius: 999px; padding: 0 9px; white-space: nowrap;
+  font-family: var(--ui, inherit); color: var(--matn); border: 1px solid var(--matn); background: transparent; }
+.pmc.a { color: #fff; background: var(--matn); }
+.pmc.nk { font-weight: 600; border-style: dashed; }
+.pmlegend { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.badge.paper.pmk { color: var(--matn); border-color: var(--matn); }
+.badge.paper.pmk.hot { color: #fff; background: var(--matn); }
+.badge.paper.pmk.nk { border-style: dashed; }
+.paperq.pmq { border-inline-start-color: var(--matn); background: var(--matn-tint); }
+.paperq.pmq .py { color: var(--matn); }
+.paperq.pmq .pt { font-family: var(--urdu); font-size: 15px; line-height: 2.1; }
+.toc .sub .pxn { color: var(--book); font-weight: 600; margin-inline-end: 4px; }
+a.pchip { text-decoration: none; color: var(--ink); border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 0 9px;
+  font-size: 12.5px; line-height: 1.9; font-variant-numeric: tabular-nums; }
+a.pchip:hover { border-color: var(--ink); }
+
+/* unit view */
+.ubar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); margin-inline: -16px; padding: 8px 16px 8px;
+  border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
+.ubar-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back { flex: none; cursor: pointer; text-decoration: none; color: var(--book); font-size: 13.5px; font-weight: 600; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 12px; background: var(--surface); }
+.utitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--arabic); font-size: 19px; font-weight: 700; line-height: 1.6; }
+.pbar { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.pbar::-webkit-scrollbar { display: none; }
+.pbar a { flex: none; text-decoration: none; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 13px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pbar a[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ubar form.jump input { inline-size: 70px; padding: 3px 8px; }
+.ubar form.jump button { padding: 3px 10px; }
+.ubar form.jump { flex: none; }
+body.unit h1 { font-size: 26px; margin-top: 0; }
+body.unit header .meta { display: none; }
+.uhead { padding-block: 16px 0; display: grid; gap: 2px; }
+.uhead .parent { margin: 0; font-family: var(--arabic); color: var(--muted); font-size: 16px; }
+.uhead h2 { margin: 0; font-family: var(--arabic); color: var(--matn); font-size: clamp(26px, 6vw, 32px); line-height: 1.5; }
+.uhead p.meta { margin: 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-block: 12px 0; color: var(--muted); font-size: 12.5px; align-items: center; }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.linkbtn { cursor: pointer; background: none; border: 0; color: var(--book); font-weight: 600; font-size: 13px; padding: 4px 0; margin-inline-start: auto; }
+
+main { display: grid; gap: 18px; padding-block: 14px; }
+article.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); padding: 18px 18px 14px; display: grid; gap: 12px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pg { font-size: 12.5px; font-weight: 600; color: var(--matn); background: var(--matn-tint); border-radius: 6px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.v7 { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cnum { color: var(--muted); font-size: 12.5px; }
+.badge { font-size: 12px; font-weight: 600; color: var(--book); background: var(--book-tint); border-radius: 999px; padding: 1px 9px; }
+.badge.exam { color: var(--matn); background: var(--matn-tint); border: 0; font-family: inherit; line-height: inherit; }
+button.badge.exam { cursor: pointer; }
+.badge.paper { cursor: pointer; font-family: inherit; line-height: inherit; color: var(--book); background: transparent; border: 1px solid var(--book); }
+.badge.paper.hot { color: var(--paper, #fff); background: var(--book); }
+.badge.paper[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--book-tint); }
+.paperq { border-inline-start: 3px solid var(--book); background: var(--book-tint); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.paperq ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.paperq li { display: grid; gap: 1px; }
+.paperq .py { font-size: 12px; color: var(--book); font-weight: 600; }
+.paperq .pt { font-family: var(--arabic); font-size: 17px; line-height: 1.8; }
+.paperq .psrc { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+.les { color: var(--muted); font-size: 12.5px; margin-inline-start: auto; }
+.play { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--teacher); color: var(--teacher); background: transparent;
+  border-radius: 999px; padding: 3px 11px; font-size: 13px; font-variant-numeric: tabular-nums; direction: ltr; }
+.play svg { width: 10px; height: 10px; fill: currentColor; }
+.norec-chip { margin-inline-start: auto; color: var(--ai); background: var(--ai-tint); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; }
+.label { margin: 0; font-family: var(--arabic); color: var(--book); font-size: 15px; line-height: 1.7; }
+h3.title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.7; text-wrap: balance; }
+.start { margin: 0; font-family: var(--arabic); font-size: 21px; line-height: 1.9; color: var(--matn); border-inline-start: 3px solid var(--matn); padding-inline-start: 12px; }
+.ref { margin: -4px 0 0; color: var(--book); font-size: 13px; line-height: 1.9; }
+.start-note { margin: -6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+.norec { margin: 0; background: var(--ai-tint); color: var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; line-height: 1.9; }
+.norec b { color: var(--ai); }
+.sec { display: grid; gap: 6px; }
+.sec h4 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sec li { font-family: var(--urdu); font-size: 16px; line-height: 2.35; }
+.sec.tamheed li { font-size: 16.5px; }
+.sec.masala li { font-weight: 600; }
+.srcs { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin-inline-start: 4px; }
+.chip { font-family: var(--ui); font-size: 11.5px; line-height: 1.6; border-radius: 5px; padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; border: 0; font-weight: 600; }
+.chip.u { background: var(--teacher-tint); color: var(--teacher); cursor: pointer; }
+.chip.k { background: var(--book-tint); color: var(--book); }
+.chip.s { background: var(--note-tint); color: var(--note); }
+.chip.a { background: var(--ai-tint); color: var(--ai); }
+/* in the "سب" view a card opens folded: head, title, Arabic start and the note under it; the rest behind .ctoggle */
+.ctoggle { display: none; cursor: pointer; align-items: center; gap: 6px 10px; inline-size: 100%; background: none; border: 0; border-top: 1px dashed var(--rule);
+  padding: 8px 0 2px; color: var(--book); font-weight: 600; font-size: 13.5px; text-align: start; }
+.ctoggle::before { content: "−"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+.ctoggle[aria-expanded="false"]::before { content: "+"; }
+body.allview .ctoggle { display: flex; }
+.cbody { display: grid; gap: 12px; }
+article.card.folded .cbody { display: none; }
+article.card { scroll-margin-top: 112px; }
+.dlall { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--teacher-tint); }
+.dlall .btns { align-items: center; }
+.dlall .sub { color: var(--muted); font-size: 12.5px; }
+.dlall .dlstat { font-size: 12.5px; color: var(--ink); line-height: 1.9; }
+.btn[disabled] { opacity: .55; cursor: default; }
+details.more { border-top: 1px dashed var(--rule); padding-top: 8px; }
+details.more > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--book); font-weight: 600; font-size: 13.5px; padding-block: 2px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+details.more[open] > summary::before { content: "−"; }
+details.more > summary .hint { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+details.more > .inner { display: grid; gap: 12px; padding-top: 10px; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; }
+.word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-block: 4px; border-bottom: 1px solid var(--rule); }
+.word .ar { font-family: var(--arabic); font-size: 19px; color: var(--matn); }
+.word .ur { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; flex: 1 1 auto; }
+.word .chip { font-size: 10.5px; }
+
+section.gaps { display: grid; gap: 8px; margin-block-start: 6px; border: 1px dashed var(--rule); border-radius: 12px; padding: 12px 14px; }
+section.gaps h3 { margin: 0; font-size: 14.5px; }
+section.gaps p.lead { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.glist { margin: 0; padding: 0; list-style: none; display: grid; }
+.glist li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start; padding-block: 8px; border-top: 1px solid var(--rule); }
+.glist .gp { font-size: 12px; font-weight: 600; color: var(--ai); background: var(--ai-tint); border-radius: 6px; padding: 1px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.glist .gt { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; }
+.glist .gv { grid-column: 2; color: var(--muted); font-size: 12px; }
+
+nav.unav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 18px; }
+nav.unav a { display: grid; gap: 2px; text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+nav.unav a:hover { border-color: var(--ink); }
+nav.unav .k { color: var(--muted); font-size: 12px; }
+nav.unav .t { font-family: var(--arabic); font-size: 17px; line-height: 1.6; }
+nav.unav a.next { text-align: left; grid-column: 2; }
+
+footer { margin-block-start: 28px; color: var(--muted); font-size: 13px; line-height: 2; border-top: 1px solid var(--rule); padding-block-start: 14px; }
+footer p { margin: 0 0 6px; }
+
+/* sheet */
+.backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.38); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); color: var(--ink); inline-size: 100%; max-inline-size: 600px; max-block-size: 88vh; overflow-y: auto; border-radius: 16px 16px 0 0;
+  padding: 16px 18px calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
+.sheet-head { display: flex; align-items: center; gap: 10px; }
+.sheet h3 { margin: 0; font-size: 17px; line-height: 1.7; }
+.sheet .x { margin-inline-start: auto; cursor: pointer; border: 1px solid var(--rule); background: transparent; color: var(--ink); border-radius: 999px; inline-size: 34px; block-size: 34px; font-size: 18px; line-height: 1; }
+.sheet p { margin: 0; font-size: 13.5px; line-height: 1.95; color: var(--muted); }
+.sheet p b { color: var(--ink); }
+.rec { display: grid; gap: 6px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.rec-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rec-top b { font-size: 14.5px; }
+.rec-top .sub { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.state { font-size: 12px; font-weight: 600; border-radius: 5px; padding: 0 7px; }
+.state.on { color: var(--teacher); background: var(--teacher-tint); }
+.state.off { color: var(--muted); border: 1px solid var(--rule); }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--teacher);
+  background: var(--teacher); color: var(--surface); font-weight: 600; font-size: 13.5px; line-height: 1.6; }
+.btn.ghost { background: transparent; color: var(--teacher); }
+.btn svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+
+/* player */
+.player { position: fixed; inset-inline: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--rule); padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; justify-content: center; }
+.player audio { flex: 1 1 280px; max-width: 520px; height: 36px; }
+.speeds { display: flex; gap: 4px; direction: ltr; }
+.speeds button, .pclose { cursor: pointer; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 3px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.speeds button[aria-pressed="true"] { background: var(--teacher); color: var(--surface); border-color: var(--teacher); }
+.now { font-size: 12.5px; color: var(--muted); }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--teacher); } to { box-shadow: var(--shadow); } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+@media (max-width: 460px) {
+  article.card { padding: 14px 14px 10px; }
+  .start { font-size: 19px; }
+  .sec li { font-size: 15.5px; }
+  .toc li.lv3 { padding-inline-start: 14px; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap" dir="rtl" lang="ur">
+  <header class="top">
+    <div class="topbar">
+      <a class="homelink" id="homeLink" href="./" hidden></a>
+      <button type="button" class="recbtn" id="recBtn" aria-haspopup="dialog">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2"/><path d="M2.5 10h2v4h-2zM11.5 10h2v4h-2z"/></svg><span>ریکارڈنگز</span>
+      </button>
+    </div>
+    <h1 lang="ar" id="kitab"></h1>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <section id="tocView">
+    <div class="tochead">
+      <h2>فہرست</h2>
+      <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ نمبر" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form>
+    </div>
+    <p class="msg" id="tocMsg" hidden></p>
+    <ol class="toc" id="toc"></ol>
+  </section>
+
+  <section id="unitView" hidden>
+    <div class="ubar">
+      <div class="ubar-top"><a class="back" href="#">فہرست</a><span class="utitle" lang="ar" id="ubarTitle"></span>
+        <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form></div>
+      <nav class="pbar" id="pbar" aria-label="صفحات"></nav>
+    </div>
+    <div class="uhead">
+      <p class="parent" lang="ar" id="uParent"></p>
+      <h2 lang="ar" id="uTitle"></h2>
+      <p class="meta" id="uMeta"></p>
+    </div>
+    <p class="msg" id="uMsg" hidden></p>
+    <div class="legend" id="legend" aria-label="ماخذ کی علامتیں">
+      <span class="lg" data-t="u"><span class="chip u">استاد</span><span>ریکارڈنگ کا وقت</span></span>
+      <span class="lg" data-t="r"><span class="chip k">کتاب (استاد کی قراءت)</span><span>متن</span></span>
+      <span class="lg" data-t="s"><span class="chip s">شرح</span><span>حاشیہ یا بین السطور</span></span>
+      <span class="lg" data-t="a"><span class="chip a">AI</span><span>خود جانچیں</span></span>
+      <button type="button" class="linkbtn" id="toggleAll" aria-pressed="false">سب تفصیل کھولیں</button>
+    </div>
+    <main id="cards"></main>
+    <section class="gaps" id="gaps" hidden>
+      <h3 id="gapsTitle"></h3>
+      <p class="lead" id="gapsLead"></p>
+      <ul class="glist" id="gapList"></ul>
+    </section>
+    <nav class="unav" id="unav" aria-label="پچھلا اور اگلا حصہ"></nav>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="backdrop" id="backdrop" dir="rtl" lang="ur" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+</div>
+
+<div class="player" id="player" dir="rtl" lang="ur" hidden>
+  <audio id="audio" controls preload="metadata"></audio>
+  <div class="speeds" id="speeds" role="group" aria-label="رفتار">
+    <button type="button" data-rate="1" aria-pressed="true">1×</button>
+    <button type="button" data-rate="1.25" aria-pressed="false">1.25×</button>
+    <button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
+  </div>
+  <span class="now" id="now"></span>
+  <button type="button" class="pclose" id="pclose" aria-label="آواز بند کریں">✕</button>
+</div>
+
+<script>
+const DATA = {"book": {"book": "شرح نخبۃ الفکر", "kitab": "بقية مباحث الإسناد (ص 151–183: فہرست کی تصویر نہیں)", "from": 151, "to": 183, "unit": "کارڈ", "unitOne": "کارڈ"}, "home": "./", "homeLabel": "شرح نخبۃ الفکر", "store": "nukhba", "lessons": {"2025-12-13": {"file": "2025-12-13 نزهة النظرفي توضيح نخبة الفكر.m4a", "minutes": 47.2, "id": "", "size_mb": null, "label": "13 دسمبر 2025، پچھلے سال کی کلاس", "source": "last-year"}, "2025-12-14": {"file": "2025-12-14 نزهة النظرفي توضيح نخبة الفكر.m4a", "minutes": 48.5, "id": "", "size_mb": null, "label": "14 دسمبر 2025، پچھلے سال کی کلاس", "source": "last-year"}}, "units": [{"key": "u0", "level": 1, "title": "بقية مباحث الإسناد (ص 151–183: فہرست کی تصویر نہیں)", "page": 151, "page_to": 183}], "cards": [{"unit": "u0", "pages": [151], "lesson": "2025-12-13", "ts": "0:37:14", "title": "صحابی اور تابعی کی تعریف؛ موقوف و مقطوع", "start": "أو إلى الصحابيِّ كذلكَ وهو من لقي النبيَّ صلى الله عليه وسلم مؤمناً به", "tamheed": [], "masala": [{"x": "یا سند صحابی تک پہنچے، اسی طرح: صحابی کا قول، فعل یا تقریر۔", "s": [{"t": "u", "v": "0:37:18"}, {"t": "u", "v": "0:37:33"}, {"t": "r", "v": "0:37:14"}]}, {"x": "صحابی: جس نے نبی ﷺ سے ایمان کی حالت میں ملاقات کی اور اسلام پر وفات پائی، اگرچہ بیچ میں ارتداد آ گیا ہو (اصح قول پر)۔", "s": [{"t": "u", "v": "0:38:09"}, {"t": "u", "v": "0:38:17"}, {"t": "r", "v": "0:37:42"}, {"t": "r", "v": "0:38:08"}]}, {"x": "تابعی: جس نے صحابی سے اسی طرح ملاقات کی۔", "s": [{"t": "u", "v": "0:39:13"}, {"t": "u", "v": "0:39:24"}, {"t": "r", "v": "0:39:11"}]}, {"x": "صحابی تک پہنچنے والی سند موقوف، تابعی تک مقطوع؛ تابعی سے نیچے والوں کی بھی مقطوع کہلائے گی۔", "s": [{"t": "u", "v": "0:40:06"}, {"t": "u", "v": "0:40:10"}, {"t": "r", "v": "0:40:06"}]}], "dalil": [], "ikhtilaf": [{"x": "شوافع: ملاقات کے بعد مرتد ہوا، پھر اسلام لایا اور اسلام پر وفات ہوئی تو صحابی ہے؛ حافظ ابن حجر رحمہ اللہ نے یہی لکھا اور اسی کو اصح کہا۔", "s": [{"t": "u", "v": "0:38:17"}, {"t": "u", "v": "0:38:29"}, {"t": "u", "v": "0:38:35"}, {"t": "u", "v": "0:39:05"}]}, {"x": "احناف: ارتداد کے بعد دوبارہ ایمان کی حالت میں نبی ﷺ سے ملاقات نہ ہوئی تو صحابی نہیں۔", "s": [{"t": "u", "v": "0:38:45"}, {"t": "u", "v": "0:38:52"}, {"t": "u", "v": "0:39:03"}]}, {"x": "تابعی میں بھی یہی اختلاف: احناف کے ہاں ایمان لانے کے بعد دوبارہ صحابی سے ملاقات ضروری ہے۔", "s": [{"t": "u", "v": "0:39:30"}, {"t": "u", "v": "0:39:44"}]}], "faida": [], "lughat": [{"ar": "لَقِيَ", "ur": "ملاقات کی", "s": [{"t": "u", "v": "0:38:17"}]}, {"ar": "تَخَلَّلَتْ رِدَّةٌ", "ur": "بیچ میں ارتداد آ گیا", "s": [{"t": "u", "v": "0:38:09"}]}, {"ar": "مَنْ دُونَ التَّابِعِيِّ", "ur": "تابعی کے بعد نیچے والے", "s": [{"t": "u", "v": "0:40:06"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-13", "ts": "0:40:18", "title": "مسند کی تعریف", "start": "وَالْمُسْنَدُ مَرْفُوعُ صَحَابِيٍّ بِسَنَدٍ ظَاهِرُهُ الإِتِّصَالُ", "tamheed": [], "masala": [{"x": "مسند: صحابی کی وہ مرفوع حدیث جو ایسی سند سے بیان ہو جس کا ظاہر اتصال ہو۔", "s": [{"t": "u", "v": "0:40:33"}, {"t": "u", "v": "0:40:38"}, {"t": "u", "v": "0:40:47"}, {"t": "r", "v": "0:40:18"}, {"t": "r", "v": "0:40:29"}]}, {"x": "یعنی مسند کے لیے: مرفوع ہو، اور بظاہر متصل ہو۔", "s": [{"t": "u", "v": "0:40:57"}, {"t": "u", "v": "0:41:00"}]}, {"x": "بظاہر متصل اور مرفوع ہو تو مسند ہے، چاہے حقیقت میں اس میں انقطاع خفی ہو۔", "s": [{"t": "u", "v": "0:41:05"}, {"t": "u", "v": "0:41:12"}, {"t": "u", "v": "0:41:45"}]}], "dalil": [{"x": "مثال: صحابی نے حدیث خود نہ سنی بلکہ کسی دوسرے صحابی سے سنی، مگر بظاہر رسول اللہ ﷺ کا ارشاد براہ راست نقل کر رہے ہیں۔", "s": [{"t": "u", "v": "0:41:28"}, {"t": "u", "v": "0:41:32"}, {"t": "u", "v": "0:41:39"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "مَرْفُوعُ صَحَابِيٍّ", "ur": "صحابی کی مرفوع حدیث", "s": [{"t": "u", "v": "0:40:33"}]}, {"ar": "ظَاهِرُهُ الِاتِّصَالُ", "ur": "بظاہر متصل", "s": [{"t": "u", "v": "0:40:38"}, {"t": "u", "v": "0:41:00"}]}, {"ar": "انْقِطَاعٌ خَفِيٌّ", "ur": "پوشیدہ انقطاع", "s": [{"t": "u", "v": "0:41:12"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-13", "ts": "0:41:51", "title": "علو مطلق و نسبی؛ موافقت، بدل، مساوات، مصافحہ، نزول", "start": "فَإِنْ قَلَّ عَدَدُهُ فَإِمَّا أَنْ يَنْتَهِيَ إِلَى النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ", "tamheed": [], "masala": [{"x": "سند میں راویوں کا عدد کم ہو اور وہ نبی ﷺ تک پہنچے تو یہ علوِ مطلق ہے۔", "s": [{"t": "u", "v": "0:42:12"}, {"t": "u", "v": "0:42:20"}, {"t": "u", "v": "0:42:41"}, {"t": "u", "v": "0:42:56"}, {"t": "r", "v": "0:41:51"}, {"t": "r", "v": "0:42:40"}]}, {"x": "کسی عالی شان امام (جیسے امام شعبہ) تک کم واسطوں سے پہنچے، چاہے آگے کی تعداد دوسری سندوں جیسی ہو، تو یہ علوِ نسبی ہے۔", "s": [{"t": "u", "v": "0:42:27"}, {"t": "u", "v": "0:42:33"}, {"t": "u", "v": "0:43:01"}, {"t": "u", "v": "0:43:10"}, {"t": "u", "v": "0:43:14"}, {"t": "u", "v": "0:43:17"}, {"t": "r", "v": "0:42:40"}]}, {"x": "موافقت (علو نسبی کی ایک صورت): کسی مصنف کے شیخ تک، اس مصنف کا طریق چھوڑ کر (بائی پاس کر کے)، پہنچ جانا۔", "s": [{"t": "u", "v": "0:43:48"}, {"t": "u", "v": "0:44:10"}, {"t": "u", "v": "0:44:16"}, {"t": "u", "v": "0:44:20"}, {"t": "r", "v": "0:43:20"}, {"t": "r", "v": "0:44:05"}]}, {"x": "بدل: مصنف کے شیخ کے شیخ تک اسی طرح، مصنف کا طریق چھوڑ کر، پہنچنا۔", "s": [{"t": "u", "v": "0:44:39"}, {"t": "u", "v": "0:44:49"}, {"t": "r", "v": "0:44:38"}]}, {"x": "مساوات: راوی سے آخر تک سند کا عدد کسی مصنف کی سند کے عدد کے برابر ہو جائے۔", "s": [{"t": "u", "v": "0:45:12"}, {"t": "u", "v": "0:45:16"}, {"t": "u", "v": "0:45:24"}, {"t": "r", "v": "0:44:52"}]}, {"x": "مصافحہ: اس مصنف کے شاگرد کی سند کے برابر واسطے ہوں۔", "s": [{"t": "u", "v": "0:45:54"}, {"t": "u", "v": "0:46:05"}, {"t": "u", "v": "0:46:15"}, {"t": "r", "v": "0:45:33"}]}, {"x": "علو اور اس کی ہر قسم کے مقابل نزول ہے؛ اصل نام علو کی اقسام کے ہیں، نزول انہی کے مقابلے کی قسم بنتا ہے۔", "s": [{"t": "u", "v": "0:46:28"}, {"t": "u", "v": "0:46:31"}, {"t": "u", "v": "0:46:50"}, {"t": "r", "v": "0:46:21"}]}], "dalil": [], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "ذِي صِفَةٍ عَلِيَّةٍ", "ur": "عالی صفت، عالی شان", "s": [{"t": "u", "v": "0:42:27"}, {"t": "u", "v": "0:42:29"}]}, {"ar": "مِنْ غَيْرِ طَرِيقِهِ", "ur": "اس مصنف کے طریق کو چھوڑ کر", "s": [{"t": "u", "v": "0:44:18"}]}, {"ar": "اسْتِوَاءٌ", "ur": "برابر ہونا", "s": [{"t": "u", "v": "0:45:54"}]}, {"ar": "تِلْمِيذٌ", "ur": "شاگرد", "s": [{"t": "a", "v": ""}]}, {"ar": "النُّزُولُ", "ur": "علو کے مقابل (زیادہ واسطے)", "s": [{"t": "u", "v": "0:46:28"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:00:12", "title": "روایت الاقران اور مدبج", "start": "فَإِنِ تَشَارَكَ الرَّاوِي وَمَنْ رَوَى عَنْهُ فِي السِّنِّ وَاللُّقِيِّ", "tamheed": [{"x": "متن میں «الأقران» سے پہلے «روایت» کا لفظ محذوف ہے: اصل میں «روایت الاقران»۔", "s": [{"t": "u", "v": "0:00:48"}]}, {"x": "شاگرد اور استاد ہم عمر ہوں اور دونوں نے ایک ہی اساتذہ سے پڑھا ہو، یعنی آپس میں استاد بھائی ہوں۔", "s": [{"t": "u", "v": "0:01:15"}, {"t": "u", "v": "0:01:33"}]}], "masala": [{"x": "روایت الاقران: راوی اور مروی عنہ عمر (سِنّ) اور اساتذہ سے ملاقات (لُقِیّ) میں برابر ہوں اور ان میں سے ایک دوسرے سے روایت کرے۔", "s": [{"t": "u", "v": "0:00:14"}, {"t": "u", "v": "0:02:15"}, {"t": "r", "v": "0:00:13"}]}, {"x": "مدبج: دونوں ہم عصروں میں سے ہر ایک دوسرے سے روایت کرے؛ یہ اس سے ایک حدیث لے اور وہ اس سے کوئی دوسری۔", "s": [{"t": "u", "v": "0:02:01"}, {"t": "u", "v": "0:02:42"}, {"t": "r", "v": "0:01:55"}]}, {"x": "اگر صرف ایک قرین دوسرے سے روایت کرے اور دوسرا نہ کرے تو صرف روایت الاقران ہے۔", "s": [{"t": "u", "v": "0:02:50"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "نسبت: ہر مدبج روایت الاقران ہے، مگر ہر روایت الاقران مدبج نہیں۔", "s": [{"t": "u", "v": "0:02:28"}]}], "lughat": [{"ar": "السِّنّ", "ur": "عمر", "s": [{"t": "u", "v": "0:00:33"}]}, {"ar": "اللُّقِيّ", "ur": "اساتذہ سے ملاقات (اخذِ حدیث)", "s": [{"t": "u", "v": "0:00:57"}]}, {"ar": "الأقران", "ur": "ہم عمر اور ہم عصر ساتھی (استاد بھائی)", "s": [{"t": "u", "v": "0:01:44"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:02:57", "title": "روایت الاکابر عن الاصاغر", "start": "وَإِنْ رَوَى عَمَّنْ دُونَهُ فَالأَكَابِرُ عَنِ الأَصَاغِرِ", "tamheed": [{"x": "مثالیں: باپ بیٹے سے روایت کرے؛ استاد اپنے شاگرد کی سند سے حدیث بیان کرے؛ صحابی تابعی سے روایت کرے۔", "s": [{"t": "u", "v": "0:03:11"}, {"t": "u", "v": "0:03:16"}, {"t": "u", "v": "0:03:26"}]}], "masala": [{"x": "راوی اپنے سے کم مرتبے والے سے روایت کرے تو یہ روایت الاکابر عن الاصاغر ہے۔", "s": [{"t": "u", "v": "0:03:04"}, {"t": "r", "v": "0:02:57"}]}, {"x": "روایت الآباء عن الابناء (باپ کی بیٹے سے روایت) بھی اسی قسم میں داخل ہے۔", "s": [{"t": "u", "v": "0:03:50"}, {"t": "r", "v": "0:03:46"}]}, {"x": "«وفي عكسه كثرة»: اکثر احادیث اس کے برعکس اصاغر عن الاکابر ہیں؛ اکابر عن الاصاغر بعض ہی ہیں۔", "s": [{"t": "u", "v": "0:04:51"}, {"t": "u", "v": "0:04:58"}, {"t": "r", "v": "0:04:50"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "محدثین اسے خاص طور پر اس لیے ذکر کرتے ہیں کہ کوئی یہ نہ سمجھے کہ سند الٹ گئی ہے یا راوی کو وہم ہوا ہے؛ یہ واقعی خلافِ معمول روایت ہے۔", "s": [{"t": "u", "v": "0:04:06"}, {"t": "u", "v": "0:04:15"}, {"t": "u", "v": "0:04:36"}, {"t": "u", "v": "0:04:47"}]}], "lughat": [{"ar": "عَمَّنْ دُونَهُ", "ur": "جو اس سے کمتر مرتبے کا ہو", "s": [{"t": "u", "v": "0:03:04"}]}, {"ar": "الأكابر / الأصاغر", "ur": "بڑے مرتبے والے / چھوٹے مرتبے والے", "s": [{"t": "u", "v": "0:04:40"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:05:05", "title": "السابق واللاحق", "start": "وَإِنِ اشْتَرَكَ اثْنَانِ عَنْ شَيْخٍ وَتَقَدَّمَ مَوْتُ أَحَدِهِمَا", "tamheed": [{"x": "ایک محدث کے بعض شاگرد عمر میں بڑے تھے اور بہت پہلے فوت ہوئے، بعض بہت چھوٹے تھے اور بہت بعد فوت ہوئے؛ استاد نے ۱۰۰–۱۲۰ سال کے فاصلے کی مثال دی۔", "s": [{"t": "u", "v": "0:06:23"}, {"t": "u", "v": "0:06:58"}, {"t": "u", "v": "0:07:05"}]}], "masala": [{"x": "دو راوی ایک شیخ سے روایت میں شریک ہوں اور ان کی وفات میں بہت بڑا فاصلہ ہو تو انہیں السابق واللاحق کہتے ہیں۔", "s": [{"t": "u", "v": "0:05:06"}, {"t": "u", "v": "0:05:25"}, {"t": "r", "v": "0:05:05"}]}, {"x": "جو پہلے فوت ہوا وہ سابق، جو بعد میں فوت ہوا وہ لاحق۔", "s": [{"t": "u", "v": "0:05:36"}, {"t": "u", "v": "0:05:41"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "پہلا فائدہ: تدلیس کا شبہ ختم ہوتا ہے، کوئی یہ نہ سمجھے کہ لاحق نے بیچ کا واسطہ یا شیخ کا نام چھپا لیا ہے۔", "s": [{"t": "u", "v": "0:05:58"}, {"t": "u", "v": "0:06:37"}, {"t": "u", "v": "0:07:11"}]}, {"x": "دوسرا فائدہ: علوِّ سند؛ لاحق سے براہ راست لینے میں واسطے کم ہو جاتے ہیں۔", "s": [{"t": "u", "v": "0:07:23"}, {"t": "u", "v": "0:07:47"}, {"t": "u", "v": "0:07:52"}]}], "lughat": [{"ar": "السابق", "ur": "شیخ کا وہ شاگرد جو پہلے فوت ہوا", "s": [{"t": "u", "v": "0:05:36"}]}, {"ar": "اللاحق", "ur": "شیخ کا وہ شاگرد جو بعد میں فوت ہوا", "s": [{"t": "u", "v": "0:05:41"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:07:56", "title": "المهمل: ہم نام دو اساتذہ میں تمیز", "start": "وَإِنْ رَوَى عَنِ اثْنَيْنِ مُتَّفِقَيِ الاسْمِ وَلَمْ يَتَمَيَّزَا", "tamheed": [{"x": "اگر دونوں استاد ثقہ ہوں تو تمیز کی ضرورت نہیں؛ ضرورت تب ہے جب ایک ثقہ اور دوسرا غیر ثقہ ہو۔", "s": [{"t": "u", "v": "0:08:54"}, {"t": "u", "v": "0:09:07"}]}, {"x": "تمیز کبھی نسب (والد کا نام)، نسبت (قبیلہ، پیشہ)، لقب یا کنیت سے ہو جاتی ہے، اور کبھی نہیں ہو پاتی۔", "s": [{"t": "u", "v": "0:09:27"}, {"t": "u", "v": "0:09:37"}, {"t": "u", "v": "0:09:45"}, {"t": "u", "v": "0:09:53"}]}], "masala": [{"x": "راوی ایسے دو اساتذہ سے روایت کرے جن کا نام ایک ہو اور وہ ممتاز نہ ہوں تو جس استاد کا نام ذکر ہوا اسے مہمل کہتے ہیں۔", "s": [{"t": "u", "v": "0:08:21"}, {"t": "u", "v": "0:10:34"}, {"t": "r", "v": "0:07:56"}]}, {"x": "حکم: راوی کا ان میں سے کسی ایک کے ساتھ اختصاص ہو تو اسی سے مہمل کی وضاحت ہو جاتی ہے۔", "s": [{"t": "u", "v": "0:10:18"}, {"t": "r", "v": "0:10:08"}]}, {"x": "اختصاص نہ ہو تو ظنِ غالب اور دیگر قرائن سے فیصلہ کیا جاتا ہے۔", "s": [{"t": "u", "v": "0:11:36"}]}], "dalil": [{"x": "اختصاص کی مثالیں: ایک کے ساتھ ۱۵–۲۰ سال گزارے اور دوسرے کے ساتھ ۶ مہینے؛ ایک اپنے علاقے یا قبیلے کا ہو، دوسرا نہ ہو۔", "s": [{"t": "u", "v": "0:11:13"}, {"t": "u", "v": "0:11:18"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "مُتَّفِقَيِ الاسْمِ", "ur": "دونوں کا نام ایک ہو", "s": [{"t": "u", "v": "0:08:24"}]}, {"ar": "لَمْ يَتَمَيَّزَا", "ur": "ان میں امتیاز نہ ہو سکے", "s": [{"t": "u", "v": "0:08:27"}]}, {"ar": "اخْتِصَاص", "ur": "کسی ایک استاد سے زیادہ خصوصی تعلق", "s": [{"t": "u", "v": "0:11:01"}]}, {"ar": "الْمُهْمَل", "ur": "وہ استاد جس کا نام ذکر ہو مگر تعیین نہ ہو", "s": [{"t": "u", "v": "0:10:34"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:11:54", "title": "شیخ کا اپنی روایت سے انکار: من حدث ونسي", "start": "وَإِنْ جَحَدَ الشَّيْخُ مَرِوِيَّهُ جَزْمًا رُدَّ", "tamheed": [{"x": "شیخ کے سامنے آتا ہے کہ فلاں نے آپ سے یہ روایت بیان کی ہے اور وہ انکار کرتا ہے۔", "s": [{"t": "u", "v": "0:12:12"}, {"t": "u", "v": "0:12:18"}]}], "masala": [{"x": "جزماً انکار (مثلاً: وہ مجھ پر جھوٹ باندھ رہا ہے، میں نے یہ بیان ہی نہیں کی) ہو تو روایت رد ہوگی۔", "s": [{"t": "u", "v": "0:12:23"}, {"t": "u", "v": "0:12:37"}, {"t": "r", "v": "0:11:54"}]}, {"x": "احتمالاً انکار (مثلاً: مجھے یاد نہیں، میں نہیں جانتا) ہو تو اصح قول میں روایت قبول ہوگی۔", "s": [{"t": "u", "v": "0:12:46"}, {"t": "u", "v": "0:12:57"}, {"t": "r", "v": "0:11:54"}]}, {"x": "وجہ: آگے بیان کرنے والا ثقہ ہو تو احتمال یہی ہے کہ شیخ نے بیان کی اور بعد میں بھول گئے۔", "s": [{"t": "u", "v": "0:13:03"}, {"t": "u", "v": "0:13:14"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "«من حدث ونسي» امام دارقطنی کی تصنیف ہے، جس میں ان محدثین کا ذکر ہے جو حدیث بیان کر کے بھول گئے۔", "s": [{"t": "u", "v": "0:13:38"}, {"t": "u", "v": "0:13:43"}, {"t": "r", "v": "0:13:29"}]}], "lughat": [{"ar": "جَحَدَ", "ur": "انکار کیا", "s": [{"t": "u", "v": "0:12:07"}]}, {"ar": "مَرْوِيَّهُ", "ur": "اس کی اپنی روایت", "s": [{"t": "u", "v": "0:12:23"}]}, {"ar": "جَزْمًا / احْتِمَالًا", "ur": "یقینی انکار / شک والا انکار", "s": [{"t": "u", "v": "0:12:23"}, {"t": "u", "v": "0:12:46"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:13:52", "title": "المسلسل", "start": "وَإِنِ اتَّفَقَ الرُّوَاةُ فِي صِيَغِ الأَدَاءِ أَوْ غَيْرِهَا", "tamheed": [], "masala": [{"x": "راوی صیغِ ادا یا دیگر حالات میں متفق ہوں تو وہ حدیثِ مسلسل ہے۔", "s": [{"t": "u", "v": "0:14:04"}, {"t": "u", "v": "0:14:10"}, {"t": "r", "v": "0:13:52"}, {"t": "r", "v": "0:14:03"}]}, {"x": "صورتیں: صیغۂ ادا میں اتفاق (شروع سے آخر تک ہر راوی «حدثنا»، «سمعت» یا «قال» کہے)؛ فعلی وحدت (ہر راوی بیان کرتے وقت وہی عمل کرے)؛ قولی وحدت (ہر راوی وہی بات کہے جو اس کے استاد نے کہی)۔", "s": [{"t": "u", "v": "0:14:31"}, {"t": "u", "v": "0:14:38"}, {"t": "u", "v": "0:14:53"}, {"t": "u", "v": "0:15:15"}]}], "dalil": [{"x": "فعلی مثال: «لا يجد العبد حلاوة الإيمان حتى يؤمن بالقدر خيره وشره وحلوه ومره»؛ آپ ﷺ نے داڑھی مبارک پکڑ کر «آمنت بالقدر» فرمایا، حضرت انسؓ اور بعد کے راوی بھی اسی طرح کرتے ہیں۔", "s": [{"t": "u", "v": "0:15:27"}, {"t": "u", "v": "0:15:49"}, {"t": "u", "v": "0:15:54"}, {"t": "u", "v": "0:16:01"}, {"t": "r", "v": "0:15:28"}]}, {"x": "قولی مثال: آپ ﷺ نے حضرت معاذؓ سے فرمایا: «إني أحبك فقل في دبر كل صلاة: اللهم أعني على ذكرك وشكرك وحسن عبادتك»؛ ہر راوی اپنے شاگرد سے یہی کہتا ہے۔", "s": [{"t": "u", "v": "0:16:11"}, {"t": "u", "v": "0:16:30"}, {"t": "r", "v": "0:16:17"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "صِيَغُ الأَدَاء", "ur": "حدیث ادا کرنے کے صیغے", "s": [{"t": "u", "v": "0:14:04"}]}, {"ar": "الْمُسَلْسَل", "ur": "جس کی سند میں راوی ایک صیغے یا حالت میں متفق ہوں", "s": [{"t": "u", "v": "0:14:10"}]}, {"ar": "دُبُر", "ur": "پیچھے، یعنی (نماز کے) بعد", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:16:57", "title": "صیغِ ادا اور ان کی مراد", "start": "وَصِيَغُ الأَدَاءِ … ثُمَّ أَخْبَرَنِي وَقَرَأْتُ عَلَيْهِ", "tamheed": [{"x": "صیغے اس اعتبار سے مختلف ہیں کہ راوی نے حدیث کس طریقے سے اخذ کی۔", "s": [{"t": "u", "v": "0:17:11"}, {"t": "u", "v": "0:17:22"}]}], "masala": [{"x": "ترتیب: سمعت، حدثني، ثم أخبرني، وقرأت عليه، ثم قُرئ عليه وأنا أسمع، ثم أنبأني، ثم ناولني، ثم شافهني، ثم كتب إليّ، ثم عن ونحوها۔", "s": [{"t": "u", "v": "0:17:26"}, {"t": "r", "v": "0:17:27"}, {"t": "r", "v": "0:17:33"}]}, {"x": "پہلے دو (سمعت، حدثني): اکیلے شیخ کے الفاظ سے سنا؛ جمع (سمعنا، حدثنا) ہو تو جماعت کے ساتھ سنا۔", "s": [{"t": "u", "v": "0:18:03"}, {"t": "u", "v": "0:18:21"}, {"t": "u", "v": "0:18:29"}, {"t": "r", "v": "0:17:54"}]}, {"x": "تیسرا اور چوتھا (أخبرني، قرأت عليه): طالب علم نے خود استاد کے سامنے پڑھا۔", "s": [{"t": "u", "v": "0:20:07"}, {"t": "u", "v": "0:20:13"}, {"t": "r", "v": "0:19:53"}]}, {"x": "ان کا جمع (أخبرنا، قرأنا عليه) پانچویں «قُرئ عليه وأنا أسمع» کی طرح ہے: کوئی اور پڑھ رہا تھا اور یہ سن رہا تھا۔", "s": [{"t": "u", "v": "0:20:31"}, {"t": "u", "v": "0:20:52"}, {"t": "u", "v": "0:21:10"}, {"t": "r", "v": "0:20:20"}]}, {"x": "إنباء: اصلاً إخبار (قرأت) کے معنی میں ہے، مگر متاخرین کے عرف میں «عن» کی طرح اجازت کے لیے ہے۔", "s": [{"t": "u", "v": "0:21:36"}, {"t": "u", "v": "0:21:48"}, {"t": "u", "v": "0:21:59"}, {"t": "r", "v": "0:21:16"}, {"t": "r", "v": "0:21:28"}]}], "dalil": [], "ikhtilaf": [], "faida": [{"x": "املاء میں (جب استاد لکھوا رہا ہو) پہلا صیغہ «سمعت / سمعنا» سب سے واضح اور سب سے بلند ہے۔", "s": [{"t": "u", "v": "0:19:13"}, {"t": "u", "v": "0:19:27"}, {"t": "u", "v": "0:19:49"}, {"t": "r", "v": "0:18:47"}]}], "lughat": [{"ar": "أَصْرَحُهَا وَأَرْفَعُهَا", "ur": "سب سے واضح اور سب سے بلند", "s": [{"t": "u", "v": "0:19:13"}]}, {"ar": "الإِمْلاء", "ur": "استاد کا لکھوانا", "s": [{"t": "u", "v": "0:19:27"}]}, {"ar": "الإِنْبَاء", "ur": "خبر دینا؛ متاخرین کے ہاں اجازت", "s": [{"t": "u", "v": "0:21:36"}, {"t": "u", "v": "0:21:48"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:22:12", "title": "معاصر کا عنعنہ", "start": "وَعَنْعَنَةُ الْمُعَاصِرِ مَحْمُولَةٌ عَلَى السَّمَاعِ إِلَّا مِنَ الْمُدَلِّسِ", "tamheed": [{"x": "معاصر سے مراد: دونوں ایک زمانے میں پائے گئے ہوں۔", "s": [{"t": "u", "v": "0:23:50"}, {"t": "u", "v": "0:23:57"}]}], "masala": [{"x": "استاد اور شاگرد معاصر ہوں اور شاگرد «عن» سے روایت کرے تو اسے سماع پر محمول کریں گے۔", "s": [{"t": "u", "v": "0:22:28"}, {"t": "u", "v": "0:22:56"}, {"t": "r", "v": "0:22:12"}]}, {"x": "مگر راوی مدلس ہو (شیخ کا نام چھپاتا ہو) تو سماع پر محمول نہیں ہوگا۔", "s": [{"t": "u", "v": "0:22:59"}, {"t": "u", "v": "0:23:08"}, {"t": "r", "v": "0:22:12"}]}], "dalil": [], "ikhtilaf": [{"x": "عام محدثین (جمہور): دو شرطیں کافی ہیں: معاصرت اور راوی کا مدلس نہ ہونا۔", "s": [{"t": "u", "v": "0:24:41"}, {"t": "u", "v": "0:24:55"}, {"t": "u", "v": "0:25:02"}]}, {"x": "«وقيل»: کم از کم ایک بار ملاقات (لقاء) کا ثبوت بھی شرط ہے؛ استاد کے مطابق یہ امام بخاری کا مذہب ہے، اور ابن حجر نے اسے مختار کہا۔", "s": [{"t": "u", "v": "0:23:37"}, {"t": "u", "v": "0:24:26"}, {"t": "u", "v": "0:24:31"}, {"t": "u", "v": "0:25:12"}, {"t": "r", "v": "0:23:27"}, {"t": "r", "v": "0:24:23"}]}, {"x": "امام مسلم نے مقدمۂ صحیح مسلم میں اس شرط پر سخت رد کیا۔", "s": [{"t": "u", "v": "0:26:01"}, {"t": "u", "v": "0:26:05"}]}, {"x": "امام بخاری کی طرف سے توجیہ: یہ صحیح بخاری میں درج کرنے کی شرط ہے، مطلقاً صحتِ حدیث کی شرط نہیں۔", "s": [{"t": "u", "v": "0:26:17"}, {"t": "u", "v": "0:26:22"}, {"t": "u", "v": "0:26:45"}]}], "faida": [{"x": "استاد: «یاد رکھیں یہ جمہور کا مذہب نہیں ہے»۔", "s": [{"t": "u", "v": "0:25:36"}]}], "lughat": [{"ar": "عَنْعَنَة", "ur": "«عن» کے صیغے سے روایت کرنا", "s": [{"t": "u", "v": "0:22:48"}]}, {"ar": "مَحْمُولَة عَلَى السَّمَاع", "ur": "سنا ہوا سمجھا جائے گا", "s": [{"t": "u", "v": "0:22:56"}]}, {"ar": "الْمُدَلِّس", "ur": "جو اپنے شیخ کا نام چھپا لیتا ہو", "s": [{"t": "u", "v": "0:23:08"}]}, {"ar": "لِقَاء", "ur": "ملاقات", "s": [{"t": "u", "v": "0:25:50"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:27:03", "title": "اجازت کی صورتیں: مشافہہ، مکاتبہ، مناولہ، وجادہ", "start": "وَأَطْلَقُوا الْمُشَافَهَةَ فِي الْإِجَازَةِ الْمُتَلَفَّظِ بِهَا", "tamheed": [{"x": "اجازت میں نہ شیخ حدیث بیان کرتا ہے نہ طالب علم پڑھتا ہے، بلکہ شیخ کہہ دیتا ہے کہ میری سند سے یہ مجموعہ بیان کر سکتے ہو۔", "s": [{"t": "u", "v": "0:28:02"}, {"t": "u", "v": "0:28:29"}]}], "masala": [{"x": "مشافہہ: زبانی اجازت؛ مکاتبہ: تحریری اجازت۔", "s": [{"t": "u", "v": "0:27:22"}, {"t": "u", "v": "0:27:37"}, {"t": "u", "v": "0:27:55"}, {"t": "r", "v": "0:27:03"}, {"t": "r", "v": "0:27:04"}]}, {"x": "مناولہ: شیخ اپنی لکھی احادیث کا مجموعہ راوی کو دے دے؛ اس کی صحت کے لیے روایت کی اجازت ساتھ ہونا شرط ہے، اور یہ اجازت کی سب سے بلند قسم ہے۔", "s": [{"t": "u", "v": "0:28:46"}, {"t": "u", "v": "0:29:00"}, {"t": "u", "v": "0:29:30"}, {"t": "r", "v": "0:27:56"}, {"t": "r", "v": "0:27:57"}]}, {"x": "وجادہ، وصیہ بالکتاب اور اعلام میں بھی شیخ کی اجازت شرط ہے، ورنہ ان کا اعتبار نہیں۔", "s": [{"t": "u", "v": "0:30:11"}, {"t": "u", "v": "0:30:17"}, {"t": "u", "v": "0:31:50"}, {"t": "r", "v": "0:29:46"}, {"t": "r", "v": "0:29:47"}]}, {"x": "وجادہ: کسی شیخ کی لکھی ہوئی احادیث مل جائیں اور باوثوق ذریعے سے یقین ہو کہ یہ اسی کی ہیں۔", "s": [{"t": "u", "v": "0:30:35"}, {"t": "u", "v": "0:30:54"}]}, {"x": "وصیہ بالکتاب: شیخ مرتے وقت وصیت کرے کہ میری فلاں کتاب فلاں کو دی جائے۔", "s": [{"t": "u", "v": "0:31:09"}, {"t": "u", "v": "0:31:14"}]}, {"x": "اعلام: شیخ شاگرد کو صرف بتا دے کہ میں یہ کتاب فلاں شیخ کی سند سے روایت کرتا ہوں۔", "s": [{"t": "u", "v": "0:31:20"}, {"t": "u", "v": "0:31:41"}]}, {"x": "اجازتِ عامہ (سب لوگوں کو)، مجہول کو اور معدوم (جو ابھی پیدا نہیں ہوا) کو اجازت اصح قول میں معتبر نہیں۔", "s": [{"t": "u", "v": "0:32:13"}, {"t": "u", "v": "0:32:26"}, {"t": "u", "v": "0:32:29"}, {"t": "u", "v": "0:32:43"}, {"t": "r", "v": "0:29:47"}, {"t": "r", "v": "0:32:10"}]}], "dalil": [], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "الْمُشَافَهَة", "ur": "زبانی اجازت", "s": [{"t": "u", "v": "0:27:37"}]}, {"ar": "الْمُكَاتَبَة", "ur": "تحریری اجازت", "s": [{"t": "u", "v": "0:27:55"}]}, {"ar": "الْمُنَاوَلَة", "ur": "شیخ کا اپنا لکھا مجموعہ حوالے کرنا", "s": [{"t": "u", "v": "0:28:46"}]}, {"ar": "الْوِجَادَة", "ur": "کسی شیخ کی لکھی احادیث کا مل جانا", "s": [{"t": "u", "v": "0:30:35"}]}, {"ar": "الْإِعْلَام", "ur": "صرف آگاہ کرنا", "s": [{"t": "u", "v": "0:31:39"}]}, {"ar": "الْمَعْدُوم", "ur": "جو ابھی پیدا نہیں ہوا", "s": [{"t": "u", "v": "0:32:29"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:32:52", "title": "متفق و مفترق، مؤتلف و مختلف، متشابہ", "start": "ثُمَّ الرُّوَاةُ إِنِ اتَّفَقَتْ أَسْمَاؤُهُمْ وَأَسْمَاءُ آبَائِهِمْ فَصَاعِدًا", "tamheed": [], "masala": [{"x": "متفق و مفترق: راویوں اور ان کے باپوں کے نام ایک ہوں مگر اشخاص مختلف؛ نام میں متفق، ذات میں جدا۔", "s": [{"t": "u", "v": "0:33:06"}, {"t": "u", "v": "0:33:20"}, {"t": "u", "v": "0:33:40"}, {"t": "r", "v": "0:32:52"}]}, {"x": "مؤتلف و مختلف: نام لکھنے میں ایک جیسے، پڑھنے میں مختلف۔", "s": [{"t": "u", "v": "0:34:04"}, {"t": "u", "v": "0:34:23"}, {"t": "u", "v": "0:34:26"}, {"t": "r", "v": "0:33:53"}]}, {"x": "متشابہ: نام ایک ہوں اور باپ مختلف، یا اس کا عکس؛ اسی طرح نام اور باپ کا نام ایک ہو مگر نسبت مختلف ہو۔", "s": [{"t": "u", "v": "0:35:10"}, {"t": "u", "v": "0:35:26"}, {"t": "u", "v": "0:36:28"}, {"t": "u", "v": "0:36:37"}, {"t": "r", "v": "0:34:59"}, {"t": "r", "v": "0:35:18"}, {"t": "r", "v": "0:36:10"}]}, {"x": "متشابہ اور اس سے پہلے والی قسم (مؤتلف و مختلف) سے مل کر کئی انواع بنتی ہیں: اتفاق یا اشتباہ ہو سوائے ایک دو حرف کے، یا تقدیم و تاخیر کا فرق ہو۔", "s": [{"t": "u", "v": "0:37:28"}, {"t": "u", "v": "0:37:33"}, {"t": "u", "v": "0:37:54"}, {"t": "r", "v": "0:37:08"}]}], "dalil": [{"x": "مؤتلف و مختلف کی مثال (استاد کی): محمد بن عَقیل اور محمد بن عُقیل۔", "s": [{"t": "u", "v": "0:34:34"}, {"t": "u", "v": "0:34:38"}]}, {"x": "متشابہ (نام مختلف، باپ ایک): شُریح بن نعمان اور سُریج بن نعمان۔", "s": [{"t": "u", "v": "0:35:56"}, {"t": "u", "v": "0:35:58"}, {"t": "u", "v": "0:36:07"}]}, {"x": "متشابہ (نسبت مختلف): محمد بن عبداللہ المُخَرِّمی اور محمد بن عبداللہ المَخْرَمی۔", "s": [{"t": "u", "v": "0:36:42"}, {"t": "u", "v": "0:36:56"}]}, {"x": "ایک حرف کا فرق: احمد بن حسین اور احید بن حسین (میم اور یا کا فرق)۔", "s": [{"t": "u", "v": "0:38:20"}, {"t": "u", "v": "0:38:28"}]}, {"x": "تقدیم و تاخیر: اسود بن یزید اور یزید بن اسود؛ ایوب بن سیار اور ایوب بن یسار۔", "s": [{"t": "u", "v": "0:38:47"}, {"t": "u", "v": "0:38:55"}, {"t": "u", "v": "0:39:02"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "فَصَاعِدًا", "ur": "اور اس سے اوپر (دادا وغیرہ)", "s": [{"t": "a", "v": ""}]}, {"ar": "خَطًّا / نُطْقًا", "ur": "لکھنے میں / بولنے میں", "s": [{"t": "u", "v": "0:34:04"}, {"t": "u", "v": "0:34:09"}]}, {"ar": "النِّسْبَة", "ur": "راوی کی نسبت، جیسے مُخَرِّمی / مَخْرَمی", "s": [{"t": "u", "v": "0:36:37"}, {"t": "u", "v": "0:36:59"}]}, {"ar": "الاشْتِبَاه", "ur": "مشابہت سے پیدا ہونے والا التباس", "s": [{"t": "u", "v": "0:38:09"}]}]}, {"unit": "u0", "pages": [151], "lesson": "2025-12-14", "ts": "0:39:07", "title": "خاتمہ: راویوں کے طبقات اور احوال جاننا", "start": "وَمِنَ الْمُهِمِّ مَعْرِفَةُ طَبَقَاتِ الرُّوَاةِ وَمَوَالِيدِهِمْ وَوَفَيَاتِهِمْ", "tamheed": [{"x": "آدمی کا قد، طاقت یا رنگ ہمارا موضوع نہیں؛ مدار اس پر ہے کہ وہ عادل و ثقہ ہے یا نہیں۔", "s": [{"t": "u", "v": "0:40:10"}, {"t": "u", "v": "0:40:18"}, {"t": "u", "v": "0:40:23"}, {"t": "u", "v": "0:40:32"}]}], "masala": [{"x": "اہم امور: راویوں کے طبقات، تاریخِ ولادت، تاریخِ وفات، شہر، اور احوال جاننا۔", "s": [{"t": "u", "v": "0:39:33"}, {"t": "u", "v": "0:39:39"}, {"t": "u", "v": "0:39:48"}, {"t": "r", "v": "0:39:07"}]}, {"x": "احوال سے مراد: تعدیل (معتبر ہونا)، تجریح (غیر معتبر ہونا) اور جہالت (حال معلوم نہ ہونا)۔", "s": [{"t": "u", "v": "0:39:58"}, {"t": "u", "v": "0:40:46"}, {"t": "r", "v": "0:39:54"}]}], "dalil": [], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "مَوَالِيد", "ur": "تاریخِ ولادت", "s": [{"t": "u", "v": "0:39:39"}]}, {"ar": "وَفَيَات", "ur": "تاریخِ وفات", "s": [{"t": "u", "v": "0:39:39"}]}, {"ar": "بُلْدَان", "ur": "شہر", "s": [{"t": "u", "v": "0:39:39"}]}, {"ar": "جَهَالَة", "ur": "راوی کا حال معلوم نہ ہونا", "s": [{"t": "u", "v": "0:39:58"}]}]}], "gaps": [{"unit": "u0", "pages": "151", "page_list": [151], "v7": "", "text": "«ويقال للأخيرين الأثر» (موقوف و مقطوع کو اثر کہنا) صرف 0:39:56–0:39:58 کے سکڑے ہوئے حصے میں ہے؛ 0:40:06 کے بعد کی قابلِ اعتماد ریکارڈنگ میں استاد اس کی وضاحت نہیں کرتے۔"}], "kitabs": [{"title": "عملي ومنهجي في تحقيق الكتاب", "from": 20, "to": 40, "href": null}, {"title": "مقدمة المؤلف", "from": 41, "to": 48, "href": "p41.html"}, {"title": "أقسام الخبر باعتبار طرق وصوله إلينا", "from": 49, "to": 77, "href": "p49.html"}, {"title": "أقسام الخبر المقبول", "from": 77, "to": 109, "href": "p77.html"}, {"title": "المردود وأقسامه", "from": 110, "to": 118, "href": "p110.html"}, {"title": "الطعن في الراوي وأسبابه", "from": 118, "to": 141, "href": "p118.html"}, {"title": "المرفوع تصريحا أو حكما", "from": 142, "to": 150, "href": "p142.html"}, {"title": "بقية مباحث الإسناد (ص 151–183: فہرست کی تصویر نہیں)", "from": 151, "to": 183, "href": "p151.html"}, {"title": "مراتب الجرح", "from": 184, "to": 192, "href": "p184.html"}, {"title": "الأسماء والكنى", "from": 192, "to": 206, "href": null}, {"title": "الاستدراكات والتوضيحات", "from": 207, "to": 223, "href": null}], "sections": [["tamheed", "تمہید"], ["masala", "تعریف و حکم"], ["dalil", "مثال و دلیل"], ["ikhtilaf", "اختلاف"], ["faida", "فائدہ"]], "quick": ["tamheed", "masala"], "footer": ["صفحہ نمبر مکتبۃ البشریٰ کے نسخے کی فہرست سے ہیں اور عنوان کے ہیں: ہر کارڈ پر اس عنوان کا صفحہ لکھا ہے جس کے تحت وہ آتا ہے، کارڈ کا اپنا صفحہ نہیں۔ اصل جگہ کارڈ کی پہلی عربی سطر سے پہچانیں۔", "«پچھلے سال کی کلاس» = پچھلے سال کی ریکارڈنگ۔ سبز وقت پر ٹیپ کریں تو استاد کی آواز وہیں سے چلتی ہے؛ جس سبق کی ریکارڈنگ ابھی نہیں لگی اس کا وقت صرف لکھا ہوتا ہے۔", "ٹرانسکرپٹ ریکارڈنگ سے Gemini نے بنایا اور اس کے وقت آواز سے ملا کر درست کیے گئے۔ کارڈ اسی ٹرانسکرپٹ سے بنے ہیں؛ ہر سطر کے آخر میں اس کا ماخذ ہے۔", "سبز = استاد کی بات (ریکارڈنگ کا وقت)، نیلا = کتاب کی عبارت جیسے استاد نے پڑھی، پیلا = AI کی لکھی ہوئی سطر، خود جانچیں۔", "پچھلے پرچوں کے نشان: «★ A» = تین یا زیادہ امتحانوں میں آیا، «B» = ایک دو بار، جس عنوان پر نشان نہیں وہ کبھی نہیں آیا (C)۔ سال 1430–1441 اور 1447 کے پرچوں سے («الجواب للموقوف علیہ» اور 1447 کا پرچہ)؛ 1442–1446 کے پرچے دستیاب نہیں۔"]};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const secs = (ts) => ts.split(":").map(Number).reduce((a, n) => a * 60 + n, 0);
+const B = DATA.book, LES = DATA.lessons, UNITS = DATA.units || [], CARDS = DATA.cards, GAPS = DATA.gaps || [];
+const PAGED = CARDS.some((c) => c.pages && c.pages.length);
+const ONE = B.unitOne || "کارڈ";
+const audio = $("audio");
+const OPUS_OK = (() => { try { return audio.canPlayType('audio/ogg; codecs="opus"') !== ""; } catch (e) { return false; } })();
+const ICON = {
+  play: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg>',
+  down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h2v5h2.5L6 9.5 2.5 6H5zM1 10.5h10V12H1z"/></svg>',
+};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+const KEY = DATA.store || "cards";
+const toLatin = (v) => String(v).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const LRI = "\u2066", PDI = "\u2069";
+const range = (a, b) => (a === b ? `${a}` : `${LRI}${a}–${b}${PDI}`);
+const iso = (s) => String(s ?? "").replace(/(\d+)\s*[–-]\s*(\d+)/g, `${LRI}$1–$2${PDI}`);
+const sizeMB = (x) => `${LRI}${x >= 10 ? Math.round(x) : Math.round(x * 10) / 10} MB${PDI}`;
+const pagesLabel = (ps) => `ص ${range(ps[0], ps[ps.length - 1])}`;
+
+// ---------- header
+document.title = `${B.kitab} · ${B.book}`;
+if (DATA.home) { $("homeLink").href = DATA.home; $("homeLink").textContent = `→ ${DATA.homeLabel || B.book}`; $("homeLink").hidden = false; }
+$("kitab").textContent = B.kitab;
+const usedLessons = [...new Set(CARDS.map((c) => c.lesson).filter(Boolean))].sort();
+$("meta").innerHTML = (PAGED && B.from ? `صفحات <b class="ltr num">${range(B.from, B.to)}</b>، ` : "") +
+  `<b>${CARDS.length}</b> ${esc(B.unit || "کارڈ")}، <b>${usedLessons.length}</b> اسباق کی ریکارڈنگ سے`;
+
+// ---------- units
+const unitByKey = Object.fromEntries(UNITS.map((u) => [u.key, u]));
+const cardsOf = (k) => CARDS.filter((c) => c.unit === k);
+const pagesOf = (k) => [...new Set(cardsOf(k).flatMap((c) => c.pages || []))].sort((a, b) => a - b);
+const gapsOf = (k) => GAPS.filter((g) => g.unit === k);
+const parentOf = (u) => {
+  const i = UNITS.indexOf(u);
+  for (let j = i - 1; j >= 0; j--) if (UNITS[j].level < u.level) return UNITS[j];
+  return null;
+};
+
+const PMU = (u) => (u.pm || []).map((m) => `<span class="pmc ${m.k === "nukhba" ? "nk" : m.t.toLowerCase()}" title="${esc(m.n)}: ${esc(m.g)}">${m.k === "nukhba" ? "نخبہ کے پرچوں میں: " : ""}<bdi dir="rtl">${m.t === "A" ? "★ A" : "B"}</bdi> · ${m.y.join("، ")}</span>`).join("");
+$("toc").innerHTML = UNITS.map((u) => {
+  const n = cardsOf(u.key).length, ps = pagesOf(u.key);
+  const pr = PAGED && u.page ? `<span class="pp">${range(u.page, u.page_to || u.page)}</span>` : "";
+  const ex = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "t").length, 0);
+  const px = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "p").length, 0);
+  const sub = n
+    ? `<span class="n">${n} ${esc(ONE)}</span>` + (ex ? `<span class="exn" title="استاد نے اہم کہا">★ ${ex}</span>` : "") + (px ? `<span class="pxn" title="وفاق کے پرچوں کے سوال">وفاق ${px}</span>` : "") + (PAGED ? ps.map((p) => `<a class="pchip" href="#${u.key}-${p}" aria-label="صفحہ ${p}">${p}</a>`).join("") : "")
+    : `<span class="none">${gapsOf(u.key).length ? "ریکارڈنگ نہیں ملی" : "ابھی کارڈ نہیں"}</span>`;
+  const pmu = PMU(u);
+  return `<li class="lv${u.level}" id="toc-${u.key}"><a class="row" href="#${u.key}"><span class="tt" lang="ar">${esc(u.title)}</span><span class="dots"></span>${pr}</a>
+    <div class="sub">${sub}${pmu}</div></li>`;
+}).join("");
+if (!PAGED) document.querySelectorAll("form.jump").forEach((f) => { f.hidden = true; });
+
+// ---------- cards (rendered once; views show and hide them)
+function chip(s, lesson) {
+  if (s.t === "u") return `<button type="button" class="chip u" data-ts="${s.v}" data-l="${s.l || lesson || ""}" title="یہاں سے سنیں">استاد ${s.v}</button>`;
+  if (s.t === "k") return `<span class="chip k"${s.v7 ? ` title="بشریٰ ج${s.v7 >= 1000 ? "٨" : "٧"} ص ${s.v7 >= 1000 ? s.v7 - 1000 : s.v7}"` : ""}>کتاب ص ${iso(esc(s.v))}</span>`;
+  if (s.t === "r") return `<span class="chip k" title="استاد ${esc(s.v)} پر پڑھتے ہیں">کتاب (استاد کی قراءت)</span>`;
+  if (s.t === "s") return `<span class="chip s">شرح: ${esc(s.v)}</span>`;
+  return `<span class="chip a">AI · تصدیق طلب</span>`;
+}
+const chips = (arr, l) => `<span class="srcs">${arr.map((s) => chip(s, l)).join("")}</span>`;
+const QUICK = DATA.quick || ["tamheed", "masala"];
+$("cards").innerHTML = CARDS.map((c, i) => {
+  const l = c.lesson;
+  const sec = ([key, label]) => {
+    const items = c[key] || [];
+    if (!items.length) return "";
+    return `<div class="sec ${key}"><h4>${label}</h4><ul>${items.map((it) => `<li>${esc(it.x)} ${chips(it.s, l)}</li>`).join("")}</ul></div>`;
+  };
+  const quick = DATA.sections.filter(([k]) => QUICK.includes(k)).map(sec).join("");
+  const examSecs = DATA.sections.filter(([k]) => !QUICK.includes(k) && (c[k] || []).length);
+  const n = examSecs.reduce((a, [k]) => a + c[k].length, 0);
+  const exam = n ? `<details class="more"><summary>${examSecs.map(([, lb]) => lb).join("، ")} <span class="hint">${n} نکات، امتحان کی تیاری کے لیے</span></summary><div class="inner">${examSecs.map(sec).join("")}</div></details>` : "";
+  const words = (c.lughat || []).length ? `<div class="sec lughat"><h4>مشکل الفاظ</h4><div class="words">${c.lughat.map((w) =>
+    `<div class="word"><span class="ar" lang="ar">${esc(w.ar)}</span><span class="ur">${esc(w.ur)}</span>${chips(w.s, l)}</div>`).join("")}</div></div>` : "";
+  const head = l && c.ts
+    ? `<span class="les">${esc(LES[l].label)}</span><button type="button" class="play" data-ts="${c.ts}" data-l="${l}" aria-label="${esc(LES[l].label)}، ${c.ts} سے سنیں">${ICON.play}${c.ts}</button>`
+    : `<span class="norec-chip">ریکارڈنگ نہیں</span>`;
+  const pq = (c.exam || []).filter((x) => x.k === "p").sort((a, b) => a.year - b.year);
+  const pyears = [...new Set(pq.map((x) => x.year))];
+  const badges = (c.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join("")
+    + (c.exam || []).filter((x) => x.k === "t").map((x) =>
+      `<button type="button" class="badge exam" data-ts="${x.ts}" data-l="${x.l}" title="استاد (${x.ts}): «${esc(x.said)}»" aria-label="استاد نے ${esc(x.kind)} کہا، ${x.ts} سے سنیں">★ استاد: ${esc(x.kind)}</button>`).join("")
+    + (pq.length ? `<button type="button" class="badge paper${pyears.length >= 3 ? " hot" : ""}" aria-expanded="false" aria-controls="pq${i + 1}" aria-label="وفاق کے پرچوں میں ${pyears.length} بار آیا، سوال دیکھیں">وفاق ${pyears.length > 2 ? `${pyears.length} بار` : pyears.map((y) => iso(String(y))).join("، ")}</button>` : "");
+  const pmb = (c.pm || []).map((m, j) => `<button type="button" class="badge paper pmk${m.t === "A" ? " hot" : ""}${m.k === "nukhba" ? " nk" : ""}" aria-expanded="false" aria-controls="pm${i + 1}-${j}" aria-label="یہ موضوع وفاق کے پرچوں میں آیا، تفصیل دیکھیں">${m.k === "nukhba" ? "نخبہ کے پرچوں میں" : "پرچوں میں"}: ${m.y.join("، ")}</button>`).join("");
+  const pmList = (c.pm || []).map((m, j) => `<div class="paperq pmq" id="pm${i + 1}-${j}" hidden><ul>${m.items.map((x) =>
+    `<li><span class="py"><bdi dir="rtl">${x.t === "A" ? "★ A" : "B"}</bdi> · ${esc(x.n)} · ${esc(x.y)}</span>${x.g ? `<span class="pt">مثال: «${esc(x.g)}»</span>` : ""}</li>`).join("")}</ul><p class="psrc">${m.k === "nukhba" ? "شرح نخبۃ الفکر کے پرچے (اسی پرچے کی کتاب)؛ " : ""}«★ A» = تین یا زیادہ امتحان، «B» = ایک دو بار؛ سال 1430–1441 اور 1447 (1442–1446 کے پرچے دستیاب نہیں)</p></div>`).join("");
+  const paperList = pq.length ? `<div class="paperq" id="pq${i + 1}" hidden><ul>${pq.map((x) =>
+    `<li><span class="py">${iso(String(x.year))}ھ · س ${esc(x.n)}</span><span class="pt" lang="ar">«${esc(x.q)}»</span></li>`).join("")}</ul><p class="psrc">الجواب للموقوف علیہ</p></div>` : "";
+  const pg = PAGED && c.pages && c.pages.length ? `<span class="pg">${pagesLabel(c.pages)}</span>` : (c.group ? `<span class="pg">${esc(c.group)}</span>` : "");
+  return `<article class="card" id="c${i + 1}" data-unit="${esc(c.unit || "")}" data-pages="${(c.pages || []).join("|")}" hidden>
+    <div class="card-head">${pg}${c.v7 ? `<span class="v7">${iso(esc(c.v7))}</span>` : ""}<span class="cnum">${esc(ONE)} ${i + 1}</span>${badges}${pmb}${head}</div>
+    ${paperList}${pmList}
+    ${c.label ? `<p class="label" lang="ar">(${esc(c.label)})</p>` : ""}
+    <h3 class="title">${esc(c.title)}</h3>
+    <p class="start" lang="ar">«${esc(c.start)}»</p>
+    ${c.ref ? `<p class="ref">${esc(c.ref)}</p>` : ""}
+    ${c.start_note ? `<p class="start-note">${esc(c.start_note)}</p>` : ""}
+    <button type="button" class="ctoggle" aria-expanded="true" aria-controls="cb${i + 1}">تفصیل بند کریں</button>
+    <div class="cbody" id="cb${i + 1}">
+    ${c.norec ? `<p class="norec"><b>توجہ:</b> ${esc(c.norec)}</p>` : ""}
+    ${quick}${words}${exam}
+    </div>
+  </article>`;
+}).join("");
+const ARTS = [...document.querySelectorAll("article.card")];
+const usedT = new Set();
+CARDS.forEach((c) => {
+  DATA.sections.forEach(([k]) => (c[k] || []).forEach((it) => it.s.forEach((x) => usedT.add(x.t))));
+  (c.lughat || []).forEach((w) => w.s.forEach((x) => usedT.add(x.t)));
+});
+document.querySelectorAll(".legend .lg").forEach((el) => { el.hidden = !usedT.has(el.dataset.t); });
+$("foot").innerHTML = (DATA.footer || []).map((p) => `<p>${esc(p)}</p>`).join("");
+
+// ---------- views
+function showToc(msg) {
+  $("tocView").hidden = false; $("unitView").hidden = true; document.body.classList.remove("unit");
+  $("tocMsg").hidden = !msg; if (msg) $("tocMsg").innerHTML = msg;
+  document.title = `${B.kitab} · ${B.book}`;
+  const last = store.get(`${KEY}-unit`, "");
+  const row = last && $(`toc-${last}`);
+  if (row && !msg) row.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
+}
+function showUnit(key, page, msg) {
+  const u = unitByKey[key];
+  $("tocView").hidden = true; $("unitView").hidden = false; document.body.classList.add("unit");
+  const par = u.level > 1 ? parentOf(u) : null;
+  $("ubarTitle").textContent = u.title;
+  $("uParent").textContent = par ? par.title : "";
+  $("uParent").hidden = !par;
+  $("uTitle").textContent = u.title;
+  const ps = pagesOf(key), n = cardsOf(key).length;
+  $("uMeta").innerHTML = (PAGED && u.page ? `ص <span class="ltr num">${range(u.page, u.page_to || u.page)}</span>، ` : "") + (n ? `${n} ${esc(ONE)}` : "ابھی کارڈ نہیں");
+  $("pbar").innerHTML = (ps.length > 1 || page ? [`<a href="#${key}" aria-current="${!page}">سب</a>`, ...ps.map((p) =>
+    `<a href="#${key}-${p}" aria-current="${page === p}">${p}</a>`)].join("") : "");
+  $("pbar").hidden = !$("pbar").innerHTML;
+  const allView = !page && !$("pbar").hidden;   // the «سب» chip is selected: cards start folded
+  document.body.classList.toggle("allview", allView);
+  $("toggleAll").hidden = !allView;
+  let shown = 0;
+  ARTS.forEach((a) => {
+    const on = a.dataset.unit === key && (!page || a.dataset.pages.split("|").includes(String(page)));
+    a.hidden = !on; if (on) shown++;
+    setFold(a, allView);
+  });
+  syncToggleAll();
+  if (page && !shown && !msg) msg = `صفحہ ${page} کا کوئی ${esc(ONE)} ابھی نہیں بنا۔`;
+  $("uMsg").hidden = !msg; if (msg) $("uMsg").innerHTML = msg;
+  const gs = gapsOf(key).filter((g) => !page || (g.page_list || []).includes(page));
+  $("gaps").hidden = !gs.length;
+  $("gapsTitle").textContent = n ? "اس حصے کی وہ عبارت جو استاد نے نہیں سمجھائی" : "اس حصے کی ریکارڈنگ نہیں ملی";
+  $("gapsLead").textContent = n ? "یہ باتیں کارڈوں میں متن اور حاشیے سے لکھی گئی ہیں؛ ریکارڈنگ میں ان کی وضاحت نہیں۔"
+    : "کسی ساتھی کے پاس اس حصے کی ریکارڈنگ ہو تو بھیج دیں، اس کے کارڈ بھی بن جائیں گے۔";
+  $("gapList").innerHTML = gs.map((g) => `<li><span class="gp">${PAGED && g.pages ? "ص " + iso(esc(g.pages)) : ""}</span><span class="gt">${esc(g.text)}</span>${g.v7 ? `<span class="gv">${iso(esc(g.v7))}</span>` : ""}</li>`).join("");
+  const i = UNITS.indexOf(u), prev = UNITS[i - 1], next = UNITS[i + 1];
+  $("unav").innerHTML = (prev ? `<a class="prev" href="#${prev.key}"><span class="k">پچھلا حصہ</span><span class="t" lang="ar">${esc(prev.title)}</span></a>` : "") +
+    (next ? `<a class="next" href="#${next.key}"><span class="k">اگلا حصہ</span><span class="t" lang="ar">${esc(next.title)}</span></a>` : "");
+  document.title = `${u.title} · ${B.kitab}`;
+  store.set(`${KEY}-unit`, key);
+  window.scrollTo(0, 0);
+}
+function findPage(p) {
+  const withCards = UNITS.find((u) => pagesOf(u.key).includes(p));
+  if (withCards) return { unit: withCards.key, page: p };
+  const inRange = [...UNITS].reverse().find((u) => u.page && u.page <= p && p <= (u.page_to || u.page));
+  if (inRange) return { unit: inRange.key, page: p };
+  return null;
+}
+function outsideMsg(p) {
+  const k = (DATA.kitabs || []).find((x) => x.from <= p && p <= x.to);
+  if (!k) return `صفحہ ${p} اس کتاب میں نہیں۔`;
+  if (k.href) return `صفحہ ${p} <a href="${k.href}#p${p}">${esc(k.title)}</a> میں ہے۔`;
+  return `صفحہ ${p} «${esc(k.title)}» میں ہے؛ اس کے کارڈ ابھی نہیں بنے۔`;
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m;
+  if ((m = h.match(/^p(\d+)$/))) {
+    const p = +m[1], f = findPage(p);
+    if (f) { history.replaceState(null, "", `#${f.unit}-${p}`); return showUnit(f.unit, p); }
+    return showToc(outsideMsg(p));
+  }
+  if ((m = h.match(/^(u\d+)(?:-(\d+))?$/)) && unitByKey[m[1]]) return showUnit(m[1], m[2] ? +m[2] : null);
+  if (!h && UNITS.length === 1) return showUnit(UNITS[0].key, null);   // nothing to choose from
+  showToc();
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("form[data-jump]");
+  if (!f) return;
+  e.preventDefault();
+  const v = toLatin(f.querySelector("input").value || "");
+  if (!/^\d+$/.test(v)) return;
+  const p = +v, hit = findPage(p);
+  if (hit) location.hash = `${hit.unit}-${p}`;
+  else showToc(outsideMsg(p));
+});
+// folding: «سب تفصیل» opens or folds every card shown; each card's دلیل/اختلاف (details.more) stays as the reader left it
+function setFold(a, fold) {
+  a.classList.toggle("folded", fold);
+  const t = a.querySelector(".ctoggle");
+  t.setAttribute("aria-expanded", String(!fold));
+  t.textContent = fold ? "تمہید اور تفصیل" : "تفصیل بند کریں";
+}
+function syncToggleAll() {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  $("toggleAll").setAttribute("aria-pressed", String(!anyFolded));
+  $("toggleAll").textContent = anyFolded ? "سب تفصیل کھولیں" : "سب تفصیل بند کریں";
+}
+$("toggleAll").addEventListener("click", () => {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  ARTS.forEach((a) => { if (!a.hidden) setFold(a, !anyFolded); });
+  syncToggleAll();
+});
+$("cards").addEventListener("click", (e) => {
+  const pb = e.target.closest("button.badge.paper");
+  if (pb) {
+    const box = $(pb.getAttribute("aria-controls"));
+    const open = pb.getAttribute("aria-expanded") !== "true";
+    pb.setAttribute("aria-expanded", String(open));
+    if (box) box.hidden = !open;
+    return;
+  }
+  const t = e.target.closest(".ctoggle");
+  if (!t) return;
+  const a = t.closest("article.card");
+  const wasOpen = !a.classList.contains("folded");
+  setFold(a, wasOpen);
+  if (wasOpen && a.getBoundingClientRect().top < 0) a.scrollIntoView({ block: "start" });   // folding a long card: keep it in view
+  syncToggleAll();
+});
+route();
+
+// ---------- recordings: light (Opus) copies on this site
+const hasWeb = (l) => !!(LES[l] && LES[l].web && LES[l].web.length);
+const webOk = (l) => hasWeb(l) && (OPUS_OK || !/\.ogg$/i.test(LES[l].web[0].src));
+const NO_OPUS = "یہ براؤزر یہاں کی ہلکی فائلیں (Opus) نہیں چلاتا۔ آئی فون پر iOS 18.4 یا نیا ورژن چاہیے؛ اینڈرائیڈ پر Chrome میں کھولیں۔";
+let current = null, sheetMode = null;
+const blobUrls = {}, triedBlob = {};
+let curPart = null, lastOffset = 0, pendingSeek = null;
+function webPart(l, sec) {
+  let p = LES[l].web[0];
+  for (const x of LES[l].web) if (x.start <= sec + 0.5) p = x;
+  return p;
+}
+function recRow(l) {
+  const L = LES[l], btns = [];
+  if (webOk(l)) btns.push(`<button type="button" class="btn" data-ts="0:00:00" data-l="${l}">${ICON.play}شروع سے سنیں</button>`);
+  if (hasWeb(l)) {   // one button per lesson, whatever the number of parts
+    const mb = L.web.reduce((a, p) => a + (p.mb || 0), 0);
+    btns.push(`<button type="button" class="btn ghost" data-dl="${l}">${ICON.down}ڈاؤن لوڈ${L.web.length > 1 ? ` (${L.web.length} حصے)` : ""}${mb ? ` ${sizeMB(mb)}` : ""}</button>`);
+  }
+  const mins = L.minutes ? `${Math.round(L.minutes)} منٹ` : "";
+  const state = webOk(l) ? `<span class="state on">یہیں چلتی ہے</span>` : (hasWeb(l) ? "" : `<span class="state off">ابھی نہیں لگی</span>`);
+  return `<div class="rec" id="rec-${l}"><div class="rec-top"><b>${esc(L.label)}</b><span class="sub">${mins}</span>${state}</div>
+    ${btns.length ? `<div class="btns">${btns.join("")}</div>` : ""}</div>`;
+}
+function sheetAll() {
+  sheetMode = "all";
+  const anyWeb = usedLessons.some(hasWeb);
+  const hint = anyWeb && !OPUS_OK ? NO_OPUS : "کسی سبز وقت پر ٹیپ کریں تو استاد کی آواز اسی صفحے پر وہیں سے چلتی ہے۔";
+  const missing = usedLessons.filter((l) => !hasWeb(l)).length;
+  const all = filesOf(usedLessons.filter(hasWeb));
+  const mb = all.reduce((a, f) => a + (f.mb || 0), 0);
+  const dlAll = all.length > 1 ? `<div class="dlall"><div class="btns"><button type="button" class="btn" data-dl="*">${ICON.down}سب ڈاؤن لوڈ کریں</button>
+      <span class="sub">${usedLessons.filter(hasWeb).length} اسباق، ${all.length} فائلیں، کل ${sizeMB(mb)}</span></div>
+      <span class="dlstat" id="dlstat" hidden></span></div>` : "";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">ریکارڈنگز</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${hint}${missing ? ` ${missing} اسباق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔` : ""}</p>
+    ${dlAll}
+    <div>${usedLessons.map(recRow).join("")}</div>`;
+  if (dlBusy) markBusy();
+  $("backdrop").hidden = false;
+}
+function sheetOne(l, ts) {
+  sheetMode = "one";
+  const L = LES[l];
+  const why = hasWeb(l) && !OPUS_OK ? NO_OPUS : "اس سبق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">یہ حصہ ${esc(L.label)} کی ریکارڈنگ میں <span class="ltr">${ts}</span> پر ہے</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${why}</p>
+    <button type="button" class="linkbtn" data-allrecs style="margin-inline-start:0">سب ریکارڈنگز</button>`;
+  $("backdrop").hidden = false;
+  $("sheet").querySelector("[data-close]").focus();
+}
+function closeSheet() { $("backdrop").hidden = true; sheetMode = null; }
+
+// downloads: every part of a lesson, or every lesson of this kitab, one after another.
+// Phones ask once to allow several downloads from this site.
+function filesOf(ls) {
+  return ls.flatMap((l) => LES[l].web.map((p, i, all) => {
+    const ext = (p.src.match(/\.\w+$/) || [".ogg"])[0];
+    return { src: p.src, mb: p.mb, name: `${l} ${B.book}${all.length > 1 ? ` - حصہ ${i + 1}` : ""}${ext}` };
+  }));
+}
+let dlBusy = false;
+function markBusy() { $("sheet").querySelectorAll("[data-dl]").forEach((b) => { b.disabled = dlBusy; }); }
+function dlStatus(html) { const s = $("dlstat"); if (s) { s.hidden = !html; s.innerHTML = html || ""; } }
+async function runDownloads(files) {
+  if (dlBusy || !files.length) return;
+  dlBusy = true; markBusy();
+  const allow = files.length > 1 ? " براؤزر «کئی فائلیں ڈاؤن لوڈ کریں؟» پوچھے تو Allow دبائیں۔" : "";
+  for (let i = 0; i < files.length; i++) {
+    dlStatus(`فائل <span class="ltr num">${i + 1} / ${files.length}</span> ڈاؤن لوڈ کے لیے بھیجی جا رہی ہے…${allow}`);
+    const a = document.createElement("a");
+    a.href = files[i].src; a.download = files[i].name; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+  dlBusy = false; markBusy();
+  dlStatus(files.length > 1
+    ? `${files.length} فائلیں بھیج دی گئیں؛ فون کے Downloads میں دیکھیں۔ اگر کم آئیں تو براؤزر کی سیٹنگ میں اس سائٹ کو <span class="ltr">Automatic downloads</span> کی اجازت دے کر دوبارہ دبائیں۔`
+    : "");
+}
+$("recBtn").addEventListener("click", sheetAll);
+$("backdrop").addEventListener("click", (e) => {
+  if (e.target === $("backdrop") || e.target.closest("[data-close]")) closeSheet();
+  else if (e.target.closest("[data-allrecs]")) sheetAll();
+  else if (e.target.closest("[data-dl]")) {
+    const k = e.target.closest("[data-dl]").dataset.dl;
+    runDownloads(filesOf(k === "*" ? usedLessons.filter(hasWeb) : [k]));
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("backdrop").hidden) closeSheet(); });
+
+function playAt(l, ts) {
+  if (!l || !LES[l]) return;
+  const sec = secs(ts);
+  if (!webOk(l)) { sheetOne(l, ts); return; }
+  const p = webPart(l, sec), src = blobUrls[p.src] || p.src, offset = sec - p.start;
+  curPart = p;
+  closeSheet();
+  current = l; lastOffset = Math.max(0, offset);
+  $("player").hidden = false;
+  if (audio.dataset.src !== src) { audio.dataset.src = src; audio.src = src; pendingSeek = lastOffset; }
+  else if (audio.readyState >= 1) {
+    if (!blobUrls[curPart.src] && !canSeekTo(lastOffset)) { pendingSeek = lastOffset; useBlob(); return; }
+    try { audio.currentTime = lastOffset; } catch (e) {}
+  } else pendingSeek = lastOffset;
+  audio.play().catch(() => {});
+  $("now").innerHTML = `${esc(LES[l].label)} · <span class="ltr">${ts}</span>`;
+}
+function canSeekTo(o) { const r = audio.seekable; return o < 1 || (r && r.length && r.end(r.length - 1) >= o - 1); }
+audio.addEventListener("loadedmetadata", () => {
+  const on = document.querySelector("#speeds button[aria-pressed='true']");
+  if (on) audio.playbackRate = +on.dataset.rate;
+  if (pendingSeek === null) return;
+  const o = pendingSeek;
+  if (curPart && !blobUrls[curPart.src] && !canSeekTo(o)) { useBlob(); return; }
+  pendingSeek = null;
+  try { audio.currentTime = o; } catch (e) {}
+  audio.play().catch(() => {});
+});
+audio.addEventListener("error", () => useBlob());
+async function useBlob() {   // the server can't jump to the time (or the stream failed): fetch the light copy whole
+  const p = curPart;
+  if (!p || blobUrls[p.src] || triedBlob[p.src]) return;
+  triedBlob[p.src] = true;
+  const label = $("now").innerHTML;
+  $("now").textContent = "آواز لوڈ ہو رہی ہے…";
+  try {
+    const r = await fetch(p.src);
+    if (!r.ok) throw new Error(r.status);
+    blobUrls[p.src] = URL.createObjectURL(await r.blob());
+    if (curPart !== p) return;
+    audio.dataset.src = blobUrls[p.src]; audio.src = blobUrls[p.src]; pendingSeek = lastOffset;
+    audio.play().catch(() => {});
+    $("now").innerHTML = label;
+  } catch (e) { $("now").textContent = "یہ آواز نہیں چل سکی؛ انٹرنیٹ دیکھ کر دوبارہ ٹیپ کریں۔"; }
+}
+$("pclose").addEventListener("click", () => { audio.pause(); $("player").hidden = true; });
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ts]");
+  if (!b) return;
+  playAt(b.dataset.l, b.dataset.ts);
+  const card = b.closest("article.card");
+  if (card) { card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+});
+$("speeds").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-rate]");
+  if (!b) return;
+  audio.playbackRate = +b.dataset.rate;
+  document.querySelectorAll("#speeds button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+// files people picked on earlier versions of this page: free the space on their phone
+try { if (window.indexedDB) indexedDB.deleteDatabase(`${KEY}-audio`); } catch (e) {}
+try { localStorage.removeItem(`${KEY}-remember`); } catch (e) {}
+</script>
+
+</body>
+</html>
