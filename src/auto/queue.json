@@ -3387,7 +3387,10 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2026-01-10 تيسيسرمصطلح الحديث تكرار.m4a",
    "minutes": 129.2,
    "source": "last-year",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-21T00:52:20+05:00",
+    "by": "scheduled run 21 Dec"
+   },
    "state": "ready",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
@@ -3745,7 +3748,10 @@
    "source": "last-year",
    "minutes": 18.7,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-21T00:52:20+05:00",
+    "by": "scheduled run 21 Dec"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 78% (16 Dec Daily)"
   },
@@ -3758,7 +3764,10 @@
    "source": "last-year",
    "minutes": 43.5,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-21T00:52:20+05:00",
+    "by": "scheduled run 21 Dec"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 68% (16 Dec Daily) · text gap, card with GAPS (rule 3a)"
   },
@@ -3771,7 +3780,10 @@
    "source": "last-year",
    "minutes": 47.2,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-21T00:52:20+05:00",
+    "by": "scheduled run 21 Dec"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 76% (16 Dec Daily)"
   },
