@@ -4077,9 +4077,10 @@
    "file": "2025-08-21 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 49.4,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
+   "repair": "fixed 83% (20 Dec Daily)"
   },
   {
    "id": "h3-2025-09-06",
@@ -4101,9 +4102,10 @@
    "file": "2025-09-07 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 37.5,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "repair": "fixed 90% (20 Dec Daily)"
   },
   {
    "id": "h3-2025-09-20",
@@ -4113,9 +4115,10 @@
    "file": "2025-09-20 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 44.5,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "repair": "fixed 91% (20 Dec Daily)"
   },
   {
    "id": "h3-2025-09-21",
@@ -4125,9 +4128,10 @@
    "file": "2025-09-21 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 38.3,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "repair": "fixed 87% (20 Dec Daily)"
   },
   {
    "id": "h3-2025-09-27",
@@ -4137,9 +4141,10 @@
    "file": "2025-09-27 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 42.0,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "repair": "fixed 89% (20 Dec Daily)"
   },
   {
    "id": "h3-2025-09-28",
@@ -4149,9 +4154,10 @@
    "file": "2025-09-28 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 35.7,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "repair": "fixed 90% (20 Dec Daily)"
   },
   {
    "id": "h3-2025-10-05",
@@ -4161,9 +4167,10 @@
    "file": "2025-10-05 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 52.4,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "repair": "fixed 92% (20 Dec Daily)"
   },
   {
    "id": "h3-2025-10-12",

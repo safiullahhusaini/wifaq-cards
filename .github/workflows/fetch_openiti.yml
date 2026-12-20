@@ -36,3 +36,40 @@ jobs:
           git diff --cached --quiet && { echo "nothing new"; exit 0; }
           git commit -qm "refs: Mishkat Arabic from OpenITI (fetch_openiti.yml)"
           git push -q origin HEAD
+  baydawi:
+    # 21 Dec 2026 (eng-baydawi-text): Anwar al-Tanzil (al-Baydawi, d. 685 AH; OpenITI, public) for the no-recording Baydawi cards.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      WIFAQ_DATA_TOKEN: ${{ secrets.WIFAQ_DATA_TOKEN }}
+      DEST: refs/baydawi-arabic
+    steps:
+      - name: Download from OpenITI
+        run: |
+          mkdir -p /tmp/dl
+          for ah in 0700AH 0725AH; do
+            base="https://api.github.com/repos/OpenITI/$ah/contents/data/0685Baydawi"
+            curl -sf "$base" > /tmp/l1.json || continue
+            for d in $(jq -r '.[] | select(.type=="dir") | .path' /tmp/l1.json); do
+              curl -sf "https://api.github.com/repos/OpenITI/$ah/contents/$d" > /tmp/l2.json || continue
+              jq -r '.[] | select(.type=="dir") | .path' /tmp/l2.json > /tmp/l2dirs
+              echo "$ah $d:"; jq -r '.[] | "\(.type) \(.name) \(.size)"' /tmp/l2.json
+              # a work folder holds files like 0685Baydawi.AnwarTanzil.Shamela0000000-ara1 (the text) plus .yml/.md metadata
+              jq -r '.[] | select(.type=="file") | select(.name|test("\\.(yml|md|json)$")|not) | .download_url' /tmp/l2.json | while read -r u; do curl -sfL "$u" -o "/tmp/dl/$(basename "$u")"; done
+              while read -r sd; do
+                curl -sf "https://api.github.com/repos/OpenITI/$ah/contents/$sd" | jq -r '.[] | select(.type=="file") | select(.name|test("\\.(yml|md|json)$")|not) | .download_url' | while read -r u; do curl -sfL "$u" -o "/tmp/dl/$(basename "$u")"; done
+              done < /tmp/l2dirs
+            done
+          done
+          ls -la /tmp/dl; test -n "$(ls /tmp/dl)"
+      - name: Commit into wifaq-data
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse "https://x-access-token:${WIFAQ_DATA_TOKEN}@github.com/safiullahhusaini/wifaq-data" /tmp/wd
+          cd /tmp/wd
+          git sparse-checkout set --no-cone "/$DEST/"
+          mkdir -p "$DEST" && cp /tmp/dl/* "$DEST/"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$DEST"
+          git diff --cached --quiet && { echo "nothing new"; exit 0; }
+          git commit -qm "refs: Baydawi Arabic from OpenITI (fetch_openiti.yml)"
+          git push -q origin HEAD
