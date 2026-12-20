@@ -120,3 +120,11 @@ Title page only (151200): 2nd edition, 320 pp, revised by Maulana Abd al-Majid L
 | IMG_20261103_090438.jpg | 1gIoNU6pU8SwILld7-tclcDAtCGll4u_f | 1999 |  |
 | IMG_20261103_090456.jpg | 1jmehwybshMGb8YcewNtJZaH2Y5Cr9Grw | 2000 |  |
 | IMG_20261103_090507.jpg | 1m0rFRUFexGnHCh_MrcXJWW6a1Aojcift | 2001 | checked: end of الخنثى «والله أعلم بالصواب», then مسائل شتى (أخرس، إشارة) |
+
+## 10. 20 Dec 2026 (chat): Taysir pp. 146–147
+
+| File (wifaq-data `automation/from-me/`) | Book | Content | Pages |
+|---|---|---|---|
+| IMG_20261220_112711_taysir_p146-147.jpg | Taysir (Bushra) | p. 146: «جدول مراتب الجرح والتعديل (إضافة من الناشر)», both columns, ranks 1–6 each with مثال and حكمه; p. 147: «الفصل الثالث: مراتب الجرح والتعديل», مراتب التعديل وبعض ألفاظها (أ–و), حكم هذه المراتب, footnote on Ibn Hajar's «صدوق». Sent in chat (phone image, may be downscaled). | 146, 147 |
+
+Still missing: p. 148 (مراتب الجرح وألفاظها, حكمها). Used by queue item `taysir-norec-jarh`.

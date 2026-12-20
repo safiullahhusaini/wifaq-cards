@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 4:45 pm (chat: أدب القاضي last-year items; no-recording items)",
+ "updated": "2026-12-20 4:35 pm (chat: Taysir pp. 146-147 photo; taysir-norec-jarh ready)",
  "settings": {
   "paused": false,
   "max_lessons_per_run": 3,
@@ -4624,14 +4624,14 @@
    "id": "taysir-norec-jarh",
    "kind": "norec",
    "book": "taysir",
-   "state": "blocked",
+   "state": "ready",
    "claim": null,
    "created": "2026-12-20",
    "tier": "B",
    "title": "Taysir no-recording cards: الفصل الثالث مراتب الجرح والتعديل (pp. 146–148; 2025-10-02 skips it).",
-   "needs": "user's photos of Taysir pp. 146–148 in Drive from-me/",
+   "needs": "pp. 146–147 in (wifaq-data automation/from-me/IMG_20261220_112711_taysir_p146-147.jpg); p. 148 (مراتب الجرح وألفاظها + حكم) asked for",
    "done_when": "the fasl has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) · 20 Dec (chat): photo of pp. 146 (publisher's table of all ranks: التعديل 1–6 and الجرح 1–6, each with example and حكم) and 147 (Ibn Abi Hatim / Ibn al-Salah / al-Dhahabi / al-Iraqi → six ranks; مراتب التعديل a–f with lafz examples; حكم: 1–3 يحتج بهم, 4–5 يكتب حديثهم ويختبر, 6 للاعتبار). Card الفصل الثالث from these now: the jarh ranks from the p. 146 table, tagged as the publisher's table; if p. 148 arrives, add its text and examples. Shrunk phone image: read the small footnote lines from a zoomed view."
   },
   {
    "id": "h3-norec-mukatab",
