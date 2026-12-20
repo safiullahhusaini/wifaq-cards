@@ -77,7 +77,12 @@ def web_parts(slug, key):
 
 
 def lesson_files(slug):
-    return sorted(glob.glob(os.path.join(BOOKS_DIR, slug, f"{slug}_20*.py")))
+    # dated lessons first, then the no-recording files (AUTOMATION 5e): <slug>_norec_<item>.py, LESSON = None
+    return (sorted(glob.glob(os.path.join(BOOKS_DIR, slug, f"{slug}_20*.py")))
+            + sorted(glob.glob(os.path.join(BOOKS_DIR, slug, f"{slug}_norec_*.py"))))
+
+
+NOREC_NOTE = "اس حصے کی ریکارڈنگ نہیں ہے۔ یہ کارڈ کتاب (اور حاشیے) سے بنے ہیں؛ تمہید Claude کی لکھی ہوئی ہے۔"
 
 
 def ayah_key(a):
@@ -108,12 +113,16 @@ def build(slug):
     for f in files:
         d = runpy.run_path(f)
         key = d["LESSON"]
+        norec = key is None and d.get("SOURCE") == "book"
+        if norec:
+            key = os.path.basename(f)[len(slug) + 1:-3]      # "norec_<item>", only used for notes and sorting
         if os.path.basename(f) != f"{slug}_{key}.py" or d.get("BOOK", slug) != slug:
             raise ValueError(f"{f}: BOOK/LESSON must match the file name {slug}_<LESSON>.py")
-        D["lessons"][key] = {"file": d.get("RECORDING") or f"{key}.m4a",
+        if not norec:
+          D["lessons"][key] = {"file": d.get("RECORDING") or f"{key}.m4a",
                              "minutes": float(d["MINUTES"]) if d.get("MINUTES") else None,
                              "id": "", "size_mb": None, "label": label_of(key), "source": "last-year"}
-        wp = web_parts(slug, key)
+        wp = [] if norec else web_parts(slug, key)
         if wp:
             D["lessons"][key]["web"] = [{"src": f"audio/{n}", "start": st, "mb": round(os.path.getsize(fp) / 1e6, 1)} for n, st, fp in wp]
             D["lessons"][key]["web_mb"] = round(sum(os.path.getsize(fp) for _, _, fp in wp) / 1e6, 1)
@@ -124,6 +133,8 @@ def build(slug):
             hi = next((h for h in hits if h >= prev), hits[0])
             prev = hi
             card = dict(c, lesson=key, head=hi, src=f"{os.path.basename(f)}#{n + 1}")
+            if norec:
+                card.update(lesson=None, ts=None, norec=c.get("norec") or NOREC_NOTE)
             cards.append(card)
         for where, text in d.get("GAPS", []):
             hits = by_title.get(nfc(where))     # a heading; else (a verse, a passage) the lesson's last card's heading
@@ -133,7 +144,7 @@ def build(slug):
 
     def tsec(ts):
         return sum(int(x) * k for x, k in zip(ts.split(":"), (3600, 60, 1))) if ts and ts.count(":") == 2 else 0
-    cards.sort(key=lambda c: (c["head"], ayah_key(c.get("ayah")) if slug == "baydawi" else (0,), c["lesson"], tsec(c.get("ts"))))
+    cards.sort(key=lambda c: (c["head"], ayah_key(c.get("ayah")) if slug == "baydawi" else (0,), c["lesson"] or "~", tsec(c.get("ts"))))
     D["cards"] = cards
 
     # top-level headings (the smallest level in the list); headings before the first one join it

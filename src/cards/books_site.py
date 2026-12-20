@@ -84,7 +84,7 @@ def js_marks(ms):
 
 
 def card_json(c, slug, cmarks=None):
-    d = {k: c.get(k) for k in ("unit", "pages", "lesson", "ts", "title", "start")}
+    d = {k: c.get(k) for k in ("unit", "pages", "lesson", "ts", "title", "start", "norec") if c.get(k) is not None}
     pm = papers.merge(card_marks(c, slug, cmarks or {}))
     if pm:
         d["pm"] = pm
@@ -118,7 +118,7 @@ def book_pages(slug, tpl):
     for t in D["tops"]:
         if not t["cards"]:
             continue
-        used = sorted({c["lesson"] for c in t["cards"]})
+        used = sorted({c["lesson"] for c in t["cards"] if c["lesson"]})
         data = {
             "book": {"book": name, "kitab": t["title"], "from": t["page_from"], "to": t["page_to"], "unit": "کارڈ", "unitOne": "کارڈ"},
             "home": "./", "homeLabel": name, "store": slug,
@@ -188,8 +188,8 @@ def contents_page(D):
             pg = f'<span class="pp">{u["page"]}</span>' if u["page"] is not None else ""
             tt = f'<span class="tt" lang="ar">{html.escape(u["title"])}</span><span class="dots"></span>{pg}'
             if cs:
-                les = len({c["lesson"] for c in cs})
-                sub = f"<b>{len(cs)} کارڈ</b>، {les} {'سبق' if les == 1 else 'اسباق'}"
+                les = len({c["lesson"] for c in cs if c["lesson"]})
+                sub = f"<b>{len(cs)} کارڈ</b>، {les} {'سبق' if les == 1 else 'اسباق'}" if les else f"<b>{len(cs)} کارڈ</b>، کتاب سے"
                 rows.append(f'<li class="lv{u["level"]}"><a class="row" href="{t["slug"]}.html#{u["key"]}">{tt}</a><div class="sub">{sub}{pmc}</div></li>')
             else:
                 rows.append(f'<li class="lv{u["level"]}"><div class="row">{tt}</div><div class="sub">ابھی کارڈ نہیں{pmc}</div></li>')

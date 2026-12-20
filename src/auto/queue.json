@@ -3387,14 +3387,13 @@
    "path": "/content/drive/MyDrive/سابعہ/تيسيسرمصطلح الحديث/2026-01-10 تيسيسرمصطلح الحديث تكرار.m4a",
    "minutes": 129.2,
    "source": "last-year",
-   "claim": {
-    "run": "2026-12-21T00:52:20+05:00",
-    "by": "scheduled run 21 Dec"
-   },
-   "state": "ready",
+   "claim": null,
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
    "needs": "eng-toc-taysir (eng-books-site before publishing)",
-   "repair": "fixed 74% (14 Dec Daily)"
+   "repair": "fixed 74% (14 Dec Daily)",
+   "cards": 68,
+   "qa": "focused+: 12 wrong lines fixed (3 definition, 2 ruling, 4 attribution, 1 tag, 1 lughat, 1 other); مناولہ rank and التائب ruling from QA knowledge of the book: confirm with the book"
   },
   {
    "id": "nukhba-2025-12-06",
@@ -3747,13 +3746,12 @@
    "file": "2025-05-11 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 18.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-21T00:52:20+05:00",
-    "by": "scheduled run 21 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 78% (16 Dec Daily)"
+   "repair": "fixed 78% (16 Dec Daily)",
+   "cards": 4,
+   "qa": "full: 1 lughat headword (book wording); all else correct; v5 80-83"
   },
   {
    "id": "h3-2025-05-18",
@@ -3763,13 +3761,12 @@
    "file": "2025-05-18 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 43.5,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-21T00:52:20+05:00",
-    "by": "scheduled run 21 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 68% (16 Dec Daily) · text gap, card with GAPS (rule 3a)"
+   "repair": "fixed 68% (16 Dec Daily) · text gap, card with GAPS (rule 3a)",
+   "cards": 7,
+   "qa": "full: 5 wrong lines fixed (1 ruling: غصب/hand-cut, 1 attribution: Sahibain, 1 tag, 2 other); v5 83-88 end of باب خيار العيب; GAPS = خلا 0:19:23-0:21:36"
   },
   {
    "id": "h3-2025-05-25",
@@ -3779,13 +3776,12 @@
    "file": "2025-05-25 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 47.2,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-21T00:52:20+05:00",
-    "by": "scheduled run 21 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 76% (16 Dec Daily)"
+   "repair": "fixed 76% (16 Dec Daily)",
+   "cards": 7,
+   "qa": "full: 8 wrong lines fixed (2 ruling, 3 tag, 3 other); Shafi'i aside removed (unverified); v5 89-97 (باب البيع الفاسد start; next «وجذع في السقف» v5 97)"
   },
   {
    "id": "h3-2025-05-31",
@@ -4636,14 +4632,16 @@
    "id": "taysir-norec-jarh",
    "kind": "norec",
    "book": "taysir",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "B",
    "title": "Taysir no-recording cards: الفصل الثالث مراتب الجرح والتعديل (pp. 146–148; 2025-10-02 skips it).",
    "needs": "nothing: pp. 146–147 (IMG_20261220_112711_taysir_p146-147.jpg) and p. 148 (IMG_20261220_112739_taysir_p148.jpg) in wifaq-data automation/from-me/",
    "done_when": "the fasl has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) · 20 Dec (chat): photo of pp. 146 (publisher's table of all ranks: التعديل 1–6 and الجرح 1–6, each with example and حكم) and 147 (Ibn Abi Hatim / Ibn al-Salah / al-Dhahabi / al-Iraqi → six ranks; مراتب التعديل a–f with lafz examples; حكم: 1–3 يحتج بهم, 4–5 يكتب حديثهم ويختبر, 6 للاعتبار). p. 148 arrived too (مراتب الجرح أ–و with lafz examples; حكم: first two ranks not حجة but written for اعتبار, rank 2 below rank 1; last four: not حجة, not written, not اعتبار). Card the whole fasl from the book's text; the p. 146 table is the publisher's addition (label it so). Shrunk phone image: read the small footnote lines from a zoomed view."
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) · 20 Dec (chat): photo of pp. 146 (publisher's table of all ranks: التعديل 1–6 and الجرح 1–6, each with example and حكم) and 147 (Ibn Abi Hatim / Ibn al-Salah / al-Dhahabi / al-Iraqi → six ranks; مراتب التعديل a–f with lafz examples; حكم: 1–3 يحتج بهم, 4–5 يكتب حديثهم ويختبر, 6 للاعتبار). p. 148 arrived too (مراتب الجرح أ–و with lafz examples; حكم: first two ranks not حجة but written for اعتبار, rank 2 below rank 1; last four: not حجة, not written, not اعتبار). Card the whole fasl from the book's text; the p. 146 table is the publisher's addition (label it so). Shrunk phone image: read the small footnote lines from a zoomed view.",
+   "cards": 5,
+   "qa": "full vs photos pp.146-148: 1 wrong line + 1 lughat fixed; (*) footnote left unattributed"
   },
   {
    "id": "h3-norec-mukatab",
