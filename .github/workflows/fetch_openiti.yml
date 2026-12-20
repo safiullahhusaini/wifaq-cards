@@ -15,13 +15,14 @@ jobs:
     timeout-minutes: 15
     env:
       WIFAQ_DATA_TOKEN: ${{ secrets.WIFAQ_DATA_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
       DEST: refs/mishkat-arabic
     steps:
       - name: Download from OpenITI
         run: |
           mkdir -p /tmp/dl
           base=https://api.github.com/repos/OpenITI/0750AH/contents/data/0741KhatibTabrizi/0741KhatibTabrizi.MishkatMasabih
-          curl -sf "$base" | jq -r '.[] | select(.name|test("Shamela0008360|JK007045")) | .download_url' > /tmp/urls
+          curl -sSf -H "Authorization: Bearer $GH_TOKEN" "$base" | jq -r '.[] | select(.name|test("Shamela0008360|JK007045")) | .download_url' > /tmp/urls
           test -s /tmp/urls
           while read -r u; do curl -sfL "$u" -o "/tmp/dl/$(basename "$u")"; done < /tmp/urls
           wc -c /tmp/dl/*
@@ -42,6 +43,7 @@ jobs:
     timeout-minutes: 15
     env:
       WIFAQ_DATA_TOKEN: ${{ secrets.WIFAQ_DATA_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
       DEST: refs/baydawi-arabic
     steps:
       - name: Download from OpenITI
@@ -49,15 +51,15 @@ jobs:
           mkdir -p /tmp/dl
           for ah in 0700AH 0725AH; do
             base="https://api.github.com/repos/OpenITI/$ah/contents/data/0685Baydawi"
-            curl -sf "$base" > /tmp/l1.json || continue
+            curl -sSf -H "Authorization: Bearer $GH_TOKEN" "$base" > /tmp/l1.json || { echo "list failed: $base"; continue; }
             for d in $(jq -r '.[] | select(.type=="dir") | .path' /tmp/l1.json); do
-              curl -sf "https://api.github.com/repos/OpenITI/$ah/contents/$d" > /tmp/l2.json || continue
+              curl -sSf -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/OpenITI/$ah/contents/$d" > /tmp/l2.json || continue
               jq -r '.[] | select(.type=="dir") | .path' /tmp/l2.json > /tmp/l2dirs
               echo "$ah $d:"; jq -r '.[] | "\(.type) \(.name) \(.size)"' /tmp/l2.json
               # a work folder holds files like 0685Baydawi.AnwarTanzil.Shamela0000000-ara1 (the text) plus .yml/.md metadata
               jq -r '.[] | select(.type=="file") | select(.name|test("\\.(yml|md|json)$")|not) | .download_url' /tmp/l2.json | while read -r u; do curl -sfL "$u" -o "/tmp/dl/$(basename "$u")"; done
               while read -r sd; do
-                curl -sf "https://api.github.com/repos/OpenITI/$ah/contents/$sd" | jq -r '.[] | select(.type=="file") | select(.name|test("\\.(yml|md|json)$")|not) | .download_url' | while read -r u; do curl -sfL "$u" -o "/tmp/dl/$(basename "$u")"; done
+                curl -sSf -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/OpenITI/$ah/contents/$sd" | jq -r '.[] | select(.type=="file") | select(.name|test("\\.(yml|md|json)$")|not) | .download_url' | while read -r u; do curl -sfL "$u" -o "/tmp/dl/$(basename "$u")"; done
               done < /tmp/l2dirs
             done
           done
