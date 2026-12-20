@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20 4:35 pm (chat: Taysir pp. 146-147 photo; taysir-norec-jarh ready)",
+ "updated": "2026-12-20 4:40 pm (chat: Taysir pp. 146-148 photos; taysir-norec-jarh ready)",
  "settings": {
   "paused": false,
   "max_lessons_per_run": 3,
@@ -4629,9 +4629,9 @@
    "created": "2026-12-20",
    "tier": "B",
    "title": "Taysir no-recording cards: الفصل الثالث مراتب الجرح والتعديل (pp. 146–148; 2025-10-02 skips it).",
-   "needs": "pp. 146–147 in (wifaq-data automation/from-me/IMG_20261220_112711_taysir_p146-147.jpg); p. 148 (مراتب الجرح وألفاظها + حكم) asked for",
+   "needs": "nothing: pp. 146–147 (IMG_20261220_112711_taysir_p146-147.jpg) and p. 148 (IMG_20261220_112739_taysir_p148.jpg) in wifaq-data automation/from-me/",
    "done_when": "the fasl has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) · 20 Dec (chat): photo of pp. 146 (publisher's table of all ranks: التعديل 1–6 and الجرح 1–6, each with example and حكم) and 147 (Ibn Abi Hatim / Ibn al-Salah / al-Dhahabi / al-Iraqi → six ranks; مراتب التعديل a–f with lafz examples; حكم: 1–3 يحتج بهم, 4–5 يكتب حديثهم ويختبر, 6 للاعتبار). Card الفصل الثالث from these now: the jarh ranks from the p. 146 table, tagged as the publisher's table; if p. 148 arrives, add its text and examples. Shrunk phone image: read the small footnote lines from a zoomed view."
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) · 20 Dec (chat): photo of pp. 146 (publisher's table of all ranks: التعديل 1–6 and الجرح 1–6, each with example and حكم) and 147 (Ibn Abi Hatim / Ibn al-Salah / al-Dhahabi / al-Iraqi → six ranks; مراتب التعديل a–f with lafz examples; حكم: 1–3 يحتج بهم, 4–5 يكتب حديثهم ويختبر, 6 للاعتبار). p. 148 arrived too (مراتب الجرح أ–و with lafz examples; حكم: first two ranks not حجة but written for اعتبار, rank 2 below rank 1; last four: not حجة, not written, not اعتبار). Card the whole fasl from the book's text; the p. 146 table is the publisher's addition (label it so). Shrunk phone image: read the small footnote lines from a zoomed view."
   },
   {
    "id": "h3-norec-mukatab",

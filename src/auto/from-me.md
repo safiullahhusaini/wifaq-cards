@@ -127,4 +127,6 @@ Title page only (151200): 2nd edition, 320 pp, revised by Maulana Abd al-Majid L
 |---|---|---|---|
 | IMG_20261220_112711_taysir_p146-147.jpg | Taysir (Bushra) | p. 146: «جدول مراتب الجرح والتعديل (إضافة من الناشر)», both columns, ranks 1–6 each with مثال and حكمه; p. 147: «الفصل الثالث: مراتب الجرح والتعديل», مراتب التعديل وبعض ألفاظها (أ–و), حكم هذه المراتب, footnote on Ibn Hajar's «صدوق». Sent in chat (phone image, may be downscaled). | 146, 147 |
 
-Still missing: p. 148 (مراتب الجرح وألفاظها, حكمها). Used by queue item `taysir-norec-jarh`.
+| IMG_20261220_112739_taysir_p148.jpg | Taysir (Bushra) | p. 148: مراتب الجرح وألفاظها (أ–و), حكم هذه المراتب (أ–ب). Sent in chat. | 148 |
+
+Used by queue item `taysir-norec-jarh` (complete set).
