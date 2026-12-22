@@ -60,9 +60,7 @@ def _matn(section):
     return [l for l in (m.group(1) if m else "").split("\n") if l.strip() and l.strip() != "—"]
 
 
-def load_pages(ocr=None, lo=None, hi=None, base=0):
-    ocr = OCR if ocr is None else ocr
-    lo, hi = (FIRST_PAGE, LAST_PAGE) if lo is None else (lo, hi)
+def load_pages(ocr, lo=FIRST_PAGE, hi=LAST_PAGE, base=0):
     pages = {}
     if not ocr:
         return pages
@@ -81,7 +79,7 @@ def load_pages(ocr=None, lo=None, hi=None, base=0):
     return pages
 
 
-PAGES = load_pages()
+PAGES = load_pages(OCR)
 PAGES.update(load_pages(OCR6, FIRST_PAGE6, LAST_PAGE6, V6))
 _RUN = set()
 _RUN6 = set()
