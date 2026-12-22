@@ -3836,13 +3836,12 @@
    "file": "2025-06-28 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 40.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-23T00:57+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 70% (17 Dec Daily)"
+   "repair": "fixed 70% (17 Dec Daily)",
+   "cards": 9,
+   "qa": "full: 5 lines fixed (2 flat ruling, 2 tag, 1 quote); v5 120-128; next: 07-06 (done) then 07-09 v5 133"
   },
   {
    "id": "h3-2025-07-09",
@@ -3852,13 +3851,12 @@
    "file": "2025-07-09 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 54.9,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-23T00:57+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 86% (17 Dec Daily)"
+   "repair": "fixed 86% (17 Dec Daily)",
+   "cards": 8,
+   "qa": "full: 6 lines fixed (1 attribution/tag, 1 tag, 2 paraphrase, 1 flat ruling, 1 ts); v5 133-139; next «فصل فيما يكره» v5 140"
   },
   {
    "id": "h3-2025-07-10",
@@ -3868,13 +3866,12 @@
    "file": "2025-07-10 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 43.2,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-23T00:57+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 80% (17 Dec Daily)"
+   "repair": "fixed 80% (17 Dec Daily)",
+   "cards": 9,
+   "qa": "full: 10 lines fixed (2 ruling, 1 attribution, 4 out-of-range tags, 3 paraphrase); v5 140-145; next باب الإقالة v5 146"
   },
   {
    "id": "h3-2025-07-13",
