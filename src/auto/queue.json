@@ -3881,13 +3881,12 @@
    "file": "2025-07-13 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 34.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-23T01:03+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 73%, text missing (17 Dec Daily) · card with GAPS (rule 3a)"
+   "repair": "fixed 73%, text missing (17 Dec Daily) · card with GAPS (rule 3a)",
+   "cards": 7,
+   "qa": "full: 6 lines fixed (3 tag, 1 paraphrase, 2 gap wording); v5 146-151 باب الإقالة; GAPS for unreliable 0:20:44-0:30:04 (re-transcribe that stretch, then revise cards 5-6); next 07-16 v5 152"
   },
   {
    "id": "h3-2025-07-16",
@@ -3897,13 +3896,12 @@
    "file": "2025-07-16 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 62.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-23T01:03+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 81% (17 Dec Daily)"
+   "repair": "fixed 81% (17 Dec Daily)",
+   "cards": 8,
+   "qa": "full: 6 lines fixed (2 ruling, 2 paraphrase, 1 citation, 1 ts); v5 152-158; next «وإذا اشترى العبد المأذون» v5 158"
   },
   {
    "id": "h3-2025-07-17",
@@ -3913,13 +3911,12 @@
    "file": "2025-07-17 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 47.0,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-23T01:03+05:00",
-    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 82% (17 Dec Daily)"
+   "repair": "fixed 82% (17 Dec Daily)",
+   "cards": 8,
+   "qa": "full: 5 lines fixed (3 flat ruling, 1 tag, 1 paraphrase); v5 158-163 end of باب المرابحة; next فصل «ومن اشترى شيئا مما ينقل» v5 163"
   },
   {
    "id": "h3-2025-07-19",
