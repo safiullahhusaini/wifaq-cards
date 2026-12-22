@@ -4548,14 +4548,16 @@
    "id": "baydawi-norec-2-6-20",
    "kind": "norec",
    "book": "baydawi",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "A",
    "title": "Baydawi no-recording cards, al-Baqara 6–20 (A-tier: كفر/ختم 6–7, مخادعة 9–10, يستهزئ 15, تمثيل مستوقد/صيب 17–20).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "every verse group of 2:6–20 has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)",
+   "cards": 17,
+   "qa": "full by fresh Opus agent: 9 lines fixed (6 meaning/precision, 3 tag S→S+A); open: vowels of shadhdh readings 2:9/2:20, «وإلا» 2:13, «وأمكن الشيطان» 2:15 to check in the students' Bushra edition"
   },
   {
    "id": "baydawi-norec-2-21-39",
