@@ -3882,7 +3882,10 @@
    "source": "last-year",
    "minutes": 34.7,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-23T01:03+05:00",
+    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 73%, text missing (17 Dec Daily) · card with GAPS (rule 3a)"
   },
@@ -3895,7 +3898,10 @@
    "source": "last-year",
    "minutes": 62.7,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-23T01:03+05:00",
+    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 81% (17 Dec Daily)"
   },
@@ -3908,7 +3914,10 @@
    "source": "last-year",
    "minutes": 47.0,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-23T01:03+05:00",
+    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 82% (17 Dec Daily)"
   },
