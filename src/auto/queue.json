@@ -3837,7 +3837,10 @@
    "source": "last-year",
    "minutes": 40.7,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-23T00:57+05:00",
+    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 70% (17 Dec Daily)"
   },
@@ -3850,7 +3853,10 @@
    "source": "last-year",
    "minutes": 54.9,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-23T00:57+05:00",
+    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 86% (17 Dec Daily)"
   },
@@ -3863,7 +3869,10 @@
    "source": "last-year",
    "minutes": 43.2,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-23T00:57+05:00",
+    "by": "https://claude.ai/code/session_018ayvLkm8sxLUFSsSzYSbhH"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 80% (17 Dec Daily)"
   },
@@ -4212,9 +4221,10 @@
    "file": "2025-10-25 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 39.4,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab."
+   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
+   "repair": "fixed 92% (22 Dec Daily)"
   },
   {
    "id": "h3-2025-10-26",
@@ -4224,9 +4234,10 @@
    "file": "2025-10-26 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 38.4,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab."
+   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
+   "repair": "fixed 92% (22 Dec Daily)"
   },
   {
    "id": "h3-2025-11-02",
@@ -4236,9 +4247,10 @@
    "file": "2025-11-02 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 48.7,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab."
+   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
+   "repair": "fixed 91% (22 Dec Daily)"
   },
   {
    "id": "h3-2025-11-08",
@@ -4248,9 +4260,10 @@
    "file": "2025-11-08 الهدايه الثالث كتاب أدب القاضي.ogg",
    "source": "last-year",
    "minutes": 28.7,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab."
+   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
+   "repair": "fixed 92% (22 Dec Daily)"
   },
   {
    "id": "h3-2025-11-15",
@@ -4260,9 +4273,10 @@
    "file": "2025-11-15 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 43.7,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab."
+   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
+   "repair": "fixed 92% (22 Dec Daily)"
   },
   {
    "id": "h3-2025-11-16",
@@ -4272,9 +4286,10 @@
    "file": "2025-11-16 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 45.1,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab."
+   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
+   "repair": "fixed 86% (22 Dec Daily)"
   },
   {
    "id": "h3-2025-11-22",
