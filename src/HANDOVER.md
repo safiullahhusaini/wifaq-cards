@@ -98,6 +98,8 @@ Syed (Khanpur, Haripur) is preparing for the Wifaq ul Madaris Alamiya year-1 exa
 
 ## 4. What is live (26 Oct 2026, 1:45 am)
 
+**23 Dec 2026 update:** Hidaya 3 now also maps Bushra vol 6 (كتاب الدعوى … الغصب; `h3_toc.TOC6`, positions 1000 + printed page, cards use `v6`/`K6`, see `src/cards/h3/BRIEF.md`). Live: كتاب البيوع last-year lessons to 17 Jul 2025 (v5 163), كتاب الدعوى no-recording cards (`h3_norec_dawa-1/2.py`, 58 cards, vol 6 pp. 3–88; p. 69–70 partly missing in the OCR), Baydawi al-Baqara 6–20 no-recording cards (`baydawi_norec_2-6-20.py`, 17 cards).
+
 - **Home** → paper list. Hidaya 4 links to `hidaya4/` and Mishkat 1 to its sample. The other four papers say "coming".
 - **`hidaya4/`** = the colleagues' contents page: every kitab of the volume in book order, with page range, card count, and "ابھی کارڈ نہیں" where there are none. A page-number box jumps to the right kitab.
 - **Kitab pages** `shufa.html`, `qisma.html`, `muzaraa.html`, `musaqat.html`, `dhabaih.html`, `udhiya.html`, `karahiya.html`:
