@@ -1,4 +1,6 @@
-"""Hidaya 3: positions in the Bushra 8-vol edition, vol 5 (printed pages, no estimation model).
+"""Hidaya 3: positions in the Bushra 8-vol edition, vol 5 and vol 6 (printed pages, no estimation model).
+Vol 6 (added 23 Dec 2026): positions are 1000 + printed page, so one number line holds both volumes; the vol-6 OCR is read from
+env V6OCR, <repo>/.cache/v6ocr or /home/claude/wifaq/v6ocr, and its derived numbers are cached like vol 5's.
 
 A position is a float: printed page + fraction of that page's matn letters before the point (0 = top, 1 = bottom).
 Pages shown on the site ARE these printed pages; the fraction is used only to order cards and headings.
@@ -16,16 +18,19 @@ from rapidfuzz import fuzz
 HERE = os.path.dirname(os.path.abspath(__file__))
 CACHE_FILE = os.path.join(HERE, "h3_pagemap_cache.json")
 FIRST_PAGE, LAST_PAGE = 3, 541          # كتاب البيوع … end of vol 5's matn (PDF 542); raise/lower with h3_toc
+V6 = 1000                               # vol-6 positions = V6 + printed page
+FIRST_PAGE6, LAST_PAGE6 = 3, 533        # كتاب الدعوى … end of vol 6's matn (PDF 534)
 
 
-def _ocr_dir():
-    for d in (os.environ.get("V5OCR"), os.path.join(HERE, "..", "..", ".cache", "v5ocr"), "/home/claude/wifaq/v5ocr"):
+def _ocr_dir(vol=5):
+    for d in (os.environ.get(f"V{vol}OCR"), os.path.join(HERE, "..", "..", ".cache", f"v{vol}ocr"), f"/home/claude/wifaq/v{vol}ocr"):
         if d and os.path.exists(os.path.join(d, "pages.csv")) and glob.glob(os.path.join(d, "p*.md")):
             return d
     return None
 
 
 OCR = None if os.environ.get("V5OCR") == "none" else _ocr_dir()   # V5OCR=none: test the cache-only build
+OCR6 = None if os.environ.get("V6OCR") == "none" or os.environ.get("V5OCR") == "none" else _ocr_dir(6)
 try:
     with open(CACHE_FILE, encoding="utf-8") as _f:
         CACHE = json.load(_f)
@@ -55,37 +60,42 @@ def _matn(section):
     return [l for l in (m.group(1) if m else "").split("\n") if l.strip() and l.strip() != "—"]
 
 
-def load_pages():
+def load_pages(ocr=None, lo=None, hi=None, base=0):
+    ocr = OCR if ocr is None else ocr
+    lo, hi = (FIRST_PAGE, LAST_PAGE) if lo is None else (lo, hi)
     pages = {}
-    if not OCR:
+    if not ocr:
         return pages
     secs = {}
-    with open(os.path.join(OCR, "pages.csv"), encoding="utf-8-sig") as f:
+    with open(os.path.join(ocr, "pages.csv"), encoding="utf-8-sig") as f:
         for r in csv.DictReader(f):
             pdf, fn = int(r["pdf_page"]), r["file"].strip()
-            if not (FIRST_PAGE <= pdf - 1 <= LAST_PAGE) or not fn:
+            if not (lo <= pdf - 1 <= hi) or not fn:
                 continue
             if fn not in secs:
-                txt = open(os.path.join(OCR, fn), encoding="utf-8").read()
+                txt = open(os.path.join(ocr, fn), encoding="utf-8").read()
                 secs[fn] = re.split(r"^=== PDF [^\n]*\n", txt, flags=re.M)[1:]
             k = pdf - int(re.match(r"p(\d+)", fn).group(1))
             if 0 <= k < len(secs[fn]):
-                pages[pdf - 1] = _matn(secs[fn][k])
+                pages[base + pdf - 1] = _matn(secs[fn][k])
     return pages
 
 
 PAGES = load_pages()
+PAGES.update(load_pages(OCR6, FIRST_PAGE6, LAST_PAGE6, V6))
 _RUN = set()
+_RUN6 = set()
 
 
-def set_running(titles):
-    """Running headers (kitab/bab names printed atop pages): dropped from a page's matn before measuring."""
-    _RUN.update(norm(t) for t in titles)
+def set_running(titles, vol6=False):
+    """Running headers (kitab/bab names printed atop pages): dropped from a page's matn before measuring (vol 6 has its own set)."""
+    (_RUN6 if vol6 else _RUN).update(norm(t) for t in titles)
 
 
 def page_body(p):
     ls = PAGES.get(p, [])
-    if ls and (norm(ls[0]) in _RUN or any(fuzz.ratio(norm(ls[0]), r) >= 90 for r in _RUN)):
+    run = _RUN6 if p >= V6 else _RUN
+    if ls and (norm(ls[0]) in run or any(fuzz.ratio(norm(ls[0]), r) >= 90 for r in run)):
         return ls[1:], ls[0]
     return ls, None
 
@@ -107,7 +117,7 @@ def pos_of(page, start=None, frac=None, search=1):
         q = norm(start)[:60]
         key = f"{page}|{search}|{q}"
         best = None
-        if OCR and len(q) >= 8:
+        if (OCR6 if page >= V6 else OCR) and len(q) >= 8:
             for p in range(page - search, page + search + 1):
                 t = text(p)
                 if not t:

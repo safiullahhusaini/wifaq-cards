@@ -16,15 +16,21 @@ import h3_pagemap as pm
 import h3_toc
 
 pm.set_running(h3_toc.RUNNING)
+pm.set_running(h3_toc.RUNNING6, vol6=True)
 MONTHS = ["جنوری", "فروری", "مارچ", "اپریل", "مئی", "جون", "جولائی", "اگست", "ستمبر", "اکتوبر", "نومبر", "دسمبر"]
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 AUDIO_DIR = os.path.join(REPO, "hidaya3", "audio")
 SOURCES = {"this-year": "اس سال کی کلاس", "last-year": "پچھلے سال کی کلاس"}
 V5 = "٥"
+V6 = "٦"
+V6BASE = pm.V6     # vol-6 positions = 1000 + printed page (cards give `v6`, the printed page)
 
 
 def v5_label(a, b):
-    return f"بشریٰ ج{V5} ص {a}" if a == b else f"بشریٰ ج{V5} ص {a}–{b}"
+    """Bushra label for positions a..b (v5 printed pages, or V6BASE + printed page for vol 6)."""
+    vol, off = (V6, V6BASE) if a >= V6BASE else (V5, 0)
+    a, b = a - off, b - off
+    return f"بشریٰ ج{vol} ص {a}" if a == b else f"بشریٰ ج{vol} ص {a}–{b}"
 
 
 def label_of(key, source):
@@ -64,28 +70,40 @@ def web_parts(key, all_keys):
 
 
 # ---- headings in book order: (position, level, title, page)
-_HPOS = [pm.heading_pos(h[2], h[3], h[4] if len(h) > 4 else None) for h in h3_toc.TOC]
-# anchors v5 position -> colleagues' page (headings + end of vol 5); equal positions keep the first page
-_ANCH = sorted(set(zip(_HPOS, h3_toc.COLLEAGUE)) | {(h3_toc.LAST_TEXT_PAGE + 1.0, h3_toc.COLLEAGUE_END)})
-_A = []
-for x, y in _ANCH:
-    if not _A or x > _A[-1][0] + 1e-9:
-        _A.append((x, y))
+_TOC_ALL = list(h3_toc.TOC) + [(h[0], h[1], h[2] + V6BASE, *h[3:]) for h in h3_toc.TOC6]     # vol 5, then vol 6 (positions 1000 + page)
+_COL_ALL = list(h3_toc.COLLEAGUE) + list(h3_toc.COLLEAGUE6)
+_HPOS = [pm.heading_pos(h[2], h[3], h[4] if len(h) > 4 else None) for h in _TOC_ALL]
+
+
+def _anchors(pairs):
+    """sorted (position, colleagues' page) anchors; equal positions keep the first page"""
+    out = []
+    for x, y in sorted(set(pairs)):
+        if not out or x > out[-1][0] + 1e-9:
+            out.append((x, y))
+    return out
+
+
+# anchors position -> colleagues' page (headings + end of each volume's matn), one list per volume
+_N5 = len(h3_toc.TOC)
+_A = _anchors(list(zip(_HPOS[:_N5], h3_toc.COLLEAGUE)) + [(h3_toc.LAST_TEXT_PAGE + 1.0, h3_toc.COLLEAGUE_END)])
+_A6 = _anchors(list(zip(_HPOS[_N5:], h3_toc.COLLEAGUE6)) + [(V6BASE + h3_toc.LAST_TEXT_PAGE6 + 1.0, h3_toc.COLLEAGUE6_END)])
 
 
 def colleague(pos):
-    """v5 position -> colleagues' page as a float (linear between heading anchors)."""
-    if pos <= _A[0][0]:
-        (x0, y0), (x1, y1) = _A[0], _A[1]
-    elif pos >= _A[-1][0]:
-        (x0, y0), (x1, y1) = _A[-2], _A[-1]
+    """position -> colleagues' page as a float (linear between heading anchors of its volume)."""
+    A = _A6 if pos >= V6BASE else _A
+    if pos <= A[0][0]:
+        (x0, y0), (x1, y1) = A[0], A[1]
+    elif pos >= A[-1][0]:
+        (x0, y0), (x1, y1) = A[-2], A[-1]
     else:
-        i = next(k for k in range(1, len(_A)) if _A[k][0] >= pos)
-        (x0, y0), (x1, y1) = _A[i - 1], _A[i]
+        i = next(k for k in range(1, len(A)) if A[k][0] >= pos)
+        (x0, y0), (x1, y1) = A[i - 1], A[i]
     return y0 + (pos - x0) * (y1 - y0) / (x1 - x0)
 
 
-HEADS = sorted(((pos, i, h[0], h[1], h3_toc.COLLEAGUE[i]) for i, (pos, h) in enumerate(zip(_HPOS, h3_toc.TOC))))
+HEADS = sorted(((pos, i, h[0], h[1], _COL_ALL[i]) for i, (pos, h) in enumerate(zip(_HPOS, _TOC_ALL))))
 HEADS = [(pos, lv, t, p) for pos, _, lv, t, p in HEADS]
 
 
@@ -125,8 +143,8 @@ def convert_tags(items, lo, hi):
         *head, ss = it
         new = []
         for s in ss:
-            if s.get("t") == "k5":
-                p = int(s["v"])
+            if s.get("t") in ("k5", "k6"):
+                p = int(s["v"]) + (V6BASE if s["t"] == "k6" else 0)
                 a, b = max(lo, p), min(hi, p + 1.0)
                 if a >= b:
                     a, b = p, p + 1.0
@@ -153,12 +171,14 @@ def lesson_cards():
             raise ValueError(f"{f}: SOURCE must be one of {list(SOURCES)}")
         meta[key] = {"source": src, "file": d.get("RECORDING", ""), "minutes": d.get("MINUTES")}
         for i, c in enumerate(d["CARDS"]):
-            lo, hit = pm.pos_of(int(c["v5"]), c.get("start"), c.get("v5_frac") or 0.0)
-            ve, vf = int(c.get("v5_end") or c["v5"]), c.get("v5_end_frac")
+            vb = V6BASE if "v6" in c else 0        # vol-6 cards give `v6` (+ `v6_end`, `v6_frac`, `v6_end_frac`), positions 1000 + page
+            vk = "v6" if vb else "v5"
+            lo, hit = pm.pos_of(int(c[vk]) + vb, c.get("start"), c.get(vk + "_frac") or 0.0)
+            ve, vf = int(c.get(vk + "_end") or c[vk]) + vb, c.get(vk + "_end_frac")
             hi = ve + (1.0 if vf is None else vf)
             if hi <= lo + 0.05:
                 hi = lo + 0.25
-            v5a = hit[1] if hit else int(c["v5"])
+            v5a = hit[1] if hit else int(c[vk]) + vb
             card = dict(c)
             card.update(lesson=key, off=lo, end=hi, src=f"{os.path.basename(f)}#{i + 1}", found=bool(hit),
                         v5a=v5a, v5b=max(v5a, ve if (vf is None or vf > 0.02) else ve - 1))
@@ -166,12 +186,13 @@ def lesson_cards():
                 card[k] = convert_tags(c.get(k), lo, hi)
             cards.append(card)
         for rng, text in d.get("GAPS", []):
-            if not rng.strip().startswith("v5"):
+            if not re.match(r"\s*v[56]", rng):
                 continue
-            plain = re.sub(r"\([^)]*\)", " ", re.sub(r"^\s*v5\s*", "", rng))
+            gb = V6BASE if rng.strip().startswith("v6") else 0
+            plain = re.sub(r"\([^)]*\)", " ", re.sub(r"^\s*v[56]\s*", "", rng))
             nums = [int(x) for x in re.findall(r"(?<![\d.])\d{1,4}(?![\d.])", plain)]
             if nums:
-                a, b = nums[0], nums[-1]
+                a, b = nums[0] + gb, nums[-1] + gb
                 gaps.append({"lesson": key, "off": a, "end": b + 1.0, "mid": (a + b + 1) / 2, "v5": (a, b), "text": text})
         notes += [(key, n) for n in d.get("NOTES", [])]
     return cards, gaps, notes, meta
@@ -204,13 +225,13 @@ def build():
             L["_files"] = {f"audio/{name}": p for name, _, p in parts}
         lessons[key] = L
     kitabs = []
-    toc = h3_toc.TOC
-    CP = h3_toc.COLLEAGUE
+    toc = _TOC_ALL
+    CP = _COL_ALL
     for i, (level, title, _v5page, *_) in enumerate(toc):
         if level != 1:
             continue
         page = CP[i]
-        nxt = next((CP[j] for j in range(i + 1, len(toc)) if toc[j][0] == 1), h3_toc.COLLEAGUE_END)
+        nxt = next((CP[j] for j in range(i + 1, len(toc)) if toc[j][0] == 1), h3_toc.COLLEAGUE6_END)
         units = []
         for j in range(i, len(toc)):
             lv, t = toc[j][0], toc[j][1]

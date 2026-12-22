@@ -17,6 +17,10 @@ def K5(p):                       # the matn says this: vol-5 printed page in the
     return {"t": "k5", "v": int(p)}
 
 
+def K6(p):                       # same for passages in vol 6 (كتاب الدعوى …): then the card uses "v6", "v6_end" instead of "v5", "v5_end"
+    return {"t": "k6", "v": int(p)}
+
+
 def S(x):                        # a sharh quoted in the footnotes (name + vol/page as printed), or the interlinear gloss
     return {"t": "s", "v": x}
 

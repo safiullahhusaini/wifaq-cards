@@ -38,3 +38,6 @@ Write `/home/claude/wifaq/cards/h3/h3_<KEY>.py` in exactly the template's form (
 Don't create or change any other file. Never copy transcript or OCR text beyond the short quotes the cards need (the repo is public).
 
 Final message (short, for Claude, not the student): one line per card (ts · vol-5 pages · title), then GAPS and NOTES.
+
+## Volume 6 (كتاب الدعوى … كتاب الغصب), since 23 Dec 2026
+Passages from كتاب الدعوى on are in Bushra **vol 6** (OCR `/home/claude/wifaq/v6ocr` → `<repo>/.cache/v6ocr` → wifaq-data `ocr/Al Hidayah Vol-6/`, same layout as vol 5; printed page = PDF page − 1; **some vol-6 pages are main text only, footnotes missing**: no S tags for those). In the card file use `v6` instead of `v5` (`"v6": 130, "v6_end": 131, "v6_frac"`, `"v6_end_frac"`), the tag `{"t": "k6", "v": page}` instead of `k5` (`K6(p)`), and `GAPS` ranges starting `"v6 100–101"`. A card must lie in one volume. The site shows colleagues' pages (1304–1544) and «بشریٰ ج٦ ص n». Headings: `h3_toc.TOC6`; nothing else changes.

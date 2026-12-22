@@ -22,8 +22,9 @@ FOOTER = [
 ]
 
 
-HEADS = [(t[2], t[0], t[1]) for t in h3_toc.TOC]      # (v5 page, level, title) in TOC order, for papers.heads_marks
-TOC_I = {t[1]: i for i, t in enumerate(h3_toc.TOC)}
+_TOC = list(h3_toc.TOC) + list(h3_toc.TOC6)             # vol 5, then vol 6
+HEADS = [(t[2], t[0], t[1]) for t in _TOC]      # (page, level, title) in TOC order, for papers.heads_marks
+TOC_I = {t[1]: i for i, t in enumerate(_TOC)}
 
 
 def js_marks(ms):
