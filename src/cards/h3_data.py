@@ -274,5 +274,5 @@ if __name__ == "__main__":
             continue
         print(f"== {k['title']} ({k['slug']}) {k['page_from']}–{k['page_to']}: {len(k['cards'])} cards, {len(k['gaps'])} gaps")
         for c in k["cards"]:
-            print(f"   {plabel(c['pages']):>9}  {c['lesson']:16} {c.get('ts') or '':8} {c['unit']} v5 {c['v5a']}–{c['v5b']} "
+            print(f"   {plabel(c['pages']):>9}  {c['lesson'] or '':16} {c.get('ts') or '':8} {c['unit']} v5 {c['v5a']}–{c['v5b']} "
                   f"{'' if c['found'] else '(start not found)'} {c['title'][:50]}")

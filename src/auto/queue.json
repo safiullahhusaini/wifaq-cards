@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 (scheduled run: eng-h3-vol6-map, eng-baydawi-text)",
+ "updated": "2026-12-23 (scheduled run: H3 06-28..07-17, norec dawa)",
  "settings": {
   "paused": false,
   "max_lessons_per_run": 6,
@@ -4574,14 +4574,16 @@
    "id": "h3-norec-dawa",
    "kind": "norec",
    "book": "h3",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "A",
    "title": "Hidaya 3 no-recording cards: كتاب الدعوى (colleagues 1304–1345, Bushra vol 6; A-tier: نكول، يمين، بينة). Matn + Bushra footnotes from wifaq-data ocr/Al Hidayah Vol-6, like h4_sharh_*.",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "every bab/fasl of كتاب الدعوى has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)",
+   "cards": 58,
+   "qa": "full by fresh Opus agents: 13 + 8 lines fixed (citations/tags 8, attribution scope 2, paraphrase 4, too-wide rulings 5, ocr notices 2); gaps: v6 p.69-70 (OCR of PDF 70 truncated, card 16 partial) and doubtful readings pp.18,24,27,31,36,61,67 listed in NOTES; needs a look at the printed pages"
   },
   {
    "id": "baydawi-norec-2-4-5",
@@ -4714,6 +4716,17 @@
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "kitab has cards",
    "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+  },
+  {
+   "id": "eng-h3-vol6-reocr",
+   "kind": "eng",
+   "book": "h3",
+   "state": "todo",
+   "claim": null,
+   "created": "2026-12-23",
+   "title": "Re-OCR Hidaya 3 vol 6 PDF pages 70 (truncated: card 16 of h3_norec_dawa-2 partial), 68 (dropped words p.67), and the pages whose footnotes are missing (3, 4, 12, 36, 40, 54, 61, 63, 64); then revise those cards.",
+   "needs": "Gemini quota (Daily/Mishkat re-OCR job)",
+   "done_when": "pages re-read; cards 16 (dawa-2), 14 revised"
   }
  ]
 }

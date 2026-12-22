@@ -337,7 +337,7 @@ if (DATA.home) { $("homeLink").href = DATA.home; $("homeLink").textContent = `�
 $("kitab").textContent = B.kitab;
 const usedLessons = [...new Set(CARDS.map((c) => c.lesson).filter(Boolean))].sort();
 $("meta").innerHTML = (PAGED && B.from ? `صفحات <b class="ltr num">${range(B.from, B.to)}</b>، ` : "") +
-  `<b>${CARDS.length}</b> ${esc(B.unit || "کارڈ")}، <b>${usedLessons.length}</b> اسباق کی ریکارڈنگ سے`;
+  `<b>${CARDS.length}</b> ${esc(B.unit || "کارڈ")}` + (usedLessons.length ? `، <b>${usedLessons.length}</b> اسباق کی ریکارڈنگ سے` : "، کتاب اور حاشیے سے (ریکارڈنگ نہیں)");
 
 // ---------- units
 const unitByKey = Object.fromEntries(UNITS.map((u) => [u.key, u]));
