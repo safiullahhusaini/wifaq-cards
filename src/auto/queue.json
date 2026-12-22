@@ -2,7 +2,8 @@
  "updated": "2026-12-22 (scheduled run: H3 05-31, 06-22, 06-27)",
  "settings": {
   "paused": false,
-  "max_lessons_per_run": 3,
+  "max_lessons_per_run": 6,
+  "max_lessons_note": "22 Dec 2026 (user, chat): 6 Hidaya 3 lessons a night while the holiday 2x usage offer runs (ends 4 Jan 2027, 5:00 am PKT). The first run on or after 5 Jan 2027 sets this and the panel back to 3 (AUTOMATION, Ramp). QA level unchanged.",
   "stop_new_lesson_after": "4:30 am PKT (nightly runs only)",
   "draft_model": "opus",
   "qa": "focused",
@@ -45,7 +46,7 @@
    "budget_note": "13 Dec (user, chat): weekly limit 9% used; budget raised 150 → 300 min to finish before 9 Jan. If a night uses more than ~12% of the weekly allowance, the user lowers it on the panel."
   },
   "updated_note": "1 Dec 2026: book_order + lean settings for the four books",
-  "first_job": "13 Dec: (1) eng-h3-buyu-map before the first last-year Hidaya 3 lesson; (2) eng-mishkat-cards: publish the checked Iman 2-10 test cards (user OK 13 Dec), then A-tier kitabs; (3) lessons: books 300 min + Hidaya 3 up to 3.",
+  "first_job": "22 Dec (user, chat): do BOTH setup jobs first, before any lesson: (1) eng-h3-vol6-map, (2) eng-baydawi-text (two eng items allowed in this run); set the norec items they unblock to ready; then lessons: Hidaya 3 up to 6. When both are done, remove this first_job.",
   "ready_pct": 65,
   "ready_pct_note": "13 Dec (user, chat): readiness bar lowered 75 → 65%: the Daily kept re-transcribing lessons whose text was complete but whose timing match stayed at 63-74%. QA checks every ts against the transcript as before.",
   "h3_last_year": "13 Dec (user, chat): Hidaya 3 from last year's recordings in BOOK ORDER, for every passage this year's class has not covered, carded IN PARALLEL with the four books (up to max_lessons_per_run Hidaya 3 lessons a night besides the books' audio budget). This year's recording still wins where one exists. Answers q-h3-lastyear.",

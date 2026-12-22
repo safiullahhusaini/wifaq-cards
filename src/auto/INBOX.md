@@ -4,6 +4,7 @@ Copied here from the control panel by each run (newest first). The panel is wher
 
 ## Decisions
 
+- 22 Dec 2026, 7:33 am (chat): **Hidaya 3 up to 6 lessons a night (was 3) during the holiday 2x usage offer, checking unchanged; back to 3 from the 5 Jan 2027 run. Next run does eng-h3-vol6-map and eng-baydawi-text first.** Applied: queue.json settings, panel, AUTOMATION "Ramp".
 - 4 Dec 2026 (chat): **recordings follow the cards by default** for the four last-year books. Applied: `eng-audio-books` made first in the queue; AUTOMATION section 5c.
 
 - 7 Nov 2026, 6:30 am (chat): **Hidaya 4 now has a card on every page.** The 12 pages with no recording (1607–1609 الشفعة, 1688–1693 فصل في اللبس, 1728–1735 إحياء الموات incl. فصل في المياه, 1790–1792 الرهن) got 17 cards from the matn + Bushra footnotes (`h4_sharh_*.py`, marked «ریکارڈنگ نہیں», tamheed tagged AI). The user will photograph اشرف الہدایہ for these passages into `from-me/`; then do queue item `h4-sharh-ashraf`.
