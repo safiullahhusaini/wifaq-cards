@@ -159,17 +159,25 @@ def lesson_files():
     return sorted(glob.glob(os.path.join(HERE, "h3", "h3_20*.py")))
 
 
+def norec_files():
+    return sorted(glob.glob(os.path.join(HERE, "h3", "h3_norec_*.py")))
+
+
 def lesson_cards():
     cards, gaps, notes, meta = [], [], [], {}
-    for f in lesson_files():
+    for f in lesson_files() + norec_files():
         d = runpy.run_path(f)
         key = d["LESSON"]
-        if os.path.basename(f) != f"h3_{key}.py":
-            raise ValueError(f"{f}: LESSON = {key!r} must match the file name h3_<LESSON>.py")
-        src = d.get("SOURCE", "this-year" if key.split("-")[3:4] == ["1448"] else "last-year")
-        if src not in SOURCES:
-            raise ValueError(f"{f}: SOURCE must be one of {list(SOURCES)}")
-        meta[key] = {"source": src, "file": d.get("RECORDING", ""), "minutes": d.get("MINUTES")}
+        if key is None:      # no recording (h3_norec_*.py, AUTOMATION 5e): cards from the book + footnotes, shown as «ریکارڈنگ نہیں»
+            if not os.path.basename(f).startswith("h3_norec_"):
+                raise ValueError(f"{f}: LESSON = None only in h3_norec_*.py")
+        else:
+            if os.path.basename(f) != f"h3_{key}.py":
+                raise ValueError(f"{f}: LESSON = {key!r} must match the file name h3_<LESSON>.py")
+            src = d.get("SOURCE", "this-year" if key.split("-")[3:4] == ["1448"] else "last-year")
+            if src not in SOURCES:
+                raise ValueError(f"{f}: SOURCE must be one of {list(SOURCES)}")
+            meta[key] = {"source": src, "file": d.get("RECORDING", ""), "minutes": d.get("MINUTES")}
         for i, c in enumerate(d["CARDS"]):
             vb = V6BASE if "v6" in c else 0        # vol-6 cards give `v6` (+ `v6_end`, `v6_frac`, `v6_end_frac`), positions 1000 + page
             vk = "v6" if vb else "v5"
@@ -212,7 +220,7 @@ def build():
         if nh is not None and hi > nh:
             hi = nh
         c["pages"] = pages_from(c["off"], hi, upage)
-    keys = sorted({c["lesson"] for c in cards})
+    keys = sorted({c["lesson"] for c in cards if c["lesson"]})
     lessons = {}
     for key in keys:
         M = meta[key]
