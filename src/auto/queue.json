@@ -3927,7 +3927,10 @@
    "source": "last-year",
    "minutes": 43.9,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-24T01:10+05:00",
+    "by": "session_018ayvLpHXZGShafiWYsuv77"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 69% (18 Dec Daily)"
   },
@@ -3940,7 +3943,10 @@
    "source": "last-year",
    "minutes": 59.2,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-24T01:10+05:00",
+    "by": "session_018ayvLpHXZGShafiWYsuv77"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 72% (18 Dec Daily)"
   },
@@ -3953,7 +3959,10 @@
    "source": "last-year",
    "minutes": 46.4,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-24T01:10+05:00",
+    "by": "session_018ayvLpHXZGShafiWYsuv77"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 80% (18 Dec Daily)"
   },
@@ -3966,7 +3975,10 @@
    "source": "last-year",
    "minutes": 52.5,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-24T01:10+05:00",
+    "by": "session_018ayvLpHXZGShafiWYsuv77"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 76% (18 Dec Daily)"
   },
@@ -3979,7 +3991,10 @@
    "source": "last-year",
    "minutes": 22.5,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-24T01:10+05:00",
+    "by": "session_018ayvLpHXZGShafiWYsuv77"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 81% (18 Dec Daily)"
   },
@@ -3992,7 +4007,10 @@
    "source": "last-year",
    "minutes": 44.1,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-24T01:10+05:00",
+    "by": "session_018ayvLpHXZGShafiWYsuv77"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 89% (18 Dec Daily)"
   },
@@ -4302,9 +4320,10 @@
    "file": "2025-11-22 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 53.5,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab."
+   "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
+   "repair": "fixed (23 Dec Daily)"
   },
   {
    "id": "h3-2025-12-27",
@@ -4314,9 +4333,10 @@
    "file": "2025-12-27 الهدايه الثالث كتاب الوكالة.m4a",
    "source": "last-year",
    "minutes": 55.2,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "repair": "fixed (23 Dec Daily)"
   },
   {
    "id": "h3-2025-12-28",
@@ -4326,9 +4346,10 @@
    "file": "2025-12-28 الهدايه الثالث كتاب الوكالة.m4a",
    "source": "last-year",
    "minutes": 50.6,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "repair": "fixed (23 Dec Daily)"
   },
   {
    "id": "h3-2025-12-06",
