@@ -3926,13 +3926,12 @@
    "file": "2025-07-19 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 43.9,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-24T01:10+05:00",
-    "by": "session_018ayvLpHXZGShafiWYsuv77"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 69% (18 Dec Daily)"
+   "repair": "fixed 69% (18 Dec Daily)",
+   "cards": 9,
+   "qa": "full: 7 lines fixed (S tag, 2 ts, phrase, 3 conditions); v5 163-171; next باب الربا v5 172"
   },
   {
    "id": "h3-2025-07-20",
@@ -3942,13 +3941,12 @@
    "file": "2025-07-20 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 59.2,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-24T01:10+05:00",
-    "by": "session_018ayvLpHXZGShafiWYsuv77"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 72% (18 Dec Daily)"
+   "repair": "fixed 72% (18 Dec Daily)",
+   "cards": 11,
+   "qa": "full: 4 lines fixed (teacher reading vs book, 2 attributions, ts); v5 172-180; next «وكل ما ينسب إلى الرطل» v5 180"
   },
   {
    "id": "h3-2025-07-24",
@@ -3958,13 +3956,12 @@
    "file": "2025-07-24 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 46.4,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-24T01:10+05:00",
-    "by": "session_018ayvLpHXZGShafiWYsuv77"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 80% (18 Dec Daily)"
+   "repair": "fixed 80% (18 Dec Daily)",
+   "cards": 7,
+   "qa": "full: 2 lines fixed (S tag, loose example); v5 180-188; next «وكذلك العنب بالزبيب» v5 188 (OCR p188 corrupt)"
   },
   {
    "id": "h3-2025-07-26",
