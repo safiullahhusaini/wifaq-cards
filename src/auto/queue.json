@@ -4753,10 +4753,10 @@
    "state": "ready",
    "claim": null,
    "created": "2026-12-20",
-   "tier": "C",
-   "title": "Hidaya 3 no-recording cards: كتاب المأذون (1512–1523; never asked).",
+   "tier": "B",
+   "title": "Hidaya 3 no-recording cards: باب الاستحقاق (vol 5 pp. 198-202, between the 30 Jul and 3 Aug 2025 lessons).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
-   "done_when": "kitab has cards",
+   "done_when": "cards for v5 198-202 live in src/cards/h3/h3_norec_istihqaq.py, full QA",
    "note": "24 Dec run: no recording covers v5 198-202 (باب الاستحقاق, between h3-2025-07-30 and 08-03); card from the book (BRIEF_norec, vol 5), full QA"
   }
  ]
