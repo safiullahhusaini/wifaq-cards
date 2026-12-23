@@ -63,7 +63,8 @@
    "taysir-norec-jarh",
    "h3-norec-mukatab",
    "h3-norec-wala",
-   "h3-norec-madhun"
+   "h3-norec-madhun",
+   "h3-norec-istihqaq"
   ],
   "norec_note": "20 Dec 2026 (user, chat): fill passages no recording covers from the book and its footnotes/sharh, like h4_sharh_*. Rules AUTOMATION 5e."
  },
@@ -3971,13 +3972,12 @@
    "file": "2025-07-26 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 52.5,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-24T01:10+05:00",
-    "by": "session_018ayvLpHXZGShafiWYsuv77"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 76% (18 Dec Daily)"
+   "repair": "fixed 76% (18 Dec Daily)",
+   "cards": 9,
+   "qa": "full: 5 points fixed (inference, flat قيل, 2 S tags, vocalisation); v5 188-194 end باب الربا; next باب الحقوق v5 195"
   },
   {
    "id": "h3-2025-07-30",
@@ -3987,13 +3987,12 @@
    "file": "2025-07-30 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 22.5,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-24T01:10+05:00",
-    "by": "session_018ayvLpHXZGShafiWYsuv77"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 81% (18 Dec Daily)"
+   "repair": "fixed 81% (18 Dec Daily)",
+   "cards": 3,
+   "qa": "full: 5 lines fixed (flat قيل, ts, condition, gloss tag); v5 195-197 باب الحقوق; card 1 start reconstructed (OCR p195 first line corrupt)"
   },
   {
    "id": "h3-2025-08-03",
@@ -4003,13 +4002,12 @@
    "file": "2025-08-03 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 44.1,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-24T01:10+05:00",
-    "by": "session_018ayvLpHXZGShafiWYsuv77"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 89% (18 Dec Daily)"
+   "repair": "fixed 89% (18 Dec Daily)",
+   "cards": 6,
+   "qa": "full: 2 lines fixed (flat قيل, wording); v5 202-208; hole v5 198-202 باب الاستحقاق has no recording"
   },
   {
    "id": "h3-2025-08-06",
@@ -4747,6 +4745,19 @@
    "title": "Re-OCR Hidaya 3 vol 6 PDF pages 70 (truncated: card 16 of h3_norec_dawa-2 partial), 68 (dropped words p.67), and the pages whose footnotes are missing (3, 4, 12, 36, 40, 54, 61, 63, 64); then revise those cards.",
    "needs": "Gemini quota (Daily/Mishkat re-OCR job)",
    "done_when": "pages re-read; cards 16 (dawa-2), 14 revised"
+  },
+  {
+   "id": "h3-norec-istihqaq",
+   "kind": "norec",
+   "book": "h3",
+   "state": "ready",
+   "claim": null,
+   "created": "2026-12-20",
+   "tier": "C",
+   "title": "Hidaya 3 no-recording cards: كتاب المأذون (1512–1523; never asked).",
+   "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
+   "done_when": "kitab has cards",
+   "note": "24 Dec run: no recording covers v5 198-202 (باب الاستحقاق, between h3-2025-07-30 and 08-03); card from the book (BRIEF_norec, vol 5), full QA"
   }
  ]
 }
