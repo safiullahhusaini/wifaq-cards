@@ -56,6 +56,7 @@
    "h3-norec-dawa",
    "baydawi-norec-2-4-5",
    "tibyan-norec-ch8-10",
+   "baydawi-norec-2-3b",
    "baydawi-norec-2-40-46",
    "h3-norec-iqrar",
    "h3-norec-sulh",
@@ -4595,14 +4596,16 @@
    "id": "baydawi-norec-2-21-39",
    "kind": "norec",
    "book": "baydawi",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "A",
    "title": "Baydawi no-recording cards, al-Baqara 21–39 (A-tier: تحدی 23–24, لا يستحيي 26, قصہ آدمؑ 30–39).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "every verse group of 2:21–39 has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)",
+   "cards": 40,
+   "qa": "full QA: 4 + 9 lines fixed"
   },
   {
    "id": "h3-norec-dawa",
@@ -4623,14 +4626,16 @@
    "id": "baydawi-norec-2-4-5",
    "kind": "norec",
    "book": "baydawi",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "A",
    "title": "Baydawi no-recording cards, al-Baqara 4–5 (A-tier block بقرہ ۱–۵; 2:1–3 come from recordings; the two untranscribed lessons 12-07 and 12-13 sit inside 2:1–2: after they are carded, check that 2:4 really has no recording).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "2:4–5 have cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)",
+   "cards": 7,
+   "qa": "full QA: 6 lines + 1 note fixed"
   },
   {
    "id": "tibyan-norec-ch8-10",
@@ -4774,6 +4779,19 @@
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "cards for v5 198-202 live in src/cards/h3/h3_norec_istihqaq.py, full QA",
    "note": "24 Dec run: no recording covers v5 198-202 (باب الاستحقاق, between h3-2025-07-30 and 08-03); card from the book (BRIEF_norec, vol 5), full QA"
+  },
+  {
+   "id": "baydawi-norec-2-3b",
+   "kind": "norec",
+   "book": "baydawi",
+   "state": "ready",
+   "claim": null,
+   "created": "2026-12-25",
+   "tier": "A",
+   "title": "Baydawi no-recording cards for the rest of 2:3 (بالغيب، يقيمون الصلاة، رزق/انفاق: A-tier in past papers) not covered by the recorded lessons (last recorded lesson stops at the definition of ایمان).",
+   "needs": "nothing",
+   "done_when": "2:3 rest has cards; source = lines just before 1258 in the OpenITI Shamela file",
+   "note": "found 25 Dec by the 2:4-5 drafter; check the redo lessons 12-07/12-13 don't already cover it"
   }
  ]
 }
