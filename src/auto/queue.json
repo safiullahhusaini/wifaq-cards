@@ -4018,7 +4018,10 @@
    "source": "last-year",
    "minutes": 46.9,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-25T00:53+05:00",
+    "by": "scheduled run 25 Dec"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 77%, text missing 0:30:16–0:31:33 (19 Dec Daily) · card with GAPS (rule 3a)"
   },
@@ -4031,7 +4034,10 @@
    "source": "last-year",
    "minutes": 57.6,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-25T00:53+05:00",
+    "by": "scheduled run 25 Dec"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 79% (19 Dec Daily)"
   },
@@ -4044,7 +4050,10 @@
    "source": "last-year",
    "minutes": 47.4,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-25T00:53+05:00",
+    "by": "scheduled run 25 Dec"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 80% (19 Dec Daily)"
   },
@@ -4057,7 +4066,10 @@
    "source": "last-year",
    "minutes": 38.5,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-25T00:53+05:00",
+    "by": "scheduled run 25 Dec"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 78% (19 Dec Daily)"
   },
@@ -4070,7 +4082,10 @@
    "source": "last-year",
    "minutes": 31.2,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-25T00:53+05:00",
+    "by": "scheduled run 25 Dec"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 79% (19 Dec Daily)"
   },
@@ -4083,7 +4098,10 @@
    "source": "last-year",
    "minutes": 48.0,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-25T00:53+05:00",
+    "by": "scheduled run 25 Dec"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
    "repair": "fixed 78% (19 Dec Daily)"
   },
@@ -4354,9 +4372,10 @@
    "file": "2025-12-06 الهدايه الثالث كتاب المضاربه.m4a",
    "source": "last-year",
    "minutes": 58.7,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "repair": "fixed 84% (24 Dec Daily)"
   },
   {
    "id": "h3-2025-12-07",
@@ -4366,9 +4385,10 @@
    "file": "2025-12-07 الهدايه الثالث كتاب المضاربه.m4a",
    "source": "last-year",
    "minutes": 65.7,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "repair": "fixed 74% (24 Dec Daily)"
   },
   {
    "id": "h3-2025-12-09",
@@ -4378,9 +4398,10 @@
    "file": "2025-12-09 الهدايه الثالث كتاب المضاربه.m4a",
    "source": "last-year",
    "minutes": 53.6,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "repair": "fixed 80% (24 Dec Daily)"
   },
   {
    "id": "h3-2025-12-13",
@@ -4390,9 +4411,10 @@
    "file": "2025-12-13 الهدايه الثالث كتاب العاريه.m4a",
    "source": "last-year",
    "minutes": 39.4,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "repair": "fixed 78% (24 Dec Daily)"
   },
   {
    "id": "h3-2025-12-13-2",
