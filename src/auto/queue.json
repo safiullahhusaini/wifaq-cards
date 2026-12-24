@@ -4062,13 +4062,12 @@
    "file": "2025-08-10 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 38.5,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-25T00:53+05:00",
-    "by": "scheduled run 25 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 78% (19 Dec Daily)"
+   "repair": "fixed 78% (19 Dec Daily)",
+   "qa": "full QA: 4 wrong lines, all fixed",
+   "cards": 7
   },
   {
    "id": "h3-2025-08-13",
@@ -4078,13 +4077,12 @@
    "file": "2025-08-13 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 31.2,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-25T00:53+05:00",
-    "by": "scheduled run 25 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 79% (19 Dec Daily)"
+   "repair": "fixed 79% (19 Dec Daily)",
+   "qa": "full QA: 2 tag fixes, all fixed",
+   "cards": 5
   },
   {
    "id": "h3-2025-08-16",
@@ -4094,13 +4092,12 @@
    "file": "2025-08-16 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 48.0,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-25T00:53+05:00",
-    "by": "scheduled run 25 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 78% (19 Dec Daily)"
+   "repair": "fixed 78% (19 Dec Daily)",
+   "qa": "full QA: 9 small faults, all fixed",
+   "cards": 6
   },
   {
    "id": "h3-2025-08-20",
