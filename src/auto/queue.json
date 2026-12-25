@@ -4140,7 +4140,7 @@
    "minutes": 50.4,
    "state": "wait_transcript",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover | 26 Dec: v5 274-288 (Kafala start) + v5 295 line 1 uncarded until redo",
    "repair": "fixed, text missing 37% (20 Dec Daily): below 65, waits for redo"
   },
   {
@@ -4213,7 +4213,7 @@
    "minutes": 35.7,
    "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover | 26 Dec: 09-27 already carded to v5 317 (باب كفالة الرجلين starts 318 = this year covers 318-335): probably nothing new; check before carding",
    "repair": "fixed 90% (20 Dec Daily)"
   },
   {
@@ -4672,14 +4672,16 @@
    "id": "baydawi-norec-2-40-46",
    "kind": "norec",
    "book": "baydawi",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "B",
    "title": "Baydawi no-recording cards, al-Baqara 40–46 (B: خطاب بني إسرائيل، أتأمرون الناس بالبر).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "2:40–46 have cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)",
+   "cards": 13,
+   "qa": "full QA: 2 lines + 2 notes fixed"
   },
   {
    "id": "h3-norec-iqrar",
@@ -4802,14 +4804,16 @@
    "id": "baydawi-norec-2-3b",
    "kind": "norec",
    "book": "baydawi",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-25",
    "tier": "A",
    "title": "Baydawi no-recording cards for the rest of 2:3 (بالغيب، يقيمون الصلاة، رزق/انفاق: A-tier in past papers) not covered by the recorded lessons (last recorded lesson stops at the definition of ایمان).",
    "needs": "nothing",
    "done_when": "2:3 rest has cards; source = lines just before 1258 in the OpenITI Shamela file",
-   "note": "found 25 Dec by the 2:4-5 drafter; check the redo lessons 12-07/12-13 don't already cover it"
+   "note": "found 25 Dec by the 2:4-5 drafter; check the redo lessons 12-07/12-13 don't already cover it",
+   "cards": 7,
+   "qa": "full QA: 2 lines fixed"
   }
  ]
 }
