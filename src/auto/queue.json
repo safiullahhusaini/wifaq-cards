@@ -4108,13 +4108,12 @@
    "file": "2025-08-20 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 65.0,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-26T00:52+05:00",
-    "by": "scheduled run 26 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 72% (20 Dec Daily)"
+   "repair": "fixed 72% (20 Dec Daily)",
+   "cards": 9,
+   "qa": "full QA: 8 lines fixed"
   },
   {
    "id": "h3-2025-08-21",
@@ -4124,13 +4123,12 @@
    "file": "2025-08-21 الهدايه الثالث كتاب البيوع.mp4",
    "source": "last-year",
    "minutes": 49.4,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-26T00:52+05:00",
-    "by": "scheduled run 26 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (البيوع); card only passages this year's cards don't cover",
-   "repair": "fixed 83% (20 Dec Daily)"
+   "repair": "fixed 83% (20 Dec Daily)",
+   "cards": 4,
+   "qa": "full QA: 3 lines fixed"
   },
   {
    "id": "h3-2025-09-06",
@@ -4153,13 +4151,12 @@
    "file": "2025-09-07 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 37.5,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-26T00:52+05:00",
-    "by": "scheduled run 26 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
-   "repair": "fixed 90% (20 Dec Daily)"
+   "repair": "fixed 90% (20 Dec Daily)",
+   "cards": 8,
+   "qa": "full QA: 5 lines fixed"
   },
   {
    "id": "h3-2025-09-20",
@@ -4169,13 +4166,12 @@
    "file": "2025-09-20 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 44.5,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-26T00:52+05:00",
-    "by": "scheduled run 26 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
-   "repair": "fixed 91% (20 Dec Daily)"
+   "repair": "fixed 91% (20 Dec Daily)",
+   "cards": 9,
+   "qa": "full QA: 7 lines fixed"
   },
   {
    "id": "h3-2025-09-21",
@@ -4185,13 +4181,12 @@
    "file": "2025-09-21 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 38.3,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-26T00:52+05:00",
-    "by": "scheduled run 26 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
-   "repair": "fixed 87% (20 Dec Daily)"
+   "repair": "fixed 87% (20 Dec Daily)",
+   "cards": 6,
+   "qa": "full QA: 9 lines fixed"
   },
   {
    "id": "h3-2025-09-27",
@@ -4201,13 +4196,12 @@
    "file": "2025-09-27 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 42.0,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-26T00:52+05:00",
-    "by": "scheduled run 26 Dec"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
-   "repair": "fixed 89% (20 Dec Daily)"
+   "repair": "fixed 89% (20 Dec Daily)",
+   "cards": 6,
+   "qa": "full QA: 7 lines fixed"
   },
   {
    "id": "h3-2025-09-28",
