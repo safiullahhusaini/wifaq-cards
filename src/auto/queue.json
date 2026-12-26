@@ -4211,10 +4211,12 @@
    "file": "2025-09-28 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 35.7,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover | 26 Dec: 09-27 already carded to v5 317 (باب كفالة الرجلين starts 318 = this year covers 318-335): probably nothing new; check before carding",
-   "repair": "fixed 90% (20 Dec Daily)"
+   "repair": "fixed 90% (20 Dec Daily)",
+   "cards": 0,
+   "qa": "no new cards: passage v5 320-330 already covered by this year's 1 Aug 2026 class (318-335)"
   },
   {
    "id": "h3-2025-10-05",
@@ -4224,10 +4226,12 @@
    "file": "2025-10-05 الهدايه الثالث كتاب الكفالة.mp4",
    "source": "last-year",
    "minutes": 52.4,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
-   "repair": "fixed 92% (20 Dec Daily)"
+   "repair": "fixed 92% (20 Dec Daily)",
+   "cards": 0,
+   "qa": "no new cards: passage v5 320-330 already covered by this year's 1 Aug 2026 class (318-335)"
   },
   {
    "id": "h3-2025-10-12",
@@ -4237,13 +4241,12 @@
    "file": "2025-10-12 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 37.9,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T00:55:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
-   },
+   "state": "done",
+   "claim": null,
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
-   "repair": "fixed 92% (22 Dec Daily)"
+   "repair": "fixed 92% (22 Dec Daily)",
+   "cards": 8,
+   "qa": "full QA: 3 lines fixed"
   },
   {
    "id": "h3-2025-10-18",
@@ -4253,13 +4256,12 @@
    "file": "2025-10-18 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 48.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T00:55:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
-   },
+   "state": "done",
+   "claim": null,
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
-   "repair": "fixed 88% (22 Dec Daily)"
+   "repair": "fixed 88% (22 Dec Daily)",
+   "cards": 10,
+   "qa": "full QA: 1 line fixed"
   },
   {
    "id": "h3-2025-10-25",
@@ -4269,13 +4271,12 @@
    "file": "2025-10-25 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 39.4,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T00:55:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
-   },
+   "state": "done",
+   "claim": null,
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
-   "repair": "fixed 92% (22 Dec Daily)"
+   "repair": "fixed 92% (22 Dec Daily)",
+   "cards": 8,
+   "qa": "full QA: 2 lines fixed"
   },
   {
    "id": "h3-2025-10-26",
@@ -4285,13 +4286,12 @@
    "file": "2025-10-26 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 38.4,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T00:55:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
-   },
+   "state": "done",
+   "claim": null,
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
-   "repair": "fixed 92% (22 Dec Daily)"
+   "repair": "fixed 92% (22 Dec Daily)",
+   "cards": 9,
+   "qa": "full QA: 3 lines fixed"
   },
   {
    "id": "h3-2025-11-02",
@@ -4301,13 +4301,12 @@
    "file": "2025-11-02 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 48.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T00:55:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
-   },
+   "state": "done",
+   "claim": null,
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
-   "repair": "fixed 91% (22 Dec Daily)"
+   "repair": "fixed 91% (22 Dec Daily)",
+   "cards": 11,
+   "qa": "full QA: 3 lines fixed"
   },
   {
    "id": "h3-2025-11-08",
@@ -4317,13 +4316,12 @@
    "file": "2025-11-08 الهدايه الثالث كتاب أدب القاضي.ogg",
    "source": "last-year",
    "minutes": 28.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T00:55:00+05:00",
-    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
-   },
+   "state": "done",
+   "claim": null,
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
-   "repair": "fixed 92% (22 Dec Daily)"
+   "repair": "fixed 92% (22 Dec Daily)",
+   "cards": 1,
+   "qa": "full QA: 1 tag fixed"
   },
   {
    "id": "h3-2025-11-15",
