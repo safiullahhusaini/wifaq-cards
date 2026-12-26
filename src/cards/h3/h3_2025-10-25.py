@@ -2,7 +2,7 @@
 # Book = Bushra 8-vol edition, VOLUME 5; pages are its printed pages (PDF page − 1). Range: باب كتاب القاضي إلى القاضي (355) → وفي قبوله سعي في إثباتهما (362).
 LESSON = "2025-10-25"            # this year's class: "<DATE>-1448"; last year's class: "<DATE>"
 SOURCE = "last-year"             # "this-year" (اس سال کی کلاس) or "last-year" (پچھلے سال کی کلاس)
-RECORDING = "2025-10-25 الهدايه الثالث كتاب أدب القاضي.mp4"
+RECORDING = "2025-10-25 الهدايه الثالث كتاب أدب القاضي.mp4"
 MINUTES = 39.4                   # length of the recording in minutes, e.g. 42.1
 
 

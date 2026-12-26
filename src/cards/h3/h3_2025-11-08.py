@@ -4,7 +4,7 @@
 # The rest of this recording is carded from this year's class (2026-08-30-1448 onward).
 LESSON = "2025-11-08"
 SOURCE = "last-year"
-RECORDING = "2025-11-08 الهدايه الثالث كتاب أدب القاضي.ogg"
+RECORDING = "2025-11-08 الهدايه الثالث كتاب أدب القاضي.ogg"
 MINUTES = 28.7
 
 

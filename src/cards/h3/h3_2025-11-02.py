@@ -2,7 +2,7 @@
 # Book = Bushra 8-vol edition, VOLUME 5; pages are its printed pages (PDF page − 1). Range: «باب التحكيم» (370) → «تُقبل لوضوح التوفيق» (end of 376).
 LESSON = "2025-11-02"
 SOURCE = "last-year"
-RECORDING = "2025-11-02 الهدايه الثالث كتاب أدب القاضي.mp4"
+RECORDING = "2025-11-02 الهدايه الثالث كتاب أدب القاضي.mp4"
 MINUTES = 48.7
 
 

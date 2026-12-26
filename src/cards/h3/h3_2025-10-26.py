@@ -2,7 +2,7 @@
 # Book = Bushra 8-vol edition, VOLUME 5; pages are its printed pages (PDF page − 1). Range: «فصل آخر: ويجوز قضاء المرأة» (362) → end of فصل «لعجزه عن الاستخراج» (369).
 LESSON = "2025-10-26"
 SOURCE = "last-year"
-RECORDING = "2025-10-26 الهدايه الثالث كتاب أدب القاضي.mp4"
+RECORDING = "2025-10-26 الهدايه الثالث كتاب أدب القاضي.mp4"
 MINUTES = 38.4
 
 

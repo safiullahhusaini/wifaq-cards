@@ -2,7 +2,7 @@
 # Book = Bushra 8-vol edition, VOLUME 5; pages are its printed pages (PDF page − 1). Range: كتاب أدب القاضي (336) → «كيلا يؤدي إلى إبطال حق الغير» (344, top third).
 LESSON = "2025-10-12"
 SOURCE = "last-year"
-RECORDING = "2025-10-12 الهدايه الثالث كتاب أدب القاضي.mp4"
+RECORDING = "2025-10-12 الهدايه الثالث كتاب أدب القاضي.mp4"
 MINUTES = 37.9
 
 

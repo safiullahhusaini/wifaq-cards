@@ -2,7 +2,7 @@
 # Book = Bushra 8-vol edition, VOLUME 5; pages are its printed pages (PDF page − 1). Range: كتاب أدب القاضي «وينظر في الودائع وارتفاع الوقوف» (344) → «لسقوطها بمضي الزمان» (354, end of فصل في الحبس).
 LESSON = "2025-10-18"
 SOURCE = "last-year"
-RECORDING = "2025-10-18 الهدايه الثالث كتاب أدب القاضي.mp4"
+RECORDING = "2025-10-18 الهدايه الثالث كتاب أدب القاضي.mp4"
 MINUTES = 48.7
 
 
