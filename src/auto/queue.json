@@ -4557,9 +4557,10 @@
    "file": "2025-12-21 الهدايه الثالث كتاب الحجر.m4a",
    "source": "last-year",
    "minutes": 32.8,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "repair": "fixed 72% (26 Dec Daily)"
   },
   {
    "id": "h3-2025-12-21-2",
