@@ -4238,7 +4238,10 @@
    "source": "last-year",
    "minutes": 37.9,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T00:55:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
+   },
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
    "repair": "fixed 92% (22 Dec Daily)"
   },
@@ -4251,7 +4254,10 @@
    "source": "last-year",
    "minutes": 48.7,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T00:55:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
+   },
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
    "repair": "fixed 88% (22 Dec Daily)"
   },
@@ -4264,7 +4270,10 @@
    "source": "last-year",
    "minutes": 39.4,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T00:55:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
+   },
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
    "repair": "fixed 92% (22 Dec Daily)"
   },
@@ -4277,7 +4286,10 @@
    "source": "last-year",
    "minutes": 38.4,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T00:55:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
+   },
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
    "repair": "fixed 92% (22 Dec Daily)"
   },
@@ -4290,7 +4302,10 @@
    "source": "last-year",
    "minutes": 48.7,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T00:55:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
+   },
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
    "repair": "fixed 91% (22 Dec Daily)"
   },
@@ -4303,7 +4318,10 @@
    "source": "last-year",
    "minutes": 28.7,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T00:55:00+05:00",
+    "by": "https://claude.ai/code/session_018ayvLnABjvnTdZR6yjTQCG"
+   },
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
    "repair": "fixed 92% (22 Dec Daily)"
   },
