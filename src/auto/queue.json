@@ -4711,33 +4711,31 @@
    "id": "h3-norec-iqrar",
    "kind": "norec",
    "book": "h3",
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T01:15:00+05:00",
-    "by": "session_018ayvLnABjvnTdZR6yjTQCG"
-   },
+   "state": "done",
+   "claim": null,
    "created": "2026-12-20",
    "tier": "B",
    "title": "Hidaya 3 no-recording cards: كتاب الإقرار (1346–1364; B: إقرار المريض).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "kitab has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)",
+   "cards": 41,
+   "qa": "full QA: 7+9 lines fixed"
   },
   {
    "id": "h3-norec-sulh",
    "kind": "norec",
    "book": "h3",
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T01:15:00+05:00",
-    "by": "session_018ayvLnABjvnTdZR6yjTQCG"
-   },
+   "state": "done",
+   "claim": null,
    "created": "2026-12-20",
    "tier": "B",
    "title": "Hidaya 3 no-recording cards: كتاب الصلح (1365–1380; B: «الصلح على ثلاثة أضرب»).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "kitab has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)",
+   "cards": 33,
+   "qa": "full QA: 8+9 lines fixed"
   },
   {
    "id": "h3-norec-wadia",
