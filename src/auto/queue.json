@@ -4331,10 +4331,12 @@
    "file": "2025-11-15 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 43.7,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
-   "repair": "fixed 92% (22 Dec Daily)"
+   "repair": "fixed 92% (22 Dec Daily)",
+   "cards": 0,
+   "qa": "no new cards: passage already covered by this year's class (v5 377-503)"
   },
   {
    "id": "h3-2025-11-16",
@@ -4344,10 +4346,12 @@
    "file": "2025-11-16 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 45.1,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
-   "repair": "fixed 86% (22 Dec Daily)"
+   "repair": "fixed 86% (22 Dec Daily)",
+   "cards": 0,
+   "qa": "no new cards: passage already covered by this year's class (v5 377-503)"
   },
   {
    "id": "h3-2025-11-22",
@@ -4357,10 +4361,12 @@
    "file": "2025-11-22 الهدايه الثالث كتاب أدب القاضي.mp4",
    "source": "last-year",
    "minutes": 53.5,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "20 Dec 2026 (chat): missing from the 13 Dec list; added to daily_config transcribe after الكفالة. This year's class has no recording for v5 336–376 (08-01 ends 335, 08-30 starts 377), so card those pages from these; card only passages this year's cards don't cover (AUTOMATION 5a.3). A-tier kitab.",
-   "repair": "fixed (23 Dec Daily)"
+   "repair": "fixed (23 Dec Daily)",
+   "cards": 0,
+   "qa": "no new cards: passage already covered by this year's class (v5 377-503)"
   },
   {
    "id": "h3-2025-12-27",
@@ -4370,10 +4376,12 @@
    "file": "2025-12-27 الهدايه الثالث كتاب الوكالة.m4a",
    "source": "last-year",
    "minutes": 55.2,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
-   "repair": "fixed (23 Dec Daily)"
+   "repair": "fixed (23 Dec Daily)",
+   "cards": 0,
+   "qa": "no new cards: passage already covered by this year's class (v5 377-503)"
   },
   {
    "id": "h3-2025-12-28",
@@ -4704,7 +4712,10 @@
    "kind": "norec",
    "book": "h3",
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T01:15:00+05:00",
+    "by": "session_018ayvLnABjvnTdZR6yjTQCG"
+   },
    "created": "2026-12-20",
    "tier": "B",
    "title": "Hidaya 3 no-recording cards: كتاب الإقرار (1346–1364; B: إقرار المريض).",
@@ -4717,7 +4728,10 @@
    "kind": "norec",
    "book": "h3",
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T01:15:00+05:00",
+    "by": "session_018ayvLnABjvnTdZR6yjTQCG"
+   },
    "created": "2026-12-20",
    "tier": "B",
    "title": "Hidaya 3 no-recording cards: كتاب الصلح (1365–1380; B: «الصلح على ثلاثة أضرب»).",
