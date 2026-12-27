@@ -517,3 +517,4 @@ NOTES = [
     "OCR slips: 227 «الماريةُ مؤداة» = العارية; 229 «ولا أن يعيره» = وله أن يعيره (hashiya lemma «وله»), «ضرور الغرور» = ضرر; 230 «لزيد الضرر» = لمزيد; 232 «ليعير بها ميزاناً»: الكفاية corrects it to ليعاير; 233 «بالأار» = بالأجر; 234 «مساهمة» = مسانهة; 235 «أصرتني» = أعرتني, «وقالوا» = وقالا. PDF 233 is labelled «232bis» inside p0229-0233.md; the separate file p0233-0233.md confirms printed 232.",
     "Exam hint: none. Closest: 0:04:00 «یہ تعریف اس کی یاد رکھیں». Students' pages he names: 1432 (0:00:05), 1435 (0:11:50), 1436 (0:17:00). «فيه أبحاث خمسة» and «المبحث الرابع» are headings of the students' edition, not Bushra. Pages 224–236 all have footnotes. Transcript header says «1447 (اس سال کی کلاس)».",
 ]
+# audio: recording as in audio/index.csv
