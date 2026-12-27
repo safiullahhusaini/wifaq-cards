@@ -2,7 +2,7 @@
 # Book = Bushra 8-vol edition, VOLUME 5; pages are its printed pages (PDF page − 1). Range: «فصل في التوكيل بشراء نفس العبد» (503) → end of كتاب الوكالة (541).
 LESSON = "2025-12-28"
 SOURCE = "last-year"
-RECORDING = "2025-12-28 الهدايه الثالث كتاب الوكالة.ogg"
+RECORDING = "2025-12-28 الهدايه الثالث كتاب الوكالة.m4a"
 MINUTES = 50.6
 
 

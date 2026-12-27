@@ -2,7 +2,7 @@
 # Book = Bushra 8-vol edition, VOLUME 6; pages are its printed pages (PDF page − 1). Range: «كتاب المضاربة» (v6 166 top) → «… كذا هذا، بخلاف ضمان الولد على ما مر» (v6 181, just before «باب المضارب يضارب», v6 182).
 LESSON = "2025-12-06"
 SOURCE = "last-year"
-RECORDING = "2025-12-06 الهدايه الثالث كتاب المضاربه.ogg"
+RECORDING = "2025-12-06 الهدايه الثالث كتاب المضاربه.m4a"
 MINUTES = 58.7
 
 
