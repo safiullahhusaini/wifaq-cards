@@ -4391,13 +4391,12 @@
    "file": "2025-12-28 الهدايه الثالث كتاب الوكالة.m4a",
    "source": "last-year",
    "minutes": 50.6,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T19:53:57Z",
-    "by": "scheduled run 28 Dec 12:50 am PKT"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
-   "repair": "fixed (23 Dec Daily)"
+   "repair": "fixed (23 Dec Daily)",
+   "cards": 25,
+   "qa": "full QA: 11 lines fixed (0 rulings; 2 attribution, 6 scope, 3 missing points, 1 tag)"
   },
   {
    "id": "h3-2025-12-06",
@@ -4407,13 +4406,12 @@
    "file": "2025-12-06 الهدايه الثالث كتاب المضاربه.m4a",
    "source": "last-year",
    "minutes": 58.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T19:53:57Z",
-    "by": "scheduled run 28 Dec 12:50 am PKT"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 84% (24 Dec Daily)"
+   "repair": "fixed 84% (24 Dec Daily)",
+   "cards": 12,
+   "qa": "full QA: 0 rulings/0 attrib wrong; 3 tag, 4 scope, 3 start, 2 other fixed"
   },
   {
    "id": "h3-2025-12-07",
@@ -4423,13 +4421,12 @@
    "file": "2025-12-07 الهدايه الثالث كتاب المضاربه.m4a",
    "source": "last-year",
    "minutes": 65.7,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T19:53:57Z",
-    "by": "scheduled run 28 Dec 12:50 am PKT"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 74% (24 Dec Daily)"
+   "repair": "fixed 74% (24 Dec Daily)",
+   "cards": 17,
+   "qa": "full QA: 2 attribution, 3 scope, 1 tag, 1 wording, 1 omission fixed"
   },
   {
    "id": "h3-2025-12-09",
@@ -4439,13 +4436,12 @@
    "file": "2025-12-09 الهدايه الثالث كتاب المضاربه.m4a",
    "source": "last-year",
    "minutes": 53.6,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T19:53:57Z",
-    "by": "scheduled run 28 Dec 12:50 am PKT"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 80% (24 Dec Daily)"
+   "repair": "fixed 80% (24 Dec Daily)",
+   "cards": 18,
+   "qa": "full QA: 17 lines fixed (4 attribution, 4 tag, 3 scope, 3 wording, 3 GAPS); includes Wadia"
   },
   {
    "id": "h3-2025-12-13",
@@ -4455,13 +4451,12 @@
    "file": "2025-12-13 الهدايه الثالث كتاب العاريه.m4a",
    "source": "last-year",
    "minutes": 39.4,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T19:53:57Z",
-    "by": "scheduled run 28 Dec 12:50 am PKT"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 78% (24 Dec Daily)"
+   "repair": "fixed 78% (24 Dec Daily)",
+   "cards": 12,
+   "qa": "full QA: 4 lines fixed (2 scope/attrib, range, GAPS)"
   },
   {
    "id": "h3-2025-12-13-2",
@@ -4471,13 +4466,12 @@
    "file": "2025-12-13 الهدايه الثالث كتاب الهبة.m4a",
    "source": "last-year",
    "minutes": 21.6,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-27T19:53:57Z",
-    "by": "scheduled run 28 Dec 12:50 am PKT"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 78% (25 Dec Daily)"
+   "repair": "fixed 78% (25 Dec Daily)",
+   "cards": 8,
+   "qa": "full QA: 11 lines fixed (4 scope, 4 tag, 3 page range, 1 other)"
   },
   {
    "id": "h3-2025-12-14",
@@ -4767,7 +4761,7 @@
    "title": "Hidaya 3 no-recording cards: كتاب الوديعة (1400–1406; B).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "kitab has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) | 28 Dec: most of الوديعة is carded from 2025-12-09; only v6 221 ≈0.78 → 223 (ولو تشاحا … end of kitab) has no card"
   },
   {
    "id": "taysir-norec-jarh",
@@ -4861,6 +4855,16 @@
    "note": "found 25 Dec by the 2:4-5 drafter; check the redo lessons 12-07/12-13 don't already cover it",
    "cards": 7,
    "qa": "full QA: 2 lines fixed"
+  },
+  {
+   "id": "h3-norec-mudaraba-203",
+   "book": "h3",
+   "kind": "norec",
+   "kitab": "المضاربة",
+   "state": "ready",
+   "claim": null,
+   "needs": "nothing",
+   "note": "v6 203 ≈0.22 → 204 ≈0.48 «فإن كان معه ألف بالنصف فاشترى بها عبداً قيمته ألفان فقتل العبد رجلاً خطأ» is in no recording (12-07 ends before, 12-09 starts after): one book-only card, with h3-norec-wadia's 221–223 tail"
   }
  ]
 }
