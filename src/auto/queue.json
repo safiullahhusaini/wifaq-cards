@@ -4392,7 +4392,10 @@
    "source": "last-year",
    "minutes": 50.6,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T19:53:57Z",
+    "by": "scheduled run 28 Dec 12:50 am PKT"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map; card only passages this year's cards don't cover",
    "repair": "fixed (23 Dec Daily)"
   },
@@ -4405,7 +4408,10 @@
    "source": "last-year",
    "minutes": 58.7,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T19:53:57Z",
+    "by": "scheduled run 28 Dec 12:50 am PKT"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
    "repair": "fixed 84% (24 Dec Daily)"
   },
@@ -4418,7 +4424,10 @@
    "source": "last-year",
    "minutes": 65.7,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T19:53:57Z",
+    "by": "scheduled run 28 Dec 12:50 am PKT"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
    "repair": "fixed 74% (24 Dec Daily)"
   },
@@ -4431,7 +4440,10 @@
    "source": "last-year",
    "minutes": 53.6,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T19:53:57Z",
+    "by": "scheduled run 28 Dec 12:50 am PKT"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
    "repair": "fixed 80% (24 Dec Daily)"
   },
@@ -4444,7 +4456,10 @@
    "source": "last-year",
    "minutes": 39.4,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T19:53:57Z",
+    "by": "scheduled run 28 Dec 12:50 am PKT"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
    "repair": "fixed 78% (24 Dec Daily)"
   },
@@ -4457,7 +4472,10 @@
    "source": "last-year",
    "minutes": 21.6,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-27T19:53:57Z",
+    "by": "scheduled run 28 Dec 12:50 am PKT"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
    "repair": "fixed 78% (25 Dec Daily)"
   },
