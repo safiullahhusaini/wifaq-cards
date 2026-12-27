@@ -140,6 +140,8 @@ for key, rec in h3_keys():
 # ---- Tibyan, Taysir, Nukhba, Baydawi (<slug>/audio): card files src/cards/books/<slug>/<slug>_<key>.py with RECORDING = "<file>.mp4"
 # (user 2 Dec / 4 Dec 2026: a lesson is finished only when its recording is live). Single recording: <key>.ogg; split: <key>-p1.ogg, <key>-p2.ogg
 # (starts in <slug>/audio/parts.json). SIZE GUARD: the published site (everything but .git, src, .github) stays under SITE_LIMIT_MB.
+# 28 Dec 2026: these Tibyan classes were recorded into the Nukhba folder (Drive/index list them under Nukhba)
+MISFILED_TIBYAN = {"2025-12-21", "2025-12-27", "2025-12-28"}
 BOOK_NAMES = {"tibyan": "التبیان فی علوم القرآن", "taysir": "تیسیر مصطلح الحدیث", "nukhba": "شرح نخبۃ الفکر", "baydawi": "بیضاوی"}
 SITE_LIMIT_MB = 950
 
@@ -163,7 +165,8 @@ for slug, bname in BOOK_NAMES.items():
     bdir = os.path.join(repo, "src", "cards", "books", slug)
     brows = {}
     for r in rows:
-        if r["book"].strip().startswith(bname):
+        if r["book"].strip().startswith(bname) or (slug == "tibyan" and r["book"].strip().startswith(BOOK_NAMES["nukhba"])
+                                                    and r["file"][:10] in MISFILED_TIBYAN):
             brows.setdefault(r["file"], []).append(r)
     bnorm = {norm_name(f): f for f in brows}
     bdate = {}

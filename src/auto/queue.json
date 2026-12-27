@@ -3475,13 +3475,16 @@
    "minutes": 30.2,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
+   "state": "done",
    "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-nukhba (eng-books-site before publishing)"
+   "needs": "eng-toc-nukhba (eng-books-site before publishing)",
+   "repair": "fixed 91% (27 Dec Daily)",
+   "cards": 9,
+   "qa": "full QA: 11 lines fixed"
   },
   {
-   "id": "nukhba-2025-12-21",
-   "book": "nukhba",
+   "id": "tibyan-2025-12-21",
+   "book": "tibyan",
    "date": "2025-12-21",
    "key": "2025-12-21",
    "file": "2025-12-21 نزهة النظرفي توضيح نخبة الفكر.m4a",
@@ -3489,13 +3492,16 @@
    "minutes": 51.4,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
-   "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-nukhba (eng-books-site before publishing)"
+   "state": "done",
+   "note": "28 Dec: recording is in the Nukhba folder but the class reads التبیان (Nukhba finished 20 Dec); re-booked as tibyan; transcript and audio stay under the Nukhba folder/index",
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 82% (27 Dec Daily)",
+   "cards": 6,
+   "qa": "full QA: 4 lines fixed"
   },
   {
-   "id": "nukhba-2025-12-27",
-   "book": "nukhba",
+   "id": "tibyan-2025-12-27",
+   "book": "tibyan",
    "date": "2025-12-27",
    "key": "2025-12-27",
    "file": "2025-12-27 نزهة النظرفي توضيح نخبة الفكر.m4a",
@@ -3503,13 +3509,16 @@
    "minutes": 38.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
-   "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-nukhba (eng-books-site before publishing)"
+   "state": "done",
+   "note": "28 Dec: recording is in the Nukhba folder but the class reads التبیان (Nukhba finished 20 Dec); re-booked as tibyan; transcript and audio stay under the Nukhba folder/index",
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 78% (27 Dec Daily)",
+   "cards": 9,
+   "qa": "full QA: ~35 lines (attribution; 2 takfir lines removed)"
   },
   {
-   "id": "nukhba-2025-12-28",
-   "book": "nukhba",
+   "id": "tibyan-2025-12-28",
+   "book": "tibyan",
    "date": "2025-12-28",
    "key": "2025-12-28",
    "file": "2025-12-28 نزهة النظرفي توضيح نخبة الفكر.m4a",
@@ -3517,9 +3526,12 @@
    "minutes": 50.9,
    "source": "last-year",
    "claim": null,
-   "state": "wait_transcript",
-   "note": "queued for a first transcript in daily_config 'transcribe' (1 Dec 2026)",
-   "needs": "eng-toc-nukhba (eng-books-site before publishing)"
+   "state": "done",
+   "note": "28 Dec: recording is in the Nukhba folder but the class reads التبیان (Nukhba finished 20 Dec); re-booked as tibyan; transcript and audio stay under the Nukhba folder/index",
+   "needs": "eng-toc-tibyan (eng-books-site before publishing)",
+   "repair": "fixed 77% (28 Dec Daily)",
+   "cards": 18,
+   "qa": "full QA: 13 lines fixed"
   },
   {
    "id": "eng-h3-buyu-map",
