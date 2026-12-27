@@ -109,7 +109,9 @@ for r in rows:
 added3 = []
 for key, rec in h3_keys():
     os.makedirs(AUD3, exist_ok=True)
-    if glob.glob(os.path.join(AUD3, key + ".ogg")) or glob.glob(os.path.join(AUD3, key + "-[0-9].ogg")) or glob.glob(os.path.join(AUD3, key + "-[0-9][0-9].ogg")):
+    _other = {k for k, _r in h3_keys()} - {key}   # 28 Dec 2026: "2025-12-13-2.ogg" is lesson 2025-12-13-2, not part 2 of 2025-12-13
+    _have = glob.glob(os.path.join(AUD3, key + ".ogg")) + glob.glob(os.path.join(AUD3, key + "-[0-9].ogg")) + glob.glob(os.path.join(AUD3, key + "-[0-9][0-9].ogg"))
+    if [g for g in _have if os.path.basename(g)[:-4] not in _other]:
         continue
     if rec is None:
         d = key[:10]
