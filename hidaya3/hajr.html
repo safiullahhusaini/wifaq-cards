@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>كتاب الحجر · ہدایہ جلد ثالث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+/* One kitab of a book. Two views on one page:
+   فہرست (contents, styled like the book's own contents page: title … page) and a unit view (one bab/fasl,
+   its cards, page chips). Recordings live in a bottom sheet behind the header button. */
+:root {
+  --paper: #FDFCFB; --surface: #FFFFFF; --ink: #1F1A1B; --muted: #6E6566; --rule: #E9E3E2;
+  --matn: #A3211A; --matn-tint: #FBEDEB; --teacher: #17624C; --teacher-tint: #E3F2EC;
+  --book: #2B4B7E; --book-tint: #E8EEF8; --note: #545A68; --note-tint: #EDEEF2;
+  --ai: #8A5A00; --ai-tint: #FBF0DA; --focus: #2B4B7E;
+  --shadow: 0 1px 2px rgba(31,26,27,.05), 0 4px 16px rgba(31,26,27,.05);
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;
+  --ui: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+    --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+    --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+    --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+  --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+  --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+  --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 15px; padding-inline: 16px; padding-block: 0 110px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+[lang="ar"] { font-family: var(--arabic); }
+button, input, a.btn { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* header */
+header.top { padding-block: 14px 8px; display: grid; gap: 4px; }
+.topbar { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.homelink { color: var(--book); font-size: 13.5px; font-weight: 600; text-decoration: none; padding-block: 6px; }
+.homelink:hover { text-decoration: underline; }
+.recbtn { margin-inline-start: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--rule);
+  background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 600; }
+.recbtn svg { width: 15px; height: 15px; fill: none; stroke: var(--teacher); stroke-width: 1.7; stroke-linecap: round; }
+.recbtn:hover { border-color: var(--teacher); }
+h1 { margin: 6px 0 0; font-family: var(--arabic); font-weight: 700; color: var(--matn); font-size: clamp(36px, 8vw, 50px); line-height: 1.25; }
+.meta { color: var(--muted); font-size: 13.5px; line-height: 1.9; margin: 0; }
+.meta b { color: var(--ink); font-weight: 600; }
+
+/* contents (فہرست) */
+.tochead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 14px 4px; }
+.tochead h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); }
+form.jump { display: flex; gap: 4px; margin-inline-start: auto; }
+form.jump input { inline-size: 92px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px;
+  padding: 5px 12px; font-size: 14px; font-variant-numeric: tabular-nums; direction: ltr; text-align: center; }
+form.jump button { cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 5px 13px; font-size: 13.5px; }
+.msg { margin: 8px 0 0; color: var(--ink); background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+.msg a { color: var(--book); font-weight: 600; }
+ol.toc { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc li { border-bottom: 1px solid var(--rule); padding-block: 10px 9px; display: grid; gap: 4px; }
+.toc li.lv3 { padding-inline-start: 22px; }
+.toc a.row { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
+.toc .tt { font-family: var(--arabic); line-height: 1.6; }
+.toc li.lv1 .tt { font-size: 23px; color: var(--matn); font-weight: 700; }
+.toc li.lv2 .tt { font-size: 20px; font-weight: 700; }
+.toc li.lv3 .tt { font-size: 18.5px; }
+.toc .dots { flex: 1 1 24px; min-inline-size: 24px; border-bottom: 2px dotted var(--rule); transform: translateY(-5px); }
+.toc .pp { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc a.row:hover .tt, .toc a.row:focus-visible .tt { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.toc .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.toc .sub .n { margin-inline-end: 4px; }
+.toc .sub .none { color: var(--ai); }
+.toc .sub .exn { color: var(--matn); font-weight: 600; margin-inline-end: 4px; }
+.pmc { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.7; border-radius: 999px; padding: 0 9px; white-space: nowrap;
+  font-family: var(--ui, inherit); color: var(--matn); border: 1px solid var(--matn); background: transparent; }
+.pmc.a { color: #fff; background: var(--matn); }
+.pmc.nk { font-weight: 600; border-style: dashed; }
+.pmlegend { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.badge.paper.pmk { color: var(--matn); border-color: var(--matn); }
+.badge.paper.pmk.hot { color: #fff; background: var(--matn); }
+.badge.paper.pmk.nk { border-style: dashed; }
+.paperq.pmq { border-inline-start-color: var(--matn); background: var(--matn-tint); }
+.paperq.pmq .py { color: var(--matn); }
+.paperq.pmq .pt { font-family: var(--urdu); font-size: 15px; line-height: 2.1; }
+.toc .sub .pxn { color: var(--book); font-weight: 600; margin-inline-end: 4px; }
+a.pchip { text-decoration: none; color: var(--ink); border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 0 9px;
+  font-size: 12.5px; line-height: 1.9; font-variant-numeric: tabular-nums; }
+a.pchip:hover { border-color: var(--ink); }
+
+/* unit view */
+.ubar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); margin-inline: -16px; padding: 8px 16px 8px;
+  border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
+.ubar-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back { flex: none; cursor: pointer; text-decoration: none; color: var(--book); font-size: 13.5px; font-weight: 600; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 12px; background: var(--surface); }
+.utitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--arabic); font-size: 19px; font-weight: 700; line-height: 1.6; }
+.pbar { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.pbar::-webkit-scrollbar { display: none; }
+.pbar a { flex: none; text-decoration: none; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 13px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pbar a[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ubar form.jump input { inline-size: 70px; padding: 3px 8px; }
+.ubar form.jump button { padding: 3px 10px; }
+.ubar form.jump { flex: none; }
+body.unit h1 { font-size: 26px; margin-top: 0; }
+body.unit header .meta { display: none; }
+.uhead { padding-block: 16px 0; display: grid; gap: 2px; }
+.uhead .parent { margin: 0; font-family: var(--arabic); color: var(--muted); font-size: 16px; }
+.uhead h2 { margin: 0; font-family: var(--arabic); color: var(--matn); font-size: clamp(26px, 6vw, 32px); line-height: 1.5; }
+.uhead p.meta { margin: 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-block: 12px 0; color: var(--muted); font-size: 12.5px; align-items: center; }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.linkbtn { cursor: pointer; background: none; border: 0; color: var(--book); font-weight: 600; font-size: 13px; padding: 4px 0; margin-inline-start: auto; }
+
+main { display: grid; gap: 18px; padding-block: 14px; }
+article.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); padding: 18px 18px 14px; display: grid; gap: 12px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pg { font-size: 12.5px; font-weight: 600; color: var(--matn); background: var(--matn-tint); border-radius: 6px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.v7 { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cnum { color: var(--muted); font-size: 12.5px; }
+.badge { font-size: 12px; font-weight: 600; color: var(--book); background: var(--book-tint); border-radius: 999px; padding: 1px 9px; }
+.badge.exam { color: var(--matn); background: var(--matn-tint); border: 0; font-family: inherit; line-height: inherit; }
+button.badge.exam { cursor: pointer; }
+.badge.paper { cursor: pointer; font-family: inherit; line-height: inherit; color: var(--book); background: transparent; border: 1px solid var(--book); }
+.badge.paper.hot { color: var(--paper, #fff); background: var(--book); }
+.badge.paper[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--book-tint); }
+.paperq { border-inline-start: 3px solid var(--book); background: var(--book-tint); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.paperq ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.paperq li { display: grid; gap: 1px; }
+.paperq .py { font-size: 12px; color: var(--book); font-weight: 600; }
+.paperq .pt { font-family: var(--arabic); font-size: 17px; line-height: 1.8; }
+.paperq .psrc { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+.les { color: var(--muted); font-size: 12.5px; margin-inline-start: auto; }
+.play { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--teacher); color: var(--teacher); background: transparent;
+  border-radius: 999px; padding: 3px 11px; font-size: 13px; font-variant-numeric: tabular-nums; direction: ltr; }
+.play svg { width: 10px; height: 10px; fill: currentColor; }
+.norec-chip { margin-inline-start: auto; color: var(--ai); background: var(--ai-tint); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; }
+.label { margin: 0; font-family: var(--arabic); color: var(--book); font-size: 15px; line-height: 1.7; }
+h3.title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.7; text-wrap: balance; }
+.start { margin: 0; font-family: var(--arabic); font-size: 21px; line-height: 1.9; color: var(--matn); border-inline-start: 3px solid var(--matn); padding-inline-start: 12px; }
+.ref { margin: -4px 0 0; color: var(--book); font-size: 13px; line-height: 1.9; }
+.start-note { margin: -6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+.norec { margin: 0; background: var(--ai-tint); color: var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; line-height: 1.9; }
+.norec b { color: var(--ai); }
+.sec { display: grid; gap: 6px; }
+.sec h4 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sec li { font-family: var(--urdu); font-size: 16px; line-height: 2.35; }
+.sec.tamheed li { font-size: 16.5px; }
+.sec.masala li { font-weight: 600; }
+.srcs { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin-inline-start: 4px; }
+.chip { font-family: var(--ui); font-size: 11.5px; line-height: 1.6; border-radius: 5px; padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; border: 0; font-weight: 600; }
+.chip.u { background: var(--teacher-tint); color: var(--teacher); cursor: pointer; }
+.chip.k { background: var(--book-tint); color: var(--book); }
+.chip.s { background: var(--note-tint); color: var(--note); }
+.chip.a { background: var(--ai-tint); color: var(--ai); }
+/* in the "سب" view a card opens folded: head, title, Arabic start and the note under it; the rest behind .ctoggle */
+.ctoggle { display: none; cursor: pointer; align-items: center; gap: 6px 10px; inline-size: 100%; background: none; border: 0; border-top: 1px dashed var(--rule);
+  padding: 8px 0 2px; color: var(--book); font-weight: 600; font-size: 13.5px; text-align: start; }
+.ctoggle::before { content: "−"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+.ctoggle[aria-expanded="false"]::before { content: "+"; }
+body.allview .ctoggle { display: flex; }
+.cbody { display: grid; gap: 12px; }
+article.card.folded .cbody { display: none; }
+article.card { scroll-margin-top: 112px; }
+.dlall { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--teacher-tint); }
+.dlall .btns { align-items: center; }
+.dlall .sub { color: var(--muted); font-size: 12.5px; }
+.dlall .dlstat { font-size: 12.5px; color: var(--ink); line-height: 1.9; }
+.btn[disabled] { opacity: .55; cursor: default; }
+details.more { border-top: 1px dashed var(--rule); padding-top: 8px; }
+details.more > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--book); font-weight: 600; font-size: 13.5px; padding-block: 2px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+details.more[open] > summary::before { content: "−"; }
+details.more > summary .hint { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+details.more > .inner { display: grid; gap: 12px; padding-top: 10px; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; }
+.word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-block: 4px; border-bottom: 1px solid var(--rule); }
+.word .ar { font-family: var(--arabic); font-size: 19px; color: var(--matn); }
+.word .ur { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; flex: 1 1 auto; }
+.word .chip { font-size: 10.5px; }
+
+section.gaps { display: grid; gap: 8px; margin-block-start: 6px; border: 1px dashed var(--rule); border-radius: 12px; padding: 12px 14px; }
+section.gaps h3 { margin: 0; font-size: 14.5px; }
+section.gaps p.lead { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.glist { margin: 0; padding: 0; list-style: none; display: grid; }
+.glist li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start; padding-block: 8px; border-top: 1px solid var(--rule); }
+.glist .gp { font-size: 12px; font-weight: 600; color: var(--ai); background: var(--ai-tint); border-radius: 6px; padding: 1px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.glist .gt { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; }
+.glist .gv { grid-column: 2; color: var(--muted); font-size: 12px; }
+
+nav.unav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 18px; }
+nav.unav a { display: grid; gap: 2px; text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+nav.unav a:hover { border-color: var(--ink); }
+nav.unav .k { color: var(--muted); font-size: 12px; }
+nav.unav .t { font-family: var(--arabic); font-size: 17px; line-height: 1.6; }
+nav.unav a.next { text-align: left; grid-column: 2; }
+
+footer { margin-block-start: 28px; color: var(--muted); font-size: 13px; line-height: 2; border-top: 1px solid var(--rule); padding-block-start: 14px; }
+footer p { margin: 0 0 6px; }
+
+/* sheet */
+.backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.38); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); color: var(--ink); inline-size: 100%; max-inline-size: 600px; max-block-size: 88vh; overflow-y: auto; border-radius: 16px 16px 0 0;
+  padding: 16px 18px calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
+.sheet-head { display: flex; align-items: center; gap: 10px; }
+.sheet h3 { margin: 0; font-size: 17px; line-height: 1.7; }
+.sheet .x { margin-inline-start: auto; cursor: pointer; border: 1px solid var(--rule); background: transparent; color: var(--ink); border-radius: 999px; inline-size: 34px; block-size: 34px; font-size: 18px; line-height: 1; }
+.sheet p { margin: 0; font-size: 13.5px; line-height: 1.95; color: var(--muted); }
+.sheet p b { color: var(--ink); }
+.rec { display: grid; gap: 6px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.rec-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rec-top b { font-size: 14.5px; }
+.rec-top .sub { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.state { font-size: 12px; font-weight: 600; border-radius: 5px; padding: 0 7px; }
+.state.on { color: var(--teacher); background: var(--teacher-tint); }
+.state.off { color: var(--muted); border: 1px solid var(--rule); }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--teacher);
+  background: var(--teacher); color: var(--surface); font-weight: 600; font-size: 13.5px; line-height: 1.6; }
+.btn.ghost { background: transparent; color: var(--teacher); }
+.btn svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+
+/* player */
+.player { position: fixed; inset-inline: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--rule); padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; justify-content: center; }
+.player audio { flex: 1 1 280px; max-width: 520px; height: 36px; }
+.speeds { display: flex; gap: 4px; direction: ltr; }
+.speeds button, .pclose { cursor: pointer; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 3px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.speeds button[aria-pressed="true"] { background: var(--teacher); color: var(--surface); border-color: var(--teacher); }
+.now { font-size: 12.5px; color: var(--muted); }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--teacher); } to { box-shadow: var(--shadow); } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+@media (max-width: 460px) {
+  article.card { padding: 14px 14px 10px; }
+  .start { font-size: 19px; }
+  .sec li { font-size: 15.5px; }
+  .toc li.lv3 { padding-inline-start: 14px; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap" dir="rtl" lang="ur">
+  <header class="top">
+    <div class="topbar">
+      <a class="homelink" id="homeLink" href="./" hidden></a>
+      <button type="button" class="recbtn" id="recBtn" aria-haspopup="dialog">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2"/><path d="M2.5 10h2v4h-2zM11.5 10h2v4h-2z"/></svg><span>ریکارڈنگز</span>
+      </button>
+    </div>
+    <h1 lang="ar" id="kitab"></h1>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <section id="tocView">
+    <div class="tochead">
+      <h2>فہرست</h2>
+      <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ نمبر" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form>
+    </div>
+    <p class="msg" id="tocMsg" hidden></p>
+    <ol class="toc" id="toc"></ol>
+  </section>
+
+  <section id="unitView" hidden>
+    <div class="ubar">
+      <div class="ubar-top"><a class="back" href="#">فہرست</a><span class="utitle" lang="ar" id="ubarTitle"></span>
+        <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form></div>
+      <nav class="pbar" id="pbar" aria-label="صفحات"></nav>
+    </div>
+    <div class="uhead">
+      <p class="parent" lang="ar" id="uParent"></p>
+      <h2 lang="ar" id="uTitle"></h2>
+      <p class="meta" id="uMeta"></p>
+    </div>
+    <p class="msg" id="uMsg" hidden></p>
+    <div class="legend" id="legend" aria-label="ماخذ کی علامتیں">
+      <span class="lg" data-t="u"><span class="chip u">استاد</span><span>ریکارڈنگ کا وقت</span></span>
+      <span class="lg" data-t="k"><span class="chip k">کتاب ص</span><span>متن</span></span>
+      <span class="lg" data-t="s"><span class="chip s">شرح</span><span>حاشیہ یا بین السطور</span></span>
+      <span class="lg" data-t="a"><span class="chip a">AI</span><span>خود جانچیں</span></span>
+      <button type="button" class="linkbtn" id="toggleAll" aria-pressed="false">سب تفصیل کھولیں</button>
+    </div>
+    <main id="cards"></main>
+    <section class="gaps" id="gaps" hidden>
+      <h3 id="gapsTitle"></h3>
+      <p class="lead" id="gapsLead"></p>
+      <ul class="glist" id="gapList"></ul>
+    </section>
+    <nav class="unav" id="unav" aria-label="پچھلا اور اگلا حصہ"></nav>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="backdrop" id="backdrop" dir="rtl" lang="ur" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+</div>
+
+<div class="player" id="player" dir="rtl" lang="ur" hidden>
+  <audio id="audio" controls preload="metadata"></audio>
+  <div class="speeds" id="speeds" role="group" aria-label="رفتار">
+    <button type="button" data-rate="1" aria-pressed="true">1×</button>
+    <button type="button" data-rate="1.25" aria-pressed="false">1.25×</button>
+    <button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
+  </div>
+  <span class="now" id="now"></span>
+  <button type="button" class="pclose" id="pclose" aria-label="آواز بند کریں">✕</button>
+</div>
+
+<script>
+const DATA = {"book": {"book": "ہدایہ جلد ثالث", "kitab": "كتاب الحجر", "from": 1500, "to": 1511, "unit": "کارڈ", "unitOne": "کارڈ"}, "home": "./", "homeLabel": "ہدایہ جلد ثالث", "store": "h3", "lessons": {"2025-12-20-3": {"file": "2025-12-20 الهدايه الثالث كتاب الحجر.m4a", "minutes": 11.4, "id": "", "size_mb": null, "label": "20 دسمبر 2025، پچھلے سال کی کلاس", "source": "last-year"}}, "units": [{"key": "u0", "level": 1, "title": "كتاب الحجر", "page": 1500, "page_to": 1501}, {"key": "u1", "level": 2, "title": "باب الحجر للفساد", "page": 1502, "page_to": 1506}, {"key": "u2", "level": 3, "title": "فصل في حد البلوغ", "page": 1507, "page_to": 1507}, {"key": "u3", "level": 2, "title": "باب الحجر بسبب الدين", "page": 1508, "page_to": 1511}], "cards": [{"unit": "u0", "pages": [1500], "lesson": "2025-12-20-3", "ts": "0:00:00", "label": null, "title": "حجر کیا ہے؟ تصرف پر پابندی؛ اور اس کے تین اسباب: بچپن، غلامی، جنون", "start": "الأسباب الموجبة للحجر ثلاثة: الصغر، والرق، والجنون", "start_note": "«كتاب الحجر» کا آغاز۔", "norec": "", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 435", "tamheed": [{"x": "حجر کا مطلب ہے پابندی لگانا: آدمی کو اپنی مرضی سے لین دین کا تصرف کرنے سے روک دیا جائے۔", "s": [{"t": "u", "v": "0:00:00"}, {"t": "u", "v": "0:00:18"}, {"t": "u", "v": "0:00:24"}]}, {"x": "یہ پابندی اللہ کی طرف سے بھی ہوتی ہے، اور اسلامی حکومت کی طرف سے بھی، کہ کسی بندے کو بلیک لسٹ کر دیا جائے۔", "s": [{"t": "u", "v": "0:00:28"}, {"t": "u", "v": "0:00:32"}]}, {"x": "آج کی مثالیں: مالیاتی ادارے کسی کو بلیک لسٹ کر دیں تو وہ بینک سے لین دین نہیں کر سکتا؛ کچھ کیسوں میں ایف آئی آر ہو جائے تو بینک اکاؤنٹ نہیں کھول سکتا؛ ای سی ایل میں نام آ جائے تو ملک سے باہر نہیں جا سکتا۔", "s": [{"t": "u", "v": "0:00:41"}, {"t": "u", "v": "0:00:49"}, {"t": "u", "v": "0:00:55"}, {"t": "u", "v": "0:01:01"}]}], "masala": [{"x": "حجر کے تین اسباب ہیں: صغر (نابالغ ہونا)، رق (غلام ہونا) اور جنون (پاگل ہونا)۔", "s": [{"t": "u", "v": "0:01:17"}, {"t": "u", "v": "0:01:26"}, {"t": "k", "v": "1500"}]}, {"x": "نابالغ کا تصرف جائز نہیں، مگر ولی کی اجازت سے۔", "s": [{"t": "u", "v": "0:02:02"}, {"t": "u", "v": "0:02:08"}, {"t": "k", "v": "1500"}]}, {"x": "غلام کا تصرف جائز نہیں، مگر آقا کی اجازت سے۔", "s": [{"t": "u", "v": "0:02:10"}, {"t": "u", "v": "0:02:13"}, {"t": "k", "v": "1500"}]}, {"x": "جس پر جنون غالب ہو، اس کا تصرف کسی حال میں معتبر نہیں، چاہے بیچے یا خریدے۔ وہ بالغ ہو تب بھی، کیونکہ عاقل نہیں۔", "s": [{"t": "u", "v": "0:01:49"}, {"t": "u", "v": "0:02:16"}, {"t": "k", "v": "1500"}]}], "dalil": [{"x": "نابالغ: اس کی عقل میں کمی ہے۔ ولی کی عقل کامل ہے، اس کی اجازت مل جائے تو کمی پوری ہو جاتی ہے۔", "s": [{"t": "u", "v": "0:02:31"}, {"t": "u", "v": "0:02:35"}, {"t": "k", "v": "1500"}]}, {"x": "غلام: اس کے ساتھ آقا کا حق جڑا ہے، اس لیے اس کا اختیار ناقص ہے؛ آقا اجازت دے دے تو کامل ہو جاتا ہے۔", "s": [{"t": "u", "v": "0:02:43"}, {"t": "k", "v": "1500"}]}, {"x": "کتاب کی وضاحت: پابندی نہ ہو تو غلام پر قرض چڑھ جائے گا؛ آقا کو غلام کی منفعت بھی نہ ملے گی اور قرض خود غلام کی گردن سے جڑ جائے گا۔ اجازت دے کر آقا اپنا حق چھوڑنے پر راضی ہو گیا۔", "s": [{"t": "k", "v": "1500"}, {"t": "s", "v": "العناية ٨/١٨٦"}]}, {"x": "مجنون: اس میں اہلیت ہی نہیں، اس لیے اس کا کوئی تصرف کسی حال میں درست نہیں۔", "s": [{"t": "u", "v": "0:02:56"}, {"t": "k", "v": "1500"}]}, {"x": "فرق کا خلاصہ: غلام خود اہل ہے اور بچے کے اہل ہونے کی امید ہے، اس لیے ان دونوں میں اجازت کام دیتی ہے، مجنون میں نہیں۔", "s": [{"t": "k", "v": "1500"}, {"t": "s", "v": "البناية ١٣/٣٤٨"}]}], "ikhtilaf": [], "faida": [{"x": "شرعی تعریف: خاص شخص کو قولی تصرف سے روکنا۔ لغوی معنی: روکنا۔", "s": [{"t": "s", "v": "البناية ١٣/٣٤٥-٣٤٦"}]}, {"x": "یہ تینوں اسباب سب کے نزدیک متفق علیہ ہیں۔ تین اور لوگ بھی بالاتفاق ان کے ساتھ ملائے گئے ہیں: مفتیِ ماجن، جاہل طبیب، مفلس مکاری۔ مقروض اور سفیہ پر حجر صاحبین کا قول ہے۔", "s": [{"t": "s", "v": "نتائج الأفكار ٨/١٨٦-١٨٨"}]}, {"x": "اکراہ کے بعد حجر لانے کی وجہ: دونوں میں آدمی سے اپنی مرضی چلانے کا اختیار چھن جاتا ہے؛ اکراہ کا اثر زیادہ قوی ہے، اس لیے وہ پہلے آیا۔", "s": [{"t": "s", "v": "نتائج الأفكار ٨/١٨٥-١٨٦"}]}], "lughat": [{"ar": "الحجر", "ur": "پابندی لگانا", "s": [{"t": "u", "v": "0:00:00"}]}, {"ar": "الصغر", "ur": "بچپن، نابالغ ہونا", "s": [{"t": "u", "v": "0:01:30"}]}, {"ar": "الرق", "ur": "غلامی", "s": [{"t": "u", "v": "0:01:44"}]}, {"ar": "المجنون المغلوب", "ur": "ایسا پاگل جسے بالکل افاقہ نہ ہوتا ہو", "s": [{"t": "s", "v": "الكفاية ٨/١٨٦"}]}, {"ar": "بحال", "ur": "کسی بھی حال میں", "s": [{"t": "u", "v": "0:02:16"}]}, {"ar": "آية أهليته", "ur": "اس کی اہلیت کی نشانی", "s": [{"t": "a", "v": ""}]}, {"ar": "لا تجامعه الأهلية", "ur": "اس کے ساتھ اہلیت جمع نہیں ہوتی", "s": [{"t": "u", "v": "0:02:56"}]}, {"ar": "يُرتقب", "ur": "انتظار کیا جاتا ہے، امید ہے", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1500], "lesson": "2025-12-20-3", "ts": "0:03:04", "label": null, "title": "بچے یا غلام نے سمجھ کر خرید و فروخت کر لی: ولی یا آقا چاہے تو نافذ کرے، چاہے تو فسخ", "start": "ومن باع من هؤلاء شيئا، أو اشترى، وهو يعقل البيع، ويقصده", "start_note": "", "norec": "", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 436", "tamheed": [{"x": "جن پر پابندی ہے، ان میں سے کسی نے کوئی چیز بیچ دی یا خرید لی۔ وہ بیع کو سمجھتا بھی ہے اور یہ کام اس نے باقاعدہ ارادے سے کیا ہے۔ اب کیا ہوگا؟", "s": [{"t": "u", "v": "0:03:07"}, {"t": "u", "v": "0:03:15"}]}], "masala": [{"x": "بچے کے ولی اور غلام کے آقا کو اختیار ہے: مصلحت ہو تو اس تصرف کو نافذ کر دے، اور چاہے تو فسخ کر دے۔", "s": [{"t": "u", "v": "0:03:27"}, {"t": "u", "v": "0:03:35"}, {"t": "u", "v": "0:03:41"}, {"t": "k", "v": "1500"}]}, {"x": "جس مجنون میں اہلیت ہی نہیں، اس کا تصرف بالکل باطل ہے؛ وہاں اجازت کا سوال ہی نہیں۔", "s": [{"t": "u", "v": "0:03:41"}, {"t": "s", "v": "الكفاية"}]}, {"x": "مجنون کی ایک قسم اس اختیار میں داخل ہے: وہ جو بیع کو سمجھتا اور اس کا ارادہ کرتا ہے، اگرچہ نفع نقصان میں فرق نہ کر سکے۔ اسے معتوہ کہتے ہیں۔", "s": [{"t": "k", "v": "1500"}, {"t": "s", "v": "الكفاية"}]}], "dalil": [{"x": "غلام کی بیع آقا کے حق کی وجہ سے رکی، اس لیے آقا کو اختیار ہے۔ بچے اور (سمجھ رکھنے والے) مجنون کی بیع خود ان کے بھلے کے لیے رکی، اس لیے ولی ان کی مصلحت دیکھے گا۔", "s": [{"t": "k", "v": "1500"}]}, {"x": "بیع کو سمجھنا اس لیے ضروری ہے کہ عقد کا رکن پایا جائے؛ تبھی عقد اجازت پر موقوف ہو کر منعقد ہوگا۔", "s": [{"t": "k", "v": "1500"}]}, {"x": "اعتراض: موقوف تو بیع ہوتی ہے؛ خریداری خود خریدنے والے پر نافذ ہو جاتی ہے۔ جواب: ہاں، جب اس پر نافذ ہو سکے، جیسے فضولی کی خریداری۔ یہاں اہلیت نہیں، یا آقا کا نقصان ہے، اس لیے ہم نے اسے بھی موقوف رکھا۔", "s": [{"t": "k", "v": "1500"}]}], "ikhtilaf": [], "faida": [{"x": "«يعقل البيع» یہ ہے کہ جانتا ہو: بیچنے سے چیز جاتی ہے اور قیمت آتی ہے، خریدنے میں اس کا الٹ۔ «يقصده» سے مذاق میں بیع کرنے والا (ہازل) نکل گیا، کیونکہ وہ حکم کا ارادہ نہیں کرتا۔", "s": [{"t": "s", "v": "الكفاية ٨/١٨٧"}]}, {"x": "یہی حکم ہر اس تصرف کا ہے جس میں نفع اور نقصان دونوں کا احتمال ہو۔", "s": [{"t": "s", "v": "حاشیہ"}]}], "lughat": [{"ar": "يعقل البيع", "ur": "بیع کو سمجھتا ہے", "s": [{"t": "u", "v": "0:03:15"}]}, {"ar": "يقصده", "ur": "اس کا ارادہ کرتا ہے", "s": [{"t": "u", "v": "0:03:15"}]}, {"ar": "أجازه", "ur": "اسے نافذ (صحیح) قرار دے", "s": [{"t": "u", "v": "0:03:35"}]}, {"ar": "المعتوه", "ur": "کم عقل: سمجھ کم، بات بے ربط، تدبیر خراب؛ مگر مجنون کی طرح گالی اور مار پیٹ نہیں کرتا", "s": [{"t": "s", "v": "حاشیہ"}]}, {"ar": "يتحرى مصلحتهما", "ur": "ان دونوں کی بھلائی تلاش کرے", "s": [{"t": "a", "v": ""}]}, {"ar": "الفضولي", "ur": "جو کسی کی اجازت کے بغیر اس کے لیے سودا کرے", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1500, 1501], "lesson": "2025-12-20-3", "ts": "0:03:52", "label": null, "title": "پابندی باتوں (اقوال) پر ہے، کاموں (افعال) پر نہیں: بچے اور مجنون کی طلاق نہیں ہوتی، مگر شیشہ توڑا تو ضمان ہے", "start": "وهذه المعاني الثلاثة توجب الحجر في الأقوال دون الأفعال", "start_note": "«والصبي والمجنون لا يصح عقودهما» ص 438 کے شروع میں ہے۔", "norec": "", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 436–439", "tamheed": [{"x": "قول الگ چیز ہے اور فعل الگ۔ قولی تصرف (خرید و فروخت) کی ان کو اجازت نہیں؛ لیکن جو کام عملاً کر دیا، وہ تو حسی طور پر ہو چکا، اس کا انکار نہیں ہو سکتا۔", "s": [{"t": "u", "v": "0:04:02"}, {"t": "u", "v": "0:04:09"}, {"t": "u", "v": "0:04:15"}]}, {"x": "قول کی مثال: کوئی پاگل ہو گیا اور اسی حالت میں بیوی کو طلاق دے دی، یا غلام آزاد کر دیا۔", "s": [{"t": "u", "v": "0:05:24"}]}, {"x": "فعل کی مثال: بچے نے کسی کی گاڑی کا شیشہ توڑ دیا، یا کسی کے مکان کا نقصان کر دیا۔", "s": [{"t": "u", "v": "0:05:54"}]}], "masala": [{"x": "بچپن، غلامی اور جنون سے اقوال میں حجر آتا ہے، افعال میں نہیں۔", "s": [{"t": "u", "v": "0:04:02"}, {"t": "u", "v": "0:04:15"}, {"t": "k", "v": "1500"}]}, {"x": "استثنا: وہ فعل جس کا حکم شبہے سے ساقط ہو جاتا ہے، جیسے حدود اور قصاص۔ بچے اور مجنون پر یہ جاری نہیں ہوں گے۔", "s": [{"t": "u", "v": "0:04:20"}, {"t": "u", "v": "0:04:34"}, {"t": "u", "v": "0:04:52"}, {"t": "k", "v": "1500–1501"}]}, {"x": "حد ساقط ہونے کے باوجود فعل کے باقی احکام مرتب ہوں گے۔", "s": [{"t": "u", "v": "0:04:45"}]}, {"x": "بچے اور مجنون کے عقود درست نہیں، اور ان کا اقرار بھی نہیں، جیسے «میں نے فلاں کے اتنے پیسے دینے ہیں»۔", "s": [{"t": "u", "v": "0:05:04"}, {"t": "u", "v": "0:05:17"}, {"t": "k", "v": "1501"}]}, {"x": "ان کی طلاق بھی واقع نہیں ہوتی اور غلام آزاد کرنا بھی نہیں۔ (یہ حکم بچے اور مجنون کا ہے، غلام کا نہیں۔)", "s": [{"t": "u", "v": "0:05:24"}, {"t": "k", "v": "1501"}]}, {"x": "کسی کی چیز ضائع کر دی تو ان پر ضمان لازم ہے، جو ان کے مال سے ادا ہوگا۔", "s": [{"t": "u", "v": "0:05:54"}, {"t": "u", "v": "0:06:05"}, {"t": "k", "v": "1501"}]}], "dalil": [{"x": "فعل حسی طور پر موجود ہو جاتا ہے، اسے رد نہیں کیا جا سکتا۔ قول کا وجود شریعت کے اعتبار سے ہے، اور اس اعتبار کے لیے ارادہ (قصد) شرط ہے۔", "s": [{"t": "u", "v": "0:04:15"}, {"t": "k", "v": "1500–1501"}]}, {"x": "حدود اور قصاص میں قصد کا نہ ہونا بچے اور مجنون کے حق میں شبہہ بن جاتا ہے۔", "s": [{"t": "k", "v": "1500–1501"}]}, {"x": "طلاق کی نقلی دلیل: «كل طلاق واقع إلا طلاق الصبي والمعتوه»۔", "s": [{"t": "k", "v": "1501"}]}, {"x": "آزاد کرنا بچے کے لیے محض نقصان ہے۔ طلاق میں بچہ مصلحت نہیں جان سکتا کیونکہ اسے شہوت نہیں، اور ولی نہیں جان سکتا کہ بالغ ہو کر میاں بیوی میں موافقت ہوگی یا نہیں۔ اس لیے یہ دونوں نہ ولی کی اجازت پر موقوف ہیں، نہ ولی کے خود کرنے سے نافذ ہوتے ہیں؛ باقی عقود (جیسے بیع) ولی کی اجازت پر موقوف ہوتے ہیں۔", "s": [{"t": "k", "v": "1501"}]}, {"x": "ضمان: جس کا نقصان ہوا اس کا حق بچانا ہے؛ ورنہ بچوں کو کھلی چھوٹ مل جائے گی، اور گاڑی والے کا نقصان کون پورا کرے گا؟", "s": [{"t": "u", "v": "0:06:17"}, {"t": "k", "v": "1501"}]}, {"x": "ضائع کرنے سے ضمان آنا ارادے پر موقوف نہیں؛ جیسے سویا ہوا کروٹ لے کر کسی چیز کو تلف کر دے، یا جھکی ہوئی دیوار (گواہ بنا لینے کے بعد) گر جائے۔", "s": [{"t": "k", "v": "1501"}, {"t": "k", "v": "1501"}]}], "ikhtilaf": [], "faida": [{"x": "قول تین طرح کے ہیں: (١) نفع نقصان دونوں کا احتمال، جیسے بیع: اجازت پر موقوف۔ (٢) محض نقصان، جیسے بچے اور مجنون کی طلاق اور عتاق: سرے سے باطل۔ (٣) محض نفع، جیسے ہبہ اور صدقہ قبول کرنا: اس میں حجر نہیں۔", "s": [{"t": "s", "v": "حاشیہ"}]}, {"x": "حدیث «كل طلاق واقع...» ان الفاظ سے غریب ہے۔ ترمذی میں ہے: «كل طلاق جائز إلا طلاق المعتوه المغلوب على عقله»۔", "s": [{"t": "s", "v": "نصب الراية ١٦١/٤"}]}], "lughat": [{"ar": "المعاني الثلاثة", "ur": "تینوں اسباب: بچپن، جنون، غلامی", "s": [{"t": "s", "v": "البناية"}]}, {"ar": "يندرئ بالشبهات", "ur": "شبہات سے ساقط ہو جاتا ہے", "s": [{"t": "u", "v": "0:04:34"}]}, {"ar": "حسا ومشاهدة", "ur": "محسوس اور آنکھوں دیکھا", "s": [{"t": "a", "v": ""}]}, {"ar": "يتمحض مضرة", "ur": "سراسر نقصان ہے", "s": [{"t": "a", "v": ""}]}, {"ar": "أتلفا شيئا", "ur": "دونوں نے کسی کی چیز کا نقصان کر دیا", "s": [{"t": "u", "v": "0:05:54"}]}, {"ar": "إحياء لحق المتلف عليه", "ur": "جس کا نقصان ہوا اس کا حق بچانے کے لیے", "s": [{"t": "u", "v": "0:06:17"}]}, {"ar": "الحائط المائل", "ur": "جھکی ہوئی دیوار", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1501], "lesson": "2025-12-20-3", "ts": "0:06:35", "label": null, "title": "غلام کا اقرار: مال کا ہو تو آزادی کے بعد دے گا، حد یا قصاص کا ہو تو فوراً؛ اور اس کی طلاق نافذ ہے", "start": "فأما العبد، فإقراره نافذ في حق نفسه؛ لقيام أهليته", "start_note": "", "norec": "", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 439", "tamheed": [{"x": "بچے اور مجنون کا اقرار معتبر نہیں تھا؛ غلام کا معاملہ الگ ہے۔ وہ کہے «میں نے ذاتی طور پر فلاں کے اتنے پیسے دینے ہیں» تو یہ اس کے اپنے حق میں نافذ ہے۔", "s": [{"t": "u", "v": "0:06:36"}, {"t": "u", "v": "0:06:44"}]}, {"x": "سوال: غلام کا اپنا مال تو ہے نہیں؛ مال کا اقرار کر لیا تو ادا کہاں سے کرے گا؟", "s": [{"t": "u", "v": "0:07:04"}]}], "masala": [{"x": "غلام کا اقرار اپنی ذات کے حق میں نافذ ہے، آقا کے حق میں نہیں۔", "s": [{"t": "u", "v": "0:06:44"}, {"t": "u", "v": "0:06:55"}, {"t": "k", "v": "1501"}]}, {"x": "مال کا اقرار کیا تو ابھی لازم نہیں؛ جب آزاد ہوگا تب لازم ہوگا، پھر کما کر لوٹائے گا۔", "s": [{"t": "u", "v": "0:07:15"}, {"t": "k", "v": "1501"}]}, {"x": "حد یا قصاص کا اقرار کیا (چوری کی، بدکاری کی، یا فلاں کو قتل کیا) تو فی الحال لازم ہے: حد لگے گی، قصاص لیا جائے گا۔", "s": [{"t": "u", "v": "0:07:26"}, {"t": "u", "v": "0:07:33"}, {"t": "k", "v": "1501"}]}, {"x": "شادی شدہ غلام اپنی بیوی کو طلاق دے تو نافذ ہوگی۔", "s": [{"t": "u", "v": "0:07:35"}, {"t": "k", "v": "1501"}]}], "dalil": [{"x": "اپنے حق میں نافذ اس لیے کہ وہ خود اہل ہے۔ آقا کے حق میں نہیں، ورنہ قرض غلام کی گردن یا کمائی سے جڑ جائے گا، اور یہ آقا کا مال ضائع کرنا ہے۔", "s": [{"t": "k", "v": "1501"}]}, {"x": "مال: آزادی کے بعد اہلیت موجود ہے اور رکاوٹ ہٹ گئی؛ ابھی رکاوٹ (آقا کا حق) قائم ہے۔", "s": [{"t": "k", "v": "1501"}, {"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"x": "حد و قصاص: خون کے معاملے میں غلام اصل آزادی پر باقی ہے۔ اسی لیے آقا اس کے خلاف حد یا قصاص کا اقرار کرے تو صحیح نہیں۔", "s": [{"t": "k", "v": "1501"}]}, {"x": "طلاق: حدیث میں صرف بچے اور معتوہ کی طلاق مستثنیٰ ہے؛ نیز «لا يملك العبد والمكاتب شيئا إلا الطلاق»۔", "s": [{"t": "k", "v": "1501"}, {"t": "s", "v": "الكفاية ١٩١/٨"}]}, {"x": "عقلی دلیل: غلام طلاق میں اپنی مصلحت جانتا ہے، اور اس سے نہ آقا کی ملکیت ختم ہوتی ہے، نہ غلام کی منفعت۔", "s": [{"t": "k", "v": "1501"}]}], "ikhtilaf": [], "faida": [{"x": "حدود اور قصاص آدمی ہونے کی خصوصیات میں سے ہیں۔ غلام مال ہونے کی حیثیت سے مملوک ہے، آدمی ہونے کی حیثیت سے نہیں۔ آقا کا حق یہاں ضمناً ختم ہوتا ہے۔", "s": [{"t": "s", "v": "الكفاية ١٩٠/٨"}]}, {"x": "حدیث «لا يملك العبد...» غریب ہے۔ ابن ماجہ میں ہے: «إنما الطلاق لمن أخذ بالساق»۔", "s": [{"t": "s", "v": "نصب الراية ٤/١٦٥"}]}], "lughat": [{"ar": "نافذ في حق نفسه", "ur": "اپنی ذات کے حق میں نافذ", "s": [{"t": "u", "v": "0:06:44"}]}, {"ar": "لا يعرى عن", "ur": "(اس سے) خالی نہیں", "s": [{"t": "a", "v": ""}]}, {"ar": "كسبه", "ur": "اس کی کمائی", "s": [{"t": "a", "v": ""}]}, {"ar": "بعد الحرية", "ur": "آزاد ہونے کے بعد", "s": [{"t": "u", "v": "0:07:15"}]}, {"ar": "في الحال", "ur": "ابھی، فوراً", "s": [{"t": "u", "v": "0:07:33"}]}, {"ar": "مبقى على أصل الحرية", "ur": "اصل آزادی پر باقی رکھا گیا", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u1", "pages": [1502], "lesson": "2025-12-20-3", "ts": "0:07:46", "label": null, "title": "فضول خرچ بے وقوف (سفیہ) پر پابندی: امام صاحب کے نزدیک نہیں، صاحبین اور امام شافعی کے نزدیک ہے", "start": "لا يحجر على الحر العاقل البالغ السفيه، وتصرفه في ماله جائز", "start_note": "«باب الحجر للفساد» کا آغاز؛ عبارت «قال أبو حنيفة» سے شروع ہوتی ہے۔", "norec": "", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 440–441", "tamheed": [{"x": "یہ وہ حجر ہے جو حکومت کسی فساد کے ڈر سے لگاتی ہے۔", "s": [{"t": "u", "v": "0:07:50"}]}, {"x": "ایک آدمی آزاد ہے، عاقل ہے، بالغ ہے، مگر بے وقوف ہے: مال ایسی جگہوں میں اڑا رہا ہے جہاں کوئی فائدہ ہی نہیں۔ کیا اس پر پابندی لگ سکتی ہے؟", "s": [{"t": "u", "v": "0:08:01"}, {"t": "u", "v": "0:08:17"}]}], "masala": [{"x": "امام ابو حنیفہ کے نزدیک آزاد، عاقل، بالغ سفیہ پر حجر نہیں؛ اپنے مال میں اس کا تصرف جائز ہے، چاہے فضول خرچ ہو اور مال برباد کر رہا ہو۔", "s": [{"t": "u", "v": "0:08:01"}, {"t": "u", "v": "0:08:17"}, {"t": "k", "v": "1502"}]}, {"x": "صاحبین اور امام شافعی کے نزدیک اس پر حجر ہوگا اور اسے مال میں تصرف سے روکا جائے گا۔ مال اس کے قبضے سے لے لیا جائے گا اور عقل آنے تک واپس نہیں ملے گا۔", "s": [{"t": "u", "v": "0:08:32"}, {"t": "k", "v": "1502"}]}], "dalil": [{"x": "صاحبین: وہ مال عقل کے تقاضے کے خلاف اڑاتا ہے، اس لیے اسی کے بھلے کے لیے روکا جائے گا، جیسے بچے کو۔ بلکہ یہ زیادہ حق دار ہے: بچے میں فضول خرچی کا صرف احتمال ہے، یہاں حقیقت میں موجود ہے۔", "s": [{"t": "k", "v": "1502"}, {"t": "k", "v": "1502"}]}, {"x": "صاحبین: اسی وجہ سے اس کا مال روکا جاتا ہے؛ مگر حجر کے بغیر مال روکنا بے فائدہ ہے، کیونکہ جو ہاتھ سے روکا وہ زبان سے (سودا کر کے) ضائع کر دے گا۔", "s": [{"t": "k", "v": "1502"}]}, {"x": "امام صاحب: وہ شریعت کا مخاطب اور عاقل ہے، تو سمجھ دار (رشید) کی طرح اس پر بھی حجر نہیں۔", "s": [{"t": "k", "v": "1502"}]}, {"x": "امام صاحب: اس کا اختیار چھیننا اس کی آدمیت ختم کر کے اسے جانوروں سے ملانا ہے۔ یہ فضول خرچی سے بڑا نقصان ہے، اور چھوٹے نقصان سے بچنے کے لیے بڑا نقصان نہیں اٹھایا جاتا۔", "s": [{"t": "k", "v": "1502"}]}], "ikhtilaf": [{"x": "امام ابو حنیفہ: سفیہ پر حجر نہیں۔ امام ابو یوسف، امام محمد اور امام شافعی: حجر ہے۔", "s": [{"t": "u", "v": "0:08:01"}, {"t": "u", "v": "0:08:28"}, {"t": "u", "v": "0:08:32"}, {"t": "k", "v": "1502"}]}, {"x": "اس پر سب متفق ہیں کہ پچیس سال سے پہلے مال اس کو نہ دیا جائے۔ پچیس سال کے بعد امام صاحب کے نزدیک نہیں روکا جائے گا؛ صاحبین کے نزدیک جب تک بے وقوفی ہے، روکا جائے گا۔", "s": [{"t": "s", "v": "الكفاية"}]}], "faida": [{"x": "صاحبین کے نزدیک حجر صرف ان تصرفات میں ہے جو مذاق میں صحیح نہیں ہوتے اور فسخ ہو سکتے ہیں، جیسے بیع، اجارہ، ہبہ، صدقہ۔ طلاق، عتاق اور نکاح میں ان کے نزدیک حجر نہیں۔", "s": [{"t": "s", "v": "الكفاية ١٩١/٨"}]}, {"x": "یہ باب بعد میں اس لیے ہے کہ پہلے اسباب قدرتی (سماوی) اور متفق علیہ تھے؛ یہاں سبب بندے کا اپنا کمایا ہوا اور مختلف فیہ ہے۔", "s": [{"t": "s", "v": "نتائج الأفكار ١٩١/٨"}]}, {"x": "باب کا نام «الحجر للفساد» صاحبین کے قول پر ہے؛ امام صاحب اس حجر کے قائل ہی نہیں۔", "s": [{"t": "s", "v": "حاشیہ"}]}], "lughat": [{"ar": "السفيه", "ur": "بے وقوف", "s": [{"t": "u", "v": "0:08:01"}]}, {"ar": "مبذرا", "ur": "فضول خرچی کرنے والا", "s": [{"t": "u", "v": "0:08:17"}]}, {"ar": "يتلف ماله", "ur": "اپنا مال ہلاک کرتا ہے", "s": [{"t": "u", "v": "0:08:17"}]}, {"ar": "لا غرض له فيه", "ur": "جس میں اس کا کوئی فائدہ نہیں", "s": [{"t": "u", "v": "0:08:17"}]}, {"ar": "نظرا له", "ur": "اس کی بھلائی کے لیے", "s": [{"t": "a", "v": ""}]}, {"ar": "سلب ولايته", "ur": "اس کا اختیار چھین لینا", "s": [{"t": "a", "v": ""}]}, {"ar": "إهدار آدميته", "ur": "اس کی انسانیت کو بے قیمت کر دینا", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u1", "pages": [1502, 1503], "lesson": "2025-12-20-3", "ts": "0:09:01", "label": null, "title": "عام لوگوں کا نقصان ہو تو پابندی: جعلی ڈاکٹر، مفتیِ ماجن اور مفلس مکاری", "start": "حتى لو كان في الحجر دفع ضرر عام كالحجر على المتطبب الجاهل", "start_note": "ص 441 کی آخری سطریں؛ جواب «جاز فيما يروى عنه» ص 442 کے شروع میں ہے۔", "norec": "", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 441–442", "tamheed": [{"x": "جعلی ڈاکٹر: ڈاکٹر ہے نہیں، زبردستی بن کر علاج کر رہا ہے۔ اسے بلیک لسٹ کیا جائے گا اور اس کی دکان سیل کر دی جائے گی۔", "s": [{"t": "u", "v": "0:09:18"}]}, {"x": "مفتی ہے نہیں اور خواہ مخواہ فتوے دے رہا ہے: لوگوں کے دین کا نقصان کر رہا ہے، اس پر بھی سرکار پابندی لگائے گی۔", "s": [{"t": "u", "v": "0:09:30"}]}, {"x": "مفلس مکاری کرائے پر چیزیں دیتا ہے حالانکہ خود مفلس ہے۔ آسان مثال ٹھیکے دار کی: ٹھیکہ لے رہا ہے اور پاس کچھ ہے نہیں، تو کام کیسے مکمل کرے گا؟", "s": [{"t": "u", "v": "0:09:41"}, {"t": "u", "v": "0:09:51"}, {"t": "u", "v": "0:10:07"}]}], "masala": [{"x": "حجر سے عام لوگوں کا نقصان ٹلتا ہو تو پابندی لگائی جائے گی۔ کتاب کے مطابق یہ جواز خود امام ابو حنیفہ سے مروی ہے۔", "s": [{"t": "u", "v": "0:09:06"}, {"t": "k", "v": "1502"}, {"t": "k", "v": "1502–1503"}]}, {"x": "اس کی تین مثالیں: جاہل طبیب، مفتیِ ماجن، مفلس مکاری۔", "s": [{"t": "u", "v": "0:09:15"}, {"t": "u", "v": "0:09:29"}, {"t": "u", "v": "0:09:41"}, {"t": "k", "v": "1502"}]}], "dalil": [{"x": "یہاں چھوٹے نقصان (ایک شخص پر پابندی) سے بڑا نقصان (عوام کا) دور ہوتا ہے۔ سفیہ میں معاملہ الٹ تھا۔", "s": [{"t": "k", "v": "1502"}, {"t": "k", "v": "1502–1503"}]}, {"x": "صاحبین کو جواب ١: مال روکنے پر حجر کو قیاس کرنا صحیح نہیں، کیونکہ حجر اس سے کہیں سخت سزا ہے۔", "s": [{"t": "k", "v": "1502–1503"}]}, {"x": "جواب ٢: بچے پر بھی قیاس صحیح نہیں۔ بچہ اپنا بھلا سوچنے سے عاجز ہے؛ سفیہ قادر ہے، شریعت اسے (عقل، بلوغ، آزادی کی صورت میں) قدرت کا آلہ دے چکی، غلط چلنا اس کے اپنے برے انتخاب سے ہے۔", "s": [{"t": "k", "v": "1502–1503"}, {"t": "s", "v": "البناية ١٣/٣٦٢"}]}, {"x": "جواب ٣: حجر کے بغیر بھی مال روکنا فائدہ مند ہے، کیونکہ بے وقوفی اکثر ہبہ، تبرعات اور صدقات میں ہوتی ہے، اور یہ ہاتھ (قبضے) پر موقوف ہیں۔", "s": [{"t": "k", "v": "1502–1503"}]}], "ikhtilaf": [], "faida": [{"x": "مفتیِ ماجن حاشیے کے مطابق وہ ہے جو لوگوں کو باطل حیلے سکھائے اور حلال کو حرام یا حرام کو حلال کرنے کی پروا نہ کرے۔", "s": [{"t": "s", "v": "الكفاية ١٩٣/٨"}]}, {"x": "مفلس مکاری: لوگوں سے کرایہ لے لیتا ہے مگر نہ اونٹ ہیں، نہ خریدنے کا مال؛ روانگی کے وقت چھپ جاتا ہے اور لوگوں کا مال ڈوب جاتا ہے۔", "s": [{"t": "s", "v": "الكفاية ١٩٣/٨"}]}], "lughat": [{"ar": "ضرر عام", "ur": "عام لوگوں کا نقصان", "s": [{"t": "u", "v": "0:09:06"}]}, {"ar": "المتطبب الجاهل", "ur": "جعلی ڈاکٹر، جو ڈاکٹر نہ ہو اور علاج کرے", "s": [{"t": "u", "v": "0:09:18"}]}, {"ar": "الماجن", "ur": "جسے پروا نہ ہو کہ کیا کر رہا ہے اور اسے کیا کہا جا رہا ہے", "s": [{"t": "s", "v": "الكفاية ١٩٣/٨"}]}, {"ar": "المكاري", "ur": "کرائے پر چیزیں دینے والا", "s": [{"t": "u", "v": "0:09:41"}]}, {"ar": "المفلس", "ur": "جس کے پاس کچھ نہ ہو", "s": [{"t": "u", "v": "0:09:41"}, {"t": "u", "v": "0:10:07"}]}, {"ar": "أبلغ منه في العقوبة", "ur": "سزا ہونے میں اس سے بڑھ کر", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u1", "pages": [1503], "lesson": "2025-12-20-3", "ts": "0:10:14", "label": null, "title": "ایک قاضی نے پابندی لگائی، دوسرے نے ہٹا دی: جائز ہے", "start": "وإذا حجر القاضي عليه، ثم رفع إلى قاض آخر، فأبطل حجره", "start_note": "", "norec": "", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 442–443", "tamheed": [{"x": "ایک قاضی نے کہا یہ بندہ بلیک لسٹ ہے، یہ کام نہیں کر سکتا۔ وہ دوسری عدالت میں گیا کہ مجھ پر پابندی لگائی گئی ہے حالانکہ یہ درست نہیں۔", "s": [{"t": "u", "v": "0:10:18"}, {"t": "u", "v": "0:10:25"}, {"t": "u", "v": "0:10:42"}]}], "masala": [{"x": "دوسرا قاضی پہلے کی لگائی پابندی ختم کر دے اور اسے آزاد کر دے تو جائز ہے۔ ضروری نہیں کہ جس قاضی نے پابندی لگائی، وہی ختم کرے۔", "s": [{"t": "u", "v": "0:10:28"}, {"t": "u", "v": "0:10:32"}, {"t": "u", "v": "0:10:36"}, {"t": "u", "v": "0:10:48"}, {"t": "k", "v": "1503"}]}, {"x": "لیکن اگر حجر کے بعد اس کا کوئی تصرف قاضی کے پاس گیا (وہی قاضی ہو یا دوسرا) اور اس نے تصرف باطل کر دیا، پھر معاملہ ایک اور قاضی کے پاس گیا، تو یہ باطل کرنا نافذ رہے گا؛ اب توڑا نہیں جا سکتا۔", "s": [{"t": "k", "v": "1503"}]}], "dalil": [{"x": "پہلے قاضی کا حجر فتویٰ ہے، قضا نہیں: یہاں نہ کوئی مقضی لہ ہے نہ مقضی علیہ۔", "s": [{"t": "k", "v": "1503"}]}, {"x": "اگر اسے قضا مان بھی لیں تو خود اس قضا میں اختلاف ہے، اس لیے اسے پکا کرنے کے لیے دوسرا فیصلہ (امضا) ضروری ہے۔", "s": [{"t": "k", "v": "1503"}, {"t": "s", "v": "الكفاية ٨/١٩٤"}]}, {"x": "تصرف باطل کرنے کا فیصلہ ہو گیا تو امضا مل گیا، اس لیے اس کے بعد نقض قبول نہیں۔", "s": [{"t": "k", "v": "1503"}]}], "ikhtilaf": [], "faida": [{"x": "اشکال: مجتہد فیہ مسئلے میں قاضی کا فیصلہ توڑا نہیں جاتا، تو یہاں کیوں جائز ہوا؟ جواب وہی ہے کہ پہلا حجر فتویٰ ہے، قضا نہیں۔", "s": [{"t": "s", "v": "العناية ٨/١٩٤"}, {"t": "s", "v": "الكفاية ٨/١٩٤"}, {"t": "k", "v": "1503"}]}], "lughat": [{"ar": "رفع إلى قاض آخر", "ur": "معاملہ دوسرے قاضی کے پاس لے جایا گیا", "s": [{"t": "u", "v": "0:10:25"}]}, {"ar": "أبطل حجره", "ur": "اس کی پابندی ختم کر دی", "s": [{"t": "u", "v": "0:10:28"}]}, {"ar": "أطلق عنه", "ur": "اسے آزاد کر دیا، پابندی اٹھا لی", "s": [{"t": "u", "v": "0:10:32"}]}, {"ar": "المقضي له / المقضي عليه", "ur": "جس کے حق میں / جس کے خلاف فیصلہ ہو", "s": [{"t": "a", "v": ""}]}, {"ar": "الإمضاء", "ur": "فیصلے کو نافذ اور پکا کرنا", "s": [{"t": "a", "v": ""}]}, {"ar": "النقض", "ur": "(فیصلہ) توڑنا", "s": [{"t": "a", "v": ""}]}]}], "gaps": [{"unit": "u0", "pages": "1500", "page_list": [1500], "v7": "بشریٰ ج٦ ص 435", "text": "غلام پر حجر کی تفصیلی وجہ (منافع کا معطل ہونا، گردن سے قرض کا تعلق) اور آخری جملہ «أما العبد فأهل في نفسه... فلهذا وقع الفرق»: استاد نے صرف اتنا کہا کہ آقا کا حق متعلق ہے۔ کارڈ ١ میں متن سے ہے۔"}, {"unit": "u0", "pages": "1500", "page_list": [1500], "v7": "بشریٰ ج٦ ص 436", "text": "«لأن التوقف في العبد لحق المولى» سے «فوقفناه» تک: اختیار کی دلیلیں، معتوہ، اور خریداری کے موقوف ہونے کا سوال جواب استاد نے نہیں پڑھایا۔ کارڈ ٢ میں متن سے ہے۔"}, {"unit": "u0", "pages": "1500–1501", "page_list": [1500, 1501], "v7": "بشریٰ ج٦ ص 437–439", "text": "اقوال میں قصد کی شرط، طلاق والی حدیث، طلاق و عتاق کے ولی کی اجازت پر موقوف نہ ہونے کی وجہ، سوئے ہوئے اور جھکی دیوار کی نظیریں: استاد نے نہیں سمجھائیں۔ کارڈ ٣ میں متن سے ہیں۔"}, {"unit": "u0", "pages": "1501", "page_list": [1501], "v7": "بشریٰ ج٦ ص 439", "text": "غلام کے اقرار اور طلاق کی دلیلیں («لأن نفاذه لا يعرى...»، «لأنه مبقى على أصل الحرية»، حدیث «لا يملك العبد والمكاتب...»): استاد نے صرف مسائل بتائے۔ کارڈ ٤ میں متن سے ہیں۔"}, {"unit": "u1", "pages": "1502", "page_list": [1502], "v7": "بشریٰ ج٦ ص 440–441", "text": "سفیہ کے مسئلے میں صاحبین اور امام ابو حنیفہ کی دلیلیں: استاد نے صرف قول بتائے، پھر سیدھے «حتى لو كان في الحجر دفع ضرر عام» پر آ گئے۔ کارڈ ٥ میں متن سے ہیں۔"}, {"unit": "u1", "pages": "1502–1503", "page_list": [1502, 1503], "v7": "بشریٰ ج٦ ص 442", "text": "«جاز فيما يروى عنه» سے «وذلك يقف على اليد» تک: امام صاحب کی طرف سے صاحبین کی دلیلوں کے جواب استاد نے نہیں پڑھائے۔ کارڈ ٦ میں متن سے ہیں۔"}, {"unit": "u1", "pages": "1503", "page_list": [1503], "v7": "بشریٰ ج٦ ص 443", "text": "دوسرے قاضی کے لیے حجر ختم کرنا کیوں جائز ہے (فتویٰ، نہ کہ قضا) اور «حتى لو رفع تصرفه بعد الحجر» والا مسئلہ: استاد نے نہیں پڑھایا۔ کارڈ ٧ میں متن سے ہے۔"}], "kitabs": [{"title": "كتاب البيوع", "from": 1047, "to": 1170, "href": "buyu.html"}, {"title": "كتاب الصرف", "from": 1171, "to": 1180, "href": "sarf.html"}, {"title": "كتاب الكفالة", "from": 1181, "to": 1203, "href": "kafala.html"}, {"title": "كتاب الحوالة", "from": 1204, "to": 1207, "href": "hawala.html"}, {"title": "كتاب أدب القاضي", "from": 1208, "to": 1238, "href": "adab-qadi.html"}, {"title": "كتاب الشهادة", "from": 1239, "to": 1266, "href": "shahada.html"}, {"title": "كتاب الرجوع عن الشهادة", "from": 1267, "to": 1272, "href": "rujoo.html"}, {"title": "كتاب الوكالة", "from": 1273, "to": 1303, "href": "wakala.html"}, {"title": "كتاب الدعوى", "from": 1304, "to": 1345, "href": "dawa.html"}, {"title": "كتاب الإقرار", "from": 1346, "to": 1364, "href": "iqrar.html"}, {"title": "كتاب الصلح", "from": 1365, "to": 1380, "href": "sulh.html"}, {"title": "كتاب المضاربة", "from": 1381, "to": 1399, "href": "mudaraba.html"}, {"title": "كتاب الوديعة", "from": 1400, "to": 1406, "href": "wadia.html"}, {"title": "كتاب العارية", "from": 1407, "to": 1412, "href": "ariya.html"}, {"title": "كتاب الهبة", "from": 1413, "to": 1425, "href": "hiba.html"}, {"title": "كتاب الإجارات", "from": 1426, "to": 1456, "href": "ijara.html"}, {"title": "كتاب المكاتب", "from": 1457, "to": 1483, "href": null}, {"title": "كتاب الولاء", "from": 1484, "to": 1491, "href": null}, {"title": "كتاب الإكراه", "from": 1492, "to": 1499, "href": "ikrah.html"}, {"title": "كتاب الحجر", "from": 1500, "to": 1511, "href": "hajr.html"}, {"title": "كتاب المأذون", "from": 1512, "to": 1523, "href": null}, {"title": "كتاب الغصب", "from": 1524, "to": 1544, "href": null}], "sections": [["tamheed", "تمہید"], ["masala", "مسئلہ"], ["dalil", "دلیل"], ["ikhtilaf", "اختلاف"], ["faida", "فائدہ"]], "quick": ["tamheed", "masala"], "footer": ["صفحہ نمبر ساتھیوں والے نسخے (مسلسل صفحات، جلد ثالث ص 1019 سے) کے ہیں۔ باب اور فصل کے صفحے اس نسخے کی فہرست سے ہیں؛ کارڈوں کے صفحے بشریٰ کے آٹھ جلدی نسخے (جلد ٥) سے حساب لگا کر، اس لیے کہیں کہیں ایک صفحہ آگے پیچھے ہو سکتا ہے۔ اصل جگہ کارڈ کی پہلی عربی سطر سے پہچانیں؛ بشریٰ کا صفحہ ہر کارڈ پر ساتھ لکھا ہے۔", "«اس سال کی کلاس» = اس سال (1448) کی کلاس کی ریکارڈنگ۔ «پچھلے سال کی کلاس» = پچھلے سال کی ریکارڈنگ، صرف اس حصے کے لیے جس کی اس سال کی ریکارڈنگ نہیں ملی۔", "ٹرانسکرپٹ ریکارڈنگ سے Gemini نے بنایا اور اس کے وقت آواز سے ملا کر درست کیے گئے۔ کارڈ اسی ٹرانسکرپٹ، کتاب کے متن اور حاشیے سے بنے ہیں؛ ہر سطر کے آخر میں اس کا ماخذ ہے۔", "پیلی (AI) علامت والی سطریں خود جانچیں۔ امتحان میں مسئلہ، اختلاف اور دلیل سبز، نیلی یا سرمئی علامت والی سطروں سے لکھیں۔", "پچھلے پرچوں کے نشان: «★ A» = تین یا زیادہ امتحانوں میں آیا، «B» = ایک دو بار، جس عنوان پر نشان نہیں وہ کبھی نہیں آیا (C)۔ سال 1430–1441 اور 1447 کے پرچوں سے («الجواب للموقوف علیہ» اور 1447 کا پرچہ)؛ 1442–1446 کے پرچے دستیاب نہیں۔"]};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const secs = (ts) => ts.split(":").map(Number).reduce((a, n) => a * 60 + n, 0);
+const B = DATA.book, LES = DATA.lessons, UNITS = DATA.units || [], CARDS = DATA.cards, GAPS = DATA.gaps || [];
+const PAGED = CARDS.some((c) => c.pages && c.pages.length);
+const ONE = B.unitOne || "کارڈ";
+const audio = $("audio");
+const OPUS_OK = (() => { try { return audio.canPlayType('audio/ogg; codecs="opus"') !== ""; } catch (e) { return false; } })();
+const ICON = {
+  play: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg>',
+  down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h2v5h2.5L6 9.5 2.5 6H5zM1 10.5h10V12H1z"/></svg>',
+};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+const KEY = DATA.store || "cards";
+const toLatin = (v) => String(v).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const LRI = "\u2066", PDI = "\u2069";
+const range = (a, b) => (a === b ? `${a}` : `${LRI}${a}–${b}${PDI}`);
+const iso = (s) => String(s ?? "").replace(/(\d+)\s*[–-]\s*(\d+)/g, `${LRI}$1–$2${PDI}`);
+const sizeMB = (x) => `${LRI}${x >= 10 ? Math.round(x) : Math.round(x * 10) / 10} MB${PDI}`;
+const pagesLabel = (ps) => `ص ${range(ps[0], ps[ps.length - 1])}`;
+
+// ---------- header
+document.title = `${B.kitab} · ${B.book}`;
+if (DATA.home) { $("homeLink").href = DATA.home; $("homeLink").textContent = `→ ${DATA.homeLabel || B.book}`; $("homeLink").hidden = false; }
+$("kitab").textContent = B.kitab;
+const usedLessons = [...new Set(CARDS.map((c) => c.lesson).filter(Boolean))].sort();
+$("meta").innerHTML = (PAGED && B.from ? `صفحات <b class="ltr num">${range(B.from, B.to)}</b>، ` : "") +
+  `<b>${CARDS.length}</b> ${esc(B.unit || "کارڈ")}` + (usedLessons.length ? `، <b>${usedLessons.length}</b> اسباق کی ریکارڈنگ سے` : "، کتاب اور حاشیے سے (ریکارڈنگ نہیں)");
+
+// ---------- units
+const unitByKey = Object.fromEntries(UNITS.map((u) => [u.key, u]));
+const cardsOf = (k) => CARDS.filter((c) => c.unit === k);
+const pagesOf = (k) => [...new Set(cardsOf(k).flatMap((c) => c.pages || []))].sort((a, b) => a - b);
+const gapsOf = (k) => GAPS.filter((g) => g.unit === k);
+const parentOf = (u) => {
+  const i = UNITS.indexOf(u);
+  for (let j = i - 1; j >= 0; j--) if (UNITS[j].level < u.level) return UNITS[j];
+  return null;
+};
+
+const PMU = (u) => (u.pm || []).map((m) => `<span class="pmc ${m.k === "nukhba" ? "nk" : m.t.toLowerCase()}" title="${esc(m.n)}: ${esc(m.g)}">${m.k === "nukhba" ? "نخبہ کے پرچوں میں: " : ""}<bdi dir="rtl">${m.t === "A" ? "★ A" : "B"}</bdi> · ${m.y.join("، ")}</span>`).join("");
+$("toc").innerHTML = UNITS.map((u) => {
+  const n = cardsOf(u.key).length, ps = pagesOf(u.key);
+  const pr = PAGED && u.page ? `<span class="pp">${range(u.page, u.page_to || u.page)}</span>` : "";
+  const ex = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "t").length, 0);
+  const px = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "p").length, 0);
+  const sub = n
+    ? `<span class="n">${n} ${esc(ONE)}</span>` + (ex ? `<span class="exn" title="استاد نے اہم کہا">★ ${ex}</span>` : "") + (px ? `<span class="pxn" title="وفاق کے پرچوں کے سوال">وفاق ${px}</span>` : "") + (PAGED ? ps.map((p) => `<a class="pchip" href="#${u.key}-${p}" aria-label="صفحہ ${p}">${p}</a>`).join("") : "")
+    : `<span class="none">${gapsOf(u.key).length ? "ریکارڈنگ نہیں ملی" : "ابھی کارڈ نہیں"}</span>`;
+  const pmu = PMU(u);
+  return `<li class="lv${u.level}" id="toc-${u.key}"><a class="row" href="#${u.key}"><span class="tt" lang="ar">${esc(u.title)}</span><span class="dots"></span>${pr}</a>
+    <div class="sub">${sub}${pmu}</div></li>`;
+}).join("");
+if (!PAGED) document.querySelectorAll("form.jump").forEach((f) => { f.hidden = true; });
+
+// ---------- cards (rendered once; views show and hide them)
+function chip(s, lesson) {
+  if (s.t === "u") return `<button type="button" class="chip u" data-ts="${s.v}" data-l="${s.l || lesson || ""}" title="یہاں سے سنیں">استاد ${s.v}</button>`;
+  if (s.t === "k") return `<span class="chip k"${s.v7 ? ` title="بشریٰ ج${s.v7 >= 1000 ? "٨" : "٧"} ص ${s.v7 >= 1000 ? s.v7 - 1000 : s.v7}"` : ""}>کتاب ص ${iso(esc(s.v))}</span>`;
+  if (s.t === "s") return `<span class="chip s">شرح: ${esc(s.v)}</span>`;
+  return `<span class="chip a">AI · تصدیق طلب</span>`;
+}
+const chips = (arr, l) => `<span class="srcs">${arr.map((s) => chip(s, l)).join("")}</span>`;
+const QUICK = DATA.quick || ["tamheed", "masala"];
+$("cards").innerHTML = CARDS.map((c, i) => {
+  const l = c.lesson;
+  const sec = ([key, label]) => {
+    const items = c[key] || [];
+    if (!items.length) return "";
+    return `<div class="sec ${key}"><h4>${label}</h4><ul>${items.map((it) => `<li>${esc(it.x)} ${chips(it.s, l)}</li>`).join("")}</ul></div>`;
+  };
+  const quick = DATA.sections.filter(([k]) => QUICK.includes(k)).map(sec).join("");
+  const examSecs = DATA.sections.filter(([k]) => !QUICK.includes(k) && (c[k] || []).length);
+  const n = examSecs.reduce((a, [k]) => a + c[k].length, 0);
+  const exam = n ? `<details class="more"><summary>${examSecs.map(([, lb]) => lb).join("، ")} <span class="hint">${n} نکات، امتحان کی تیاری کے لیے</span></summary><div class="inner">${examSecs.map(sec).join("")}</div></details>` : "";
+  const words = (c.lughat || []).length ? `<div class="sec lughat"><h4>مشکل الفاظ</h4><div class="words">${c.lughat.map((w) =>
+    `<div class="word"><span class="ar" lang="ar">${esc(w.ar)}</span><span class="ur">${esc(w.ur)}</span>${chips(w.s, l)}</div>`).join("")}</div></div>` : "";
+  const head = l && c.ts
+    ? `<span class="les">${esc(LES[l].label)}</span><button type="button" class="play" data-ts="${c.ts}" data-l="${l}" aria-label="${esc(LES[l].label)}، ${c.ts} سے سنیں">${ICON.play}${c.ts}</button>`
+    : `<span class="norec-chip">ریکارڈنگ نہیں</span>`;
+  const pq = (c.exam || []).filter((x) => x.k === "p").sort((a, b) => a.year - b.year);
+  const pyears = [...new Set(pq.map((x) => x.year))];
+  const badges = (c.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join("")
+    + (c.exam || []).filter((x) => x.k === "t").map((x) =>
+      `<button type="button" class="badge exam" data-ts="${x.ts}" data-l="${x.l}" title="استاد (${x.ts}): «${esc(x.said)}»" aria-label="استاد نے ${esc(x.kind)} کہا، ${x.ts} سے سنیں">★ استاد: ${esc(x.kind)}</button>`).join("")
+    + (pq.length ? `<button type="button" class="badge paper${pyears.length >= 3 ? " hot" : ""}" aria-expanded="false" aria-controls="pq${i + 1}" aria-label="وفاق کے پرچوں میں ${pyears.length} بار آیا، سوال دیکھیں">وفاق ${pyears.length > 2 ? `${pyears.length} بار` : pyears.map((y) => iso(String(y))).join("، ")}</button>` : "");
+  const pmb = (c.pm || []).map((m, j) => `<button type="button" class="badge paper pmk${m.t === "A" ? " hot" : ""}${m.k === "nukhba" ? " nk" : ""}" aria-expanded="false" aria-controls="pm${i + 1}-${j}" aria-label="یہ موضوع وفاق کے پرچوں میں آیا، تفصیل دیکھیں">${m.k === "nukhba" ? "نخبہ کے پرچوں میں" : "پرچوں میں"}: ${m.y.join("، ")}</button>`).join("");
+  const pmList = (c.pm || []).map((m, j) => `<div class="paperq pmq" id="pm${i + 1}-${j}" hidden><ul>${m.items.map((x) =>
+    `<li><span class="py"><bdi dir="rtl">${x.t === "A" ? "★ A" : "B"}</bdi> · ${esc(x.n)} · ${esc(x.y)}</span>${x.g ? `<span class="pt">مثال: «${esc(x.g)}»</span>` : ""}</li>`).join("")}</ul><p class="psrc">${m.k === "nukhba" ? "شرح نخبۃ الفکر کے پرچے (اسی پرچے کی کتاب)؛ " : ""}«★ A» = تین یا زیادہ امتحان، «B» = ایک دو بار؛ سال 1430–1441 اور 1447 (1442–1446 کے پرچے دستیاب نہیں)</p></div>`).join("");
+  const paperList = pq.length ? `<div class="paperq" id="pq${i + 1}" hidden><ul>${pq.map((x) =>
+    `<li><span class="py">${iso(String(x.year))}ھ · س ${esc(x.n)}</span><span class="pt" lang="ar">«${esc(x.q)}»</span></li>`).join("")}</ul><p class="psrc">الجواب للموقوف علیہ</p></div>` : "";
+  const pg = PAGED && c.pages && c.pages.length ? `<span class="pg">${pagesLabel(c.pages)}</span>` : (c.group ? `<span class="pg">${esc(c.group)}</span>` : "");
+  return `<article class="card" id="c${i + 1}" data-unit="${esc(c.unit || "")}" data-pages="${(c.pages || []).join("|")}" hidden>
+    <div class="card-head">${pg}${c.v7 ? `<span class="v7">${iso(esc(c.v7))}</span>` : ""}<span class="cnum">${esc(ONE)} ${i + 1}</span>${badges}${pmb}${head}</div>
+    ${paperList}${pmList}
+    ${c.label ? `<p class="label" lang="ar">(${esc(c.label)})</p>` : ""}
+    <h3 class="title">${esc(c.title)}</h3>
+    <p class="start" lang="ar">«${esc(c.start)}»</p>
+    ${c.ref ? `<p class="ref">${esc(c.ref)}</p>` : ""}
+    ${c.start_note ? `<p class="start-note">${esc(c.start_note)}</p>` : ""}
+    <button type="button" class="ctoggle" aria-expanded="true" aria-controls="cb${i + 1}">تفصیل بند کریں</button>
+    <div class="cbody" id="cb${i + 1}">
+    ${c.norec ? `<p class="norec"><b>توجہ:</b> ${esc(c.norec)}</p>` : ""}
+    ${quick}${words}${exam}
+    </div>
+  </article>`;
+}).join("");
+const ARTS = [...document.querySelectorAll("article.card")];
+const usedT = new Set();
+CARDS.forEach((c) => {
+  DATA.sections.forEach(([k]) => (c[k] || []).forEach((it) => it.s.forEach((x) => usedT.add(x.t))));
+  (c.lughat || []).forEach((w) => w.s.forEach((x) => usedT.add(x.t)));
+});
+document.querySelectorAll(".legend .lg").forEach((el) => { el.hidden = !usedT.has(el.dataset.t); });
+$("foot").innerHTML = (DATA.footer || []).map((p) => `<p>${esc(p)}</p>`).join("");
+
+// ---------- views
+function showToc(msg) {
+  $("tocView").hidden = false; $("unitView").hidden = true; document.body.classList.remove("unit");
+  $("tocMsg").hidden = !msg; if (msg) $("tocMsg").innerHTML = msg;
+  document.title = `${B.kitab} · ${B.book}`;
+  const last = store.get(`${KEY}-unit`, "");
+  const row = last && $(`toc-${last}`);
+  if (row && !msg) row.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
+}
+function showUnit(key, page, msg) {
+  const u = unitByKey[key];
+  $("tocView").hidden = true; $("unitView").hidden = false; document.body.classList.add("unit");
+  const par = u.level > 1 ? parentOf(u) : null;
+  $("ubarTitle").textContent = u.title;
+  $("uParent").textContent = par ? par.title : "";
+  $("uParent").hidden = !par;
+  $("uTitle").textContent = u.title;
+  const ps = pagesOf(key), n = cardsOf(key).length;
+  $("uMeta").innerHTML = (PAGED && u.page ? `ص <span class="ltr num">${range(u.page, u.page_to || u.page)}</span>، ` : "") + (n ? `${n} ${esc(ONE)}` : "ابھی کارڈ نہیں");
+  $("pbar").innerHTML = (ps.length > 1 || page ? [`<a href="#${key}" aria-current="${!page}">سب</a>`, ...ps.map((p) =>
+    `<a href="#${key}-${p}" aria-current="${page === p}">${p}</a>`)].join("") : "");
+  $("pbar").hidden = !$("pbar").innerHTML;
+  const allView = !page && !$("pbar").hidden;   // the «سب» chip is selected: cards start folded
+  document.body.classList.toggle("allview", allView);
+  $("toggleAll").hidden = !allView;
+  let shown = 0;
+  ARTS.forEach((a) => {
+    const on = a.dataset.unit === key && (!page || a.dataset.pages.split("|").includes(String(page)));
+    a.hidden = !on; if (on) shown++;
+    setFold(a, allView);
+  });
+  syncToggleAll();
+  if (page && !shown && !msg) msg = `صفحہ ${page} کا کوئی ${esc(ONE)} ابھی نہیں بنا۔`;
+  $("uMsg").hidden = !msg; if (msg) $("uMsg").innerHTML = msg;
+  const gs = gapsOf(key).filter((g) => !page || (g.page_list || []).includes(page));
+  $("gaps").hidden = !gs.length;
+  $("gapsTitle").textContent = n ? "اس حصے کی وہ عبارت جو استاد نے نہیں سمجھائی" : "اس حصے کی ریکارڈنگ نہیں ملی";
+  $("gapsLead").textContent = n ? "یہ باتیں کارڈوں میں متن اور حاشیے سے لکھی گئی ہیں؛ ریکارڈنگ میں ان کی وضاحت نہیں۔"
+    : "کسی ساتھی کے پاس اس حصے کی ریکارڈنگ ہو تو بھیج دیں، اس کے کارڈ بھی بن جائیں گے۔";
+  $("gapList").innerHTML = gs.map((g) => `<li><span class="gp">${PAGED && g.pages ? "ص " + iso(esc(g.pages)) : ""}</span><span class="gt">${esc(g.text)}</span>${g.v7 ? `<span class="gv">${iso(esc(g.v7))}</span>` : ""}</li>`).join("");
+  const i = UNITS.indexOf(u), prev = UNITS[i - 1], next = UNITS[i + 1];
+  $("unav").innerHTML = (prev ? `<a class="prev" href="#${prev.key}"><span class="k">پچھلا حصہ</span><span class="t" lang="ar">${esc(prev.title)}</span></a>` : "") +
+    (next ? `<a class="next" href="#${next.key}"><span class="k">اگلا حصہ</span><span class="t" lang="ar">${esc(next.title)}</span></a>` : "");
+  document.title = `${u.title} · ${B.kitab}`;
+  store.set(`${KEY}-unit`, key);
+  window.scrollTo(0, 0);
+}
+function findPage(p) {
+  const withCards = UNITS.find((u) => pagesOf(u.key).includes(p));
+  if (withCards) return { unit: withCards.key, page: p };
+  const inRange = [...UNITS].reverse().find((u) => u.page && u.page <= p && p <= (u.page_to || u.page));
+  if (inRange) return { unit: inRange.key, page: p };
+  return null;
+}
+function outsideMsg(p) {
+  const k = (DATA.kitabs || []).find((x) => x.from <= p && p <= x.to);
+  if (!k) return `صفحہ ${p} اس کتاب میں نہیں۔`;
+  if (k.href) return `صفحہ ${p} <a href="${k.href}#p${p}">${esc(k.title)}</a> میں ہے۔`;
+  return `صفحہ ${p} «${esc(k.title)}» میں ہے؛ اس کے کارڈ ابھی نہیں بنے۔`;
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m;
+  if ((m = h.match(/^p(\d+)$/))) {
+    const p = +m[1], f = findPage(p);
+    if (f) { history.replaceState(null, "", `#${f.unit}-${p}`); return showUnit(f.unit, p); }
+    return showToc(outsideMsg(p));
+  }
+  if ((m = h.match(/^(u\d+)(?:-(\d+))?$/)) && unitByKey[m[1]]) return showUnit(m[1], m[2] ? +m[2] : null);
+  if (!h && UNITS.length === 1) return showUnit(UNITS[0].key, null);   // nothing to choose from
+  showToc();
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("form[data-jump]");
+  if (!f) return;
+  e.preventDefault();
+  const v = toLatin(f.querySelector("input").value || "");
+  if (!/^\d+$/.test(v)) return;
+  const p = +v, hit = findPage(p);
+  if (hit) location.hash = `${hit.unit}-${p}`;
+  else showToc(outsideMsg(p));
+});
+// folding: «سب تفصیل» opens or folds every card shown; each card's دلیل/اختلاف (details.more) stays as the reader left it
+function setFold(a, fold) {
+  a.classList.toggle("folded", fold);
+  const t = a.querySelector(".ctoggle");
+  t.setAttribute("aria-expanded", String(!fold));
+  t.textContent = fold ? "تمہید اور تفصیل" : "تفصیل بند کریں";
+}
+function syncToggleAll() {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  $("toggleAll").setAttribute("aria-pressed", String(!anyFolded));
+  $("toggleAll").textContent = anyFolded ? "سب تفصیل کھولیں" : "سب تفصیل بند کریں";
+}
+$("toggleAll").addEventListener("click", () => {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  ARTS.forEach((a) => { if (!a.hidden) setFold(a, !anyFolded); });
+  syncToggleAll();
+});
+$("cards").addEventListener("click", (e) => {
+  const pb = e.target.closest("button.badge.paper");
+  if (pb) {
+    const box = $(pb.getAttribute("aria-controls"));
+    const open = pb.getAttribute("aria-expanded") !== "true";
+    pb.setAttribute("aria-expanded", String(open));
+    if (box) box.hidden = !open;
+    return;
+  }
+  const t = e.target.closest(".ctoggle");
+  if (!t) return;
+  const a = t.closest("article.card");
+  const wasOpen = !a.classList.contains("folded");
+  setFold(a, wasOpen);
+  if (wasOpen && a.getBoundingClientRect().top < 0) a.scrollIntoView({ block: "start" });   // folding a long card: keep it in view
+  syncToggleAll();
+});
+route();
+
+// ---------- recordings: light (Opus) copies on this site
+const hasWeb = (l) => !!(LES[l] && LES[l].web && LES[l].web.length);
+const webOk = (l) => hasWeb(l) && (OPUS_OK || !/\.ogg$/i.test(LES[l].web[0].src));
+const NO_OPUS = "یہ براؤزر یہاں کی ہلکی فائلیں (Opus) نہیں چلاتا۔ آئی فون پر iOS 18.4 یا نیا ورژن چاہیے؛ اینڈرائیڈ پر Chrome میں کھولیں۔";
+let current = null, sheetMode = null;
+const blobUrls = {}, triedBlob = {};
+let curPart = null, lastOffset = 0, pendingSeek = null;
+function webPart(l, sec) {
+  let p = LES[l].web[0];
+  for (const x of LES[l].web) if (x.start <= sec + 0.5) p = x;
+  return p;
+}
+function recRow(l) {
+  const L = LES[l], btns = [];
+  if (webOk(l)) btns.push(`<button type="button" class="btn" data-ts="0:00:00" data-l="${l}">${ICON.play}شروع سے سنیں</button>`);
+  if (hasWeb(l)) {   // one button per lesson, whatever the number of parts
+    const mb = L.web.reduce((a, p) => a + (p.mb || 0), 0);
+    btns.push(`<button type="button" class="btn ghost" data-dl="${l}">${ICON.down}ڈاؤن لوڈ${L.web.length > 1 ? ` (${L.web.length} حصے)` : ""}${mb ? ` ${sizeMB(mb)}` : ""}</button>`);
+  }
+  const mins = L.minutes ? `${Math.round(L.minutes)} منٹ` : "";
+  const state = webOk(l) ? `<span class="state on">یہیں چلتی ہے</span>` : (hasWeb(l) ? "" : `<span class="state off">ابھی نہیں لگی</span>`);
+  return `<div class="rec" id="rec-${l}"><div class="rec-top"><b>${esc(L.label)}</b><span class="sub">${mins}</span>${state}</div>
+    ${btns.length ? `<div class="btns">${btns.join("")}</div>` : ""}</div>`;
+}
+function sheetAll() {
+  sheetMode = "all";
+  const anyWeb = usedLessons.some(hasWeb);
+  const hint = anyWeb && !OPUS_OK ? NO_OPUS : "کسی سبز وقت پر ٹیپ کریں تو استاد کی آواز اسی صفحے پر وہیں سے چلتی ہے۔";
+  const missing = usedLessons.filter((l) => !hasWeb(l)).length;
+  const all = filesOf(usedLessons.filter(hasWeb));
+  const mb = all.reduce((a, f) => a + (f.mb || 0), 0);
+  const dlAll = all.length > 1 ? `<div class="dlall"><div class="btns"><button type="button" class="btn" data-dl="*">${ICON.down}سب ڈاؤن لوڈ کریں</button>
+      <span class="sub">${usedLessons.filter(hasWeb).length} اسباق، ${all.length} فائلیں، کل ${sizeMB(mb)}</span></div>
+      <span class="dlstat" id="dlstat" hidden></span></div>` : "";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">ریکارڈنگز</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${hint}${missing ? ` ${missing} اسباق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔` : ""}</p>
+    ${dlAll}
+    <div>${usedLessons.map(recRow).join("")}</div>`;
+  if (dlBusy) markBusy();
+  $("backdrop").hidden = false;
+}
+function sheetOne(l, ts) {
+  sheetMode = "one";
+  const L = LES[l];
+  const why = hasWeb(l) && !OPUS_OK ? NO_OPUS : "اس سبق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">یہ حصہ ${esc(L.label)} کی ریکارڈنگ میں <span class="ltr">${ts}</span> پر ہے</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${why}</p>
+    <button type="button" class="linkbtn" data-allrecs style="margin-inline-start:0">سب ریکارڈنگز</button>`;
+  $("backdrop").hidden = false;
+  $("sheet").querySelector("[data-close]").focus();
+}
+function closeSheet() { $("backdrop").hidden = true; sheetMode = null; }
+
+// downloads: every part of a lesson, or every lesson of this kitab, one after another.
+// Phones ask once to allow several downloads from this site.
+function filesOf(ls) {
+  return ls.flatMap((l) => LES[l].web.map((p, i, all) => {
+    const ext = (p.src.match(/\.\w+$/) || [".ogg"])[0];
+    return { src: p.src, mb: p.mb, name: `${l} ${B.book}${all.length > 1 ? ` - حصہ ${i + 1}` : ""}${ext}` };
+  }));
+}
+let dlBusy = false;
+function markBusy() { $("sheet").querySelectorAll("[data-dl]").forEach((b) => { b.disabled = dlBusy; }); }
+function dlStatus(html) { const s = $("dlstat"); if (s) { s.hidden = !html; s.innerHTML = html || ""; } }
+async function runDownloads(files) {
+  if (dlBusy || !files.length) return;
+  dlBusy = true; markBusy();
+  const allow = files.length > 1 ? " براؤزر «کئی فائلیں ڈاؤن لوڈ کریں؟» پوچھے تو Allow دبائیں۔" : "";
+  for (let i = 0; i < files.length; i++) {
+    dlStatus(`فائل <span class="ltr num">${i + 1} / ${files.length}</span> ڈاؤن لوڈ کے لیے بھیجی جا رہی ہے…${allow}`);
+    const a = document.createElement("a");
+    a.href = files[i].src; a.download = files[i].name; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+  dlBusy = false; markBusy();
+  dlStatus(files.length > 1
+    ? `${files.length} فائلیں بھیج دی گئیں؛ فون کے Downloads میں دیکھیں۔ اگر کم آئیں تو براؤزر کی سیٹنگ میں اس سائٹ کو <span class="ltr">Automatic downloads</span> کی اجازت دے کر دوبارہ دبائیں۔`
+    : "");
+}
+$("recBtn").addEventListener("click", sheetAll);
+$("backdrop").addEventListener("click", (e) => {
+  if (e.target === $("backdrop") || e.target.closest("[data-close]")) closeSheet();
+  else if (e.target.closest("[data-allrecs]")) sheetAll();
+  else if (e.target.closest("[data-dl]")) {
+    const k = e.target.closest("[data-dl]").dataset.dl;
+    runDownloads(filesOf(k === "*" ? usedLessons.filter(hasWeb) : [k]));
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("backdrop").hidden) closeSheet(); });
+
+function playAt(l, ts) {
+  if (!l || !LES[l]) return;
+  const sec = secs(ts);
+  if (!webOk(l)) { sheetOne(l, ts); return; }
+  const p = webPart(l, sec), src = blobUrls[p.src] || p.src, offset = sec - p.start;
+  curPart = p;
+  closeSheet();
+  current = l; lastOffset = Math.max(0, offset);
+  $("player").hidden = false;
+  if (audio.dataset.src !== src) { audio.dataset.src = src; audio.src = src; pendingSeek = lastOffset; }
+  else if (audio.readyState >= 1) {
+    if (!blobUrls[curPart.src] && !canSeekTo(lastOffset)) { pendingSeek = lastOffset; useBlob(); return; }
+    try { audio.currentTime = lastOffset; } catch (e) {}
+  } else pendingSeek = lastOffset;
+  audio.play().catch(() => {});
+  $("now").innerHTML = `${esc(LES[l].label)} · <span class="ltr">${ts}</span>`;
+}
+function canSeekTo(o) { const r = audio.seekable; return o < 1 || (r && r.length && r.end(r.length - 1) >= o - 1); }
+audio.addEventListener("loadedmetadata", () => {
+  const on = document.querySelector("#speeds button[aria-pressed='true']");
+  if (on) audio.playbackRate = +on.dataset.rate;
+  if (pendingSeek === null) return;
+  const o = pendingSeek;
+  if (curPart && !blobUrls[curPart.src] && !canSeekTo(o)) { useBlob(); return; }
+  pendingSeek = null;
+  try { audio.currentTime = o; } catch (e) {}
+  audio.play().catch(() => {});
+});
+audio.addEventListener("error", () => useBlob());
+async function useBlob() {   // the server can't jump to the time (or the stream failed): fetch the light copy whole
+  const p = curPart;
+  if (!p || blobUrls[p.src] || triedBlob[p.src]) return;
+  triedBlob[p.src] = true;
+  const label = $("now").innerHTML;
+  $("now").textContent = "آواز لوڈ ہو رہی ہے…";
+  try {
+    const r = await fetch(p.src);
+    if (!r.ok) throw new Error(r.status);
+    blobUrls[p.src] = URL.createObjectURL(await r.blob());
+    if (curPart !== p) return;
+    audio.dataset.src = blobUrls[p.src]; audio.src = blobUrls[p.src]; pendingSeek = lastOffset;
+    audio.play().catch(() => {});
+    $("now").innerHTML = label;
+  } catch (e) { $("now").textContent = "یہ آواز نہیں چل سکی؛ انٹرنیٹ دیکھ کر دوبارہ ٹیپ کریں۔"; }
+}
+$("pclose").addEventListener("click", () => { audio.pause(); $("player").hidden = true; });
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ts]");
+  if (!b) return;
+  playAt(b.dataset.l, b.dataset.ts);
+  const card = b.closest("article.card");
+  if (card) { card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+});
+$("speeds").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-rate]");
+  if (!b) return;
+  audio.playbackRate = +b.dataset.rate;
+  document.querySelectorAll("#speeds button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+// files people picked on earlier versions of this page: free the space on their phone
+try { if (window.indexedDB) indexedDB.deleteDatabase(`${KEY}-audio`); } catch (e) {}
+try { localStorage.removeItem(`${KEY}-remember`); } catch (e) {}
+</script>
+
+</body>
+</html>
