@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>كتاب المكاتب · ہدایہ جلد ثالث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+/* One kitab of a book. Two views on one page:
+   فہرست (contents, styled like the book's own contents page: title … page) and a unit view (one bab/fasl,
+   its cards, page chips). Recordings live in a bottom sheet behind the header button. */
+:root {
+  --paper: #FDFCFB; --surface: #FFFFFF; --ink: #1F1A1B; --muted: #6E6566; --rule: #E9E3E2;
+  --matn: #A3211A; --matn-tint: #FBEDEB; --teacher: #17624C; --teacher-tint: #E3F2EC;
+  --book: #2B4B7E; --book-tint: #E8EEF8; --note: #545A68; --note-tint: #EDEEF2;
+  --ai: #8A5A00; --ai-tint: #FBF0DA; --focus: #2B4B7E;
+  --shadow: 0 1px 2px rgba(31,26,27,.05), 0 4px 16px rgba(31,26,27,.05);
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;
+  --ui: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+    --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+    --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+    --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+  --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+  --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+  --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 15px; padding-inline: 16px; padding-block: 0 110px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+[lang="ar"] { font-family: var(--arabic); }
+button, input, a.btn { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* header */
+header.top { padding-block: 14px 8px; display: grid; gap: 4px; }
+.topbar { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.homelink { color: var(--book); font-size: 13.5px; font-weight: 600; text-decoration: none; padding-block: 6px; }
+.homelink:hover { text-decoration: underline; }
+.recbtn { margin-inline-start: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--rule);
+  background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 600; }
+.recbtn svg { width: 15px; height: 15px; fill: none; stroke: var(--teacher); stroke-width: 1.7; stroke-linecap: round; }
+.recbtn:hover { border-color: var(--teacher); }
+h1 { margin: 6px 0 0; font-family: var(--arabic); font-weight: 700; color: var(--matn); font-size: clamp(36px, 8vw, 50px); line-height: 1.25; }
+.meta { color: var(--muted); font-size: 13.5px; line-height: 1.9; margin: 0; }
+.meta b { color: var(--ink); font-weight: 600; }
+
+/* contents (فہرست) */
+.tochead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 14px 4px; }
+.tochead h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); }
+form.jump { display: flex; gap: 4px; margin-inline-start: auto; }
+form.jump input { inline-size: 92px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px;
+  padding: 5px 12px; font-size: 14px; font-variant-numeric: tabular-nums; direction: ltr; text-align: center; }
+form.jump button { cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 5px 13px; font-size: 13.5px; }
+.msg { margin: 8px 0 0; color: var(--ink); background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+.msg a { color: var(--book); font-weight: 600; }
+ol.toc { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc li { border-bottom: 1px solid var(--rule); padding-block: 10px 9px; display: grid; gap: 4px; }
+.toc li.lv3 { padding-inline-start: 22px; }
+.toc a.row { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
+.toc .tt { font-family: var(--arabic); line-height: 1.6; }
+.toc li.lv1 .tt { font-size: 23px; color: var(--matn); font-weight: 700; }
+.toc li.lv2 .tt { font-size: 20px; font-weight: 700; }
+.toc li.lv3 .tt { font-size: 18.5px; }
+.toc .dots { flex: 1 1 24px; min-inline-size: 24px; border-bottom: 2px dotted var(--rule); transform: translateY(-5px); }
+.toc .pp { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc a.row:hover .tt, .toc a.row:focus-visible .tt { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.toc .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.toc .sub .n { margin-inline-end: 4px; }
+.toc .sub .none { color: var(--ai); }
+.toc .sub .exn { color: var(--matn); font-weight: 600; margin-inline-end: 4px; }
+.pmc { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.7; border-radius: 999px; padding: 0 9px; white-space: nowrap;
+  font-family: var(--ui, inherit); color: var(--matn); border: 1px solid var(--matn); background: transparent; }
+.pmc.a { color: #fff; background: var(--matn); }
+.pmc.nk { font-weight: 600; border-style: dashed; }
+.pmlegend { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.badge.paper.pmk { color: var(--matn); border-color: var(--matn); }
+.badge.paper.pmk.hot { color: #fff; background: var(--matn); }
+.badge.paper.pmk.nk { border-style: dashed; }
+.paperq.pmq { border-inline-start-color: var(--matn); background: var(--matn-tint); }
+.paperq.pmq .py { color: var(--matn); }
+.paperq.pmq .pt { font-family: var(--urdu); font-size: 15px; line-height: 2.1; }
+.toc .sub .pxn { color: var(--book); font-weight: 600; margin-inline-end: 4px; }
+a.pchip { text-decoration: none; color: var(--ink); border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 0 9px;
+  font-size: 12.5px; line-height: 1.9; font-variant-numeric: tabular-nums; }
+a.pchip:hover { border-color: var(--ink); }
+
+/* unit view */
+.ubar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); margin-inline: -16px; padding: 8px 16px 8px;
+  border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
+.ubar-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back { flex: none; cursor: pointer; text-decoration: none; color: var(--book); font-size: 13.5px; font-weight: 600; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 12px; background: var(--surface); }
+.utitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--arabic); font-size: 19px; font-weight: 700; line-height: 1.6; }
+.pbar { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.pbar::-webkit-scrollbar { display: none; }
+.pbar a { flex: none; text-decoration: none; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 13px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pbar a[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ubar form.jump input { inline-size: 70px; padding: 3px 8px; }
+.ubar form.jump button { padding: 3px 10px; }
+.ubar form.jump { flex: none; }
+body.unit h1 { font-size: 26px; margin-top: 0; }
+body.unit header .meta { display: none; }
+.uhead { padding-block: 16px 0; display: grid; gap: 2px; }
+.uhead .parent { margin: 0; font-family: var(--arabic); color: var(--muted); font-size: 16px; }
+.uhead h2 { margin: 0; font-family: var(--arabic); color: var(--matn); font-size: clamp(26px, 6vw, 32px); line-height: 1.5; }
+.uhead p.meta { margin: 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-block: 12px 0; color: var(--muted); font-size: 12.5px; align-items: center; }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.linkbtn { cursor: pointer; background: none; border: 0; color: var(--book); font-weight: 600; font-size: 13px; padding: 4px 0; margin-inline-start: auto; }
+
+main { display: grid; gap: 18px; padding-block: 14px; }
+article.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); padding: 18px 18px 14px; display: grid; gap: 12px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pg { font-size: 12.5px; font-weight: 600; color: var(--matn); background: var(--matn-tint); border-radius: 6px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.v7 { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cnum { color: var(--muted); font-size: 12.5px; }
+.badge { font-size: 12px; font-weight: 600; color: var(--book); background: var(--book-tint); border-radius: 999px; padding: 1px 9px; }
+.badge.exam { color: var(--matn); background: var(--matn-tint); border: 0; font-family: inherit; line-height: inherit; }
+button.badge.exam { cursor: pointer; }
+.badge.paper { cursor: pointer; font-family: inherit; line-height: inherit; color: var(--book); background: transparent; border: 1px solid var(--book); }
+.badge.paper.hot { color: var(--paper, #fff); background: var(--book); }
+.badge.paper[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--book-tint); }
+.paperq { border-inline-start: 3px solid var(--book); background: var(--book-tint); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.paperq ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.paperq li { display: grid; gap: 1px; }
+.paperq .py { font-size: 12px; color: var(--book); font-weight: 600; }
+.paperq .pt { font-family: var(--arabic); font-size: 17px; line-height: 1.8; }
+.paperq .psrc { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+.les { color: var(--muted); font-size: 12.5px; margin-inline-start: auto; }
+.play { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--teacher); color: var(--teacher); background: transparent;
+  border-radius: 999px; padding: 3px 11px; font-size: 13px; font-variant-numeric: tabular-nums; direction: ltr; }
+.play svg { width: 10px; height: 10px; fill: currentColor; }
+.norec-chip { margin-inline-start: auto; color: var(--ai); background: var(--ai-tint); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; }
+.label { margin: 0; font-family: var(--arabic); color: var(--book); font-size: 15px; line-height: 1.7; }
+h3.title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.7; text-wrap: balance; }
+.start { margin: 0; font-family: var(--arabic); font-size: 21px; line-height: 1.9; color: var(--matn); border-inline-start: 3px solid var(--matn); padding-inline-start: 12px; }
+.ref { margin: -4px 0 0; color: var(--book); font-size: 13px; line-height: 1.9; }
+.start-note { margin: -6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+.norec { margin: 0; background: var(--ai-tint); color: var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; line-height: 1.9; }
+.norec b { color: var(--ai); }
+.sec { display: grid; gap: 6px; }
+.sec h4 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sec li { font-family: var(--urdu); font-size: 16px; line-height: 2.35; }
+.sec.tamheed li { font-size: 16.5px; }
+.sec.masala li { font-weight: 600; }
+.srcs { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin-inline-start: 4px; }
+.chip { font-family: var(--ui); font-size: 11.5px; line-height: 1.6; border-radius: 5px; padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; border: 0; font-weight: 600; }
+.chip.u { background: var(--teacher-tint); color: var(--teacher); cursor: pointer; }
+.chip.k { background: var(--book-tint); color: var(--book); }
+.chip.s { background: var(--note-tint); color: var(--note); }
+.chip.a { background: var(--ai-tint); color: var(--ai); }
+/* in the "سب" view a card opens folded: head, title, Arabic start and the note under it; the rest behind .ctoggle */
+.ctoggle { display: none; cursor: pointer; align-items: center; gap: 6px 10px; inline-size: 100%; background: none; border: 0; border-top: 1px dashed var(--rule);
+  padding: 8px 0 2px; color: var(--book); font-weight: 600; font-size: 13.5px; text-align: start; }
+.ctoggle::before { content: "−"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+.ctoggle[aria-expanded="false"]::before { content: "+"; }
+body.allview .ctoggle { display: flex; }
+.cbody { display: grid; gap: 12px; }
+article.card.folded .cbody { display: none; }
+article.card { scroll-margin-top: 112px; }
+.dlall { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--teacher-tint); }
+.dlall .btns { align-items: center; }
+.dlall .sub { color: var(--muted); font-size: 12.5px; }
+.dlall .dlstat { font-size: 12.5px; color: var(--ink); line-height: 1.9; }
+.btn[disabled] { opacity: .55; cursor: default; }
+details.more { border-top: 1px dashed var(--rule); padding-top: 8px; }
+details.more > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--book); font-weight: 600; font-size: 13.5px; padding-block: 2px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+details.more[open] > summary::before { content: "−"; }
+details.more > summary .hint { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+details.more > .inner { display: grid; gap: 12px; padding-top: 10px; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; }
+.word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-block: 4px; border-bottom: 1px solid var(--rule); }
+.word .ar { font-family: var(--arabic); font-size: 19px; color: var(--matn); }
+.word .ur { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; flex: 1 1 auto; }
+.word .chip { font-size: 10.5px; }
+
+section.gaps { display: grid; gap: 8px; margin-block-start: 6px; border: 1px dashed var(--rule); border-radius: 12px; padding: 12px 14px; }
+section.gaps h3 { margin: 0; font-size: 14.5px; }
+section.gaps p.lead { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.glist { margin: 0; padding: 0; list-style: none; display: grid; }
+.glist li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start; padding-block: 8px; border-top: 1px solid var(--rule); }
+.glist .gp { font-size: 12px; font-weight: 600; color: var(--ai); background: var(--ai-tint); border-radius: 6px; padding: 1px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.glist .gt { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; }
+.glist .gv { grid-column: 2; color: var(--muted); font-size: 12px; }
+
+nav.unav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 18px; }
+nav.unav a { display: grid; gap: 2px; text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+nav.unav a:hover { border-color: var(--ink); }
+nav.unav .k { color: var(--muted); font-size: 12px; }
+nav.unav .t { font-family: var(--arabic); font-size: 17px; line-height: 1.6; }
+nav.unav a.next { text-align: left; grid-column: 2; }
+
+footer { margin-block-start: 28px; color: var(--muted); font-size: 13px; line-height: 2; border-top: 1px solid var(--rule); padding-block-start: 14px; }
+footer p { margin: 0 0 6px; }
+
+/* sheet */
+.backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.38); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); color: var(--ink); inline-size: 100%; max-inline-size: 600px; max-block-size: 88vh; overflow-y: auto; border-radius: 16px 16px 0 0;
+  padding: 16px 18px calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
+.sheet-head { display: flex; align-items: center; gap: 10px; }
+.sheet h3 { margin: 0; font-size: 17px; line-height: 1.7; }
+.sheet .x { margin-inline-start: auto; cursor: pointer; border: 1px solid var(--rule); background: transparent; color: var(--ink); border-radius: 999px; inline-size: 34px; block-size: 34px; font-size: 18px; line-height: 1; }
+.sheet p { margin: 0; font-size: 13.5px; line-height: 1.95; color: var(--muted); }
+.sheet p b { color: var(--ink); }
+.rec { display: grid; gap: 6px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.rec-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rec-top b { font-size: 14.5px; }
+.rec-top .sub { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.state { font-size: 12px; font-weight: 600; border-radius: 5px; padding: 0 7px; }
+.state.on { color: var(--teacher); background: var(--teacher-tint); }
+.state.off { color: var(--muted); border: 1px solid var(--rule); }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--teacher);
+  background: var(--teacher); color: var(--surface); font-weight: 600; font-size: 13.5px; line-height: 1.6; }
+.btn.ghost { background: transparent; color: var(--teacher); }
+.btn svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+
+/* player */
+.player { position: fixed; inset-inline: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--rule); padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; justify-content: center; }
+.player audio { flex: 1 1 280px; max-width: 520px; height: 36px; }
+.speeds { display: flex; gap: 4px; direction: ltr; }
+.speeds button, .pclose { cursor: pointer; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 3px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.speeds button[aria-pressed="true"] { background: var(--teacher); color: var(--surface); border-color: var(--teacher); }
+.now { font-size: 12.5px; color: var(--muted); }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--teacher); } to { box-shadow: var(--shadow); } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+@media (max-width: 460px) {
+  article.card { padding: 14px 14px 10px; }
+  .start { font-size: 19px; }
+  .sec li { font-size: 15.5px; }
+  .toc li.lv3 { padding-inline-start: 14px; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap" dir="rtl" lang="ur">
+  <header class="top">
+    <div class="topbar">
+      <a class="homelink" id="homeLink" href="./" hidden></a>
+      <button type="button" class="recbtn" id="recBtn" aria-haspopup="dialog">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2"/><path d="M2.5 10h2v4h-2zM11.5 10h2v4h-2z"/></svg><span>ریکارڈنگز</span>
+      </button>
+    </div>
+    <h1 lang="ar" id="kitab"></h1>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <section id="tocView">
+    <div class="tochead">
+      <h2>فہرست</h2>
+      <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ نمبر" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form>
+    </div>
+    <p class="msg" id="tocMsg" hidden></p>
+    <ol class="toc" id="toc"></ol>
+  </section>
+
+  <section id="unitView" hidden>
+    <div class="ubar">
+      <div class="ubar-top"><a class="back" href="#">فہرست</a><span class="utitle" lang="ar" id="ubarTitle"></span>
+        <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form></div>
+      <nav class="pbar" id="pbar" aria-label="صفحات"></nav>
+    </div>
+    <div class="uhead">
+      <p class="parent" lang="ar" id="uParent"></p>
+      <h2 lang="ar" id="uTitle"></h2>
+      <p class="meta" id="uMeta"></p>
+    </div>
+    <p class="msg" id="uMsg" hidden></p>
+    <div class="legend" id="legend" aria-label="ماخذ کی علامتیں">
+      <span class="lg" data-t="u"><span class="chip u">استاد</span><span>ریکارڈنگ کا وقت</span></span>
+      <span class="lg" data-t="k"><span class="chip k">کتاب ص</span><span>متن</span></span>
+      <span class="lg" data-t="s"><span class="chip s">شرح</span><span>حاشیہ یا بین السطور</span></span>
+      <span class="lg" data-t="a"><span class="chip a">AI</span><span>خود جانچیں</span></span>
+      <button type="button" class="linkbtn" id="toggleAll" aria-pressed="false">سب تفصیل کھولیں</button>
+    </div>
+    <main id="cards"></main>
+    <section class="gaps" id="gaps" hidden>
+      <h3 id="gapsTitle"></h3>
+      <p class="lead" id="gapsLead"></p>
+      <ul class="glist" id="gapList"></ul>
+    </section>
+    <nav class="unav" id="unav" aria-label="پچھلا اور اگلا حصہ"></nav>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="backdrop" id="backdrop" dir="rtl" lang="ur" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+</div>
+
+<div class="player" id="player" dir="rtl" lang="ur" hidden>
+  <audio id="audio" controls preload="metadata"></audio>
+  <div class="speeds" id="speeds" role="group" aria-label="رفتار">
+    <button type="button" data-rate="1" aria-pressed="true">1×</button>
+    <button type="button" data-rate="1.25" aria-pressed="false">1.25×</button>
+    <button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
+  </div>
+  <span class="now" id="now"></span>
+  <button type="button" class="pclose" id="pclose" aria-label="آواز بند کریں">✕</button>
+</div>
+
+<script>
+const DATA = {"book": {"book": "ہدایہ جلد ثالث", "kitab": "كتاب المكاتب", "from": 1457, "to": 1483, "unit": "کارڈ", "unitOne": "کارڈ"}, "home": "./", "homeLabel": "ہدایہ جلد ثالث", "store": "h3", "lessons": {}, "units": [{"key": "u0", "level": 1, "title": "كتاب المكاتب", "page": 1457, "page_to": 1458}, {"key": "u1", "level": 3, "title": "فصل في الكتابة الفاسدة", "page": 1459, "page_to": 1462}, {"key": "u2", "level": 2, "title": "باب ما يجوز للمكاتب أن يفعله", "page": 1463, "page_to": 1465}, {"key": "u3", "level": 3, "title": "فصل فيمن يدخل في الكتابة تبعا", "page": 1466, "page_to": 1467}, {"key": "u4", "level": 3, "title": "فصل: وإذا ولدت المكاتبة من المولى", "page": 1468, "page_to": 1471}, {"key": "u5", "level": 2, "title": "باب من يكاتب عن العبد", "page": 1472, "page_to": 1473}, {"key": "u6", "level": 2, "title": "باب كتابة العبد المشترك", "page": 1474, "page_to": 1477}, {"key": "u7", "level": 2, "title": "باب موت المكاتب وعجزه وموت المولى", "page": 1478, "page_to": 1483}], "cards": [{"unit": "u0", "pages": [1457], "lesson": null, "ts": null, "label": null, "title": "کتابت جائز ہے، اور «فكاتبوهم» کا حکم وجوب کا نہیں، استحباب کا ہے (صحیح)؛ «خیر» کا مطلب؛ غلام کا قبول کرنا شرط", "start": "قال: وإذا كاتب المولى عبده أو أمته على مال شرطه عليه", "start_note": "«كتاب المكاتب» کا آغاز (بشریٰ ج٦ ص 338)۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 338–339", "tamheed": [{"x": "مثال: زید اپنے غلام سے کہتا ہے: مجھے ہزار درہم کما کر دے دو تو تم آزاد ہو۔ غلام کہتا ہے: منظور ہے۔ یہ معاملہ «کتابت» ہے اور اب یہ غلام «مکاتب» ہے۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مولیٰ نے اپنے غلام یا باندی سے کسی مال کی شرط پر کتابت کی اور غلام نے قبول کر لیا: وہ مکاتب ہو گیا۔", "s": [{"t": "k", "v": "1457"}]}, {"x": "کتابت کرنا واجب نہیں، مستحب ہے؛ یہی صحیح ہے۔", "s": [{"t": "k", "v": "1457"}]}, {"x": "غلام سے آزادی کے بعد مسلمانوں کو نقصان پہنچنے کا اندیشہ ہو تو افضل یہ ہے کہ کتابت نہ کرے؛ کر لی تو صحیح ہے۔", "s": [{"t": "k", "v": "1457"}]}], "dalil": [{"x": "جواز کی دلیل: ﴿فَكَاتِبُوهُمْ إِنْ عَلِمْتُمْ فِيهِمْ خَيْرًا﴾۔ فقہاء کا اجماع ہے کہ یہ حکم وجوب کے لیے نہیں۔", "s": [{"t": "k", "v": "1457"}]}, {"x": "اباحت کے لیے کیوں نہیں؟ کیونکہ مباح تو اس شرط (خیر جاننے) کے بغیر بھی ہے، تو شرط بے فائدہ ہو جائے گی۔ استحباب اس شرط پر معلق ہے۔", "s": [{"t": "k", "v": "1457"}]}, {"x": "قبول کی شرط اس لیے ہے کہ غلام پر مال لازم ہو رہا ہے، تو اس کا اپنے ذمے لینا ضروری ہے۔", "s": [{"t": "k", "v": "1457"}]}], "ikhtilaf": [], "faida": [{"x": "آیت میں «خیر» سے مراد (ایک قول پر): وہ آزادی کے بعد مسلمانوں کو نقصان نہ پہنچائے۔ متن نے اسے «على ما قيل» کہہ کر نقل کیا ہے۔", "s": [{"t": "k", "v": "1457"}]}], "lughat": [{"ar": "كاتب عبدَه", "ur": "غلام سے مال کے بدلے آزادی کا معاملہ کیا", "s": [{"t": "a", "v": ""}]}, {"ar": "أمر إيجاب / أمر ندب", "ur": "واجب کرنے والا حکم / مستحب بتانے والا حکم", "s": [{"t": "a", "v": ""}]}, {"ar": "إلغاء الشرط", "ur": "شرط کو بے فائدہ کر دینا", "s": [{"t": "a", "v": ""}]}, {"ar": "التزام", "ur": "اپنے ذمے لینا", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1457], "lesson": null, "ts": null, "label": null, "title": "مکاتب پورا بدل ادا کرنے پر ہی آزاد ہوگا (ایک درہم بھی باقی ہو تو غلام)؛ «ادا کیا تو آزاد» کہنا ضروری نہیں؛ بدل میں سے کچھ چھوڑنا واجب نہیں", "start": "ولا يعتق إلا بأداء كلِّ البدل", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 339–340", "tamheed": [{"x": "بدل ہزار درہم تھا، غلام نے نو سو نوے دے دیے۔ کیا وہ اتنے حصے کا آزاد ہو گیا؟ اور کیا مولیٰ پر لازم ہے کہ آخر میں کچھ چھوڑ دے؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مکاتب پورا بدل ادا کیے بغیر آزاد نہیں ہوتا۔", "s": [{"t": "k", "v": "1457"}]}, {"x": "بدل ادا کر دے تو آزاد ہو جائے گا، اگرچہ مولیٰ نے یہ نہ کہا ہو کہ «جب تم یہ ادا کرو تو تم آزاد ہو»۔", "s": [{"t": "k", "v": "1457"}]}, {"x": "بدل میں سے کچھ کم کرنا مولیٰ پر واجب نہیں (حاشیہ: بلکہ مستحب ہے)۔", "s": [{"t": "k", "v": "1457"}, {"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "dalil": [{"x": "حدیث: «جس غلام سے سو دینار پر کتابت ہوئی اور اس نے دس دینار کے سوا سب ادا کر دیے، وہ غلام ہے»؛ اور: «المكاتب عبد ما بقي عليه درهم»۔", "s": [{"t": "k", "v": "1457"}, {"t": "s", "v": "نصب الراية ٤/١٤٢"}]}, {"x": "صراحت ضروری نہیں: عقد کا حکم صراحت کے بغیر ثابت ہو جاتا ہے، جیسے بیع میں (بائع کو یہ کہنا نہیں پڑتا کہ ثمن دو گے تو مبیع تمہاری)۔", "s": [{"t": "k", "v": "1457"}, {"t": "s", "v": "البناية ١٣/١٦٧"}]}, {"x": "کمی واجب نہیں: یہ بیع کی طرح عقدِ معاوضہ ہے، اور بیع میں ثمن گھٹانا واجب نہیں۔", "s": [{"t": "k", "v": "1457"}, {"t": "s", "v": "البناية ١٣/١٧٠"}]}], "ikhtilaf": [{"x": "آزادی کے وقت میں صحابہ کا اختلاف ہے؛ مصنف نے حضرت زید بن ثابت کا قول لیا (پورا بدل ادا ہونے تک غلام)۔ حضرت علی: جتنا ادا کیا اتنا آزاد۔ حضرت ابن مسعود: اپنی قیمت کے برابر ادا کر دے تو آزاد، باقی قرض۔ حضرت ابن عباس: عقد ہی سے آزاد، بدل قرض۔", "s": [{"t": "k", "v": "1457"}, {"t": "s", "v": "الكفاية ٨/٩٥"}]}, {"x": "امام شافعی: جب تک مولیٰ یہ نہ کہے کہ «ادا کرو تو آزاد ہو»، ادائیگی سے آزاد نہیں ہوگا۔", "s": [{"t": "s", "v": "البناية ١٣/١٦٦"}]}, {"x": "امام شافعی: بدل کا چوتھائی چھوڑنا واجب ہے، دلیل ﴿وَآتُوهُمْ مِنْ مَالِ اللَّهِ الَّذِي آتَاكُمْ﴾۔ جواب: «ایتاء» (دینا) مالک بنانے کو بتاتا ہے، اور یہ صدقہ دینے میں ہے، گھٹانے میں نہیں۔", "s": [{"t": "s", "v": "الكفاية ٨/٩٦–٩٧"}]}], "faida": [{"x": "حضرت زید کا قول اس لیے لیا کہ اوپر کی حدیثیں اس کی تائید کرتی ہیں۔", "s": [{"t": "s", "v": "البناية"}]}], "lughat": [{"ar": "البدل", "ur": "وہ مال جس پر کتابت ہوئی (بدلِ کتابت)", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"ar": "موجَب العقد", "ur": "عقد کا لازمی حکم", "s": [{"t": "a", "v": ""}]}, {"ar": "حطّ شيء", "ur": "کچھ گھٹا دینا، چھوڑ دینا", "s": [{"t": "a", "v": ""}]}, {"ar": "غريم", "ur": "قرض خواہ (حاشیے میں مولیٰ کے لیے آیا)", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1457, 1458], "lesson": null, "ts": null, "label": null, "title": "بدلِ کتابت نقد، ادھار اور قسطوں میں، تینوں طرح جائز؛ امام شافعی کے ہاں نقد ناجائز؛ بیعِ سلم سے فرق", "start": "قال: ويجوز أن يشترط المالَ حالّاً، ويجوز مؤجَّلاً ومنجَّماً", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 340–341", "tamheed": [{"x": "زید غلام سے کہتا ہے: ہزار درہم ابھی دو۔ غلام کے پاس تو کچھ بھی نہیں تھا، کل تک وہ خود مملوک تھا۔ کیا ایسی نقد کتابت صحیح ہوگی؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "بدل نقد شرط کرنا جائز ہے؛ ادھار اور قسطوں میں بھی جائز ہے۔", "s": [{"t": "k", "v": "1457"}]}, {"x": "نقد کتابت میں مکاتب جوں ہی ادائیگی سے رکا، غلامی میں لوٹا دیا جائے گا۔ حاشیہ: باہمی رضامندی سے یا قاضی کے فیصلے سے۔", "s": [{"t": "k", "v": "1457–1458"}, {"t": "s", "v": "البناية ١٣/١٧٤"}]}], "dalil": [{"x": "آیت ﴿فَكَاتِبُوهُمْ﴾ میں قسطوں کی شرط نہیں۔ حاشیہ: مہلت کی شرط لگانا نص پر زیادتی ہے۔", "s": [{"t": "k", "v": "1457"}, {"t": "s", "v": "الكفاية ٨/٩٧"}]}, {"x": "یہ عقدِ معاوضہ ہے اور بدل «معقود بہ» ہے، تو بیع کے ثمن کی طرح ہے: ثمن پر پہلے سے قدرت شرط نہیں۔", "s": [{"t": "k", "v": "1457"}, {"t": "k", "v": "1457–1458"}]}, {"x": "کتابت کی بنیاد نرمی پر ہے، تو ظاہر یہی ہے کہ مولیٰ خود مہلت دے گا۔", "s": [{"t": "k", "v": "1457–1458"}]}], "ikhtilaf": [{"x": "امام شافعی: نقد جائز نہیں، کم از کم دو قسطیں ضروری ہیں؛ کیونکہ غلام تھوڑے وقت میں ادائیگی سے عاجز ہے، غلامی کی وجہ سے پہلے مالک بننے کا اہل ہی نہیں تھا۔", "s": [{"t": "k", "v": "1457"}]}, {"x": "ان کے ہاں سلم (نقد) جائز ہے: مسلم الیہ مالک بننے کا اہل ہے، قدرت کا احتمال موجود ہے، اور عقد پر آمادہ ہونا قدرت کی دلیل ہے۔", "s": [{"t": "k", "v": "1457"}, {"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"x": "ہمارا جواب: سلم میں مسلم فیہ «معقود علیہ» ہے، اس پر قدرت ضروری ہے؛ اور سلم کی بنیاد سختی (بھاؤ تاؤ) پر ہے، وہاں مہلت کی توقع نہیں۔", "s": [{"t": "k", "v": "1457–1458"}]}], "faida": [{"x": "غلام نقد بدل قرض لے کر یا کسی سے ہبہ مانگ کر عقد کے فوراً بعد حاصل کر سکتا ہے۔", "s": [{"t": "s", "v": "رد المحتار عن الإتقاني"}]}, {"x": "معقود علیہ کا موجود ہونا ضروری ہے، معقود بہ کا نہیں؛ اس پر اجماع ہے کہ جس کے پاس ثمن نہ ہو وہ بھی خرید سکتا ہے۔", "s": [{"t": "s", "v": "البناية ١٣/١٧٣"}]}], "lughat": [{"ar": "حالّاً", "ur": "نقد، فوراً", "s": [{"t": "s", "v": "رد المحتار عن الإتقاني"}]}, {"ar": "مؤجّلاً", "ur": "مدت مقرر کر کے", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"ar": "منجّماً", "ur": "قسطوں میں", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"ar": "المساهلة / المضايقة", "ur": "نرمی / سختی", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1458], "lesson": null, "ts": null, "label": null, "title": "نابالغ غلام خرید و فروخت سمجھتا ہو تو اس کی کتابت جائز، نہ سمجھتا ہو تو عقد ہی نہیں ہوتا (کوئی اور ادا کرے تو بھی آزاد نہیں)", "start": "قال: وتجوز كتابةُ العبدِ الصغيرِ إذا كان يَعْقِلُ البيعَ والشراءَ", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 341–342", "tamheed": [{"x": "کتابت کے لیے غلام کا قبول ضروری ہے۔ تو نو دس سال کا سمجھ دار بچہ قبول کرے تو؟ اور تین سال کا بچہ ہو تو؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "نابالغ غلام خرید و فروخت کو سمجھتا ہو: اس کی کتابت جائز ہے۔", "s": [{"t": "k", "v": "1458"}]}, {"x": "نہ سمجھتا ہو: جائز نہیں، عقد منعقد ہی نہیں ہوتا۔ کوئی دوسرا اس کی طرف سے بدل ادا کر دے تب بھی آزاد نہیں ہوگا، اور دینے والا اپنا مال واپس لے گا۔", "s": [{"t": "k", "v": "1458"}, {"t": "k", "v": "1458"}]}], "dalil": [{"x": "سمجھ دار بچہ قبول کرنے کا اہل ہے، تو ایجاب و قبول پایا گیا؛ اور یہ تصرف اس کے حق میں فائدہ مند ہے۔", "s": [{"t": "k", "v": "1458"}]}, {"x": "ناسمجھ کی طرف سے قبول ہو ہی نہیں سکتا، اور قبول کے بغیر عقد نہیں ہوتا۔", "s": [{"t": "k", "v": "1458"}, {"t": "k", "v": "1458"}, {"t": "s", "v": "البناية ١٣/١٧٥"}]}], "ikhtilaf": [{"x": "امام شافعی اس کے خلاف ہیں۔ یہ اختلاف بچے کو تجارت کی اجازت دینے کے مسئلے پر مبنی ہے: ان کے ہاں بچہ تصرف کا اہل نہیں، ہمارے ہاں سمجھ دار ہو تو اہل ہے۔", "s": [{"t": "k", "v": "1458"}, {"t": "s", "v": "العناية ٨/٩٧"}]}], "faida": [{"x": "سمجھ کی پہچان: اسے معلوم ہو کہ خریدنے سے چیز آتی ہے اور بیچنے سے جاتی ہے۔ بچہ پیسے دے کر حلوا لے، پھر رو کر پیسے بھی واپس مانگے تو ناسمجھ ہے؛ نہ مانگے تو سمجھ دار۔", "s": [{"t": "s", "v": "البناية"}]}, {"x": "شرح الطحاوی: ناسمجھ کی طرف سے کوئی شخص قبول کر لے تو جائز ہے، بچے کی سمجھ آنے تک موقوف رہے گا، اور وہ قبول کرنے والا ادا کر دے تو آزاد ہو جائے گا۔", "s": [{"t": "s", "v": "البناية ١٣/١٧٤"}]}], "lughat": [{"ar": "يعقل البيع والشراء", "ur": "خرید و فروخت کو سمجھتا ہو", "s": [{"t": "a", "v": ""}]}, {"ar": "إذن الصبي في التجارة", "ur": "بچے کو تجارت کی اجازت دینا", "s": [{"t": "a", "v": ""}]}, {"ar": "يسترد ما دفع", "ur": "جو دیا تھا واپس لے گا", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1458], "lesson": null, "ts": null, "label": null, "title": "لفظِ «کتابت» کے بغیر کتابت: «میں نے تم پر ہزار مقرر کیے، قسطوں میں دو…»؛ «ہر مہینے سو کر کے ہزار دو تو آزاد»: ابو سلیمان اور ابو حفص کے نسخوں کا فرق", "start": "قال: ومن قال لعبده: جعلتُ عليك ألْفاً تؤديها إليَّ نجوماً", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 342", "tamheed": [{"x": "زید نے «کتابت» کا لفظ نہیں کہا، مگر بات وہی کہی۔ دیکھنا یہ ہے کہ یہ کتابت ہے یا صرف آزادی کو ایک شرط سے لٹکانا (تعلیق)؛ دونوں کے احکام الگ ہیں۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "«میں نے تم پر ہزار مقرر کیے جو تم مجھے قسطوں میں دو گے، پہلی قسط یہ، آخری یہ؛ ادا کر دو تو آزاد، عاجز رہے تو غلام»: یہ کتابت ہے۔", "s": [{"t": "k", "v": "1458"}]}, {"x": "«جب تم مجھے ہزار دو، ہر مہینے سو، تو تم آزاد ہو»: ابو سلیمان کی روایت میں کتابت ہے؛ ابو حفص کے نسخوں میں کتابت نہیں (تعلیق ہے)۔", "s": [{"t": "k", "v": "1458"}]}], "dalil": [{"x": "پہلی صورت: اس نے کتابت کی پوری تفسیر بیان کر دی۔", "s": [{"t": "k", "v": "1458"}]}, {"x": "ابو سلیمان: قسطیں بنانا بتاتا ہے کہ مال واجب ہے، اور (غلام پر مولیٰ کا مال) کتابت ہی سے واجب ہوتا ہے۔", "s": [{"t": "k", "v": "1458"}, {"t": "s", "v": "الكفاية ٨/٩٨"}]}, {"x": "ابو حفص: یہ ایسے ہی ہے جیسے ایک بار کی ادائیگی پر آزادی معلق کرے («ہزار دو تو آزاد»)، اور وہ تعلیق ہے۔", "s": [{"t": "k", "v": "1458"}, {"t": "s", "v": "البناية ١٣/١٧٦"}]}], "ikhtilaf": [], "faida": [{"x": "فخر الاسلام کے نزدیک ابو حفص کی روایت (کتابت نہیں) اصح ہے۔", "s": [{"t": "s", "v": "البناية"}]}, {"x": "روایتوں کا عملی فرق: غلام ہزار ایک ہی بار دے دے تو ابو حفص کی روایت پر آزاد نہیں (شرط ہر مہینے سو کی تھی)، دوسری روایت پر آزاد ہے (بدل ادا ہو گیا)۔", "s": [{"t": "s", "v": "البناية ١٣/١٧٦"}]}, {"x": "کتابت اور تعلیق کا فرق: مکاتب کو بیچنا جائز نہیں، کتابت باہمی رضامندی سے ختم ہو سکتی ہے، اور کچھ بدل ادا کر دیا ہو تو وہ کفارے میں کام نہیں آتا۔ مال پر معلق آزادی میں یہ احکام الٹے ہیں۔", "s": [{"t": "s", "v": "الكفاية"}]}, {"x": "«ادا کرو تو آزاد ہو» کہنا پہلی صورت میں ضروری ہے، کیونکہ «میں نے تم پر مقرر کیا» میں روز کی آمدنی (ضریبہ) کا بھی احتمال ہے۔ «عاجز رہے تو غلام» کہنا ضروری نہیں۔", "s": [{"t": "s", "v": "الكفاية ٨/٩٨"}]}], "lughat": [{"ar": "نجوم (نجم کی جمع)", "ur": "قسطیں", "s": [{"t": "a", "v": ""}]}, {"ar": "رقيق", "ur": "غلام", "s": [{"t": "a", "v": ""}]}, {"ar": "التنجيم", "ur": "قسطیں مقرر کرنا", "s": [{"t": "a", "v": ""}]}, {"ar": "الضريبة", "ur": "وہ آمدنی جو مولیٰ غلام پر روزانہ یا ماہانہ مقرر کرے", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1458], "lesson": null, "ts": null, "label": null, "title": "کتابت کا اثر: مکاتب مولیٰ کے قبضے سے نکل جاتا ہے، ملکیت سے نہیں؛ مولیٰ اسے آزاد کر دے تو آزاد اور بدل ساقط", "start": "قال: وإذا صحَّتِ الكتابةُ: خرج المكاتبُ عن يدِ المولى", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 342–343", "tamheed": [{"x": "کتابت ہو گئی، بدل ابھی ادا نہیں ہوا۔ مکاتب بازار جائے، سفر کرے، کمائے: کیا مولیٰ روک سکتا ہے؟ اور کیا مولیٰ اب بھی اسے آزاد کر سکتا ہے؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "کتابت صحیح ہوتے ہی مکاتب مولیٰ کے قبضے (ید) سے نکل گیا، مگر اس کی ملکیت سے نہیں نکلا۔", "s": [{"t": "k", "v": "1458"}, {"t": "k", "v": "1458"}]}, {"x": "اس لیے وہ خرید و فروخت اور سفر کا مالک ہے، چاہے مولیٰ منع کرے۔", "s": [{"t": "k", "v": "1458"}]}, {"x": "مولیٰ اسے آزاد کر دے تو آزاد ہو جائے گا، اور بدلِ کتابت ساقط ہو جائے گا۔", "s": [{"t": "k", "v": "1458"}]}], "dalil": [{"x": "قبضے سے نکلنے کی دلیل: کتابت کے معنی ملانے کے ہیں؛ مکاتب قبضے کی مالکیت (ابھی حاصل) کو اپنی ذات کی مالکیت (ادائیگی پر حاصل) سے ملاتا ہے۔ نیز کتابت کا مقصد ادائیگی ہے، جو قبضے کے بغیر نہیں ہو سکتی۔", "s": [{"t": "k", "v": "1458"}, {"t": "s", "v": "البناية"}]}, {"x": "ملک سے نہ نکلنے کی دلیل: حدیث «المكاتب عبد ما بقي عليه درهم»۔", "s": [{"t": "k", "v": "1458"}, {"t": "s", "v": "الكفاية ٨/٩٩"}]}, {"x": "دوسری دلیل: معاوضے کی بنیاد برابری پر ہے۔ فوراً آزاد ہو جائے تو برابری نہیں رہتی؛ دیر سے ہو تو رہتی ہے: غلام کو ایک طرح کی مالکیت (قبضے کی) ملی، اور مولیٰ کو اس کے ذمے ایک طرح کا حق ملا۔", "s": [{"t": "k", "v": "1458"}, {"t": "s", "v": "العناية ٨/٩٩"}]}, {"x": "آزاد کرنا اس لیے صحیح ہے کہ مولیٰ ابھی اس کی گردن کا مالک ہے۔ بدل اس لیے ساقط کہ غلام نے اسے آزادی کے مقابلے میں قبول کیا تھا، اور آزادی اس کے بغیر مل گئی۔", "s": [{"t": "k", "v": "1458"}]}], "ikhtilaf": [], "faida": [{"x": "دونوں حق کمزور ہیں: غلام کی مالکیت عاجز ہونے پر ختم ہو جاتی ہے؛ اور مولیٰ کا حق «من وجه» ہے، کیونکہ مولیٰ کا اپنے غلام پر قرض اصل میں نہیں ہوتا۔ اسی لیے بدلِ کتابت کی کفالت صحیح نہیں۔", "s": [{"t": "s", "v": "العناية ٨/٩٩"}, {"t": "s", "v": "البناية ١٣/١٧٧"}]}], "lughat": [{"ar": "يد", "ur": "قبضہ، تصرف کا اختیار", "s": [{"t": "a", "v": ""}]}, {"ar": "الضمّ", "ur": "ملانا (کتابت کا لغوی معنی)", "s": [{"t": "k", "v": "1458"}, {"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"ar": "تنجُّز العتق", "ur": "آزادی کا فوراً واقع ہو جانا", "s": [{"t": "a", "v": ""}]}, {"ar": "لتحقيق مقصود الكتابة", "ur": "کتابت کا مقصد پورا کرنے کے لیے", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1458], "lesson": null, "ts": null, "label": null, "title": "مولیٰ مکاتبہ سے وطی کرے تو عُقر لازم؛ اس پر یا اس کے بچے پر جنایت کرے یا اس کا مال تلف کرے تو ضامن: مولیٰ اس کے حق میں اجنبی کی طرح", "start": "قال: وإذا وطئ المولى مكاتبته: لزمه العُقْرُ", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 343–344", "tamheed": [{"x": "باندی اب بھی مولیٰ کی ملکیت ہے، مگر اپنی ذات اور کمائی پر قبضہ اس کا اپنا ہے۔ مولیٰ اسے نقصان پہنچائے تو کیا اپنی ہی مملوکہ کا تاوان دے گا؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مولیٰ نے اپنی مکاتبہ سے وطی کی: اس پر عُقر لازم ہے۔", "s": [{"t": "k", "v": "1458"}]}, {"x": "اس پر یا اس کے بچے پر جنایت کی: جنایت کا بدل لازم ہے۔", "s": [{"t": "k", "v": "1458"}, {"t": "k", "v": "1458"}]}, {"x": "اس کا مال تلف کیا: تاوان دے گا۔", "s": [{"t": "k", "v": "1458"}]}], "dalil": [{"x": "مکاتبہ اپنے اجزاء کی خود زیادہ حق دار ہو گئی، تاکہ کتابت کا مقصد حاصل ہو: مولیٰ کو بدل ملے اور اسے آزادی۔ اور بضع کے منافع اجزاء اور اعیان کے حکم میں ہیں۔", "s": [{"t": "k", "v": "1458"}]}, {"x": "مولیٰ اس کی کمائی اور ذات کے حق میں اجنبی کی طرح ہے۔ ایسا نہ مانیں تو مولیٰ اس کا مال تلف کر دے گا اور عقد کی غرض حاصل نہ ہو سکے گی۔", "s": [{"t": "k", "v": "1458"}]}], "ikhtilaf": [], "faida": [{"x": "کئی بار وطی کی ہو تب بھی ایک ہی عقر لازم ہے۔", "s": [{"t": "s", "v": "رد المحتار"}]}, {"x": "عُقر کی مقدار: آزاد عورت میں مہرِ مثل؛ باندی میں کنواری ہو تو قیمت کا دسواں، ثیبہ ہو تو بیسواں حصہ (الجوہرہ)۔ دوسرا قول (مختار): ایسی باندی کا جتنے مہر پر نکاح ہوتا ہے، وہ۔", "s": [{"t": "s", "v": "رد المحتار"}]}], "lughat": [{"ar": "العُقر", "ur": "وطی کا بدل، مہر", "s": [{"t": "s", "v": "رد المحتار"}]}, {"ar": "توسّلاً إلى", "ur": "تک پہنچنے کے لیے", "s": [{"t": "a", "v": ""}]}, {"ar": "منافع البُضع", "ur": "ہم بستری کے منافع", "s": [{"t": "a", "v": ""}]}, {"ar": "أكساب", "ur": "کمائیاں", "s": [{"t": "a", "v": ""}]}, {"ar": "الغرض المبتغى", "ur": "مطلوب مقصد (اس کے لیے آزادی، مولیٰ کے لیے مال)", "s": [{"t": "s", "v": "البناية ١٣/١٧٨"}]}]}, {"unit": "u1", "pages": [1459], "lesson": null, "ts": null, "label": null, "title": "کتابتِ فاسدہ: مسلمان اپنے غلام سے شراب یا خنزیر پر، یا خود غلام کی قیمت پر کتابت کرے", "start": "قال: وإذا كاتب المسلمُ عَبده على خمرٍ أو خنزيرٍ، أو على قيمته", "start_note": "«فصل في الكتابة الفاسدة» (بشریٰ ج٦ ص 344)۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 344", "tamheed": [{"x": "پہلے صحیح کتابت کا بیان تھا؛ فاسد کا درجہ اس سے کم ہے، اس لیے بعد میں آئی۔", "s": [{"t": "s", "v": "نتائج الأفكار ٨/٩٩"}]}, {"x": "اس فصل میں ہر صورت پر دو الگ سوال پوچھیں: عقد صحیح ہے یا فاسد؟ اور فاسد ہو تو غلام کس چیز کے ادا کرنے سے آزاد ہوگا؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مسلمان نے اپنے غلام سے شراب یا خنزیر پر کتابت کی: فاسد۔", "s": [{"t": "k", "v": "1459"}]}, {"x": "خود غلام کی قیمت پر کتابت کی («میں نے تمہاری قیمت پر تم سے کتابت کی»): فاسد۔", "s": [{"t": "k", "v": "1459"}, {"t": "s", "v": "البناية"}]}], "dalil": [{"x": "شراب اور خنزیر: مسلمان ان کا حق دار نہیں بنتا، کیونکہ اس کے حق میں یہ مال (متقوم) نہیں، تو بدل نہیں بن سکتے۔", "s": [{"t": "k", "v": "1459"}, {"t": "s", "v": "الكفاية ٨/١٠٠"}]}, {"x": "قیمت: اس کی مقدار، جنس اور وصف تینوں معلوم نہیں (سو یا دو سو؟ سونا یا چاندی؟ عمدہ یا گھٹیا؟)، تو جہالت بہت زیادہ ہے؛ جیسے مطلق کپڑے یا جانور پر کتابت کرے۔", "s": [{"t": "k", "v": "1459"}, {"t": "s", "v": "البناية"}, {"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"x": "قیمت کی دوسری دلیل: عقدِ فاسد کا حکم ہی یہ ہے کہ قیمت واجب ہو؛ تو قیمت کی صراحت کرنا عقدِ فاسد کے حکم کی صراحت ہے۔", "s": [{"t": "k", "v": "1459"}, {"t": "s", "v": "البناية ١٣/١٧٩"}]}], "ikhtilaf": [], "faida": [{"x": "متن نے شراب اور خنزیر دونوں کو «الأول» (ایک) کہا، کیونکہ فساد کی وجہ ایک ہے: مسلمان کے حق میں مالیت نہ ہونا۔", "s": [{"t": "s", "v": "الكفاية ٨/١٠٠"}]}], "lughat": [{"ar": "لا يستحقه المسلم", "ur": "مسلمان اس کا حق دار نہیں بنتا", "s": [{"t": "a", "v": ""}]}, {"ar": "تفاحشت الجهالة", "ur": "جہالت بہت بڑھ گئی", "s": [{"t": "a", "v": ""}]}, {"ar": "تنصيص", "ur": "صراحت سے بیان کرنا", "s": [{"t": "a", "v": ""}]}, {"ar": "موجَب العقد الفاسد", "ur": "عقدِ فاسد کا حکم (قیمت کا واجب ہونا)", "s": [{"t": "k", "v": "1459"}]}]}, {"unit": "u1", "pages": [1459], "lesson": null, "ts": null, "label": null, "title": "شراب پر کتابتِ فاسدہ میں غلام نے شراب ہی دے دی تو آزاد (ظاہر الروایہ)؛ امام زفر، امام ابو یوسف اور امام ابو حنیفہ کی روایات؛ مردار اور خون سے فرق", "start": "قال: فإن أدى الخمرَ: عتق", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 345–346", "tamheed": [{"x": "عقد فاسد تھا، مگر غلام نے وہی مٹکا شراب لا کر دے دیا جو طے ہوا تھا۔ آزاد ہوا یا نہیں؟ اور اگر شراب کی جگہ مردار طے ہوا ہوتا تو؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "غلام نے شراب (یا خنزیر) ادا کر دی: آزاد ہو گیا۔ ظاہر الروایہ میں کوئی تفصیل نہیں: مولیٰ نے «ادا کرو تو آزاد ہو» کہا ہو یا نہ کہا ہو۔", "s": [{"t": "k", "v": "1459"}, {"t": "s", "v": "العناية"}]}, {"x": "مردار یا خون پر کتابت کی: وہ ادا کرنے سے آزاد نہیں ہوگا، الا یہ کہ مولیٰ نے صراحتاً کہا ہو کہ «یہ ادا کرو تو تم آزاد ہو»۔", "s": [{"t": "k", "v": "1459"}, {"t": "s", "v": "البناية ١٣/١٨١"}]}], "dalil": [{"x": "فرق کی وجہ: شراب اور خنزیر فی الجملہ مال ہیں، تو ان میں عقد (معاوضہ) کا معنی مانا جا سکتا ہے، اور عقد کا حکم یہ ہے کہ طے شدہ عوض ادا کرنے پر آزادی ہو۔", "s": [{"t": "k", "v": "1459"}, {"t": "k", "v": "1459"}]}, {"x": "مردار بالکل مال نہیں، تو اس میں عقد کا معنی نہیں بن سکتا؛ صرف شرط کا معنی رہ گیا، اور شرط صراحت ہی سے ہوتی ہے۔", "s": [{"t": "k", "v": "1459"}]}], "ikhtilaf": [{"x": "امام زفر: شراب کی قیمت ادا کیے بغیر آزاد نہیں ہوگا، کیونکہ اصل بدل قیمت ہے۔", "s": [{"t": "k", "v": "1459"}]}, {"x": "امام ابو یوسف سے روایت: شراب دینے سے بھی آزاد (وہ صورتاً بدل ہے)، قیمت دینے سے بھی آزاد (وہ معنیً بدل ہے)۔", "s": [{"t": "k", "v": "1459"}]}, {"x": "امام ابو حنیفہ سے روایت: شراب دینے سے تبھی آزاد ہوگا جب مولیٰ نے کہا ہو «یہ ادا کرو تو آزاد ہو»؛ تب آزادی شرط سے ہوگی، عقدِ کتابت سے نہیں، جیسے مردار اور خون میں۔", "s": [{"t": "k", "v": "1459"}]}], "faida": [{"x": "حاشیہ: امام زفر کے قول میں «شراب کی قیمت» کا لفظ مشکل ہے؛ عام کتابوں میں ہے کہ غلام خود اپنی قیمت ادا کرے تب آزاد ہوگا۔", "s": [{"t": "s", "v": "الكفاية ٨/١٠٠"}]}, {"x": "حاشیہ: امام ابو یوسف کی طرف منسوب قول المبسوط اور الذخیرہ کے مطابق ہمارے تینوں ائمہ کی ظاہر الروایہ ہے؛ تو اسے صرف ان کی روایت کہنا مناسب نہ تھا۔", "s": [{"t": "s", "v": "نتائج الأفكار ٨/١٠٠–١٠١"}]}], "lughat": [{"ar": "بدل صورةً / معنىً", "ur": "ظاہر میں بدل / حقیقت میں بدل", "s": [{"t": "a", "v": ""}]}, {"ar": "لا فصل في ظاهر الرواية", "ur": "ظاہر الروایہ میں کوئی تفصیل (فرق) نہیں", "s": [{"t": "s", "v": "الكفاية ٨/١٠٠–١٠١"}]}, {"ar": "مالٌ في الجملة", "ur": "کسی نہ کسی درجے میں مال (اگرچہ مسلمان کے حق میں قیمت والا نہیں)", "s": [{"t": "s", "v": "البناية"}]}, {"ar": "ميتة", "ur": "مردار", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u1", "pages": [1459, 1460], "lesson": null, "ts": null, "label": null, "title": "شراب دے کر آزاد ہوا تو اپنی قیمت کما کر دے گا؛ قیمت طے شدہ رقم سے کم نہیں ہوگی، زیادہ ہو سکتی ہے؛ «قیمت پر کتابت» میں قیمت دینے سے آزاد، «کپڑے پر کتابت» میں کپڑا دینے سے نہیں", "start": "وإذا عتق بأداءِ عينِ الخمر: لزمه أن يسعى في قيمته", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 346–347", "tamheed": [{"x": "غلام شراب دے کر آزاد ہو گیا، مگر مسلمان مولیٰ کو جائز مال تو ملا نہیں۔ جیسے بیعِ فاسد میں مبیع ضائع ہو جائے تو قیمت دینی پڑتی ہے، یہاں بھی غلام کی «ذات» واپس نہیں ہو سکتی۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "شراب ادا کر کے آزاد ہوا: اس پر لازم ہے کہ اپنی قیمت کما کر (مولیٰ کو) دے۔", "s": [{"t": "k", "v": "1459–1460"}]}, {"x": "(کتابتِ فاسدہ میں) یہ قیمت طے شدہ بدل (مسمّیٰ) سے کم نہیں کی جائے گی، اور اس سے زیادہ ہو تو زیادہ دی جائے گی۔", "s": [{"t": "k", "v": "1459–1460"}]}, {"x": "غلام کی قیمت پر کتابت کی تھی: قیمت ادا کرنے سے آزاد ہو جائے گا۔", "s": [{"t": "k", "v": "1459–1460"}]}, {"x": "کسی (غیر متعین) کپڑے پر کتابت کی تھی: کوئی کپڑا دے دینے سے آزاد نہیں ہوگا۔", "s": [{"t": "k", "v": "1459–1460"}, {"t": "k", "v": "1460"}]}], "dalil": [{"x": "عقد فاسد تھا، تو غلام پر اپنی گردن واپس کرنا واجب تھا؛ آزادی کی وجہ سے یہ ممکن نہ رہا، تو قیمت واپس کرے گا؛ جیسے بیعِ فاسد میں مبیع تلف ہو جائے۔", "s": [{"t": "k", "v": "1459–1460"}]}, {"x": "قیمت جتنی بھی ہو پوری واجب ہے: مولیٰ مسمّیٰ سے کم پر راضی نہیں تھا، اور غلام زیادہ پر راضی ہے تاکہ آزادی کا حق بالکل ختم نہ ہو جائے۔", "s": [{"t": "k", "v": "1459–1460"}, {"t": "s", "v": "الكفاية ٨/١٠١–١٠٢"}]}, {"x": "قیمت پر کتابت: قیمت ہی بدل ہے اور اس میں عقد کا معنی مانا جا سکتا ہے؛ جہالت کا اثر صرف عقد کے فاسد ہونے میں ہے۔", "s": [{"t": "k", "v": "1459–1460"}]}, {"x": "کپڑا: اس کی جنسیں مختلف ہیں، معلوم نہیں ہو سکتا کہ مولیٰ کی مراد کون سا کپڑا تھا؛ اور اس کے ارادے کے بغیر آزادی ثابت نہیں ہوتی۔", "s": [{"t": "k", "v": "1460"}]}], "ikhtilaf": [], "faida": [{"x": "قیمت کیسے معلوم ہو؟ دونوں کے اتفاق سے، یا قیمت لگانے والوں سے۔ دو کا اتفاق ہو جائے تو وہی قیمت؛ اختلاف ہو تو سب سے زیادہ قیمت دیے بغیر آزاد نہیں ہوگا، کیونکہ آزادی کی شرط یقین سے ثابت ہوتی ہے۔", "s": [{"t": "s", "v": "البناية"}]}, {"x": "کپڑے والی کتابت میں غلام کپڑے کی قیمت دے دے تب بھی آزاد نہیں ہوگا۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "lughat": [{"ar": "يسعى في قيمته", "ur": "اپنی قیمت کما کر ادا کرے", "s": [{"t": "a", "v": ""}]}, {"ar": "المسمّى", "ur": "عقد میں طے شدہ بدل", "s": [{"t": "a", "v": ""}]}, {"ar": "بالغةً ما بلغت", "ur": "جتنی بھی ہو", "s": [{"t": "a", "v": ""}]}, {"ar": "لا يوقَف على مراد العاقد", "ur": "عقد کرنے والے کی مراد معلوم نہیں ہو سکتی", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}]}, {"unit": "u1", "pages": [1460], "lesson": null, "ts": null, "label": null, "title": "کسی دوسرے کی معین چیز (یہ گھوڑا، یہ غلام) پر کتابت ناجائز؛ دوسرے کے معین دراہم پر جائز؛ حسن کی روایت اور مہر پر قیاس کا جواب", "start": "قال: وكذلك إن كاتبه على شيءٍ بعينِهِ", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 347–348", "tamheed": [{"x": "زید غلام سے کہتا ہے: بکر کا یہ گھوڑا مجھے لا دو تو تم آزاد ہو۔ گھوڑا بکر کا ہے، غلام کے اختیار میں نہیں۔ لیکن اگر کہے: بکر کے ہاتھ کے یہ ہزار درہم؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "دوسرے شخص کی کسی معین چیز پر کتابت کی: جائز نہیں۔ مراد ایسی چیز ہے جو متعین کرنے سے متعین ہو جاتی ہے، جیسے کپڑا، گھوڑا، غلام۔", "s": [{"t": "k", "v": "1460"}, {"t": "s", "v": "العناية ٨/١٠٥"}, {"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"x": "«میں نے تم سے ان ہزار درہموں پر کتابت کی» اور وہ دوسرے کے ہوں: جائز ہے۔", "s": [{"t": "k", "v": "1460"}]}], "dalil": [{"x": "غلام دوسرے کی ملکیت سپرد کرنے پر قادر نہیں۔", "s": [{"t": "k", "v": "1460"}, {"t": "s", "v": "الكفاية ٨/١٠٤"}]}, {"x": "دراہم معاوضات میں متعین نہیں ہوتے؛ تو عقد ایسے دراہم سے جڑے گا جو ذمے میں قرض ہیں، اس لیے جائز ہے۔ حاشیہ: چاہے وہی ہزار دے یا دوسرے، آزاد ہو جائے گا۔", "s": [{"t": "k", "v": "1460"}, {"t": "s", "v": "البناية"}]}], "ikhtilaf": [{"x": "امام ابو حنیفہ سے حسن کی روایت: جائز ہے۔ غلام اس چیز کا مالک بن کر سپرد کر دے تو آزاد؛ عاجز رہے تو غلامی میں لوٹ جائے گا۔ کیونکہ طے شدہ چیز مال ہے اور سپردگی کی قدرت کا امکان ہے، تو یہ مہر کی طرح ہے۔", "s": [{"t": "k", "v": "1460"}]}, {"x": "جواب: معاوضے میں عین چیز «معقود علیہ» ہوتی ہے، اور جو عقد فسخ ہو سکتا ہو اس میں معقود علیہ پر قدرت شرط ہے، جیسے بیع میں (اور کتابت بھی فسخ ہو سکتی ہے)۔", "s": [{"t": "k", "v": "1460"}, {"t": "k", "v": "1460"}, {"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"x": "نکاح میں مہر کا معاملہ الگ ہے: وہاں نکاح کے اصل مقصود پر قدرت بھی شرط نہیں، تو مہر، جو تابع ہے، اس پر قدرت بدرجۂ اولیٰ شرط نہیں۔", "s": [{"t": "k", "v": "1460"}]}], "faida": [{"x": "مہر کی نظیر: دوسرے کے غلام پر نکاح کیا تو نکاح جائز، اور سپرد نہ کر سکے تو اس کی قیمت واجب۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "lughat": [{"ar": "شيء بعينه", "ur": "متعین چیز", "s": [{"t": "a", "v": ""}]}, {"ar": "يتعين بالتعيين", "ur": "متعین کرنے سے متعین ہو جاتی ہے", "s": [{"t": "a", "v": ""}]}, {"ar": "القدرة على التسليم موهومة", "ur": "سپرد کرنے کی قدرت کا صرف امکان ہے", "s": [{"t": "a", "v": ""}]}, {"ar": "الصداق", "ur": "مہر", "s": [{"t": "a", "v": ""}]}, {"ar": "المقصود بالنكاح", "ur": "نکاح کا مقصود: بضع؛ دوسرے حاشیے میں: اولاد اور نسل", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}]}, {"unit": "u1", "pages": [1460, 1461], "lesson": null, "ts": null, "label": null, "title": "دوسرے کی معین چیز پر کتابت میں چیز کا مالک اجازت دے دے: تین روایتیں؛ مکاتب خود اس چیز کا مالک بن جائے؛ مکاتب کے قبضے کی معین چیز پر کتابت", "start": "فلو أجاز صاحب العين ذلك فعن محمد رحمه الله أنه يجوز", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 348–350", "tamheed": [{"x": "پچھلے مسئلے ہی کی آگے کی صورتیں: بکر کہہ دیتا ہے «میرا گھوڑا دے دو، مجھے منظور ہے»؛ یا مکاتب خود بکر سے گھوڑا خرید لیتا ہے۔ کیا اب کتابت درست ہو گئی؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مالک نے اجازت دے دی: امام محمد سے روایت ہے کہ جائز؛ امام ابو حنیفہ سے روایت ہے کہ جائز نہیں؛ امام ابو یوسف سے روایت ہے کہ اجازت دے یا نہ دے، جائز ہے۔", "s": [{"t": "k", "v": "1460"}, {"t": "k", "v": "1460–1461"}]}, {"x": "امام ابو یوسف کے ہاں: اجازت ہو تو وہی چیز دینا واجب، نہ ہو تو اس کی قیمت، جیسے نکاح میں۔", "s": [{"t": "k", "v": "1460–1461"}]}, {"x": "مکاتب خود اس چیز کا مالک بن گیا اور دے دی: امام ابو حنیفہ سے امام ابو یوسف کی روایت ہے کہ آزاد نہیں ہوگا؛ ہاں مولیٰ نے «مجھے دے دو تو تم آزاد ہو» کہا ہو تو شرط کی وجہ سے آزاد ہوگا۔", "s": [{"t": "k", "v": "1460–1461"}]}, {"x": "خود امام ابو یوسف سے ایک روایت یہی ہے؛ دوسری یہ کہ آزاد ہو جائے گا، مولیٰ نے یہ جملہ کہا ہو یا نہیں۔", "s": [{"t": "k", "v": "1460–1461"}]}, {"x": "ایسی معین چیز پر کتابت جو مکاتب کے ہاتھ میں ہے: دو روایتیں ہیں۔", "s": [{"t": "k", "v": "1460–1461"}]}], "dalil": [{"x": "امام محمد: دوسرے کے مال سے خریداری اجازت پر جائز ہو جاتی ہے، تو کتابت بدرجۂ اولیٰ، کیونکہ اس کی بنیاد نرمی پر ہے۔", "s": [{"t": "k", "v": "1460"}, {"t": "s", "v": "البناية ١٣/١٨٦"}]}, {"x": "امام ابو حنیفہ: اجازت نہ ہونے کی صورت پر قیاس۔ دونوں میں مشترک بات: ایسی کتابت سے کمائی کی ملکیت حاصل نہیں ہوتی، حالانکہ وہی مقصود ہے۔ کمائی کی ملکیت اس لیے ملتی ہے کہ اس سے بدل ادا کرے، اور جب بدل ایک متعین چیز ہو تو اس کی ضرورت ہی نہیں۔", "s": [{"t": "k", "v": "1460"}]}, {"x": "امام ابو یوسف: نکاح کی طرح یہاں بھی طے شدہ چیز مال ہے، اس لیے اس کا نام لینا صحیح ہے۔ آزاد ہونے والی روایت کی دلیل: مسمّیٰ مال ہے تو عقد فساد کے ساتھ منعقد ہو گیا، اور مشروط چیز ادا کرنے سے آزادی ہو گی۔", "s": [{"t": "k", "v": "1460–1461"}]}], "ikhtilaf": [], "faida": [{"x": "مکاتب کے ہاتھ کی چیز: صورت یہ ہے کہ اسے پہلے سے تجارت کی اجازت تھی اور وہ چیز اس کی کمائی ہے۔ «کتاب الشرب» کی روایت میں جائز، «کتاب المکاتب» کے آخر کی روایت میں ناجائز۔ دراہم یا دینار ہوں تو سب روایتوں میں صحیح ہے۔", "s": [{"t": "s", "v": "العناية"}, {"t": "s", "v": "الكفاية ٨/١٠٥"}]}, {"x": "جواز کی وجہ: بدل معلوم ہے اور سپرد ہو سکتا ہے۔ فساد کی وجہ: عقد کے وقت کی کمائی مولیٰ کی ہے، تو ادائیگی مولیٰ ہی کے مال سے ہوگی؛ یہ مال کے بدلے آزاد کرنا ہوا، کتابت نہیں۔", "s": [{"t": "s", "v": "الكفاية ٨/١٠٥–١٠٦"}]}], "lughat": [{"ar": "المكاسب", "ur": "کمائیاں", "s": [{"t": "a", "v": ""}]}, {"ar": "الجامع بينهما", "ur": "دونوں میں مشترک وجہ", "s": [{"t": "a", "v": ""}]}, {"ar": "صحة التسمية", "ur": "(بدل کا) نام لینا صحیح ہونا", "s": [{"t": "a", "v": ""}]}, {"ar": "الأصل", "ur": "امام محمد کی «المبسوط»", "s": [{"t": "s", "v": "الكفاية ٨/١٠٥"}]}]}, {"unit": "u1", "pages": [1461], "lesson": null, "ts": null, "label": null, "title": "سو دینار پر کتابت اس شرط پر کہ مولیٰ ایک غیر معین غلام واپس دے: طرفین کے ہاں فاسد، امام ابو یوسف کے ہاں جائز", "start": "قال: وإن كاتبه على مائة دينار على أن يرد المولى إليه عبداً بغير عينه", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 350–351", "tamheed": [{"x": "زید کہتا ہے: مجھے سو دینار دو، میں تمہیں ایک غلام بھی دوں گا۔ یعنی سو دینار میں سے کچھ مکاتب کی آزادی کا بدل ہے اور کچھ اس غلام کی قیمت۔ کتنا کس کا ہے، یہ معلوم نہیں۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "سو دینار پر کتابت کی، اس شرط پر کہ مولیٰ اسے ایک غیر معین غلام دے گا: امام ابو حنیفہ اور امام محمد کے ہاں فاسد، امام ابو یوسف کے ہاں جائز۔", "s": [{"t": "k", "v": "1461"}]}], "dalil": [{"x": "طرفین: غلام کو دیناروں سے مستثنیٰ نہیں کر سکتے (جنس الگ ہے)؛ صرف اس کی قیمت مستثنیٰ ہو سکتی ہے۔ مگر قیمت (جہالت کی وجہ سے) بدل نہیں بن سکتی، تو مستثنیٰ بھی نہیں بن سکتی۔", "s": [{"t": "k", "v": "1461"}, {"t": "k", "v": "1461"}, {"t": "s", "v": "البناية ١٣/١٨٩"}]}], "ikhtilaf": [{"x": "امام ابو یوسف: سو دینار مکاتب کی قیمت اور ایک درمیانے غلام کی قیمت پر تقسیم کیے جائیں؛ غلام کا حصہ نکل جائے گا، باقی پر وہ مکاتب ہوگا۔", "s": [{"t": "k", "v": "1461"}]}, {"x": "ان کی دلیل: مطلق غلام خود بدلِ کتابت بن سکتا ہے (اور درمیانہ مراد ہوتا ہے)، تو مستثنیٰ بھی بن سکتا ہے۔ عقود کے بدلوں میں یہی اصول ہے: جو بدل بن سکے وہ بدل سے مستثنیٰ بھی ہو سکتا ہے۔", "s": [{"t": "k", "v": "1461"}, {"t": "s", "v": "الكفاية ٨/١٠٦"}]}, {"x": "طرفین کا جواب: اصول مانتے ہیں، مگر وہ وہاں ہے جہاں استثناء صحیح ہو؛ یہاں جنس مختلف ہونے کی وجہ سے صحیح نہیں۔", "s": [{"t": "s", "v": "البناية ١٣/١٨٩"}]}], "faida": [{"x": "غلام معین ہو تو بالاتفاق جائز ہے۔", "s": [{"t": "s", "v": "البناية"}]}, {"x": "امام ابو یوسف کے قول پر حاشیے کی مثال: بدل سو، غلام کی قیمت پچاس، تو مکاتب پر پچاس ادا کرنا لازم ہے اور پچاس ساقط۔", "s": [{"t": "s", "v": "البناية ١٣/١٨٩"}]}, {"x": "متن کے طریقے (سو دینار دونوں کی قیمتوں پر تقسیم) سے یہ حساب تب بنتا ہے جب مکاتب کی اپنی قیمت بھی پچاس ہو۔", "s": [{"t": "a", "v": ""}]}], "lughat": [{"ar": "بغير عينه", "ur": "غیر معین", "s": [{"t": "a", "v": ""}]}, {"ar": "عبد وسط", "ur": "درمیانے درجے کا غلام", "s": [{"t": "a", "v": ""}]}, {"ar": "مستثنى منه", "ur": "اس میں سے نکالا ہوا", "s": [{"t": "a", "v": ""}]}, {"ar": "أبدال العقود", "ur": "عقود کے عوض", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u1", "pages": [1461, 1462], "lesson": null, "ts": null, "label": null, "title": "ایسے جانور پر کتابت جس کی جنس بتائی، نوع اور صفت نہیں: استحساناً جائز، درمیانہ مراد؛ جنس بھی نہ بتائی تو ناجائز؛ امام شافعی کا اختلاف", "start": "قال: وإذا كاتبه على حيوان غير موصوف: فالكتابة جائزة؛ استحساناً", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 351–352", "tamheed": [{"x": "تین جملے دیکھیں: «ایک جانور دے دو»، «ایک گھوڑا دے دو»، «ایک ترکی سفید گھوڑا دے دو»۔ پہلے میں جنس ہی معلوم نہیں، دوسرے میں جنس معلوم ہے۔ مسئلہ دوسرے جملے کا ہے۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "جنس بیان کی (گھوڑا، غلام) مگر نوع اور صفت بیان نہیں کی: کتابت استحساناً جائز ہے۔ درمیانے درجے کا مراد ہوگا۔", "s": [{"t": "k", "v": "1461–1462"}, {"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"x": "غلام (چیز کی جگہ) قیمت دے تو مولیٰ کو قبول کرنے پر مجبور کیا جائے گا۔", "s": [{"t": "k", "v": "1461–1462"}]}, {"x": "جنس بھی بیان نہیں کی، صرف «دابہ» (جانور) کہا: جائز نہیں۔", "s": [{"t": "k", "v": "1461–1462"}]}], "dalil": [{"x": "«دابہ» میں کئی جنسیں ہیں، تو جہالت بہت زیادہ ہے۔ جنس بتا دی تو جہالت تھوڑی رہ گئی، اور کتابت میں اتنی جہالت برداشت ہو جاتی ہے؛ جیسے مدت کی (تھوڑی) جہالت۔", "s": [{"t": "k", "v": "1461–1462"}]}, {"x": "کتابت مال کا بدل ایسی چیز سے ہے جو مال نہیں، یا مال سے ہے مگر اس طرح کہ ملکیت ساقط ہوتی ہے؛ اس لیے نکاح کے مشابہ ہے۔ مشترک بات: دونوں کی بنیاد نرمی پر ہے، جبکہ بیع کی بنیاد بھاؤ تاؤ پر ہے۔", "s": [{"t": "k", "v": "1462"}]}], "ikhtilaf": [{"x": "امام شافعی: جائز نہیں، اور قیاس بھی یہی ہے؛ کیونکہ یہ معاوضہ ہے تو بیع کی طرح ہے (بیع میں مجہول بدل جائز نہیں)۔", "s": [{"t": "k", "v": "1461–1462"}, {"t": "k", "v": "1462"}, {"t": "s", "v": "البناية"}]}], "faida": [{"x": "مدت کی تھوڑی جہالت کی مثال: «فصل کٹنے تک» یا «گہائی تک» کتابت کی تو صحیح ہے۔", "s": [{"t": "s", "v": "البناية ١٣/١٩١"}]}, {"x": "دو مشابہتوں کا خلاصہ: اصل (جنس) مجہول ہو تو بیع کی مشابہت سے ناجائز؛ صرف وصف مجہول ہو تو نکاح کی مشابہت سے جائز۔", "s": [{"t": "s", "v": "البناية ١٣/١٩٠–١٩١"}]}, {"x": "«مال کا بدل غیرِ مال» ابتدا کے اعتبار سے ہے (بدل پابندی اٹھنے کے مقابلے میں)، اور «مال کا بدل مال» انتہا کے اعتبار سے (بدل گردن کے مقابلے میں)۔", "s": [{"t": "s", "v": "البناية ١٣/١٩١"}]}], "lughat": [{"ar": "الوصيف", "ur": "خدمت کے قابل غلام", "s": [{"t": "s", "v": "البناية"}]}, {"ar": "جهالة يسيرة", "ur": "تھوڑی جہالت", "s": [{"t": "a", "v": ""}]}, {"ar": "المماكسة", "ur": "بھاؤ تاؤ، قیمت میں سختی", "s": [{"t": "a", "v": ""}]}, {"ar": "المسامحة", "ur": "نرمی، چشم پوشی", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u1", "pages": [1462], "lesson": null, "ts": null, "label": null, "title": "نصرانی اپنے کافر غلام سے شراب پر کتابت کرے تو جائز؛ دونوں میں سے کوئی مسلمان ہو جائے تو شراب کی قیمت؛ بیع سے فرق؛ غلام مسلمان ہو تو ناجائز", "start": "قال: وإذا كاتب النصرانيُّ عبدَه على خمر: فهو جائز", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 352–353", "tamheed": [{"x": "شروع فصل میں مولیٰ مسلمان تھا، اس لیے شراب پر کتابت فاسد تھی۔ یہاں مولیٰ اور غلام دونوں کافر ہیں، شراب ان کے ہاں مال ہے۔ مشکل تب آتی ہے جب ادائیگی سے پہلے ایک مسلمان ہو جائے۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "نصرانی نے اپنے کافر غلام سے شراب کی معلوم مقدار پر کتابت کی: جائز ہے۔", "s": [{"t": "k", "v": "1462"}]}, {"x": "دونوں میں سے کوئی ایک مسلمان ہو گیا: مولیٰ کو شراب کی قیمت ملے گی۔", "s": [{"t": "k", "v": "1462"}]}, {"x": "مولیٰ نے قیمت پر قبضہ کر لیا: غلام آزاد ہو گیا۔", "s": [{"t": "k", "v": "1462"}]}, {"x": "(عقد کے وقت) غلام مسلمان ہو تو کتابت جائز نہیں؛ پھر بھی شراب ادا کر دی تو آزاد ہو جائے گا۔", "s": [{"t": "k", "v": "1462"}]}], "dalil": [{"x": "شراب ان کے حق میں مال ہے، جیسے ہمارے حق میں سرکہ۔", "s": [{"t": "k", "v": "1462"}]}, {"x": "مسلمان کے لیے شراب کا مالک بننا بھی منع ہے اور مالک بنانا بھی۔ شراب معین نہیں تھی، تو سپردگی میں یہی (مالک بننا بنانا) لازم آتا ہے؛ لہٰذا بدل کی سپردگی ممکن نہ رہی اور قیمت واجب ہوئی۔", "s": [{"t": "k", "v": "1462"}]}, {"x": "قیمت پر آزادی: کتابت میں معاوضے کا معنی ہے؛ ایک عوض مولیٰ کو پہنچا تو دوسرا عوض (آزادی) غلام کو مل گیا۔", "s": [{"t": "k", "v": "1462"}]}, {"x": "مسلمان غلام شراب اپنے ذمے لینے کا اہل نہیں۔ ادا کرنے پر آزادی اس لیے کہ (عقد میں) تعلیق کا معنی موجود ہے۔", "s": [{"t": "k", "v": "1462"}, {"t": "s", "v": "البناية ١٣/١٩٣"}]}], "ikhtilaf": [{"x": "بیع سے فرق: دو ذمی شراب کی خرید و فروخت کریں اور (قبضے سے پہلے) ایک مسلمان ہو جائے تو بعض مشایخ کے قول پر بیع فاسد ہو جاتی ہے۔ وجہ: قیمت کتابت میں فی الجملہ بدل بن سکتی ہے (وصیف پر کتابت میں قیمت لائے تو قبول کرائی جاتی ہے)، تو عقد قیمت پر باقی رہ سکتا ہے؛ بیع قیمت پر صحیح منعقد ہی نہیں ہوتی۔", "s": [{"t": "k", "v": "1462"}, {"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"x": "«بعض» کی قید اس لیے ہے کہ کچھ مشایخ کے ہاں بیع کا حکم بھی کتابت جیسا ہونا چاہیے۔", "s": [{"t": "s", "v": "العناية ٨/١٠٨"}]}], "faida": [{"x": "شراب معین ہو تو حکم الگ ہے: ملکیت عقد ہی سے آ جاتی ہے، سپردگی صرف ہاتھ بدلنا ہے، اور یہ مسلمان کے لیے منع نہیں؛ جیسے مسلمان نے ذمی کی شراب غصب کی، پھر ذمی مسلمان ہوا تو اپنی شراب واپس لے سکتا ہے۔", "s": [{"t": "s", "v": "العناية"}]}, {"x": "مسلمان ہونے کے بعد (قیمت کی جگہ) شراب ہی دے دی تو بھی آزاد ہو جائے گا۔", "s": [{"t": "s", "v": "الكفاية ٨/١٠٨"}]}], "lughat": [{"ar": "الخلّ", "ur": "سرکہ", "s": [{"t": "a", "v": ""}]}, {"ar": "تمليك / تملُّك", "ur": "مالک بنانا / مالک بننا", "s": [{"t": "a", "v": ""}]}, {"ar": "سَلِم له العوض", "ur": "عوض اس کو مل گیا", "s": [{"t": "a", "v": ""}]}, {"ar": "في الجملة", "ur": "بعض صورتوں میں، کسی نہ کسی درجے میں", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u2", "pages": [1463], "lesson": null, "ts": null, "label": null, "title": "مکاتب کے لیے خرید و فروخت، سفر اور محابات والی بیع جائز؛ «کوفہ سے باہر نہ جانا» کی شرط باطل، کتابت صحیح؛ کون سی فاسد شرط کتابت کو فاسد کرتی ہے", "start": "قال: ويجوز للمكاتب البيعُ والشراء والسفرُ", "start_note": "«باب ما يجوز للمكاتب أن يفعله» (بشریٰ ج٦ ص 354)۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 354–355", "tamheed": [{"x": "پہلے کتابت صحیح اور فاسد کا بیان ہوا؛ اب یہ کہ مکاتب کیا کر سکتا ہے، کیونکہ تصرف کا جواز صحیح عقد پر مبنی ہے۔", "s": [{"t": "s", "v": "العناية ٨/١٠٩"}]}, {"x": "پورے باب کا ایک سوال: یہ کام کمائی ہے (یا کمائی کی ضرورت)، یا احسان (تبرع) ہے؟ کمائی ہو تو جائز، احسان ہو تو نہیں۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مکاتب خرید و فروخت اور سفر کر سکتا ہے۔", "s": [{"t": "k", "v": "1463"}]}, {"x": "محابات کے ساتھ (رعایتی قیمت پر) بھی بیچ سکتا ہے۔", "s": [{"t": "k", "v": "1463"}]}, {"x": "مولیٰ نے شرط لگائی کہ کوفہ سے نہیں نکلو گے: استحساناً نکل سکتا ہے؛ شرط باطل، عقد صحیح۔", "s": [{"t": "k", "v": "1463"}]}], "dalil": [{"x": "کتابت کا حکم یہ ہے کہ وہ قبضے کے اعتبار سے آزاد ہو جائے، یعنی مستقل ہو کر ایسا تصرف کرے جو مقصود (بدل ادا کر کے آزادی) تک پہنچائے۔ خرید و فروخت ایسی ہی ہے، اور سفر بھی، کیونکہ بعض دفعہ اپنے شہر میں تجارت کا موقع نہیں بنتا اور سفر کرنا پڑتا ہے۔", "s": [{"t": "k", "v": "1463"}]}, {"x": "محابات تاجروں کا طریقہ ہے: ایک سودے میں رعایت کرتے ہیں تاکہ دوسرے میں نفع کمائیں۔", "s": [{"t": "k", "v": "1463"}]}, {"x": "کوفہ کی شرط عقد کے تقاضے (مستقل قبضہ، اور اپنی ذات اور کمائی کا اپنے لیے خاص ہونا) کے خلاف ہے، اس لیے باطل۔ مگر یہ شرط عقد کی جڑ (صلبِ عقد) میں نہیں، اور ایسی شرط سے کتابت فاسد نہیں ہوتی۔", "s": [{"t": "k", "v": "1463"}, {"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"x": "ضابطہ: کتابت بیع کے بھی مشابہ ہے اور نکاح کے بھی۔ شرط صلبِ عقد میں ہو (جیسے مجہول خدمت، کیونکہ وہ بدل میں ہے) تو بیع سے ملایا اور عقد فاسد؛ صلب میں نہ ہو تو نکاح سے ملایا اور عقد صحیح۔", "s": [{"t": "k", "v": "1463"}]}, {"x": "دوسری توجیہ: کتابت غلام کی جانب میں آزاد کرنا (ملکیت ساقط کرنا) ہے، اور یہ شرط غلام ہی سے متعلق ہے؛ تو اس شرط کے حق میں اسے اعتاق مانا، اور اعتاق فاسد شرطوں سے باطل نہیں ہوتا۔", "s": [{"t": "k", "v": "1463"}]}], "ikhtilaf": [{"x": "ائمۂ ثلاثہ: مکاتب محابات والی بیع نہیں کر سکتا، کیونکہ یہ ہبہ اور آزاد کرنے کی طرح تبرع ہے۔", "s": [{"t": "s", "v": "البناية ١٣/١٩٤"}]}], "faida": [{"x": "صلبِ عقد میں شرط ہونے کا مطلب: وہ دونوں بدلوں میں سے کسی ایک میں داخل ہو، جیسے «اس پر کتابت کہ تم ایک مدت میری خدمت کرو»۔", "s": [{"t": "s", "v": "العناية ٨/١٠٩"}]}, {"x": "مشابہت کی تفصیل: بیع کے مشابہ کہ ادائیگی سے پہلے فسخ ہو سکتی ہے؛ نکاح کے مشابہ کہ ادائیگی سے مقصود پورا ہونے کے بعد فسخ نہیں ہوتی، اور مال کا بدل غیرِ مال ہے۔", "s": [{"t": "s", "v": "الكفاية ٨/١١٠"}, {"t": "s", "v": "العناية ٨/١١٠"}]}], "lughat": [{"ar": "المحاباة", "ur": "کم قیمت پر بیچنا، جیسے سو کی چیز نوے میں", "s": [{"t": "s", "v": "البناية ١٣/١٩٤"}]}, {"ar": "صنيع التجار", "ur": "تاجروں کا طریقہ", "s": [{"t": "a", "v": ""}]}, {"ar": "مستبدّاً به", "ur": "اس میں مستقل، خود مختار", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"ar": "صُلب العقد", "ur": "عقد کی اصل، یعنی دونوں بدل", "s": [{"t": "s", "v": "العناية ٨/١٠٩"}]}, {"ar": "مقتضى العقد", "ur": "عقد کا تقاضا", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u2", "pages": [1463, 1464], "lesson": null, "ts": null, "label": null, "title": "مکاتب کیا نہیں کر سکتا: مولیٰ کی اجازت کے بغیر نکاح، ہبہ و صدقہ (تھوڑی چیز کے سوا)، کفالت، قرض دینا، عوض والا ہبہ؛ البتہ اپنی باندی کا نکاح کرا سکتا ہے", "start": "قال: ولا يتزوج إلا بإذن المولى", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 355–356", "tamheed": [{"x": "وہی پیمانہ یہاں لگائیں: کمائی یا اس کی ضرورت ہے تو جائز؛ احسان ہے یا کمائی میں رکاوٹ ہے تو نہیں۔ مہر دے کر خود نکاح کرنا خرچ ہے، باندی کا نکاح کرا کے مہر لینا آمدنی ہے۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مولیٰ کی اجازت کے بغیر نکاح نہیں کر سکتا؛ اجازت سے جائز ہے۔", "s": [{"t": "k", "v": "1463"}]}, {"x": "ہبہ اور صدقہ نہیں کر سکتا، مگر تھوڑی سی چیز۔", "s": [{"t": "k", "v": "1463–1464"}]}, {"x": "کفالت نہیں لے سکتا، نہ جان کی نہ مال کی۔", "s": [{"t": "k", "v": "1463–1464"}]}, {"x": "قرض نہیں دے سکتا۔ عوض کی شرط پر ہبہ کرے تو بھی صحیح نہیں۔", "s": [{"t": "k", "v": "1463–1464"}]}, {"x": "اپنی باندی کا نکاح کرا دے: جائز ہے۔", "s": [{"t": "k", "v": "1463–1464"}]}], "dalil": [{"x": "نکاح: کتابت میں ملکیت باقی رہتے ہوئے پابندی صرف مقصود تک پہنچنے کی ضرورت سے اٹھائی گئی، اور نکاح اس کا ذریعہ نہیں (بلکہ اس میں مہر اور نفقہ سر پڑتا ہے)۔ مولیٰ کی اجازت سے اس لیے جائز کہ ملکیت اسی کی ہے۔", "s": [{"t": "k", "v": "1463"}, {"t": "k", "v": "1463–1464"}, {"t": "s", "v": "البناية ١٣/١٩٧"}]}, {"x": "ہبہ، صدقہ: یہ تبرع ہے، اور وہ خود (گردن کا) مالک نہیں کہ دوسرے کو مالک بنائے۔", "s": [{"t": "k", "v": "1463–1464"}]}, {"x": "تھوڑی چیز تجارت کی ضرورت ہے: گاہکوں کو جمع کرنے کے لیے مہمان نوازی اور عاریت کے بغیر چارہ نہیں؛ اور جو کسی چیز کا مالک ہو وہ اس کے لوازم اور توابع کا بھی مالک ہوتا ہے۔", "s": [{"t": "k", "v": "1463–1464"}]}, {"x": "کفالت خالص تبرع ہے، قرض دینا بھی تبرع ہے اور کمائی کے توابع میں سے نہیں؛ عوض والا ہبہ ابتدا میں تبرع ہے۔", "s": [{"t": "k", "v": "1463–1464"}]}, {"x": "باندی کا نکاح مال کمانا ہے، کیونکہ اس سے مہر ملتا ہے؛ اس لیے عقدِ کتابت میں داخل ہے۔", "s": [{"t": "k", "v": "1463–1464"}]}], "ikhtilaf": [], "faida": [], "lughat": [{"ar": "فكّ الحَجر", "ur": "پابندی ہٹا دینا", "s": [{"t": "a", "v": ""}]}, {"ar": "تبرُّع محض", "ur": "خالص احسان (بلا عوض)", "s": [{"t": "a", "v": ""}]}, {"ar": "لا يجد بُدّاً من", "ur": "اس کے بغیر چارہ نہیں پاتا", "s": [{"t": "a", "v": ""}]}, {"ar": "المجاهزون", "ur": "مال دار تاجر", "s": [{"t": "a", "v": ""}]}, {"ar": "بنوعيه نفساً ومالاً", "ur": "(کفالت کی) دونوں قسمیں: جان کی اور مال کی", "s": [{"t": "k", "v": "1463–1464"}]}]}, {"unit": "u2", "pages": [1464], "lesson": null, "ts": null, "label": null, "title": "مکاتب اپنے غلام سے کتابت کر سکتا ہے (استحساناً)؛ دوسرا پہلے سے پہلے آزاد ہو تو ولاء مولیٰ کی، بعد میں ہو تو پہلے مکاتب کی", "start": "قال: وكذلك إن كاتب عبده", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 356–358", "tamheed": [{"x": "زید کا مکاتب سالم ہے؛ سالم نے ایک غلام غانم خریدا اور اس سے کتابت کر لی۔ دو سوال: سالم خود ابھی غلام ہے، کیا وہ یہ کر سکتا ہے؟ اور غانم پہلے آزاد ہو گیا تو اس کی ولاء کس کی، زید کی یا سالم کی؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مکاتب اپنے غلام سے کتابت کرے: استحساناً جائز ہے۔", "s": [{"t": "k", "v": "1464"}, {"t": "k", "v": "1464"}]}, {"x": "دوسرے مکاتب نے پہلے کی آزادی سے پہلے بدل ادا کر دیا: اس کی ولاء مولیٰ کی ہے۔", "s": [{"t": "k", "v": "1464"}]}, {"x": "اس کے بعد پہلا بھی ادا کر کے آزاد ہو گیا: ولاء اس کی طرف منتقل نہیں ہوگی۔", "s": [{"t": "k", "v": "1464"}]}, {"x": "دوسرے نے پہلے کی آزادی کے بعد ادا کیا: ولاء پہلے (مکاتب) کی ہے۔", "s": [{"t": "k", "v": "1464"}]}], "dalil": [{"x": "استحسان: یہ مال کمانے کا عقد ہے، جیسے باندی کا نکاح اور بیع؛ بلکہ بیع سے زیادہ نفع بخش ہو سکتا ہے، کیونکہ کتابت بدل ملنے کے بعد ہی ملکیت ختم کرتی ہے اور بیع پہلے۔ اسی لیے باپ اور وصی بھی (نابالغ کے غلام کی) کتابت کر سکتے ہیں۔", "s": [{"t": "k", "v": "1464"}, {"t": "s", "v": "البناية ١٣/١٩٩"}]}, {"x": "مال پر آزاد کرنے سے فرق: کتابت دوسرے کو وہی دیتی ہے جو خود مکاتب کے پاس ہے؛ مال پر آزاد کرنا اس سے زیادہ دیتا ہے (فوراً آزادی)۔", "s": [{"t": "k", "v": "1464"}, {"t": "s", "v": "العناية"}]}, {"x": "ولاء مولیٰ کی: دوسرے میں مولیٰ کی ایک طرح کی ملکیت ہے اور آزاد کرنے کی نسبت فی الجملہ اس کی طرف صحیح ہے۔ عقد کرنے والا (سالم) غلامی کی وجہ سے اہل نہیں، تو نسبت مولیٰ کی طرف ہوئی؛ جیسے غلام کچھ خریدے تو ملکیت مولیٰ کی ہوتی ہے۔", "s": [{"t": "k", "v": "1464"}, {"t": "k", "v": "1464"}]}, {"x": "منتقل نہیں ہوگی: مولیٰ آزاد کرنے والا ٹھہر چکا، اور ولاء آزاد کرنے والے سے منتقل نہیں ہوتی۔", "s": [{"t": "k", "v": "1464"}]}, {"x": "بعد والی صورت: عقد کرنے والا اب ولاء کا اہل ہے، اور اصل یہی ہے کہ ولاء عقد کرنے والے کی ہو۔", "s": [{"t": "k", "v": "1464"}]}], "ikhtilaf": [{"x": "قیاس: جائز نہ ہو؛ یہ امام زفر اور امام شافعی کا قول ہے۔ کتابت کا انجام آزادی ہے، اور مکاتب آزاد کرنے کا اہل نہیں، جیسے وہ مال کے بدلے آزاد نہیں کر سکتا۔", "s": [{"t": "k", "v": "1464"}, {"t": "k", "v": "1464"}]}], "faida": [{"x": "«ایک طرح کی ملکیت» کی وضاحت: دوسرا، پہلے کے واسطے سے مولیٰ کا مکاتب ہے (مولیٰ «علة العلة» ہے)؛ اسی لیے پہلا عاجز ہو جائے تو دوسرا بھی مولیٰ کا مملوک ہوگا۔", "s": [{"t": "s", "v": "العناية"}, {"t": "s", "v": "البناية ١٣/٢٠٠"}]}], "lughat": [{"ar": "مآله العتق", "ur": "اس کا انجام آزادی ہے", "s": [{"t": "a", "v": ""}]}, {"ar": "وجه الاستحسان", "ur": "استحسان کی دلیل", "s": [{"t": "a", "v": ""}]}, {"ar": "الولاء", "ur": "آزاد کرنے والے کا آزاد شدہ پر حق (میراث وغیرہ)", "s": [{"t": "a", "v": ""}]}, {"ar": "مباشر العقد", "ur": "خود عقد کرنے والا (یہاں پہلا مکاتب)", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}]}, {"unit": "u2", "pages": [1464, 1465], "lesson": null, "ts": null, "label": null, "title": "مکاتب اپنے غلام کو مال پر آزاد کرے، غلام کو خود اسی کے ہاتھ بیچے یا غلام کا نکاح کرائے: ناجائز؛ نابالغ کے غلاموں میں باپ اور وصی مکاتب کی طرح ہیں", "start": "قال: وإن أعتق عبده على مال، أو باعه من نفسه، أو زوج عبده: لم يجز", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 358–359", "tamheed": [{"x": "باندی کا نکاح جائز تھا اور غلام سے کتابت بھی جائز۔ اب تین ملتی جلتی صورتیں جو ناجائز ہیں؛ ہر ایک میں دیکھیں کہ مال واقعی آ رہا ہے یا نقصان ہو رہا ہے۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مکاتب نے اپنے غلام کو مال کے بدلے آزاد کیا، یا اسے خود اسی کے ہاتھ بیچا، یا غلام کا نکاح کرایا: تینوں ناجائز۔", "s": [{"t": "k", "v": "1464–1465"}]}, {"x": "باپ اور وصی نابالغ کے غلاموں کے بارے میں مکاتب کی طرح ہیں: نابالغ کی باندی کا نکاح اور غلام سے کتابت کر سکتے ہیں؛ مال پر آزاد کرنا، اسی کے ہاتھ بیچنا اور غلام کا نکاح کرانا نہیں۔", "s": [{"t": "k", "v": "1464–1465"}, {"t": "k", "v": "1465"}, {"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "dalil": [{"x": "یہ تینوں نہ کمائی ہیں نہ کمائی کے توابع۔", "s": [{"t": "k", "v": "1464–1465"}]}, {"x": "مال پر آزاد کرنا: ملکیت فوراً ختم اور بدلہ ایک مفلس کے ذمے قرض؛ یہ بلا عوض ملکیت ختم کرنے جیسا ہے۔", "s": [{"t": "k", "v": "1464–1465"}]}, {"x": "غلام کو اسی کے ہاتھ بیچنا: صورت بیع کی ہے، حقیقت میں مال پر آزاد کرنا ہے۔", "s": [{"t": "k", "v": "1464–1465"}, {"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"x": "غلام کا نکاح: غلام کی قیمت گھٹتی ہے، اس میں عیب آتا ہے، اور مہر اور نفقہ اس کی گردن پر آتا ہے۔ باندی کے نکاح میں الٹا مہر ملتا ہے۔", "s": [{"t": "k", "v": "1464–1465"}]}, {"x": "باپ اور وصی: وہ بھی مکاتب کی طرح کمائی کا اختیار رکھتے ہیں۔ باندی کے نکاح اور کتابت میں نابالغ کا فائدہ ہے، باقی میں نہیں؛ اور ولایت فائدے (نظر) کے لیے ہوتی ہے۔", "s": [{"t": "k", "v": "1464–1465"}, {"t": "k", "v": "1465"}]}], "ikhtilaf": [], "faida": [{"x": "نکاح عیب کیوں ہے؟ کسی نے غلام خریدا اور وہ بیوی والا نکلا تو اس عیب کی وجہ سے واپس کر سکتا ہے۔", "s": [{"t": "s", "v": "العناية"}]}, {"x": "کتابت میں نابالغ کا فائدہ: غلام عاجز ہوا تو پھر غلام رہے گا، اور ہو سکتا ہے کچھ قسطیں دے چکا ہو۔", "s": [{"t": "s", "v": "العناية"}]}], "lughat": [{"ar": "باعه من نفسه", "ur": "غلام کو خود اسی کے ہاتھ بیچا", "s": [{"t": "s", "v": "البناية"}]}, {"ar": "ذمة المفلس", "ur": "مفلس کا ذمہ", "s": [{"t": "a", "v": ""}]}, {"ar": "تنقيص / تعييب", "ur": "قیمت گھٹانا / عیب دار بنانا", "s": [{"t": "a", "v": ""}]}, {"ar": "الولاية نظرية", "ur": "ولایت (زیرِ ولایت کے) فائدے کے لیے ہے", "s": [{"t": "a", "v": ""}]}, {"ar": "رقيق الصغير", "ur": "نابالغ کے غلام باندیاں", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u2", "pages": [1465], "lesson": null, "ts": null, "label": null, "title": "ماذون غلام، مضارب، شریکِ مفاوضہ اور شریکِ عنان باندی کا نکاح نہیں کرا سکتے (طرفین)؛ امام ابو یوسف کے ہاں کرا سکتے ہیں؛ غلام کا نکاح کوئی بھی نہیں کرا سکتا", "start": "فأما المأذون له: فلا يجوز له شيء من ذلك عند أبي حنيفة ومحمد", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 359–360", "tamheed": [{"x": "مکاتب باندی کا نکاح کرا سکتا ہے۔ تو جس غلام کو صرف تجارت کی اجازت ملی، یا جو دوسرے کے مال سے تجارت کرتا ہے (مضارب، شریک)، کیا وہ بھی؟ جواب اس پر ہے کہ ان کا اختیار «تجارت» کا ہے یا «کمائی» کا۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "ماذون کے لیے ان میں سے کچھ جائز نہیں (امام ابو حنیفہ اور امام محمد)۔ امام ابو یوسف: وہ اپنی باندی کا نکاح کرا سکتا ہے۔", "s": [{"t": "k", "v": "1465"}]}, {"x": "یہی اختلاف مضارب، شریکِ مفاوضہ اور شریکِ عنان میں ہے۔", "s": [{"t": "k", "v": "1465"}]}, {"x": "غلام کا نکاح ان میں سے کوئی نہیں کرا سکتا (مکاتب، ماذون، مضارب، مفاوض، شریکِ عنان)۔", "s": [{"t": "k", "v": "1465"}, {"t": "s", "v": "البناية ١٣/٢٠٤"}]}], "dalil": [{"x": "طرفین: ماذون تجارت کا مالک ہے، اور باندی کا نکاح تجارت نہیں (مال کا بدل مال نہیں، کیونکہ بضع مال نہیں)۔ مکاتب کمائی کا مالک ہے، اور یہ کمائی ہے۔", "s": [{"t": "k", "v": "1465"}, {"t": "s", "v": "البناية"}]}, {"x": "نیز نکاح مال کا بدل غیرِ مال سے ہے، تو اسے کتابت پر قیاس کریں گے، اجارے پر نہیں؛ اجارہ مال کا بدل مال سے ہے۔ (اور کتابت کا اختیار ان لوگوں کو نہیں۔)", "s": [{"t": "k", "v": "1465"}, {"t": "s", "v": "الكفاية ٨/١١٥"}]}], "ikhtilaf": [{"x": "امام ابو یوسف: ماذون کو مکاتب پر، اور باندی کے نکاح کو اجارے پر قیاس کیا: دونوں میں منفعت کا مالک بنانا بدل کے ساتھ ہے، اور اجارے کا اختیار ان سب کو ہے۔", "s": [{"t": "k", "v": "1465"}, {"t": "s", "v": "الكفاية ٨/١١٤–١١٥"}]}], "faida": [{"x": "یاد رکھنے کا خلاصہ: مکاتب، باپ، وصی: باندی کا نکاح جائز۔ ماذون، مضارب، مفاوض، شریکِ عنان: اختلاف۔ غلام کا نکاح: سب کے لیے ناجائز۔", "s": [{"t": "k", "v": "1465"}, {"t": "k", "v": "1465"}, {"t": "a", "v": ""}]}, {"x": "متن کے «شيء من ذلك» پر اشکال: اشارہ صرف پچھلے ناجائز کاموں کی طرف ہو تو امام ابو یوسف کا اختلاف (باندی کا نکاح) اس میں داخل نہیں؛ پورے باب کی طرف ہو تو خرید و فروخت تو ماذون کے لیے جائز ہے۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "lughat": [{"ar": "المأذون له", "ur": "وہ غلام جسے تجارت کی اجازت ملی ہو", "s": [{"t": "a", "v": ""}]}, {"ar": "المضارب", "ur": "دوسرے کے مال سے نفع کی شرکت پر تجارت کرنے والا", "s": [{"t": "a", "v": ""}]}, {"ar": "المفاوض", "ur": "شرکتِ مفاوضہ (برابری والی شرکت) کا شریک", "s": [{"t": "a", "v": ""}]}, {"ar": "الاكتساب", "ur": "کمائی (تجارت سے عام)", "s": [{"t": "a", "v": ""}]}, {"ar": "فيُعتبر بالكتابة", "ur": "تو اسے کتابت پر قیاس کیا جائے گا", "s": [{"t": "a", "v": ""}]}]}], "gaps": [{"unit": "u0", "pages": "1457", "page_list": [1457], "v7": "بشریٰ ج٦ ص 338", "text": "ص 338 کے حاشیے ہمارے پاس موجود نقل (OCR) میں نہیں آئے؛ یہ صفحہ صرف متن سے ہے۔"}, {"unit": "u2", "pages": "1463–1464", "page_list": [1463, 1464], "v7": "بشریٰ ج٦ ص 356", "text": "ص 356 کے حاشیے ہمارے پاس موجود نقل (OCR) میں نہیں آئے؛ اس صفحے کے مسائل (ہبہ، صدقہ، کفالت، قرض، باندی کا نکاح) صرف متن سے ہیں۔"}], "kitabs": [{"title": "كتاب البيوع", "from": 1047, "to": 1170, "href": "buyu.html"}, {"title": "كتاب الصرف", "from": 1171, "to": 1180, "href": "sarf.html"}, {"title": "كتاب الكفالة", "from": 1181, "to": 1203, "href": "kafala.html"}, {"title": "كتاب الحوالة", "from": 1204, "to": 1207, "href": "hawala.html"}, {"title": "كتاب أدب القاضي", "from": 1208, "to": 1238, "href": "adab-qadi.html"}, {"title": "كتاب الشهادة", "from": 1239, "to": 1266, "href": "shahada.html"}, {"title": "كتاب الرجوع عن الشهادة", "from": 1267, "to": 1272, "href": "rujoo.html"}, {"title": "كتاب الوكالة", "from": 1273, "to": 1303, "href": "wakala.html"}, {"title": "كتاب الدعوى", "from": 1304, "to": 1345, "href": "dawa.html"}, {"title": "كتاب الإقرار", "from": 1346, "to": 1364, "href": "iqrar.html"}, {"title": "كتاب الصلح", "from": 1365, "to": 1380, "href": "sulh.html"}, {"title": "كتاب المضاربة", "from": 1381, "to": 1399, "href": "mudaraba.html"}, {"title": "كتاب الوديعة", "from": 1400, "to": 1406, "href": "wadia.html"}, {"title": "كتاب العارية", "from": 1407, "to": 1412, "href": "ariya.html"}, {"title": "كتاب الهبة", "from": 1413, "to": 1425, "href": "hiba.html"}, {"title": "كتاب الإجارات", "from": 1426, "to": 1456, "href": "ijara.html"}, {"title": "كتاب المكاتب", "from": 1457, "to": 1483, "href": "mukatab.html"}, {"title": "كتاب الولاء", "from": 1484, "to": 1491, "href": null}, {"title": "كتاب الإكراه", "from": 1492, "to": 1499, "href": "ikrah.html"}, {"title": "كتاب الحجر", "from": 1500, "to": 1511, "href": "hajr.html"}, {"title": "كتاب المأذون", "from": 1512, "to": 1523, "href": null}, {"title": "كتاب الغصب", "from": 1524, "to": 1544, "href": null}], "sections": [["tamheed", "تمہید"], ["masala", "مسئلہ"], ["dalil", "دلیل"], ["ikhtilaf", "اختلاف"], ["faida", "فائدہ"]], "quick": ["tamheed", "masala"], "footer": ["صفحہ نمبر ساتھیوں والے نسخے (مسلسل صفحات، جلد ثالث ص 1019 سے) کے ہیں۔ باب اور فصل کے صفحے اس نسخے کی فہرست سے ہیں؛ کارڈوں کے صفحے بشریٰ کے آٹھ جلدی نسخے (جلد ٥) سے حساب لگا کر، اس لیے کہیں کہیں ایک صفحہ آگے پیچھے ہو سکتا ہے۔ اصل جگہ کارڈ کی پہلی عربی سطر سے پہچانیں؛ بشریٰ کا صفحہ ہر کارڈ پر ساتھ لکھا ہے۔", "«اس سال کی کلاس» = اس سال (1448) کی کلاس کی ریکارڈنگ۔ «پچھلے سال کی کلاس» = پچھلے سال کی ریکارڈنگ، صرف اس حصے کے لیے جس کی اس سال کی ریکارڈنگ نہیں ملی۔", "ٹرانسکرپٹ ریکارڈنگ سے Gemini نے بنایا اور اس کے وقت آواز سے ملا کر درست کیے گئے۔ کارڈ اسی ٹرانسکرپٹ، کتاب کے متن اور حاشیے سے بنے ہیں؛ ہر سطر کے آخر میں اس کا ماخذ ہے۔", "پیلی (AI) علامت والی سطریں خود جانچیں۔ امتحان میں مسئلہ، اختلاف اور دلیل سبز، نیلی یا سرمئی علامت والی سطروں سے لکھیں۔", "پچھلے پرچوں کے نشان: «★ A» = تین یا زیادہ امتحانوں میں آیا، «B» = ایک دو بار، جس عنوان پر نشان نہیں وہ کبھی نہیں آیا (C)۔ سال 1430–1441 اور 1447 کے پرچوں سے («الجواب للموقوف علیہ» اور 1447 کا پرچہ)؛ 1442–1446 کے پرچے دستیاب نہیں۔"]};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const secs = (ts) => ts.split(":").map(Number).reduce((a, n) => a * 60 + n, 0);
+const B = DATA.book, LES = DATA.lessons, UNITS = DATA.units || [], CARDS = DATA.cards, GAPS = DATA.gaps || [];
+const PAGED = CARDS.some((c) => c.pages && c.pages.length);
+const ONE = B.unitOne || "کارڈ";
+const audio = $("audio");
+const OPUS_OK = (() => { try { return audio.canPlayType('audio/ogg; codecs="opus"') !== ""; } catch (e) { return false; } })();
+const ICON = {
+  play: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg>',
+  down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h2v5h2.5L6 9.5 2.5 6H5zM1 10.5h10V12H1z"/></svg>',
+};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+const KEY = DATA.store || "cards";
+const toLatin = (v) => String(v).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const LRI = "\u2066", PDI = "\u2069";
+const range = (a, b) => (a === b ? `${a}` : `${LRI}${a}–${b}${PDI}`);
+const iso = (s) => String(s ?? "").replace(/(\d+)\s*[–-]\s*(\d+)/g, `${LRI}$1–$2${PDI}`);
+const sizeMB = (x) => `${LRI}${x >= 10 ? Math.round(x) : Math.round(x * 10) / 10} MB${PDI}`;
+const pagesLabel = (ps) => `ص ${range(ps[0], ps[ps.length - 1])}`;
+
+// ---------- header
+document.title = `${B.kitab} · ${B.book}`;
+if (DATA.home) { $("homeLink").href = DATA.home; $("homeLink").textContent = `→ ${DATA.homeLabel || B.book}`; $("homeLink").hidden = false; }
+$("kitab").textContent = B.kitab;
+const usedLessons = [...new Set(CARDS.map((c) => c.lesson).filter(Boolean))].sort();
+$("meta").innerHTML = (PAGED && B.from ? `صفحات <b class="ltr num">${range(B.from, B.to)}</b>، ` : "") +
+  `<b>${CARDS.length}</b> ${esc(B.unit || "کارڈ")}` + (usedLessons.length ? `، <b>${usedLessons.length}</b> اسباق کی ریکارڈنگ سے` : "، کتاب اور حاشیے سے (ریکارڈنگ نہیں)");
+
+// ---------- units
+const unitByKey = Object.fromEntries(UNITS.map((u) => [u.key, u]));
+const cardsOf = (k) => CARDS.filter((c) => c.unit === k);
+const pagesOf = (k) => [...new Set(cardsOf(k).flatMap((c) => c.pages || []))].sort((a, b) => a - b);
+const gapsOf = (k) => GAPS.filter((g) => g.unit === k);
+const parentOf = (u) => {
+  const i = UNITS.indexOf(u);
+  for (let j = i - 1; j >= 0; j--) if (UNITS[j].level < u.level) return UNITS[j];
+  return null;
+};
+
+const PMU = (u) => (u.pm || []).map((m) => `<span class="pmc ${m.k === "nukhba" ? "nk" : m.t.toLowerCase()}" title="${esc(m.n)}: ${esc(m.g)}">${m.k === "nukhba" ? "نخبہ کے پرچوں میں: " : ""}<bdi dir="rtl">${m.t === "A" ? "★ A" : "B"}</bdi> · ${m.y.join("، ")}</span>`).join("");
+$("toc").innerHTML = UNITS.map((u) => {
+  const n = cardsOf(u.key).length, ps = pagesOf(u.key);
+  const pr = PAGED && u.page ? `<span class="pp">${range(u.page, u.page_to || u.page)}</span>` : "";
+  const ex = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "t").length, 0);
+  const px = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "p").length, 0);
+  const sub = n
+    ? `<span class="n">${n} ${esc(ONE)}</span>` + (ex ? `<span class="exn" title="استاد نے اہم کہا">★ ${ex}</span>` : "") + (px ? `<span class="pxn" title="وفاق کے پرچوں کے سوال">وفاق ${px}</span>` : "") + (PAGED ? ps.map((p) => `<a class="pchip" href="#${u.key}-${p}" aria-label="صفحہ ${p}">${p}</a>`).join("") : "")
+    : `<span class="none">${gapsOf(u.key).length ? "ریکارڈنگ نہیں ملی" : "ابھی کارڈ نہیں"}</span>`;
+  const pmu = PMU(u);
+  return `<li class="lv${u.level}" id="toc-${u.key}"><a class="row" href="#${u.key}"><span class="tt" lang="ar">${esc(u.title)}</span><span class="dots"></span>${pr}</a>
+    <div class="sub">${sub}${pmu}</div></li>`;
+}).join("");
+if (!PAGED) document.querySelectorAll("form.jump").forEach((f) => { f.hidden = true; });
+
+// ---------- cards (rendered once; views show and hide them)
+function chip(s, lesson) {
+  if (s.t === "u") return `<button type="button" class="chip u" data-ts="${s.v}" data-l="${s.l || lesson || ""}" title="یہاں سے سنیں">استاد ${s.v}</button>`;
+  if (s.t === "k") return `<span class="chip k"${s.v7 ? ` title="بشریٰ ج${s.v7 >= 1000 ? "٨" : "٧"} ص ${s.v7 >= 1000 ? s.v7 - 1000 : s.v7}"` : ""}>کتاب ص ${iso(esc(s.v))}</span>`;
+  if (s.t === "s") return `<span class="chip s">شرح: ${esc(s.v)}</span>`;
+  return `<span class="chip a">AI · تصدیق طلب</span>`;
+}
+const chips = (arr, l) => `<span class="srcs">${arr.map((s) => chip(s, l)).join("")}</span>`;
+const QUICK = DATA.quick || ["tamheed", "masala"];
+$("cards").innerHTML = CARDS.map((c, i) => {
+  const l = c.lesson;
+  const sec = ([key, label]) => {
+    const items = c[key] || [];
+    if (!items.length) return "";
+    return `<div class="sec ${key}"><h4>${label}</h4><ul>${items.map((it) => `<li>${esc(it.x)} ${chips(it.s, l)}</li>`).join("")}</ul></div>`;
+  };
+  const quick = DATA.sections.filter(([k]) => QUICK.includes(k)).map(sec).join("");
+  const examSecs = DATA.sections.filter(([k]) => !QUICK.includes(k) && (c[k] || []).length);
+  const n = examSecs.reduce((a, [k]) => a + c[k].length, 0);
+  const exam = n ? `<details class="more"><summary>${examSecs.map(([, lb]) => lb).join("، ")} <span class="hint">${n} نکات، امتحان کی تیاری کے لیے</span></summary><div class="inner">${examSecs.map(sec).join("")}</div></details>` : "";
+  const words = (c.lughat || []).length ? `<div class="sec lughat"><h4>مشکل الفاظ</h4><div class="words">${c.lughat.map((w) =>
+    `<div class="word"><span class="ar" lang="ar">${esc(w.ar)}</span><span class="ur">${esc(w.ur)}</span>${chips(w.s, l)}</div>`).join("")}</div></div>` : "";
+  const head = l && c.ts
+    ? `<span class="les">${esc(LES[l].label)}</span><button type="button" class="play" data-ts="${c.ts}" data-l="${l}" aria-label="${esc(LES[l].label)}، ${c.ts} سے سنیں">${ICON.play}${c.ts}</button>`
+    : `<span class="norec-chip">ریکارڈنگ نہیں</span>`;
+  const pq = (c.exam || []).filter((x) => x.k === "p").sort((a, b) => a.year - b.year);
+  const pyears = [...new Set(pq.map((x) => x.year))];
+  const badges = (c.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join("")
+    + (c.exam || []).filter((x) => x.k === "t").map((x) =>
+      `<button type="button" class="badge exam" data-ts="${x.ts}" data-l="${x.l}" title="استاد (${x.ts}): «${esc(x.said)}»" aria-label="استاد نے ${esc(x.kind)} کہا، ${x.ts} سے سنیں">★ استاد: ${esc(x.kind)}</button>`).join("")
+    + (pq.length ? `<button type="button" class="badge paper${pyears.length >= 3 ? " hot" : ""}" aria-expanded="false" aria-controls="pq${i + 1}" aria-label="وفاق کے پرچوں میں ${pyears.length} بار آیا، سوال دیکھیں">وفاق ${pyears.length > 2 ? `${pyears.length} بار` : pyears.map((y) => iso(String(y))).join("، ")}</button>` : "");
+  const pmb = (c.pm || []).map((m, j) => `<button type="button" class="badge paper pmk${m.t === "A" ? " hot" : ""}${m.k === "nukhba" ? " nk" : ""}" aria-expanded="false" aria-controls="pm${i + 1}-${j}" aria-label="یہ موضوع وفاق کے پرچوں میں آیا، تفصیل دیکھیں">${m.k === "nukhba" ? "نخبہ کے پرچوں میں" : "پرچوں میں"}: ${m.y.join("، ")}</button>`).join("");
+  const pmList = (c.pm || []).map((m, j) => `<div class="paperq pmq" id="pm${i + 1}-${j}" hidden><ul>${m.items.map((x) =>
+    `<li><span class="py"><bdi dir="rtl">${x.t === "A" ? "★ A" : "B"}</bdi> · ${esc(x.n)} · ${esc(x.y)}</span>${x.g ? `<span class="pt">مثال: «${esc(x.g)}»</span>` : ""}</li>`).join("")}</ul><p class="psrc">${m.k === "nukhba" ? "شرح نخبۃ الفکر کے پرچے (اسی پرچے کی کتاب)؛ " : ""}«★ A» = تین یا زیادہ امتحان، «B» = ایک دو بار؛ سال 1430–1441 اور 1447 (1442–1446 کے پرچے دستیاب نہیں)</p></div>`).join("");
+  const paperList = pq.length ? `<div class="paperq" id="pq${i + 1}" hidden><ul>${pq.map((x) =>
+    `<li><span class="py">${iso(String(x.year))}ھ · س ${esc(x.n)}</span><span class="pt" lang="ar">«${esc(x.q)}»</span></li>`).join("")}</ul><p class="psrc">الجواب للموقوف علیہ</p></div>` : "";
+  const pg = PAGED && c.pages && c.pages.length ? `<span class="pg">${pagesLabel(c.pages)}</span>` : (c.group ? `<span class="pg">${esc(c.group)}</span>` : "");
+  return `<article class="card" id="c${i + 1}" data-unit="${esc(c.unit || "")}" data-pages="${(c.pages || []).join("|")}" hidden>
+    <div class="card-head">${pg}${c.v7 ? `<span class="v7">${iso(esc(c.v7))}</span>` : ""}<span class="cnum">${esc(ONE)} ${i + 1}</span>${badges}${pmb}${head}</div>
+    ${paperList}${pmList}
+    ${c.label ? `<p class="label" lang="ar">(${esc(c.label)})</p>` : ""}
+    <h3 class="title">${esc(c.title)}</h3>
+    <p class="start" lang="ar">«${esc(c.start)}»</p>
+    ${c.ref ? `<p class="ref">${esc(c.ref)}</p>` : ""}
+    ${c.start_note ? `<p class="start-note">${esc(c.start_note)}</p>` : ""}
+    <button type="button" class="ctoggle" aria-expanded="true" aria-controls="cb${i + 1}">تفصیل بند کریں</button>
+    <div class="cbody" id="cb${i + 1}">
+    ${c.norec ? `<p class="norec"><b>توجہ:</b> ${esc(c.norec)}</p>` : ""}
+    ${quick}${words}${exam}
+    </div>
+  </article>`;
+}).join("");
+const ARTS = [...document.querySelectorAll("article.card")];
+const usedT = new Set();
+CARDS.forEach((c) => {
+  DATA.sections.forEach(([k]) => (c[k] || []).forEach((it) => it.s.forEach((x) => usedT.add(x.t))));
+  (c.lughat || []).forEach((w) => w.s.forEach((x) => usedT.add(x.t)));
+});
+document.querySelectorAll(".legend .lg").forEach((el) => { el.hidden = !usedT.has(el.dataset.t); });
+$("foot").innerHTML = (DATA.footer || []).map((p) => `<p>${esc(p)}</p>`).join("");
+
+// ---------- views
+function showToc(msg) {
+  $("tocView").hidden = false; $("unitView").hidden = true; document.body.classList.remove("unit");
+  $("tocMsg").hidden = !msg; if (msg) $("tocMsg").innerHTML = msg;
+  document.title = `${B.kitab} · ${B.book}`;
+  const last = store.get(`${KEY}-unit`, "");
+  const row = last && $(`toc-${last}`);
+  if (row && !msg) row.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
+}
+function showUnit(key, page, msg) {
+  const u = unitByKey[key];
+  $("tocView").hidden = true; $("unitView").hidden = false; document.body.classList.add("unit");
+  const par = u.level > 1 ? parentOf(u) : null;
+  $("ubarTitle").textContent = u.title;
+  $("uParent").textContent = par ? par.title : "";
+  $("uParent").hidden = !par;
+  $("uTitle").textContent = u.title;
+  const ps = pagesOf(key), n = cardsOf(key).length;
+  $("uMeta").innerHTML = (PAGED && u.page ? `ص <span class="ltr num">${range(u.page, u.page_to || u.page)}</span>، ` : "") + (n ? `${n} ${esc(ONE)}` : "ابھی کارڈ نہیں");
+  $("pbar").innerHTML = (ps.length > 1 || page ? [`<a href="#${key}" aria-current="${!page}">سب</a>`, ...ps.map((p) =>
+    `<a href="#${key}-${p}" aria-current="${page === p}">${p}</a>`)].join("") : "");
+  $("pbar").hidden = !$("pbar").innerHTML;
+  const allView = !page && !$("pbar").hidden;   // the «سب» chip is selected: cards start folded
+  document.body.classList.toggle("allview", allView);
+  $("toggleAll").hidden = !allView;
+  let shown = 0;
+  ARTS.forEach((a) => {
+    const on = a.dataset.unit === key && (!page || a.dataset.pages.split("|").includes(String(page)));
+    a.hidden = !on; if (on) shown++;
+    setFold(a, allView);
+  });
+  syncToggleAll();
+  if (page && !shown && !msg) msg = `صفحہ ${page} کا کوئی ${esc(ONE)} ابھی نہیں بنا۔`;
+  $("uMsg").hidden = !msg; if (msg) $("uMsg").innerHTML = msg;
+  const gs = gapsOf(key).filter((g) => !page || (g.page_list || []).includes(page));
+  $("gaps").hidden = !gs.length;
+  $("gapsTitle").textContent = n ? "اس حصے کی وہ عبارت جو استاد نے نہیں سمجھائی" : "اس حصے کی ریکارڈنگ نہیں ملی";
+  $("gapsLead").textContent = n ? "یہ باتیں کارڈوں میں متن اور حاشیے سے لکھی گئی ہیں؛ ریکارڈنگ میں ان کی وضاحت نہیں۔"
+    : "کسی ساتھی کے پاس اس حصے کی ریکارڈنگ ہو تو بھیج دیں، اس کے کارڈ بھی بن جائیں گے۔";
+  $("gapList").innerHTML = gs.map((g) => `<li><span class="gp">${PAGED && g.pages ? "ص " + iso(esc(g.pages)) : ""}</span><span class="gt">${esc(g.text)}</span>${g.v7 ? `<span class="gv">${iso(esc(g.v7))}</span>` : ""}</li>`).join("");
+  const i = UNITS.indexOf(u), prev = UNITS[i - 1], next = UNITS[i + 1];
+  $("unav").innerHTML = (prev ? `<a class="prev" href="#${prev.key}"><span class="k">پچھلا حصہ</span><span class="t" lang="ar">${esc(prev.title)}</span></a>` : "") +
+    (next ? `<a class="next" href="#${next.key}"><span class="k">اگلا حصہ</span><span class="t" lang="ar">${esc(next.title)}</span></a>` : "");
+  document.title = `${u.title} · ${B.kitab}`;
+  store.set(`${KEY}-unit`, key);
+  window.scrollTo(0, 0);
+}
+function findPage(p) {
+  const withCards = UNITS.find((u) => pagesOf(u.key).includes(p));
+  if (withCards) return { unit: withCards.key, page: p };
+  const inRange = [...UNITS].reverse().find((u) => u.page && u.page <= p && p <= (u.page_to || u.page));
+  if (inRange) return { unit: inRange.key, page: p };
+  return null;
+}
+function outsideMsg(p) {
+  const k = (DATA.kitabs || []).find((x) => x.from <= p && p <= x.to);
+  if (!k) return `صفحہ ${p} اس کتاب میں نہیں۔`;
+  if (k.href) return `صفحہ ${p} <a href="${k.href}#p${p}">${esc(k.title)}</a> میں ہے۔`;
+  return `صفحہ ${p} «${esc(k.title)}» میں ہے؛ اس کے کارڈ ابھی نہیں بنے۔`;
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m;
+  if ((m = h.match(/^p(\d+)$/))) {
+    const p = +m[1], f = findPage(p);
+    if (f) { history.replaceState(null, "", `#${f.unit}-${p}`); return showUnit(f.unit, p); }
+    return showToc(outsideMsg(p));
+  }
+  if ((m = h.match(/^(u\d+)(?:-(\d+))?$/)) && unitByKey[m[1]]) return showUnit(m[1], m[2] ? +m[2] : null);
+  if (!h && UNITS.length === 1) return showUnit(UNITS[0].key, null);   // nothing to choose from
+  showToc();
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("form[data-jump]");
+  if (!f) return;
+  e.preventDefault();
+  const v = toLatin(f.querySelector("input").value || "");
+  if (!/^\d+$/.test(v)) return;
+  const p = +v, hit = findPage(p);
+  if (hit) location.hash = `${hit.unit}-${p}`;
+  else showToc(outsideMsg(p));
+});
+// folding: «سب تفصیل» opens or folds every card shown; each card's دلیل/اختلاف (details.more) stays as the reader left it
+function setFold(a, fold) {
+  a.classList.toggle("folded", fold);
+  const t = a.querySelector(".ctoggle");
+  t.setAttribute("aria-expanded", String(!fold));
+  t.textContent = fold ? "تمہید اور تفصیل" : "تفصیل بند کریں";
+}
+function syncToggleAll() {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  $("toggleAll").setAttribute("aria-pressed", String(!anyFolded));
+  $("toggleAll").textContent = anyFolded ? "سب تفصیل کھولیں" : "سب تفصیل بند کریں";
+}
+$("toggleAll").addEventListener("click", () => {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  ARTS.forEach((a) => { if (!a.hidden) setFold(a, !anyFolded); });
+  syncToggleAll();
+});
+$("cards").addEventListener("click", (e) => {
+  const pb = e.target.closest("button.badge.paper");
+  if (pb) {
+    const box = $(pb.getAttribute("aria-controls"));
+    const open = pb.getAttribute("aria-expanded") !== "true";
+    pb.setAttribute("aria-expanded", String(open));
+    if (box) box.hidden = !open;
+    return;
+  }
+  const t = e.target.closest(".ctoggle");
+  if (!t) return;
+  const a = t.closest("article.card");
+  const wasOpen = !a.classList.contains("folded");
+  setFold(a, wasOpen);
+  if (wasOpen && a.getBoundingClientRect().top < 0) a.scrollIntoView({ block: "start" });   // folding a long card: keep it in view
+  syncToggleAll();
+});
+route();
+
+// ---------- recordings: light (Opus) copies on this site
+const hasWeb = (l) => !!(LES[l] && LES[l].web && LES[l].web.length);
+const webOk = (l) => hasWeb(l) && (OPUS_OK || !/\.ogg$/i.test(LES[l].web[0].src));
+const NO_OPUS = "یہ براؤزر یہاں کی ہلکی فائلیں (Opus) نہیں چلاتا۔ آئی فون پر iOS 18.4 یا نیا ورژن چاہیے؛ اینڈرائیڈ پر Chrome میں کھولیں۔";
+let current = null, sheetMode = null;
+const blobUrls = {}, triedBlob = {};
+let curPart = null, lastOffset = 0, pendingSeek = null;
+function webPart(l, sec) {
+  let p = LES[l].web[0];
+  for (const x of LES[l].web) if (x.start <= sec + 0.5) p = x;
+  return p;
+}
+function recRow(l) {
+  const L = LES[l], btns = [];
+  if (webOk(l)) btns.push(`<button type="button" class="btn" data-ts="0:00:00" data-l="${l}">${ICON.play}شروع سے سنیں</button>`);
+  if (hasWeb(l)) {   // one button per lesson, whatever the number of parts
+    const mb = L.web.reduce((a, p) => a + (p.mb || 0), 0);
+    btns.push(`<button type="button" class="btn ghost" data-dl="${l}">${ICON.down}ڈاؤن لوڈ${L.web.length > 1 ? ` (${L.web.length} حصے)` : ""}${mb ? ` ${sizeMB(mb)}` : ""}</button>`);
+  }
+  const mins = L.minutes ? `${Math.round(L.minutes)} منٹ` : "";
+  const state = webOk(l) ? `<span class="state on">یہیں چلتی ہے</span>` : (hasWeb(l) ? "" : `<span class="state off">ابھی نہیں لگی</span>`);
+  return `<div class="rec" id="rec-${l}"><div class="rec-top"><b>${esc(L.label)}</b><span class="sub">${mins}</span>${state}</div>
+    ${btns.length ? `<div class="btns">${btns.join("")}</div>` : ""}</div>`;
+}
+function sheetAll() {
+  sheetMode = "all";
+  const anyWeb = usedLessons.some(hasWeb);
+  const hint = anyWeb && !OPUS_OK ? NO_OPUS : "کسی سبز وقت پر ٹیپ کریں تو استاد کی آواز اسی صفحے پر وہیں سے چلتی ہے۔";
+  const missing = usedLessons.filter((l) => !hasWeb(l)).length;
+  const all = filesOf(usedLessons.filter(hasWeb));
+  const mb = all.reduce((a, f) => a + (f.mb || 0), 0);
+  const dlAll = all.length > 1 ? `<div class="dlall"><div class="btns"><button type="button" class="btn" data-dl="*">${ICON.down}سب ڈاؤن لوڈ کریں</button>
+      <span class="sub">${usedLessons.filter(hasWeb).length} اسباق، ${all.length} فائلیں، کل ${sizeMB(mb)}</span></div>
+      <span class="dlstat" id="dlstat" hidden></span></div>` : "";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">ریکارڈنگز</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${hint}${missing ? ` ${missing} اسباق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔` : ""}</p>
+    ${dlAll}
+    <div>${usedLessons.map(recRow).join("")}</div>`;
+  if (dlBusy) markBusy();
+  $("backdrop").hidden = false;
+}
+function sheetOne(l, ts) {
+  sheetMode = "one";
+  const L = LES[l];
+  const why = hasWeb(l) && !OPUS_OK ? NO_OPUS : "اس سبق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">یہ حصہ ${esc(L.label)} کی ریکارڈنگ میں <span class="ltr">${ts}</span> پر ہے</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${why}</p>
+    <button type="button" class="linkbtn" data-allrecs style="margin-inline-start:0">سب ریکارڈنگز</button>`;
+  $("backdrop").hidden = false;
+  $("sheet").querySelector("[data-close]").focus();
+}
+function closeSheet() { $("backdrop").hidden = true; sheetMode = null; }
+
+// downloads: every part of a lesson, or every lesson of this kitab, one after another.
+// Phones ask once to allow several downloads from this site.
+function filesOf(ls) {
+  return ls.flatMap((l) => LES[l].web.map((p, i, all) => {
+    const ext = (p.src.match(/\.\w+$/) || [".ogg"])[0];
+    return { src: p.src, mb: p.mb, name: `${l} ${B.book}${all.length > 1 ? ` - حصہ ${i + 1}` : ""}${ext}` };
+  }));
+}
+let dlBusy = false;
+function markBusy() { $("sheet").querySelectorAll("[data-dl]").forEach((b) => { b.disabled = dlBusy; }); }
+function dlStatus(html) { const s = $("dlstat"); if (s) { s.hidden = !html; s.innerHTML = html || ""; } }
+async function runDownloads(files) {
+  if (dlBusy || !files.length) return;
+  dlBusy = true; markBusy();
+  const allow = files.length > 1 ? " براؤزر «کئی فائلیں ڈاؤن لوڈ کریں؟» پوچھے تو Allow دبائیں۔" : "";
+  for (let i = 0; i < files.length; i++) {
+    dlStatus(`فائل <span class="ltr num">${i + 1} / ${files.length}</span> ڈاؤن لوڈ کے لیے بھیجی جا رہی ہے…${allow}`);
+    const a = document.createElement("a");
+    a.href = files[i].src; a.download = files[i].name; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+  dlBusy = false; markBusy();
+  dlStatus(files.length > 1
+    ? `${files.length} فائلیں بھیج دی گئیں؛ فون کے Downloads میں دیکھیں۔ اگر کم آئیں تو براؤزر کی سیٹنگ میں اس سائٹ کو <span class="ltr">Automatic downloads</span> کی اجازت دے کر دوبارہ دبائیں۔`
+    : "");
+}
+$("recBtn").addEventListener("click", sheetAll);
+$("backdrop").addEventListener("click", (e) => {
+  if (e.target === $("backdrop") || e.target.closest("[data-close]")) closeSheet();
+  else if (e.target.closest("[data-allrecs]")) sheetAll();
+  else if (e.target.closest("[data-dl]")) {
+    const k = e.target.closest("[data-dl]").dataset.dl;
+    runDownloads(filesOf(k === "*" ? usedLessons.filter(hasWeb) : [k]));
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("backdrop").hidden) closeSheet(); });
+
+function playAt(l, ts) {
+  if (!l || !LES[l]) return;
+  const sec = secs(ts);
+  if (!webOk(l)) { sheetOne(l, ts); return; }
+  const p = webPart(l, sec), src = blobUrls[p.src] || p.src, offset = sec - p.start;
+  curPart = p;
+  closeSheet();
+  current = l; lastOffset = Math.max(0, offset);
+  $("player").hidden = false;
+  if (audio.dataset.src !== src) { audio.dataset.src = src; audio.src = src; pendingSeek = lastOffset; }
+  else if (audio.readyState >= 1) {
+    if (!blobUrls[curPart.src] && !canSeekTo(lastOffset)) { pendingSeek = lastOffset; useBlob(); return; }
+    try { audio.currentTime = lastOffset; } catch (e) {}
+  } else pendingSeek = lastOffset;
+  audio.play().catch(() => {});
+  $("now").innerHTML = `${esc(LES[l].label)} · <span class="ltr">${ts}</span>`;
+}
+function canSeekTo(o) { const r = audio.seekable; return o < 1 || (r && r.length && r.end(r.length - 1) >= o - 1); }
+audio.addEventListener("loadedmetadata", () => {
+  const on = document.querySelector("#speeds button[aria-pressed='true']");
+  if (on) audio.playbackRate = +on.dataset.rate;
+  if (pendingSeek === null) return;
+  const o = pendingSeek;
+  if (curPart && !blobUrls[curPart.src] && !canSeekTo(o)) { useBlob(); return; }
+  pendingSeek = null;
+  try { audio.currentTime = o; } catch (e) {}
+  audio.play().catch(() => {});
+});
+audio.addEventListener("error", () => useBlob());
+async function useBlob() {   // the server can't jump to the time (or the stream failed): fetch the light copy whole
+  const p = curPart;
+  if (!p || blobUrls[p.src] || triedBlob[p.src]) return;
+  triedBlob[p.src] = true;
+  const label = $("now").innerHTML;
+  $("now").textContent = "آواز لوڈ ہو رہی ہے…";
+  try {
+    const r = await fetch(p.src);
+    if (!r.ok) throw new Error(r.status);
+    blobUrls[p.src] = URL.createObjectURL(await r.blob());
+    if (curPart !== p) return;
+    audio.dataset.src = blobUrls[p.src]; audio.src = blobUrls[p.src]; pendingSeek = lastOffset;
+    audio.play().catch(() => {});
+    $("now").innerHTML = label;
+  } catch (e) { $("now").textContent = "یہ آواز نہیں چل سکی؛ انٹرنیٹ دیکھ کر دوبارہ ٹیپ کریں۔"; }
+}
+$("pclose").addEventListener("click", () => { audio.pause(); $("player").hidden = true; });
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ts]");
+  if (!b) return;
+  playAt(b.dataset.l, b.dataset.ts);
+  const card = b.closest("article.card");
+  if (card) { card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+});
+$("speeds").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-rate]");
+  if (!b) return;
+  audio.playbackRate = +b.dataset.rate;
+  document.querySelectorAll("#speeds button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+// files people picked on earlier versions of this page: free the space on their phone
+try { if (window.indexedDB) indexedDB.deleteDatabase(`${KEY}-audio`); } catch (e) {}
+try { localStorage.removeItem(`${KEY}-remember`); } catch (e) {}
+</script>
+
+</body>
+</html>
