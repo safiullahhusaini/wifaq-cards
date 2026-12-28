@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23 (scheduled run: H3 06-28..07-17, norec dawa)",
+ "updated": "2026-12-29 (scheduled run: H3 14,14-2,16,20,20-2,20-3 Dec; norec wadia, mudaraba-203, mukatab-1)",
  "settings": {
   "paused": false,
   "max_lessons_per_run": 6,
@@ -4493,10 +4493,12 @@
    "file": "2025-12-14 الهدايه الثالث كتاب الهبة.m4a",
    "source": "last-year",
    "minutes": 37.3,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 75% (25 Dec Daily)"
+   "repair": "fixed 75% (25 Dec Daily)",
+   "cards": 15,
+   "qa": "full QA: 0 rulings/attrib wrong; 3 start/range, 2 scope, 1 tag, 1 wording fixed"
   },
   {
    "id": "h3-2025-12-14-2",
@@ -4506,10 +4508,12 @@
    "file": "2025-12-14 الهدايه الثالث كتاب الاجارات.m4a",
    "source": "last-year",
    "minutes": 19.5,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 70% (25 Dec Daily)"
+   "repair": "fixed 70% (25 Dec Daily)",
+   "cards": 10,
+   "qa": "full QA: 0 rulings wrong; 1 attribution, 1 tag, 1 wording, 1 incomplete, 1 omission fixed"
   },
   {
    "id": "h3-2025-12-15",
@@ -4519,9 +4523,10 @@
    "file": "2025-12-15 الهدايه الثالث كتاب الاجارات.m4a",
    "source": "last-year",
    "minutes": 54.5,
-   "state": "wait_transcript",
+   "state": "redo",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "repair": "not aligned 25% (29 Dec Daily); first transcript exists, starts v6 277"
   },
   {
    "id": "h3-2025-12-16",
@@ -4531,9 +4536,12 @@
    "file": "2025-12-16 الهدايه الثالث كتاب الاجارات.m4a",
    "source": "last-year",
    "minutes": 59.1,
-   "state": "wait_transcript",
+   "state": "done",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "cards": 30,
+   "qa": "full QA: 0 rulings wrong; 1 attribution(title), 1 tag, 3 start, 1 wording fixed",
+   "repair": "fixed (27 Dec Daily)"
   },
   {
    "id": "h3-2025-12-20",
@@ -4543,10 +4551,12 @@
    "file": "2025-12-20 الهدايه الثالث كتاب الاجارات.m4a",
    "source": "last-year",
    "minutes": 5.2,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 81% (25 Dec Daily)"
+   "repair": "fixed 81% (25 Dec Daily)",
+   "cards": 4,
+   "qa": "full QA: 0 rulings wrong; 1 scope, 1 name fixed"
   },
   {
    "id": "h3-2025-12-20-2",
@@ -4556,22 +4566,26 @@
    "file": "2025-12-20 الهدايه الثالث كتاب الاكراه.m4a",
    "source": "last-year",
    "minutes": 33.8,
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 75% (25 Dec Daily)"
+   "repair": "fixed 75% (25 Dec Daily)",
+   "cards": 11,
+   "qa": "full QA: 1 ruling (qualified), 2 attribution/scope, 1 ts, 3 wording, 1 gap added"
   },
   {
-   "id": "h3-2025-12-20-2",
+   "id": "h3-2025-12-20-3",
    "book": "h3",
    "kitab": "الحجر",
    "date": "2025-12-20",
    "file": "2025-12-20 الهدايه الثالث كتاب الحجر.m4a",
    "source": "last-year",
    "minutes": 11.4,
-   "state": "wait_transcript",
+   "state": "done",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "cards": 7,
+   "qa": "full QA: 0 rulings wrong; 2 attribution, 2 tag, 1 scope fixed"
   },
   {
    "id": "h3-2025-12-21",
@@ -4594,9 +4608,10 @@
    "file": "2025-12-21 الهدايه الثالث كتاب الغصب.m4a",
    "source": "last-year",
    "minutes": 21.6,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "repair": "fixed (27 Dec Daily)"
   },
   {
    "id": "h3-2025-12-22",
@@ -4606,9 +4621,10 @@
    "file": "2025-12-22 الهدايه الثالث كتاب الغصب.m4a",
    "source": "last-year",
    "minutes": 36.6,
-   "state": "wait_transcript",
+   "state": "ready",
    "claim": null,
-   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover"
+   "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
+   "repair": "fixed (27 Dec Daily)"
   },
   {
    "id": "h3-2025-07-06",
@@ -4766,14 +4782,16 @@
    "id": "h3-norec-wadia",
    "kind": "norec",
    "book": "h3",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "B",
    "title": "Hidaya 3 no-recording cards: كتاب الوديعة (1400–1406; B).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "kitab has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) | 28 Dec: most of الوديعة is carded from 2025-12-09; only v6 221 ≈0.78 → 223 (ولو تشاحا … end of kitab) has no card"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) | 28 Dec: most of الوديعة is carded from 2025-12-09; only v6 221 ≈0.78 → 223 (ولو تشاحا … end of kitab) has no card",
+   "cards": 3,
+   "qa": "full QA: 1 unsourced gloss removed; no wrong rulings"
   },
   {
    "id": "taysir-norec-jarh",
@@ -4801,7 +4819,8 @@
    "title": "Hidaya 3 no-recording cards: كتاب المكاتب (1457–1483; never asked 1430–1447).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "kitab has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) | 29 Dec: part 1 done (h3_norec_mukatab-1.py, 20 cards, v6 338–360, full QA 8 lines fixed). Part 2 = 360/361–400: OCR hole between «بقدر الإمكان» and «حتى إن أحد الشريكين» (PDF 363–364) needs re-OCR (eng-mishkat-reocr-style) or scan; fasl heading at 360 not 361 per printed contents, check toc.",
+   "cards_part1": 20
   },
   {
    "id": "h3-norec-wala",
@@ -4873,10 +4892,12 @@
    "book": "h3",
    "kind": "norec",
    "kitab": "المضاربة",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "needs": "nothing",
-   "note": "v6 203 ≈0.22 → 204 ≈0.48 «فإن كان معه ألف بالنصف فاشترى بها عبداً قيمته ألفان فقتل العبد رجلاً خطأ» is in no recording (12-07 ends before, 12-09 starts after): one book-only card, with h3-norec-wadia's 221–223 tail"
+   "note": "v6 203 ≈0.22 → 204 ≈0.48 «فإن كان معه ألف بالنصف فاشترى بها عبداً قيمته ألفان فقتل العبد رجلاً خطأ» is in no recording (12-07 ends before, 12-09 starts after): one book-only card, with h3-norec-wadia's 221–223 tail",
+   "cards": 1,
+   "qa": "full QA: 1 example re-tagged A"
   }
  ]
 }
