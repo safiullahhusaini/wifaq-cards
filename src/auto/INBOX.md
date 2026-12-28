@@ -4,6 +4,7 @@ Copied here from the control panel by each run (newest first). The panel is wher
 
 ## Decisions
 
+- 28 Dec 2026, 3:33 pm (chat, answers panel q-site-size-1228): **all site lesson audio re-encoded at 10 kbps** (was ~16 kbps) so the site fits under the 950 MB guard and keeps every recording. Applied in that chat: the 375 .ogg files in baydawi, hidaya3, hidaya4, nukhba, taysir, tibyan re-encoded (site 1,159 MB -> 735 MB); `publish_audio.py` now re-encodes every new copy at `SITE_KBPS = 10` (wifaq-data keeps the 16 kbps copies). The skipped Tibyan/Nukhba/Taysir audio goes up on the next audio.yml run. Close the panel question as applied.
 - 22 Dec 2026, 7:33 am (chat): **Hidaya 3 up to 6 lessons a night (was 3) during the holiday 2x usage offer, checking unchanged; back to 3 from the 5 Jan 2027 run. Next run does eng-h3-vol6-map and eng-baydawi-text first.** Applied: queue.json settings, panel, AUTOMATION "Ramp".
 - 4 Dec 2026 (chat): **recordings follow the cards by default** for the four last-year books. Applied: `eng-audio-books` made first in the queue; AUTOMATION section 5c.
 

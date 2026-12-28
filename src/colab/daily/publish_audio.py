@@ -9,7 +9,25 @@ Keys with a suffix (two recordings on one date, e.g. 2025-04-20-diyat, since 6 N
 LESSON_FILES in src/cards/h4_data.py (key -> Drive id) and status/recording_ids.csv in wifaq-data (Drive id -> file name);
 split parts are named <key>-p1.ogg, <key>-p2.ogg (a plain "-2" is another lesson's key).
 """
-import csv, glob, json, os, re, shutil, sys
+import csv, glob, json, os, re, shutil, subprocess, sys
+
+# 28 Dec 2026 (user, chat: "Yes, use 10 kbps"): the site's lesson audio is re-encoded at SITE_KBPS so it stays under the
+# 1 GB Pages limit. wifaq-data keeps the Daily's 16 kbps Opus copies; every copy into the site is re-encoded here.
+SITE_KBPS = 10
+
+
+def put_audio(src, dst):
+    """Copy one Opus file into the site, re-encoded at SITE_KBPS (mono speech). Plain copy if ffmpeg fails."""
+    tmp = dst + ".tmp.ogg"
+    try:
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", src, "-map", "0:a", "-vn", "-ac", "1", "-ar", "48000",
+                        "-c:a", "libopus", "-b:a", f"{SITE_KBPS}k", "-application", "voip", tmp], check=True)
+        os.replace(tmp, dst)
+    except (OSError, subprocess.CalledProcessError) as e:
+        print(f"WARN re-encode failed for {os.path.basename(src)} ({e}); copied as is")
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        shutil.copyfile(src, dst)
 
 data, repo = sys.argv[1], sys.argv[2]
 NEED = len(sys.argv) > 3 and sys.argv[3] == "--need"   # only print the data-repo paths that would be copied
@@ -94,7 +112,7 @@ for f in sorted(glob.glob(os.path.join(repo, "src", "cards", "h4", "h4_20*.py"))
         skipped.append((key, "audio file not in wifaq-data yet (Opus copy not made)")); continue
     for n, (p, s) in enumerate(zip(parts, srcs), 1):
         name = key + ".ogg" if len(parts) == 1 else (f"{key}-{n}.ogg" if plain else f"{key}-p{n}.ogg")
-        shutil.copyfile(s, os.path.join(AUD, name))
+        put_audio(s, os.path.join(AUD, name))
         if n >= 2:
             parts_json[name] = float(p["start_sec"])
     added.append((key, len(parts)))
@@ -135,7 +153,7 @@ for key, rec in h3_keys():
         skipped.append((key, "Hidaya 3 audio file not in wifaq-data yet")); continue
     for n, (p, s) in enumerate(zip(parts, srcs), 1):
         name = key + ".ogg" if len(parts) == 1 else f"{key}-{n}.ogg"
-        shutil.copyfile(s, os.path.join(AUD3, name))
+        put_audio(s, os.path.join(AUD3, name))
         if n >= 2:
             parts_json3[name] = float(p["start_sec"])
     added3.append((key, len(parts)))
@@ -205,14 +223,14 @@ for slug, bname in BOOK_NAMES.items():
         miss = [x for x in srcs if not os.path.exists(x)]
         if miss:
             skipped.append((f"{slug}/{key}", "audio file not in wifaq-data yet (Opus copy not made)")); continue
-        add_mb = sum(os.path.getsize(x) for x in srcs) / 1e6
+        add_mb = sum(os.path.getsize(x) for x in srcs) / 1e6 * SITE_KBPS / 16 * 1.05   # sources are 16 kbps
         if SIZE_STOP or site_mb() + add_mb > SITE_LIMIT_MB:
             SIZE_STOP = True
             skipped.append((f"{slug}/{key}", f"SKIPPED (size): site {site_mb():.0f} MB + {add_mb:.1f} MB would pass {SITE_LIMIT_MB} MB")); continue
         os.makedirs(aud, exist_ok=True)
         for n, (p, x) in enumerate(zip(parts, srcs), 1):
             name = key + ".ogg" if len(parts) == 1 else f"{key}-p{n}.ogg"
-            shutil.copyfile(x, os.path.join(aud, name))
+            put_audio(x, os.path.join(aud, name))
             if n >= 2:
                 pjb[name] = float(p["start_sec"])
         added_b.append((f"{slug}/{key}", len(parts)))
