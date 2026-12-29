@@ -4595,13 +4595,11 @@
    "file": "2025-12-21 الهدايه الثالث كتاب الحجر.m4a",
    "source": "last-year",
    "minutes": 32.8,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-30T00:52+05:00",
-    "by": "https://claude.ai/code/session_018ayvLoZaS2Vfb9iVmBbBZr"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed 72% (26 Dec Daily)"
+   "cards": 13,
+   "qa": "full QA: 0 wrong attributions, 2 wrong meanings, 11 other lines fixed"
   },
   {
    "id": "h3-2025-12-21-2",
@@ -4611,13 +4609,11 @@
    "file": "2025-12-21 الهدايه الثالث كتاب الغصب.m4a",
    "source": "last-year",
    "minutes": 21.6,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-30T00:52+05:00",
-    "by": "https://claude.ai/code/session_018ayvLoZaS2Vfb9iVmBbBZr"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed (27 Dec Daily)"
+   "cards": 7,
+   "qa": "full QA: 5 attributions/scope fixed (flat views marked), 9 other lines fixed"
   },
   {
    "id": "h3-2025-12-22",
@@ -4627,13 +4623,11 @@
    "file": "2025-12-22 الهدايه الثالث كتاب الغصب.m4a",
    "source": "last-year",
    "minutes": 36.6,
-   "state": "ready",
-   "claim": {
-    "run": "2026-12-30T00:52+05:00",
-    "by": "https://claude.ai/code/session_018ayvLoZaS2Vfb9iVmBbBZr"
-   },
+   "state": "done",
+   "claim": null,
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
-   "repair": "fixed (27 Dec Daily)"
+   "cards": 18,
+   "qa": "full QA: 0 rulings reversed, 1 flat qeel marked + 5 attributions completed, ~16 other lines fixed"
   },
   {
    "id": "h3-2025-07-06",
