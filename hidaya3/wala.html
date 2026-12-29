@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>كتاب الولاء · ہدایہ جلد ثالث</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap">
+<style>
+/* One kitab of a book. Two views on one page:
+   فہرست (contents, styled like the book's own contents page: title … page) and a unit view (one bab/fasl,
+   its cards, page chips). Recordings live in a bottom sheet behind the header button. */
+:root {
+  --paper: #FDFCFB; --surface: #FFFFFF; --ink: #1F1A1B; --muted: #6E6566; --rule: #E9E3E2;
+  --matn: #A3211A; --matn-tint: #FBEDEB; --teacher: #17624C; --teacher-tint: #E3F2EC;
+  --book: #2B4B7E; --book-tint: #E8EEF8; --note: #545A68; --note-tint: #EDEEF2;
+  --ai: #8A5A00; --ai-tint: #FBF0DA; --focus: #2B4B7E;
+  --shadow: 0 1px 2px rgba(31,26,27,.05), 0 4px 16px rgba(31,26,27,.05);
+  --urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", "Noto Naskh Arabic", serif;
+  --ui: "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  --arabic: "Amiri", "Noto Naskh Arabic", "Traditional Arabic", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+    --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+    --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+    --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #141112; --surface: #1D191A; --ink: #EFE9E8; --muted: #A99F9F; --rule: #342E2F;
+  --matn: #F07B6F; --matn-tint: #3A1F1D; --teacher: #5CC7A2; --teacher-tint: #173229;
+  --book: #93B2EA; --book-tint: #1C2638; --note: #A7ADBA; --note-tint: #262831;
+  --ai: #E7B25B; --ai-tint: #34290F; --focus: #93B2EA; --shadow: none;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--ui); font-size: 15px; padding-inline: 16px; padding-block: 0 110px; }
+.wrap { max-width: 760px; margin: 0 auto; }
+[lang="ar"] { font-family: var(--arabic); }
+button, input, a.btn { font: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.ltr { direction: ltr; unicode-bidi: isolate; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* header */
+header.top { padding-block: 14px 8px; display: grid; gap: 4px; }
+.topbar { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.homelink { color: var(--book); font-size: 13.5px; font-weight: 600; text-decoration: none; padding-block: 6px; }
+.homelink:hover { text-decoration: underline; }
+.recbtn { margin-inline-start: auto; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--rule);
+  background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 14px; font-size: 13.5px; font-weight: 600; }
+.recbtn svg { width: 15px; height: 15px; fill: none; stroke: var(--teacher); stroke-width: 1.7; stroke-linecap: round; }
+.recbtn:hover { border-color: var(--teacher); }
+h1 { margin: 6px 0 0; font-family: var(--arabic); font-weight: 700; color: var(--matn); font-size: clamp(36px, 8vw, 50px); line-height: 1.25; }
+.meta { color: var(--muted); font-size: 13.5px; line-height: 1.9; margin: 0; }
+.meta b { color: var(--ink); font-weight: 600; }
+
+/* contents (فہرست) */
+.tochead { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-block: 14px 4px; }
+.tochead h2 { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); }
+form.jump { display: flex; gap: 4px; margin-inline-start: auto; }
+form.jump input { inline-size: 92px; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px;
+  padding: 5px 12px; font-size: 14px; font-variant-numeric: tabular-nums; direction: ltr; text-align: center; }
+form.jump button { cursor: pointer; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); border-radius: 999px; padding: 5px 13px; font-size: 13.5px; }
+.msg { margin: 8px 0 0; color: var(--ink); background: var(--ai-tint); border-radius: 8px; padding: 7px 12px; font-size: 13.5px; line-height: 1.9; }
+.msg a { color: var(--book); font-weight: 600; }
+ol.toc { list-style: none; margin: 6px 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.toc li { border-bottom: 1px solid var(--rule); padding-block: 10px 9px; display: grid; gap: 4px; }
+.toc li.lv3 { padding-inline-start: 22px; }
+.toc a.row { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
+.toc .tt { font-family: var(--arabic); line-height: 1.6; }
+.toc li.lv1 .tt { font-size: 23px; color: var(--matn); font-weight: 700; }
+.toc li.lv2 .tt { font-size: 20px; font-weight: 700; }
+.toc li.lv3 .tt { font-size: 18.5px; }
+.toc .dots { flex: 1 1 24px; min-inline-size: 24px; border-bottom: 2px dotted var(--rule); transform: translateY(-5px); }
+.toc .pp { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.toc a.row:hover .tt, .toc a.row:focus-visible .tt { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.toc .sub { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.toc .sub .n { margin-inline-end: 4px; }
+.toc .sub .none { color: var(--ai); }
+.toc .sub .exn { color: var(--matn); font-weight: 600; margin-inline-end: 4px; }
+.pmc { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1.7; border-radius: 999px; padding: 0 9px; white-space: nowrap;
+  font-family: var(--ui, inherit); color: var(--matn); border: 1px solid var(--matn); background: transparent; }
+.pmc.a { color: #fff; background: var(--matn); }
+.pmc.nk { font-weight: 600; border-style: dashed; }
+.pmlegend { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.badge.paper.pmk { color: var(--matn); border-color: var(--matn); }
+.badge.paper.pmk.hot { color: #fff; background: var(--matn); }
+.badge.paper.pmk.nk { border-style: dashed; }
+.paperq.pmq { border-inline-start-color: var(--matn); background: var(--matn-tint); }
+.paperq.pmq .py { color: var(--matn); }
+.paperq.pmq .pt { font-family: var(--urdu); font-size: 15px; line-height: 2.1; }
+.toc .sub .pxn { color: var(--book); font-weight: 600; margin-inline-end: 4px; }
+a.pchip { text-decoration: none; color: var(--ink); border: 1px solid var(--rule); background: var(--surface); border-radius: 999px; padding: 0 9px;
+  font-size: 12.5px; line-height: 1.9; font-variant-numeric: tabular-nums; }
+a.pchip:hover { border-color: var(--ink); }
+
+/* unit view */
+.ubar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--paper); margin-inline: -16px; padding: 8px 16px 8px;
+  border-bottom: 1px solid var(--rule); display: grid; gap: 6px; }
+.ubar-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.back { flex: none; cursor: pointer; text-decoration: none; color: var(--book); font-size: 13.5px; font-weight: 600; border: 1px solid var(--rule); border-radius: 999px; padding: 3px 12px; background: var(--surface); }
+.utitle { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--arabic); font-size: 19px; font-weight: 700; line-height: 1.6; }
+.pbar { display: flex; gap: 6px; align-items: center; overflow-x: auto; scrollbar-width: none; }
+.pbar::-webkit-scrollbar { display: none; }
+.pbar a { flex: none; text-decoration: none; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 3px 13px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pbar a[aria-current="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ubar form.jump input { inline-size: 70px; padding: 3px 8px; }
+.ubar form.jump button { padding: 3px 10px; }
+.ubar form.jump { flex: none; }
+body.unit h1 { font-size: 26px; margin-top: 0; }
+body.unit header .meta { display: none; }
+.uhead { padding-block: 16px 0; display: grid; gap: 2px; }
+.uhead .parent { margin: 0; font-family: var(--arabic); color: var(--muted); font-size: 16px; }
+.uhead h2 { margin: 0; font-family: var(--arabic); color: var(--matn); font-size: clamp(26px, 6vw, 32px); line-height: 1.5; }
+.uhead p.meta { margin: 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding-block: 12px 0; color: var(--muted); font-size: 12.5px; align-items: center; }
+.lg { display: inline-flex; align-items: center; gap: 6px; }
+.linkbtn { cursor: pointer; background: none; border: 0; color: var(--book); font-weight: 600; font-size: 13px; padding: 4px 0; margin-inline-start: auto; }
+
+main { display: grid; gap: 18px; padding-block: 14px; }
+article.card { background: var(--surface); border: 1px solid var(--rule); border-radius: 12px; box-shadow: var(--shadow); padding: 18px 18px 14px; display: grid; gap: 12px; }
+.card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.pg { font-size: 12.5px; font-weight: 600; color: var(--matn); background: var(--matn-tint); border-radius: 6px; padding: 2px 8px; font-variant-numeric: tabular-nums; }
+.v7 { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.cnum { color: var(--muted); font-size: 12.5px; }
+.badge { font-size: 12px; font-weight: 600; color: var(--book); background: var(--book-tint); border-radius: 999px; padding: 1px 9px; }
+.badge.exam { color: var(--matn); background: var(--matn-tint); border: 0; font-family: inherit; line-height: inherit; }
+button.badge.exam { cursor: pointer; }
+.badge.paper { cursor: pointer; font-family: inherit; line-height: inherit; color: var(--book); background: transparent; border: 1px solid var(--book); }
+.badge.paper.hot { color: var(--paper, #fff); background: var(--book); }
+.badge.paper[aria-expanded="true"] { box-shadow: 0 0 0 2px var(--book-tint); }
+.paperq { border-inline-start: 3px solid var(--book); background: var(--book-tint); border-radius: 8px; padding: 8px 12px; margin-top: 8px; }
+.paperq ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.paperq li { display: grid; gap: 1px; }
+.paperq .py { font-size: 12px; color: var(--book); font-weight: 600; }
+.paperq .pt { font-family: var(--arabic); font-size: 17px; line-height: 1.8; }
+.paperq .psrc { margin: 4px 0 0; font-size: 11px; color: var(--muted); }
+.les { color: var(--muted); font-size: 12.5px; margin-inline-start: auto; }
+.play { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--teacher); color: var(--teacher); background: transparent;
+  border-radius: 999px; padding: 3px 11px; font-size: 13px; font-variant-numeric: tabular-nums; direction: ltr; }
+.play svg { width: 10px; height: 10px; fill: currentColor; }
+.norec-chip { margin-inline-start: auto; color: var(--ai); background: var(--ai-tint); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; font-weight: 600; }
+.label { margin: 0; font-family: var(--arabic); color: var(--book); font-size: 15px; line-height: 1.7; }
+h3.title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.7; text-wrap: balance; }
+.start { margin: 0; font-family: var(--arabic); font-size: 21px; line-height: 1.9; color: var(--matn); border-inline-start: 3px solid var(--matn); padding-inline-start: 12px; }
+.ref { margin: -4px 0 0; color: var(--book); font-size: 13px; line-height: 1.9; }
+.start-note { margin: -6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.8; }
+.norec { margin: 0; background: var(--ai-tint); color: var(--ink); border-radius: 8px; padding: 6px 12px; font-size: 13.5px; line-height: 1.9; }
+.norec b { color: var(--ai); }
+.sec { display: grid; gap: 6px; }
+.sec h4 { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.sec ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sec li { font-family: var(--urdu); font-size: 16px; line-height: 2.35; }
+.sec.tamheed li { font-size: 16.5px; }
+.sec.masala li { font-weight: 600; }
+.srcs { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; margin-inline-start: 4px; }
+.chip { font-family: var(--ui); font-size: 11.5px; line-height: 1.6; border-radius: 5px; padding: 0 6px; white-space: nowrap; font-variant-numeric: tabular-nums; border: 0; font-weight: 600; }
+.chip.u { background: var(--teacher-tint); color: var(--teacher); cursor: pointer; }
+.chip.k { background: var(--book-tint); color: var(--book); }
+.chip.s { background: var(--note-tint); color: var(--note); }
+.chip.a { background: var(--ai-tint); color: var(--ai); }
+/* in the "سب" view a card opens folded: head, title, Arabic start and the note under it; the rest behind .ctoggle */
+.ctoggle { display: none; cursor: pointer; align-items: center; gap: 6px 10px; inline-size: 100%; background: none; border: 0; border-top: 1px dashed var(--rule);
+  padding: 8px 0 2px; color: var(--book); font-weight: 600; font-size: 13.5px; text-align: start; }
+.ctoggle::before { content: "−"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+.ctoggle[aria-expanded="false"]::before { content: "+"; }
+body.allview .ctoggle { display: flex; }
+.cbody { display: grid; gap: 12px; }
+article.card.folded .cbody { display: none; }
+article.card { scroll-margin-top: 112px; }
+.dlall { display: grid; gap: 6px; padding: 10px 12px; border-radius: 10px; background: var(--teacher-tint); }
+.dlall .btns { align-items: center; }
+.dlall .sub { color: var(--muted); font-size: 12.5px; }
+.dlall .dlstat { font-size: 12.5px; color: var(--ink); line-height: 1.9; }
+.btn[disabled] { opacity: .55; cursor: default; }
+details.more { border-top: 1px dashed var(--rule); padding-top: 8px; }
+details.more > summary { cursor: pointer; list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--book); font-weight: 600; font-size: 13.5px; padding-block: 2px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: "+"; display: inline-grid; place-items: center; inline-size: 18px; block-size: 18px; border-radius: 50%; border: 1px solid currentColor; font-size: 13px; line-height: 1; }
+details.more[open] > summary::before { content: "−"; }
+details.more > summary .hint { color: var(--muted); font-weight: 400; font-size: 12.5px; }
+details.more > .inner { display: grid; gap: 12px; padding-top: 10px; }
+.words { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 14px; }
+.word { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding-block: 4px; border-bottom: 1px solid var(--rule); }
+.word .ar { font-family: var(--arabic); font-size: 19px; color: var(--matn); }
+.word .ur { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; flex: 1 1 auto; }
+.word .chip { font-size: 10.5px; }
+
+section.gaps { display: grid; gap: 8px; margin-block-start: 6px; border: 1px dashed var(--rule); border-radius: 12px; padding: 12px 14px; }
+section.gaps h3 { margin: 0; font-size: 14.5px; }
+section.gaps p.lead { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.9; }
+.glist { margin: 0; padding: 0; list-style: none; display: grid; }
+.glist li { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: start; padding-block: 8px; border-top: 1px solid var(--rule); }
+.glist .gp { font-size: 12px; font-weight: 600; color: var(--ai); background: var(--ai-tint); border-radius: 6px; padding: 1px 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.glist .gt { font-family: var(--urdu); font-size: 14.5px; line-height: 2.2; }
+.glist .gv { grid-column: 2; color: var(--muted); font-size: 12px; }
+
+nav.unav { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-block-start: 18px; }
+nav.unav a { display: grid; gap: 2px; text-decoration: none; color: inherit; border: 1px solid var(--rule); border-radius: 12px; padding: 10px 14px; background: var(--surface); }
+nav.unav a:hover { border-color: var(--ink); }
+nav.unav .k { color: var(--muted); font-size: 12px; }
+nav.unav .t { font-family: var(--arabic); font-size: 17px; line-height: 1.6; }
+nav.unav a.next { text-align: left; grid-column: 2; }
+
+footer { margin-block-start: 28px; color: var(--muted); font-size: 13px; line-height: 2; border-top: 1px solid var(--rule); padding-block-start: 14px; }
+footer p { margin: 0 0 6px; }
+
+/* sheet */
+.backdrop { position: fixed; inset: 0; z-index: 20; background: rgba(0,0,0,.38); display: flex; align-items: flex-end; justify-content: center; }
+.sheet { background: var(--surface); color: var(--ink); inline-size: 100%; max-inline-size: 600px; max-block-size: 88vh; overflow-y: auto; border-radius: 16px 16px 0 0;
+  padding: 16px 18px calc(18px + env(safe-area-inset-bottom, 0px)); display: grid; gap: 12px; box-shadow: 0 -8px 30px rgba(0,0,0,.2); }
+.sheet-head { display: flex; align-items: center; gap: 10px; }
+.sheet h3 { margin: 0; font-size: 17px; line-height: 1.7; }
+.sheet .x { margin-inline-start: auto; cursor: pointer; border: 1px solid var(--rule); background: transparent; color: var(--ink); border-radius: 999px; inline-size: 34px; block-size: 34px; font-size: 18px; line-height: 1; }
+.sheet p { margin: 0; font-size: 13.5px; line-height: 1.95; color: var(--muted); }
+.sheet p b { color: var(--ink); }
+.rec { display: grid; gap: 6px; padding-block: 10px; border-top: 1px solid var(--rule); }
+.rec-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.rec-top b { font-size: 14.5px; }
+.rec-top .sub { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.state { font-size: 12px; font-weight: 600; border-radius: 5px; padding: 0 7px; }
+.state.on { color: var(--teacher); background: var(--teacher-tint); }
+.state.off { color: var(--muted); border: 1px solid var(--rule); }
+.btns { display: flex; flex-wrap: wrap; gap: 6px; }
+.btn { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; text-decoration: none; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--teacher);
+  background: var(--teacher); color: var(--surface); font-weight: 600; font-size: 13.5px; line-height: 1.6; }
+.btn.ghost { background: transparent; color: var(--teacher); }
+.btn svg { width: 12px; height: 12px; fill: currentColor; flex: none; }
+
+/* player */
+.player { position: fixed; inset-inline: 0; bottom: 0; z-index: 10; background: var(--surface); border-top: 1px solid var(--rule); padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; justify-content: center; }
+.player audio { flex: 1 1 280px; max-width: 520px; height: 36px; }
+.speeds { display: flex; gap: 4px; direction: ltr; }
+.speeds button, .pclose { cursor: pointer; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); border-radius: 6px; padding: 3px 8px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.speeds button[aria-pressed="true"] { background: var(--teacher); color: var(--surface); border-color: var(--teacher); }
+.now { font-size: 12.5px; color: var(--muted); }
+.flash { animation: flash 1.2s ease-out; }
+@keyframes flash { from { box-shadow: 0 0 0 3px var(--teacher); } to { box-shadow: var(--shadow); } }
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+@media (max-width: 460px) {
+  article.card { padding: 14px 14px 10px; }
+  .start { font-size: 19px; }
+  .sec li { font-size: 15.5px; }
+  .toc li.lv3 { padding-inline-start: 14px; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap" dir="rtl" lang="ur">
+  <header class="top">
+    <div class="topbar">
+      <a class="homelink" id="homeLink" href="./" hidden></a>
+      <button type="button" class="recbtn" id="recBtn" aria-haspopup="dialog">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 10V8a5.5 5.5 0 0 1 11 0v2"/><path d="M2.5 10h2v4h-2zM11.5 10h2v4h-2z"/></svg><span>ریکارڈنگز</span>
+      </button>
+    </div>
+    <h1 lang="ar" id="kitab"></h1>
+    <p class="meta" id="meta"></p>
+  </header>
+
+  <section id="tocView">
+    <div class="tochead">
+      <h2>فہرست</h2>
+      <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ نمبر" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form>
+    </div>
+    <p class="msg" id="tocMsg" hidden></p>
+    <ol class="toc" id="toc"></ol>
+  </section>
+
+  <section id="unitView" hidden>
+    <div class="ubar">
+      <div class="ubar-top"><a class="back" href="#">فہرست</a><span class="utitle" lang="ar" id="ubarTitle"></span>
+        <form class="jump" data-jump role="search"><input inputmode="numeric" placeholder="صفحہ" aria-label="صفحہ نمبر"><button type="submit">کھولیں</button></form></div>
+      <nav class="pbar" id="pbar" aria-label="صفحات"></nav>
+    </div>
+    <div class="uhead">
+      <p class="parent" lang="ar" id="uParent"></p>
+      <h2 lang="ar" id="uTitle"></h2>
+      <p class="meta" id="uMeta"></p>
+    </div>
+    <p class="msg" id="uMsg" hidden></p>
+    <div class="legend" id="legend" aria-label="ماخذ کی علامتیں">
+      <span class="lg" data-t="u"><span class="chip u">استاد</span><span>ریکارڈنگ کا وقت</span></span>
+      <span class="lg" data-t="k"><span class="chip k">کتاب ص</span><span>متن</span></span>
+      <span class="lg" data-t="s"><span class="chip s">شرح</span><span>حاشیہ یا بین السطور</span></span>
+      <span class="lg" data-t="a"><span class="chip a">AI</span><span>خود جانچیں</span></span>
+      <button type="button" class="linkbtn" id="toggleAll" aria-pressed="false">سب تفصیل کھولیں</button>
+    </div>
+    <main id="cards"></main>
+    <section class="gaps" id="gaps" hidden>
+      <h3 id="gapsTitle"></h3>
+      <p class="lead" id="gapsLead"></p>
+      <ul class="glist" id="gapList"></ul>
+    </section>
+    <nav class="unav" id="unav" aria-label="پچھلا اور اگلا حصہ"></nav>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+
+<div class="backdrop" id="backdrop" dir="rtl" lang="ur" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" id="sheet"></div>
+</div>
+
+<div class="player" id="player" dir="rtl" lang="ur" hidden>
+  <audio id="audio" controls preload="metadata"></audio>
+  <div class="speeds" id="speeds" role="group" aria-label="رفتار">
+    <button type="button" data-rate="1" aria-pressed="true">1×</button>
+    <button type="button" data-rate="1.25" aria-pressed="false">1.25×</button>
+    <button type="button" data-rate="1.5" aria-pressed="false">1.5×</button>
+  </div>
+  <span class="now" id="now"></span>
+  <button type="button" class="pclose" id="pclose" aria-label="آواز بند کریں">✕</button>
+</div>
+
+<script>
+const DATA = {"book": {"book": "ہدایہ جلد ثالث", "kitab": "كتاب الولاء", "from": 1484, "to": 1491, "unit": "کارڈ", "unitOne": "کارڈ"}, "home": "./", "homeLabel": "ہدایہ جلد ثالث", "store": "h3", "lessons": {}, "units": [{"key": "u0", "level": 1, "title": "كتاب الولاء", "page": 1484, "page_to": 1488}, {"key": "u1", "level": 3, "title": "فصل في ولاء الموالاة", "page": 1489, "page_to": 1491}], "cards": [{"unit": "u0", "pages": [1484], "lesson": null, "ts": null, "label": null, "title": "ولاء کی دو قسمیں: ولاءِ عتاقہ (سبب: اپنی ملک پر آزادی) اور ولاءِ موالات (سبب: عقد)؛ دونوں کا مقصد باہمی مدد", "start": "قال: الولاءُ نوعان: ولاءُ عَتَاقَةٍ، وسمى ولاءَ نعمةٍ", "start_note": "«كتاب الولاء» کا آغاز (بشریٰ ج٦ ص 401)۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 401–402", "tamheed": [{"x": "زید نے اپنا غلام آزاد کر دیا۔ غلامی ختم ہو گئی، مگر دونوں کے بیچ ایک رشتہ باقی رہا جس سے میراث اور دیت کے احکام نکلتے ہیں۔ یہی رشتہ «ولاء» ہے۔", "s": [{"t": "a", "v": ""}]}, {"x": "کتاب المکاتب کے بعد اس لیے آئی کہ ولاء کتابت کے آثار میں سے ہے: بدل ادا ہونے پر مولیٰ کی ملک ختم ہوتی ہے (اور ولاء رہ جاتا ہے)۔", "s": [{"t": "s", "v": "نتائج الأفكار ٨/١٥٢"}]}], "masala": [{"x": "ولاءِ عتاقہ: اسے «ولاءِ نعمت» بھی کہتے ہیں۔ صحیح قول پر اس کا سبب آدمی کی ملک پر آزادی کا واقع ہونا (عتق) ہے، آزاد کرنا (اعتاق) نہیں۔", "s": [{"t": "k", "v": "1484"}, {"t": "s", "v": "العناية ٨/١٥٣"}]}, {"x": "اس لیے کوئی اپنے قریبی رشتے دار کا وراثت میں مالک بنا اور وہ خود بخود آزاد ہو گیا، تو اس کا ولاء اسی وارث کو ملے گا۔", "s": [{"t": "k", "v": "1484"}]}, {"x": "ولاءِ موالات: اس کا سبب عقد (عقدِ موالات) ہے۔", "s": [{"t": "k", "v": "1484"}, {"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}], "dalil": [{"x": "سبب کی دلیل: «ولاء العتاقة» اور «ولاء الموالاة» کہا جاتا ہے، اور حکم کی نسبت اپنے سبب کی طرف ہوتی ہے۔", "s": [{"t": "k", "v": "1484"}]}, {"x": "دونوں میں اصل بات باہمی مدد (تناصر) ہے۔ عرب کئی چیزوں سے ایک دوسرے کی مدد کرتے تھے؛ نبی کریم ﷺ نے ولاء کی دونوں قسموں والی مدد کو برقرار رکھا۔", "s": [{"t": "k", "v": "1484"}]}, {"x": "حدیث: «إن مولى القوم منهم، وحليفهم منهم»۔ «حلیف» سے مراد مولیٰ الموالات ہے، کیونکہ وہ موالات کو قسم (حلف) سے پکا کرتے تھے۔", "s": [{"t": "k", "v": "1484"}]}], "ikhtilaf": [{"x": "اکثر اصحاب کا قول: سبب «اعتاق» (آزاد کرنا) ہے، دلیل حدیث «الولاء لمن أعتق»۔ صحیح: سبب «عتق» ہے، کیونکہ وراثت والی صورت میں ولاء ہے مگر اعتاق نہیں؛ عتق زیادہ عام ہے۔", "s": [{"t": "s", "v": "العناية ٨/١٥٣"}]}, {"x": "حدیث کا جواب: «الولاء لمن أعتق» غالب صورت کے لحاظ سے فرمایا گیا۔", "s": [{"t": "s", "v": "الدر المختار"}]}], "faida": [{"x": "وراثت والی صورت کی مثال: باپ مر گیا، اور وہ اس شخص کے ماں شریک بھائی کا مالک تھا (بیٹا وارث ہوا تو بھائی خود آزاد ہو گیا)۔", "s": [{"t": "s", "v": "رد المحتار"}]}, {"x": "ولاء کے آثار: باہمی مدد، میراث، اور دیت ادا کرنا (عقل)۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"x": "آزادی کیسے بھی ہو، ولاءِ عتاقہ ثابت ہے: نفلی ہو یا کفارے میں، مفت ہو یا مال پر، فوری ہو یا شرط پر معلق، تدبیر سے ہو یا استیلاد سے۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "lughat": [{"ar": "الولاء", "ur": "«ولی» سے، یعنی قرب؛ وہ حکمی رشتہ جو آزادی یا موالات سے بنے", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"ar": "ولاء نعمة", "ur": "ولاءِ عتاقہ؛ نام آیت ﴿أَنْعَمَ اللَّهُ عَلَيْهِ وَأَنْعَمْتَ عَلَيْهِ﴾ سے لیا گیا", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"ar": "التناصر", "ur": "ایک دوسرے کی مدد کرنا", "s": [{"t": "a", "v": ""}]}, {"ar": "الحليف", "ur": "جس سے قسم کھا کر دوستی کا عہد ہو؛ یہاں مولیٰ الموالات", "s": [{"t": "k", "v": "1484"}]}]}, {"unit": "u0", "pages": [1484, 1485], "lesson": null, "ts": null, "label": null, "title": "جو آزاد کرے ولاء اسی کا، مرد ہو یا عورت، مال لے کر ہو یا مفت؛ «سائبہ» ہونے کی شرط باطل", "start": "قال: وإذا أعتق المولى", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 402–403", "tamheed": [{"x": "زید نے غلام سے کہا: تم آزاد ہو، اور میرا تم پر کوئی ولاء بھی نہیں۔ کیا زید کے کہنے سے ولاء ختم ہو جائے گا؟ اور آزاد کرنے والی عورت ہو تو؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مولیٰ نے اپنے مملوک کو آزاد کیا: ولاء اسی کا ہے۔", "s": [{"t": "k", "v": "1484"}]}, {"x": "عورت آزاد کرے تو اس کا بھی یہی حکم ہے۔", "s": [{"t": "k", "v": "1484–1485"}]}, {"x": "مال کے بدلے آزاد کرنا اور مفت آزاد کرنا دونوں برابر ہیں۔", "s": [{"t": "k", "v": "1484–1485"}]}, {"x": "شرط لگائی کہ یہ «سائبہ» ہے (اس کا ولاء کسی کا نہیں): شرط باطل، ولاء آزاد کرنے والے ہی کا ہے۔", "s": [{"t": "k", "v": "1484–1485"}, {"t": "s", "v": "الكفاية ٨/١٥٥"}]}], "dalil": [{"x": "حدیث: «الولاء لمن أعتق»۔", "s": [{"t": "k", "v": "1484"}]}, {"x": "آزادی سے باہمی مدد کا رشتہ بنتا ہے، اس لیے مولیٰ اس کی دیت دیتا ہے۔", "s": [{"t": "k", "v": "1484"}, {"t": "k", "v": "1484–1485"}]}, {"x": "مولیٰ نے اس سے غلامی ہٹا کر گویا اسے زندہ کیا، اس لیے اس کا وارث ہے؛ ولاء پیدائش کے رشتے کی طرح ہو گیا۔", "s": [{"t": "k", "v": "1484–1485"}]}, {"x": "قاعدہ «الغُنم بالغُرم»: جو تاوان اٹھاتا ہے فائدہ بھی اسی کا ہے۔ مولیٰ اس کی دیت بھرتا ہے تو اس کے مال کا وارث بھی ہے۔", "s": [{"t": "k", "v": "1484–1485"}, {"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"x": "عورت کی دلیل: حضرت حمزہ کی بیٹی کا آزاد کیا ہوا غلام ان کو اور اپنی ایک بیٹی کو چھوڑ کر مرا، تو نبی کریم ﷺ نے مال دونوں میں آدھا آدھا کیا۔", "s": [{"t": "k", "v": "1484–1485"}]}, {"x": "مال والی آزادی: حدیث اور عقلی دلیل دونوں مطلق ہیں۔", "s": [{"t": "k", "v": "1484–1485"}, {"t": "s", "v": "العناية ٨/١٥٥"}]}, {"x": "سائبہ کی شرط نص کے خلاف ہے، اس لیے صحیح نہیں۔", "s": [{"t": "k", "v": "1484–1485"}]}], "ikhtilaf": [], "faida": [{"x": "غلامی کو موت کی طرح اس لیے کہا کہ غلام کے حق میں زندوں کے بہت سے احکام ثابت نہیں ہوتے، جیسے قضا، گواہی، جمعہ کے لیے جانا؛ آزادی سے یہ سب ثابت ہو جاتے ہیں۔", "s": [{"t": "s", "v": "العناية ٨/١٥٤–١٥٥"}]}, {"x": "حدیث سے استدلال: «الولاء» میں لامِ جنس اور «لمن أعتق» میں لامِ اختصاص بتاتے ہیں کہ ولاء کی ساری جنس آزاد کرنے والے ہی کی ہے، کسی اور کی نہیں۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "lughat": [{"ar": "يعقله", "ur": "اس کی طرف سے دیت دیتا ہے", "s": [{"t": "a", "v": ""}]}, {"ar": "الولاد", "ur": "پیدائش کا رشتہ", "s": [{"t": "a", "v": ""}]}, {"ar": "الغُنم", "ur": "نفع", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"ar": "الغُرم", "ur": "تاوان اور خرچ کا بوجھ", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"ar": "سائبة", "ur": "وہ غلام جس کا آزاد کرنے والے سے کوئی ولاء نہ ہو", "s": [{"t": "s", "v": "الكفاية ٨/١٥٥"}]}]}, {"unit": "u0", "pages": [1485], "lesson": null, "ts": null, "label": null, "title": "مولیٰ کی موت کے بعد آزاد ہونے والے (مکاتب، وصیت والا غلام، مدبر، امِ ولد) اور ذو رحم محرم: سب کا ولاء مولیٰ کا", "start": "قال: وإذا أدى المكاتبُ: عتق، والولاءُ للمولى", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 404", "tamheed": [{"x": "زید نے غلام سے کتابت کی، پھر مر گیا۔ غلام نے بدل زید کے وارثوں کو دیا اور آزاد ہوا۔ اب ولاء زید کا ہے یا وارثوں کا؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مکاتب نے بدل ادا کیا تو آزاد ہوا، ولاء مولیٰ کا ہے، چاہے مولیٰ کی موت کے بعد آزاد ہوا ہو۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "یہی حکم اس غلام کا ہے جسے آزاد کرنے کی، یا خرید کر آزاد کرنے کی، وصیت کی ہو اور وہ موت کے بعد آزاد ہو۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "مولیٰ مرا تو اس کے مدبر اور امِ ولد آزاد ہو گئے؛ ان کا ولاء بھی اسی کا ہے۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "جو اپنے ذو رحم محرم کا مالک بنا، وہ اس پر آزاد ہو گیا، اور ولاء مالک کا ہے۔", "s": [{"t": "k", "v": "1485"}]}], "dalil": [{"x": "مکاتب: آزادی اس سبب سے آئی جو مولیٰ نے خود کیا تھا، یعنی کتابت۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "وصیت: وصی کا کام موت کے بعد خود موصی کے کام کی طرح ہے، اور ترکہ (اس حد تک) موصی ہی کی ملک کے حکم میں رہتا ہے۔", "s": [{"t": "k", "v": "1485"}, {"t": "s", "v": "البناية ١٣/٢٧٨"}]}, {"x": "مدبر اور امِ ولد: اس نے تدبیر اور استیلاد کے ذریعے انہیں خود آزاد کیا۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "ذو رحم محرم: ولاء کا سبب پایا گیا، یعنی اس کی ملک پر آزاد ہونا۔", "s": [{"t": "k", "v": "1485"}]}], "ikhtilaf": [], "faida": [{"x": "ولاء کا سبب «ملک پر آزاد ہونا» ہے۔ مکاتب وراثت میں منتقل نہیں ہوتا، مدبر بھی نہیں؛ تو دونوں مولیٰ ہی کی ملک پر آزاد ہوئے۔", "s": [{"t": "s", "v": "الكفاية ٨/١٥٥"}]}], "lughat": [{"ar": "باشر السبب", "ur": "سبب کو خود انجام دیا", "s": [{"t": "a", "v": ""}]}, {"ar": "الموصى بعتقه", "ur": "جس کے آزاد کرنے کی وصیت کی گئی", "s": [{"t": "a", "v": ""}]}, {"ar": "مدبَّر", "ur": "وہ غلام جس کی آزادی مولیٰ کی موت پر رکھی گئی", "s": [{"t": "a", "v": ""}]}, {"ar": "ذو رحم محرم", "ur": "وہ نسبی رشتے دار جس سے نکاح ہمیشہ حرام ہو", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1485], "lesson": null, "ts": null, "label": null, "title": "غلام کی حاملہ بیوی (دوسرے کی باندی) آزاد ہوئی: حمل کا ولاء ہمیشہ ماں کے مولیٰ کا؛ ولاءِ موالات میں حکم الٹا", "start": "وإذا تزوج عبدُ رجلٍ أمةً لآخر، فأعتق مولى الأمةِ الأمةَ وهي حامل من العبد", "start_note": "یہ عبارت قدوری کی ہے (حاشیہ)۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 404–405", "tamheed": [{"x": "زید کے غلام نے بکر کی باندی سے نکاح کیا۔ باندی حاملہ تھی کہ بکر نے اسے آزاد کر دیا۔ بعد میں زید نے بھی اپنا غلام آزاد کر دیا۔ بچے کا ولاء بکر کا ہے یا زید کا؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "باندی آزاد ہوئی اور اس کا حمل بھی آزاد ہوا۔ حمل کا ولاء ماں کے مولیٰ کا ہے، اس سے کبھی منتقل نہیں ہوگا۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "حاشیہ: باپ کا مولیٰ بعد میں باپ کو آزاد کر دے، تب بھی منتقل نہیں ہوگا۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"x": "آزادی کے بعد چھ مہینے سے کم میں بچہ پیدا ہو تو بھی یہی حکم ہے۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "دو بچے ہوں اور ایک چھ مہینے سے کم میں پیدا ہو تو دونوں کا یہی حکم ہے۔", "s": [{"t": "k", "v": "1485"}, {"t": "k", "v": "1485"}]}], "dalil": [{"x": "حمل ماں کا جزو ہے اور اکیلا بھی آزاد کیا جا سکتا ہے، تو وہ مقصوداً (براہِ راست) آزاد ہوا۔ اس لیے «الولاء لمن أعتق» پر عمل کرتے ہوئے ولاء نہیں ہٹے گا۔", "s": [{"t": "k", "v": "1485"}, {"t": "s", "v": "البناية"}]}, {"x": "چھ مہینے سے کم میں پیدائش ہو تو یقین ہے کہ آزادی کے وقت حمل موجود تھا۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "دو بچے جڑواں ہیں، ان کا حمل ایک ساتھ ٹھہرتا ہے۔", "s": [{"t": "k", "v": "1485"}, {"t": "k", "v": "1485"}]}], "ikhtilaf": [], "faida": [{"x": "ولاءِ موالات سے فرق: حاملہ عورت نے کسی سے موالات کی اور شوہر نے کسی اور سے، تو بچے کا ولاء باپ کے مولیٰ کا ہے۔ کیونکہ موالات ایجاب و قبول سے ہوتی ہے اور حمل اس کا محل نہیں؛ وہ مقصود نہیں بن سکتا۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "جب حمل تابع ہی ٹھہرا تو باپ کے تابع ہوگا، کیونکہ ولاء نسب کی طرح ہے اور اس میں اصل باپ ہے۔", "s": [{"t": "s", "v": "الكفاية ٨/١٥٦"}]}, {"x": "جڑواں: وہ دو بچے جن کی پیدائش میں چھ مہینے سے کم فاصلہ ہو۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "lughat": [{"ar": "مقصوداً", "ur": "براہِ راست، کسی کے تابع ہو کر نہیں", "s": [{"t": "a", "v": ""}]}, {"ar": "توأمان", "ur": "جڑواں بچے", "s": [{"t": "a", "v": ""}]}, {"ar": "يتعلقان معاً", "ur": "دونوں کا حمل ایک ساتھ ٹھہرتا ہے", "s": [{"t": "a", "v": ""}]}, {"ar": "والتْ رجلاً", "ur": "عورت نے کسی آدمی سے عقدِ موالات کیا", "s": [{"t": "a", "v": ""}]}, {"ar": "حُبلى", "ur": "حاملہ", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1485], "lesson": null, "ts": null, "label": null, "title": "جرِّ ولاء: آزادی کے چھ مہینے سے زیادہ بعد بچہ ہوا تو ولاء ماں کے موالی کا؛ باپ آزاد ہو جائے تو باپ کے موالی کی طرف کھنچ آئے گا", "start": "قال: فإن ولدتْ بعد عتقها لأكثرَ من ستةِ أشهر ولداً: فولاؤُه لموالي الأمِّ", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 405–406", "tamheed": [{"x": "وہی زید کا غلام اور بکر کی آزاد کی ہوئی باندی؛ مگر بچہ آزادی کے آٹھ مہینے بعد پیدا ہوا۔ اب یقین نہیں کہ آزادی کے وقت حمل تھا۔ پھر زید نے باپ کو آزاد کر دیا۔ ولاء کس کا؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "آزادی کے چھ مہینے سے زیادہ بعد بچہ ہوا: ولاء ماں کے موالی کا ہے۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "پھر باپ آزاد ہو گیا تو وہ اپنے بیٹے کا ولاء کھینچ لے گا؛ ولاء ماں کے موالی سے باپ کے موالی کی طرف چلا جائے گا۔", "s": [{"t": "k", "v": "1485"}]}], "dalil": [{"x": "ماں کے موالی کا کیوں: بچہ ماں کی آزادی کے بعد اس سے جڑا ہوا تھا، تو اس کے تابع ہو کر آزاد ہوا، ولاء میں بھی اسی کے تابع ہے۔ آزادی کے وقت اس کا وجود یقینی نہیں کہ مقصوداً آزاد مانیں۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "منتقل کیوں ہوا: ولاء نسب کی طرح ہے۔ حدیث: «الولاء لحمة كلحمة النسب، لا يباع ولا يوهب ولا يورث»۔ نسب باپ دادا کی طرف جاتا ہے، تو ولاء بھی۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "ماں کے موالی کی طرف نسبت مجبوری سے تھی، کیونکہ باپ (غلام ہونے کی وجہ سے) اہل نہ تھا۔ وہ اہل ہو گیا تو ولاء اس کی طرف لوٹ آیا۔", "s": [{"t": "k", "v": "1485"}]}, {"x": "نظیر: لعان والی عورت کا بچہ مجبوراً ماں کی قوم کی طرف منسوب ہوتا ہے؛ لعان کرنے والا خود کو جھٹلا دے تو بچہ اسی کی طرف منسوب ہو جائے گا۔", "s": [{"t": "k", "v": "1485"}, {"t": "k", "v": "1485"}]}], "ikhtilaf": [], "faida": [{"x": "پہلی اور اس صورت کا فرق: وہاں بچہ مقصوداً آزاد ہوا تھا (حمل یقینی)، اس لیے ولاء بالکل نہیں ہٹتا؛ یہاں ماں کے تابع ہو کر آزاد ہوا، اس لیے ہٹ جاتا ہے۔", "s": [{"t": "k", "v": "1485"}, {"t": "s", "v": "البناية ١٣/٢٨٠–٢٨١"}]}], "lughat": [{"ar": "جرّ الولاء", "ur": "ولاء اپنی طرف کھینچ لینا", "s": [{"t": "a", "v": ""}]}, {"ar": "لُحمة", "ur": "رشتہ، جوڑ", "s": [{"t": "a", "v": ""}]}, {"ar": "ولد الملاعنة", "ur": "اس عورت کا بچہ جس سے شوہر نے لعان کیا", "s": [{"t": "a", "v": ""}]}, {"ar": "أكذب نفسه", "ur": "اپنے آپ کو جھٹلایا (الزام واپس لیا)", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1485, 1486], "lesson": null, "ts": null, "label": null, "title": "عدت والی باندی آزاد ہوئی اور موت یا طلاق سے دو سال سے کم میں بچہ ہوا: ولاء ماں کے موالی کا، باپ آزاد ہو تب بھی نہیں ہٹے گا", "start": "بخلاف ما إذا أعْتَقت المعتدة عن موت", "start_note": "یہ پچھلے مسئلے (باپ اہل ہو تو ولاء لوٹ آتا ہے) سے استثنا ہے۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 406", "tamheed": [{"x": "باندی کو اس کے شوہر نے طلاق دی؛ عدت ہی میں اس کے مولیٰ نے اسے آزاد کیا؛ پھر طلاق سے ڈیڑھ سال بعد بچہ ہوا۔ سوال: حمل کب ٹھہرا تھا، آزادی سے پہلے یا بعد؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "موت یا طلاق کی عدت والی آزاد کی گئی، اور موت یا طلاق کے وقت سے دو سال سے کم میں بچہ ہوا: بچہ ماں کے موالی کا مولیٰ ہے، چاہے باپ آزاد کر دیا جائے۔", "s": [{"t": "k", "v": "1485–1486"}]}], "dalil": [{"x": "موت: مردے سے حمل ٹھہرنا ممکن نہیں، تو موت کے بعد کی طرف نسبت نہیں ہو سکتی۔", "s": [{"t": "k", "v": "1485–1486"}, {"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"x": "طلاقِ بائن: اس کے بعد وطی حرام ہے، تو حمل کو طلاق کے بعد کا نہیں مانیں گے۔", "s": [{"t": "k", "v": "1485–1486"}]}, {"x": "طلاقِ رجعی: بعد کا حمل مانیں تو شوہر شک کی بنیاد پر رجوع کرنے والا ٹھہرے گا، اور رجعت شک سے ثابت نہیں ہوتی۔", "s": [{"t": "k", "v": "1485–1486"}, {"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"x": "نتیجہ: حمل نکاح کی حالت کا مانا جائے گا، تو آزادی کے وقت بچہ موجود تھا اور مقصوداً آزاد ہوا۔ جو مقصوداً آزاد ہو اس کا ولاء نہیں ہٹتا۔", "s": [{"t": "k", "v": "1485–1486"}, {"t": "s", "v": "العناية"}]}], "ikhtilaf": [], "faida": [{"x": "یہ ایک اعتراض کا جواب ہے: کہا تھا کہ باپ اہل ہو جائے تو ولاء لوٹ آتا ہے، یہاں کیوں نہیں لوٹا؟ کیونکہ یہاں حمل کو آزادی کے بعد کا ماننا ممکن نہیں۔", "s": [{"t": "s", "v": "الكفاية ٨/١٥٦–١٥٧"}]}, {"x": "بعض نسخوں میں «لأكثر من سنتين» ہے؛ صحیح «لأقل من سنتين» ہے۔ دلیل: رجعی طلاق سے دو سال سے زیادہ بعد بچہ ہو تو وہ یقیناً رجعت ہے، شک کی بات نہیں رہتی۔", "s": [{"t": "s", "v": "الكفاية ٨/١٥٧"}]}, {"x": "موت کی صورت: باندی کسی مکاتب کی بیوی تھی اور مکاتب بدلِ کتابت کے برابر مال چھوڑ کر مرا۔", "s": [{"t": "s", "v": "الكفاية ٨/١٥٦–١٥٧"}]}], "lughat": [{"ar": "العُلوق", "ur": "حمل ٹھہرنا", "s": [{"t": "a", "v": ""}]}, {"ar": "المعتدّة", "ur": "عدت گزارنے والی", "s": [{"t": "a", "v": ""}]}, {"ar": "استند إلى حالة النكاح", "ur": "نکاح کی حالت کی طرف لوٹا (اسی وقت کا مانا گیا)", "s": [{"t": "a", "v": ""}]}, {"ar": "مراجع", "ur": "طلاق سے رجوع کرنے والا", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1486], "lesson": null, "ts": null, "label": null, "title": "غلام باپ اور آزاد کردہ ماں کے بچوں نے جنایت کی: دیت ماں کے موالی پر؛ باپ آزاد ہو جائے تو ولاء اس کا، مگر دی ہوئی دیت واپس نہیں ملے گی؛ لعان والے بچے سے فرق", "start": "فإذا تزوجت معتقةً بعبد، فولدت أولاداً", "start_note": "«وفي الجامع الصغير» سے۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 406–407", "tamheed": [{"x": "آزاد کردہ عورت نے غلام سے نکاح کیا، بچے ہوئے۔ ایک بچے نے کسی کو غلطی سے مار ڈالا اور ماں کے موالی نے دیت بھر دی۔ کل باپ آزاد ہو گیا اور ولاء ادھر چلا گیا۔ کیا ماں کے موالی اپنی رقم مانگ سکتے ہیں؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "ان بچوں نے جنایت کی: دیت ماں کے موالی پر ہے۔", "s": [{"t": "k", "v": "1486"}]}, {"x": "باپ آزاد ہو جائے تو بچوں کا ولاء اپنی طرف کھینچ لے گا۔", "s": [{"t": "k", "v": "1486"}]}, {"x": "ماں کے موالی نے جو دیت دی، وہ باپ کی عاقلہ سے واپس نہیں لے سکتے۔", "s": [{"t": "k", "v": "1486"}]}, {"x": "لعان والی عورت کا بچہ: ماں کی قوم نے دیت دی، پھر لعان کرنے والے نے خود کو جھٹلایا، تو وہ اس سے واپس لیں گے۔", "s": [{"t": "k", "v": "1486"}]}], "dalil": [{"x": "دیت ماں کے موالی پر: بچے ماں کے تابع ہو کر آزاد ہوئے؛ باپ کی نہ عاقلہ ہے نہ موالی، تو مجبوراً ماں کے موالی سے ملا دیے گئے، جیسے لعان والا بچہ۔", "s": [{"t": "k", "v": "1486"}, {"t": "k", "v": "1486"}]}, {"x": "واپسی نہیں: دیت دیتے وقت ولاء انہی کا تھا۔ باپ کا ولاء بعد میں، آزادی کے وقت سے ثابت ہوا (مقصور)، کیونکہ اس کا سبب، یعنی آزادی، اسی وقت پایا گیا۔", "s": [{"t": "k", "v": "1486"}]}, {"x": "لعان میں واپسی ہے: وہاں نسب حمل ٹھہرنے کے وقت سے ثابت مانا جاتا ہے (مستند)، تو معلوم ہوا کہ دیت ان پر تھی ہی نہیں؛ اور وہ دینے پر مجبور کیے گئے تھے۔", "s": [{"t": "k", "v": "1486"}]}], "ikhtilaf": [], "faida": [{"x": "یاد رکھیں: «مقصور» میں حکم سبب کے وقت سے شروع ہوتا ہے، پیچھے نہیں جاتا؛ «مستند» میں پیچھے جا کر پہلے سے ثابت مانا جاتا ہے۔ سارا فرق اسی سے نکلتا ہے۔", "s": [{"t": "a", "v": ""}]}, {"x": "مصنف نے «الجامع الصغير» کا ذکر اس لیے کیا کہ اس میں دیت کا بیان ہے اور اس مسئلے کا لعان والے بچے سے فرق بھی۔", "s": [{"t": "s", "v": "العناية ٨/١٥٧"}]}], "lughat": [{"ar": "جنى", "ur": "جنایت کی، کسی کی جان یا جسم کو نقصان پہنچایا", "s": [{"t": "a", "v": ""}]}, {"ar": "العَقْل", "ur": "دیت", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، بین السطور"}]}, {"ar": "العاقلة", "ur": "وہ لوگ جو مجرم کی طرف سے دیت ادا کرتے ہیں", "s": [{"t": "a", "v": ""}]}, {"ar": "مقصوراً / مستنداً", "ur": "اسی وقت سے ثابت / پیچھے کے وقت سے ثابت", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1486, 1487], "lesson": null, "ts": null, "label": null, "title": "آزاد عجمی نے عرب کی آزاد کردہ عورت سے نکاح کیا: اولاد کا ولاء ماں کے موالی کا (طرفین)، امام ابو یوسف کے نزدیک باپ کا حکم", "start": "قال: ومن تزوج من العجم بمعتقة من العرب، فولدت له أولاداً", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 407–409", "tamheed": [{"x": "اب تک باپ غلام تھا۔ اب باپ اصل سے آزاد ہے مگر عجمی ہے؛ ماں کسی عرب کی آزاد کی ہوئی ہے۔ ایک طرف باپ کا نسب ہے، دوسری طرف ماں کا ولاء۔ کون غالب آئے گا؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "طرفین (امام ابو حنیفہ اور امام محمد): اولاد کا ولاء ماں کے موالی کا ہے۔", "s": [{"t": "k", "v": "1486"}, {"t": "k", "v": "1486–1487"}]}, {"x": "امام ابو یوسف: اولاد کا حکم باپ کا حکم ہے۔ حاشیہ: یعنی ان پر ولاءِ عتاقہ نہیں۔", "s": [{"t": "k", "v": "1486–1487"}, {"t": "s", "v": "العناية ٨/١٥٨"}]}], "dalil": [{"x": "طرفین: ولاءِ عتاقہ مضبوط ہے اور احکام میں معتبر، یہاں تک کہ کفاءت میں بھی اس کا اعتبار ہے۔ عجم کا نسب کمزور ہے: انہوں نے اپنے نسب محفوظ نہیں رکھے، اسی لیے ان کے آپس میں نسب سے کفاءت نہیں دیکھی جاتی۔ کمزور مضبوط کا مقابلہ نہیں کرتا۔", "s": [{"t": "k", "v": "1486–1487"}]}, {"x": "باپ عرب ہو تو الگ بات ہے: عربوں کے نسب مضبوط ہیں، کفاءت اور دیت میں معتبر ہیں، کیونکہ ان کی باہمی مدد نسب سے ہے؛ تو ولاء کی ضرورت نہیں رہی۔", "s": [{"t": "k", "v": "1486–1487"}, {"t": "k", "v": "1487"}]}], "ikhtilaf": [{"x": "امام ابو یوسف کی دلیل: نسب باپ کی طرف جاتا ہے، جیسے باپ عرب ہو تو سب کے ہاں باپ کا حکم ہے۔ باپ غلام ہو تو فرق ہے، کیونکہ غلام معنوی طور پر ہلاک شدہ ہے۔", "s": [{"t": "k", "v": "1486–1487"}]}, {"x": "اختلاف کا نتیجہ: یہ بچہ پھوپھی جیسے ذوی الارحام اور ماں کا معتِق (یا اس کا عصبہ) چھوڑ کر مرے، تو طرفین کے ہاں میراث معتِق کی ہے، امام ابو یوسف کے ہاں ذوی الارحام کی۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "faida": [{"x": "یہ اختلاف ہر آزاد کردہ عورت میں ہے؛ متن میں «عرب کی آزاد کردہ» اتفاقی طور پر آ گیا۔", "s": [{"t": "k", "v": "1487"}]}, {"x": "دلیل: امام محمد نے «معتقہ» کو مطلق ذکر کیا ہے۔", "s": [{"t": "s", "v": "العناية"}]}], "lughat": [{"ar": "العجم", "ur": "غیر عرب", "s": [{"t": "a", "v": ""}]}, {"ar": "هالك معنىً", "ur": "معنوی طور پر ہلاک شدہ (کسی چیز کا مالک نہیں)", "s": [{"t": "k", "v": "1486–1487"}, {"t": "s", "v": "العناية"}]}, {"ar": "الكفاءة", "ur": "نکاح میں برابری", "s": [{"t": "a", "v": ""}]}, {"ar": "ضيّعوا أنسابهم", "ur": "اپنے نسب ضائع کر دیے (باپ دادا کے نام محفوظ نہیں رکھے)", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"ar": "أغنت عن الولاء", "ur": "ولاء سے بے نیاز کر دیا", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1487], "lesson": null, "ts": null, "label": null, "title": "نبطی باپ کا ولاءِ موالات اور ماں کا ولاءِ عتاقہ: طرفین کے نزدیک ماں کے موالی، امام ابو یوسف کے نزدیک باپ کے؛ دونوں آزاد کردہ ہوں تو باپ کی قوم", "start": "نبطيّ كافر تزوج بمعتقة كافرة، ثم أسلم النبطيُّ ووالى رجلاً", "start_note": "«وفي الجامع الصغير» سے۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 409", "tamheed": [{"x": "پچھلے مسئلے میں باپ کا کوئی ولاء نہیں تھا۔ اب باپ نے مسلمان ہو کر کسی سے عقدِ موالات کر لیا ہے۔ اب دو ولاء آمنے سامنے ہیں: باپ کا کمزور، ماں کا مضبوط۔", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "کافر نبطی نے کافرہ آزاد کردہ عورت سے نکاح کیا، پھر مسلمان ہوا اور کسی سے موالات کی، پھر اولاد ہوئی: طرفین کے نزدیک اولاد کے موالی ماں کے موالی ہیں۔", "s": [{"t": "k", "v": "1487"}]}, {"x": "امام ابو یوسف: ان کے موالی باپ کے موالی ہیں۔", "s": [{"t": "k", "v": "1487"}]}, {"x": "ماں باپ دونوں آزاد کردہ ہوں: نسبت باپ کی قوم کی طرف ہے۔ حاشیہ: اس پر اجماع ہے۔", "s": [{"t": "k", "v": "1487"}, {"t": "s", "v": "العناية ٨/١٥٩"}]}], "dalil": [{"x": "طرفین: ولاءِ موالات زیادہ کمزور ہے، وہ فسخ ہو سکتا ہے؛ ولاءِ عتاقہ فسخ نہیں ہوتا۔ کمزور مضبوط کے سامنے ظاہر نہیں ہوتا۔", "s": [{"t": "k", "v": "1487"}]}, {"x": "دونوں آزاد کردہ: ماں باپ برابر ہو گئے، ترجیح باپ کو ہے، کیونکہ ولاء نسب کے مشابہ ہے، یا اس لیے کہ باپ کی طرف سے مدد زیادہ ہے۔", "s": [{"t": "k", "v": "1487"}]}], "ikhtilaf": [{"x": "امام ابو یوسف کی دلیل: ولاءِ موالات کمزور سہی، مگر باپ کی طرف سے ہے؛ جیسے عجمی مرد اور عربی عورت کا بچہ باپ کی قوم کی طرف منسوب ہوتا ہے۔", "s": [{"t": "k", "v": "1487"}, {"t": "s", "v": "العناية"}]}], "faida": [{"x": "«معتقہ کافرہ» سے مراد کتابیہ (نصرانیہ) ہے، تب ہی مسئلہ بنتا ہے: مسلمان عورت کافر کے نکاح میں نہیں ہوتی، اور غیر کتابیہ کا نکاح شوہر کے اسلام کے بعد باقی نہیں رہ سکتا۔", "s": [{"t": "s", "v": "الكفاية ٨/١٥٩"}]}, {"x": "یہاں «الجامع الصغير» کا ذکر دو وجہ سے ہے: امام محمد نے «معتقہ» کو مطلق رکھا، اور اس میں ولاءِ موالات کا بیان بھی ہے۔", "s": [{"t": "s", "v": "العناية ٨/١٥٩"}]}], "lughat": [{"ar": "نبطي", "ur": "نبط کا آدمی؛ نبط عراق کے دیہی علاقے (سواد) کی ایک قوم۔ ابو اللیث: غیر عرب آدمی", "s": [{"t": "s", "v": "البناية ١٣/٢٨٨"}]}, {"ar": "والى رجلاً", "ur": "کسی سے عقدِ موالات کیا", "s": [{"t": "a", "v": ""}]}, {"ar": "الموالي", "ur": "مولیٰ کی جمع؛ یہاں غیر عرب (عجمی)", "s": [{"t": "s", "v": "العناية"}]}, {"ar": "لا يظهر في مقابلة القوي", "ur": "مضبوط کے سامنے اس کا اثر ظاہر نہیں ہوتا", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1487, 1488], "lesson": null, "ts": null, "label": null, "title": "ولاءِ عتاقہ سے آدمی عصبہ بنتا ہے: معتِق نسبی عصبہ کے بعد، ذوی الارحام سے پہلے؛ صاحبِ فرض ہو تو بچا ہوا مال معتِق کا", "start": "قال: وولاء العتاقة تعصيب، وهو أحقُّ بالميراث من العمة والخالة", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 410–411", "tamheed": [{"x": "زید کا آزاد کردہ خالد مر گیا۔ پیچھے خالد کی پھوپھی بھی ہے اور زید بھی۔ مال کس کا؟ اور خالد کا بھائی ہوتا تو؟ بیٹی ہوتی تو؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "ولاءِ عتاقہ عصبہ بناتا ہے؛ معتِق میراث میں پھوپھی اور خالہ (ذوی الارحام) سے زیادہ حق دار ہے۔", "s": [{"t": "k", "v": "1487"}]}, {"x": "آزاد کردہ کا نسبی عصبہ ہو تو وہ معتِق سے مقدم ہے، کیونکہ معتِق آخری عصبہ ہے۔", "s": [{"t": "k", "v": "1487"}, {"t": "k", "v": "1487–1488"}]}, {"x": "نسبی عصبہ نہ ہو تو میراث معتِق کی ہے۔ یہ (پوری میراث) تب ہے جب ایک ہی حال والا صاحبِ فرض بھی نہ ہو، جیسے بیٹی؛ وہ ہو تو اس کے حصے کے بعد باقی معتِق کا۔", "s": [{"t": "k", "v": "1487–1488"}, {"t": "s", "v": "العناية"}]}], "dalil": [{"x": "حدیث: جس نے غلام خرید کر آزاد کیا تھا اس سے فرمایا: «هو أخوك ومولاك…»؛ اور: اگر وہ مرے اور کوئی وارث نہ چھوڑے تو «كنتَ أنت عصبته»۔", "s": [{"t": "k", "v": "1487"}]}, {"x": "حضرت حمزہ کی بیٹی کو عصبہ کے طور پر وارث بنایا، حالانکہ ایک وارث (میت کی بیٹی) موجود تھی: بیٹی کو آدھا، باقی انہیں۔", "s": [{"t": "k", "v": "1487"}, {"t": "s", "v": "البناية ١٣/٢٩٠"}]}, {"x": "مشائخ نے کہا («قالوا»): حدیث میں «وارث نہ چھوڑے» سے مراد عصبہ وارث ہے، دوسری حدیث (بنتِ حمزہ) کی وجہ سے۔ تو معتِق عصبہ سے پیچھے ہے، ذوی الارحام سے نہیں۔", "s": [{"t": "k", "v": "1487–1488"}, {"t": "s", "v": "الكفاية ٨/١٦٠"}]}, {"x": "عصبہ وہ ہے جس سے خاندان کی مدد ہو، اور موالی سے مدد ہوتی ہے؛ اور عصبہ بچا ہوا مال لیتا ہے۔", "s": [{"t": "k", "v": "1487–1488"}]}, {"x": "معتِق کا ذوی الارحام پر مقدم ہونا متن کے مطابق حضرت علی رضی اللہ عنہ سے مروی ہے۔ حاشیہ: نصب الرایہ نے حضرت علی سے اس روایت کو «غریب» کہا۔", "s": [{"t": "k", "v": "1487"}, {"t": "s", "v": "نصب الراية ٤/١٥٤"}]}], "ikhtilaf": [], "faida": [{"x": "صاحبِ فرض ایسا ہو جس کی عصبہ والی حالت بھی ہو (اور وہ عصبہ بن رہا ہو) تو معتِق کو کچھ نہیں ملے گا۔", "s": [{"t": "s", "v": "الكفاية ٨/١٦٠"}, {"t": "a", "v": ""}]}, {"x": "معتِق «رد» پر بھی مقدم ہے: بنتِ حمزہ والے واقعے میں باقی مال میت کی بیٹی پر رد نہیں کیا گیا؛ اور رد ذوی الارحام سے پہلے ہے۔", "s": [{"t": "s", "v": "الكفاية ٨/١٥٩"}]}, {"x": "حدیث کا باقی حصہ: وہ تمہارا شکر کرے (بدلہ دے) تو اس کے لیے بہتر، تمہارے لیے برا، کیونکہ دنیا میں ملنے سے آخرت کا ثواب اتنا گھٹا۔ ناشکری کرے تو تمہارے لیے بہتر (پورا ثواب باقی)، اس کے لیے برا۔", "s": [{"t": "k", "v": "1487"}, {"t": "s", "v": "الكفاية ٨/١٥٩"}, {"t": "s", "v": "العناية"}]}], "lughat": [{"ar": "تعصيب", "ur": "کسی کو عصبہ بنانا", "s": [{"t": "s", "v": "البناية"}]}, {"ar": "عصبة", "ur": "وہ وارث جو مقرر حصوں کے بعد باقی مال لے", "s": [{"t": "a", "v": ""}]}, {"ar": "ذوو الأرحام", "ur": "وہ رشتے دار جو نہ صاحبِ فرض ہوں نہ عصبہ، جیسے پھوپھی، خالہ", "s": [{"t": "a", "v": ""}]}, {"ar": "صاحب فرض ذو حال", "ur": "ایسا حصہ دار جس کی ایک ہی حالت ہو (صرف فرض)، جیسے بیٹی", "s": [{"t": "s", "v": "العناية"}]}]}, {"unit": "u0", "pages": [1488], "lesson": null, "ts": null, "label": null, "title": "مولیٰ مر چکا ہو تو آزاد کردہ کی میراث مولیٰ کے بیٹوں کی، بیٹیوں کی نہیں؛ عورتوں کو ولاء صرف اپنے آزاد کردہ (اور اس کے واسطے) کا", "start": "فإن مات المولى، ثم مات المعتق: فميراثُه لبني المولى دون بناتِهِ", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 411–412", "tamheed": [{"x": "زید مرا، بیٹا اور بیٹی چھوڑے۔ پھر زید کا آزاد کردہ خالد مرا۔ زید کے اپنے ترکے میں بیٹی کا حصہ تھا؛ کیا خالد کی میراث میں بھی ہوگا؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "پہلے مولیٰ مرا، پھر آزاد کردہ: اس کی میراث مولیٰ کے بیٹوں کی ہے، بیٹیوں کی نہیں۔", "s": [{"t": "k", "v": "1488"}]}, {"x": "عورتوں کا ولاء صرف ان صورتوں میں ہے: جسے انہوں نے خود آزاد کیا، یا ان کے آزاد کردہ نے آزاد کیا؛ جس سے انہوں نے کتابت کی، یا ان کے مکاتب نے کتابت کی؛ یا ان کا آزاد کردہ (کسی کا) ولاء کھینچ لائے۔", "s": [{"t": "k", "v": "1488"}, {"t": "k", "v": "1488"}]}], "dalil": [{"x": "متن: حدیث انہی الفاظ میں آئی ہے، اور اس کے آخر میں ہے: «أو جر ولاء معتقهن»۔", "s": [{"t": "k", "v": "1488"}, {"t": "k", "v": "1488"}]}, {"x": "عقلی دلیل: آزاد کردہ میں مالک بننے کی صلاحیت اور قوت عورت کی طرف سے آئی، تو ولاء میں وہ اسی کی طرف منسوب ہوگا؛ اور جو اس کے آزاد کردہ کی طرف منسوب ہو، وہ بھی اسی کی طرف۔", "s": [{"t": "k", "v": "1488"}]}, {"x": "نسب میں ایسا نہیں: وہاں سبب فراش ہے، اور فراش والا شوہر ہے؛ عورت وہاں مملوکہ (کے حکم میں) ہے، مالکہ نہیں۔", "s": [{"t": "k", "v": "1488"}]}], "ikhtilaf": [], "faida": [{"x": "حاشیہ فہرست میں یہ بھی جوڑتا ہے: جسے عورتوں نے مدبر بنایا، یا ان کے مدبر نے مدبر بنایا۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"x": "نصب الرایہ نے اس حدیث کو «غریب» کہا ہے؛ بیہقی نے یہی مضمون حضرت علی، عبداللہ اور زید بن ثابت کے عمل سے روایت کیا۔", "s": [{"t": "s", "v": "نصب الراية ٤/١٥٤"}]}, {"x": "جرِّ ولاء کی صورت اوپر گزر چکی (باپ آزاد ہو تو اولاد کا ولاء کھینچتا ہے)؛ یہاں وہ باپ کسی عورت کا آزاد کردہ ہے۔", "s": [{"t": "k", "v": "1488"}, {"t": "a", "v": ""}]}], "lughat": [{"ar": "أعتق مَن أعتقنَ", "ur": "جسے ان عورتوں کے آزاد کردہ نے آزاد کیا", "s": [{"t": "a", "v": ""}]}, {"ar": "كاتبنَ", "ur": "عورتوں نے کتابت کی", "s": [{"t": "a", "v": ""}]}, {"ar": "المالكية", "ur": "مالک بننے کی حیثیت", "s": [{"t": "a", "v": ""}]}, {"ar": "الفراش", "ur": "نکاح (یا ملک) کا وہ تعلق جس سے بچے کا نسب ثابت ہو", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u0", "pages": [1488], "lesson": null, "ts": null, "label": null, "title": "ولاء میراث نہیں بنتا، مولیٰ کے قریب ترین عصبہ کو ملتا ہے: باپ اور بیٹا، دادا اور بھائی، عورت کا بیٹا اور بھائی، بیٹا اور پوتے («الولاء للكُبر»)", "start": "وليس حكمُ ميراثِ المعتقِ مقصوراً على بني المولى", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 412–414", "tamheed": [{"x": "پچھلے کارڈ میں «بیٹوں» کا ذکر تھا۔ مولیٰ کا بیٹا نہ ہو، یا بیٹے کے ساتھ باپ بھی ہو تو؟ ہر صورت میں ایک ہی سوال پوچھیں: مولیٰ کا سب سے قریبی عصبہ کون ہے؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "آزاد کردہ کی میراث مولیٰ کے بیٹوں تک محدود نہیں؛ اس کے عصبہ کو ملتی ہے، جو زیادہ قریب ہو وہ پہلے۔", "s": [{"t": "k", "v": "1488"}]}, {"x": "مولیٰ نے باپ اور بیٹا چھوڑے: طرفین کے نزدیک ولاء بیٹے کا۔", "s": [{"t": "k", "v": "1488"}]}, {"x": "دادا اور بھائی: امام ابو حنیفہ کے نزدیک ولاء دادا کا۔", "s": [{"t": "k", "v": "1488"}]}, {"x": "آزاد کرنے والی عورت کا بیٹا اور بھائی: ولاء بیٹے کا، بھائی کا نہیں؛ مگر آزاد کردہ کی جنایت کی دیت بھائی پر ہے۔", "s": [{"t": "k", "v": "1488"}]}, {"x": "بیٹا اور دوسرے بیٹے کے بیٹے (پوتے): میراث بیٹے کی، پوتوں کی نہیں۔", "s": [{"t": "k", "v": "1488"}]}], "dalil": [{"x": "اصل دلیل: ولاء خود وراثت میں نہیں جاتا؛ مولیٰ کی جگہ وہ آتا ہے جس سے مدد ہوتی ہو (عصبہ)۔", "s": [{"t": "k", "v": "1488"}, {"t": "k", "v": "1488"}]}, {"x": "بیٹا باپ سے، اور دادا (امام صاحب کے نزدیک) بھائی سے، عصبہ ہونے میں زیادہ قریب ہے۔", "s": [{"t": "k", "v": "1488"}]}, {"x": "دیت بھائی پر: وہ عورت کے باپ کی قوم سے ہے، اور آزاد کردہ کی جنایت عورت کی اپنی جنایت کی طرح ہے۔ حاشیہ: بیٹا اس کے باپ کی قوم سے نہیں۔", "s": [{"t": "k", "v": "1488"}, {"t": "s", "v": "الكفاية ٨/١٦١"}]}, {"x": "پوتے محروم: «الولاء للكُبر»، یعنی جو زیادہ قریب ہو؛ اور صلبی بیٹا پوتے سے زیادہ قریب ہے۔ یہ حضرت عمر، علی، ابن مسعود وغیرہ رضی اللہ عنہم سے مروی ہے۔", "s": [{"t": "k", "v": "1488"}, {"t": "k", "v": "1488–1489"}]}], "ikhtilaf": [{"x": "باپ اور بیٹا: امام ابو یوسف پہلے طرفین کے ساتھ تھے، پھر رجوع کیا اور کہا: باپ کا چھٹا حصہ، باقی بیٹے کا، کیونکہ باپ بھی عصبہ بنتا ہے۔ طرفین کا جواب: بیٹے کے ہوتے ہوئے باپ کا چھٹا حصہ فرض کے طور پر ہے، عصبہ کے طور پر نہیں۔", "s": [{"t": "s", "v": "العناية"}]}], "faida": [{"x": "«کُبر» سے مراد عمر میں بڑا نہیں، رشتے میں قریب ہے۔ مولیٰ کے دو بیٹے ہوں، چھوٹا اور بڑا، تو ولاء دونوں میں آدھا آدھا۔", "s": [{"t": "s", "v": "الكفاية ٨/١٦١"}, {"t": "s", "v": "العناية"}]}], "lughat": [{"ar": "الأقرب فالأقرب", "ur": "پہلے سب سے قریب، پھر اس کے بعد والا", "s": [{"t": "a", "v": ""}]}, {"ar": "الكُبر", "ur": "رشتے میں سب سے قریب ہونا", "s": [{"t": "k", "v": "1488–1489"}, {"t": "s", "v": "الكفاية ٨/١٦١"}]}, {"ar": "الصُّلبي", "ur": "آدمی کا اپنا (سگا) بیٹا", "s": [{"t": "a", "v": ""}]}, {"ar": "يخلفه", "ur": "اس کی جگہ لیتا ہے", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u1", "pages": [1489, 1490], "lesson": null, "ts": null, "label": null, "title": "ولاءِ موالات کی صورت اور صحت: «میں مروں تو وارث تم، جرم کروں تو دیت تم پر»؛ امام شافعی کے نزدیک اس کا کوئی اعتبار نہیں", "start": "قال: وإذا أسلم رجل على يد رجل", "start_note": "«فصل في ولاء الموالاة» (بشریٰ ج٦ ص 414)۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 414–415", "tamheed": [{"x": "ایک شخص دور دیس سے آیا، مسلمان ہوا، یہاں اس کا کوئی رشتے دار نہیں۔ وہ زید سے کہتا ہے: میں مروں تو میرا مال تمہارا، مجھ سے جنایت ہو جائے تو دیت تم دو۔ زید نے قبول کر لیا۔", "s": [{"t": "a", "v": ""}]}, {"x": "اسے ولاءِ عتاقہ کے بعد لائے، کیونکہ عتاقہ مضبوط ہے: وہ منتقل نہیں ہوتا، جبکہ موالات میں دیت دیے جانے سے پہلے منتقل ہونا جائز ہے۔", "s": [{"t": "s", "v": "نتائج الأفكار ٨/١٦١"}, {"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}], "masala": [{"x": "کوئی کسی کے ہاتھ پر مسلمان ہوا اور اس سے موالات کی کہ وہ اس کا وارث ہوگا اور اس کی دیت دے گا: ولاء صحیح ہے، دیت مولیٰ پر ہے۔", "s": [{"t": "k", "v": "1489"}]}, {"x": "مسلمان کسی اور کے ہاتھ پر ہوا اور موالات اس سے کی، تب بھی یہی حکم ہے۔", "s": [{"t": "k", "v": "1489"}]}, {"x": "وہ مرا اور کوئی اور وارث نہیں: میراث اس مولیٰ کی ہے۔", "s": [{"t": "k", "v": "1489"}]}], "dalil": [{"x": "آیت ﴿وَالَّذِينَ عَقَدَتْ أَيْمَانُكُمْ فَآتُوهُمْ نَصِيبَهُمْ﴾ موالات ہی کے بارے میں ہے۔", "s": [{"t": "k", "v": "1489–1490"}]}, {"x": "حدیث: پوچھا گیا کہ ایک شخص کسی کے ہاتھ پر مسلمان ہوا اور اس سے موالات کی، تو فرمایا: «هو أحق الناس به محياه ومماته»۔ زندگی میں حق دار: دیت؛ موت پر حق دار: میراث۔", "s": [{"t": "k", "v": "1489–1490"}, {"t": "s", "v": "الكفاية ٨/١٦٣"}]}, {"x": "مال اس کا اپنا حق ہے، جہاں چاہے دے۔ بیت المال کو اس لیے جاتا ہے کہ کوئی حق دار نہیں ہوتا، نہ اس لیے کہ بیت المال خود حق دار ہے۔", "s": [{"t": "k", "v": "1489–1490"}]}], "ikhtilaf": [{"x": "امام شافعی: موالات کوئی چیز نہیں (میراث اور دیت واجب نہیں کرتی)، کیونکہ اس میں بیت المال کا حق باطل ہوتا ہے۔ اسی لیے دوسرے وارث کے مقابلے میں یہ صحیح نہیں۔", "s": [{"t": "k", "v": "1489"}, {"t": "s", "v": "الكفاية ٨/١٦٢"}]}, {"x": "اسی بنا پر ان کے ہاں پورے مال کی وصیت بھی صحیح نہیں، چاہے کوئی وارث نہ ہو؛ صرف تہائی میں صحیح ہے، بیت المال کے حق کی وجہ سے۔", "s": [{"t": "k", "v": "1489"}]}], "faida": [{"x": "الکفایہ میں شرطیں: (١) موالات کرنے والا عرب نہ ہو؛ (٢) کسی کا آزاد کردہ نہ ہو؛ (٣) میراث اور دیت کی شرط لگائیں؛ (٤) پہلے کسی اور نے اس کی دیت نہ دی ہو؛ (٥) بعض کے ہاں اسی کے ہاتھ پر اسلام لانا؛ صحیح یہ ہے کہ یہ شرط نہیں۔", "s": [{"t": "s", "v": "الكفاية ٨/١٦٢"}]}, {"x": "آیت کا حکم اس کے حق میں منسوخ ہے جس کا کوئی اور وارث ہو (﴿وَأُولُو الْأَرْحَامِ بَعْضُهُمْ أَوْلَى بِبَعْضٍ﴾ سے)؛ جس کا وارث نہ ہو اس کے حق میں کوئی ناسخ نہیں، تو حکم باقی ہے۔", "s": [{"t": "s", "v": "الكفاية ٨/١٦٢–١٦٣"}]}, {"x": "«أسفل» مرے اور «اعلیٰ» پہلے مر چکا ہو تو میراث اعلیٰ کے قریب ترین عصبہ کی ہے، جیسے ولاءِ عتاقہ میں۔", "s": [{"t": "s", "v": "الكفاية"}]}], "lughat": [{"ar": "والاه", "ur": "اس سے عقدِ موالات کیا", "s": [{"t": "a", "v": ""}]}, {"ar": "المولى الأعلى", "ur": "جس نے قبول کیا؛ وارث ہوگا اور دیت دے گا", "s": [{"t": "a", "v": ""}]}, {"ar": "المولى الأسفل", "ur": "جس نے موالات کی پیش کش کی", "s": [{"t": "a", "v": ""}]}, {"ar": "عقدت أيمانكم", "ur": "یہاں «أيمان» سے مراد قسم نہیں، ہاتھ ملا کر کیا ہوا عقد", "s": [{"t": "s", "v": "الكفاية ٨/١٦٢–١٦٣"}]}, {"ar": "محياه ومماته", "ur": "اس کی زندگی اور موت کی حالت میں", "s": [{"t": "s", "v": "الكفاية ٨/١٦٣"}]}]}, {"unit": "u1", "pages": [1490], "lesson": null, "ts": null, "label": null, "title": "کوئی بھی وارث ہو، پھوپھی یا خالہ ہی سہی، وہ مولیٰ الموالات سے مقدم؛ میراث اور دیت کی شرط ضروری؛ مولیٰ (اسفل) عرب نہ ہو", "start": "قال: وإن كان له وارث: فهو أولى منه، وإن كانت عمةً، أو خالةً", "start_note": "", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 415–416", "tamheed": [{"x": "وہی شخص جس نے زید سے موالات کی تھی مر گیا، اور معلوم ہوا کہ اس کی ایک خالہ زندہ ہے۔ ولاءِ عتاقہ میں تو مولیٰ خالہ سے آگے تھا؛ یہاں؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "وارث موجود ہو تو وہ مولیٰ الموالات سے زیادہ حق دار ہے، چاہے پھوپھی، خالہ یا کوئی اور ذو رحم ہو۔", "s": [{"t": "k", "v": "1490"}]}, {"x": "عقد میں میراث اور دیت کی شرط لگانا ضروری ہے، جیسا کہ کتاب (قدوری) میں ذکر ہوا۔", "s": [{"t": "k", "v": "1490"}, {"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}]}, {"x": "ایک شرط یہ بھی ہے کہ مولیٰ عرب میں سے نہ ہو (حاشیے کے مطابق وہ جو موالات کی پیش کش کرے، یعنی اسفل)۔", "s": [{"t": "k", "v": "1490"}, {"t": "s", "v": "الكفاية ٨/١٦٢"}]}], "dalil": [{"x": "موالات ان دونوں کا آپس کا عقد ہے، کسی تیسرے پر لازم نہیں؛ اور ذو رحم وارث ہے۔", "s": [{"t": "k", "v": "1490"}]}, {"x": "شرط اس لیے ضروری ہے کہ یہ ذمہ داری اپنے اوپر لینے سے آتی ہے، اور وہ شرط ہی سے ہوتا ہے۔", "s": [{"t": "k", "v": "1490"}]}, {"x": "عرب کی مدد قبیلوں سے ہوتی ہے، اس لیے موالات کی ضرورت نہیں۔", "s": [{"t": "k", "v": "1490"}]}], "ikhtilaf": [], "faida": [{"x": "یہ فرق یاد رکھیں: مولیٰ العتاقہ ذوی الارحام سے پہلے ہے، مولیٰ الموالات ان کے بعد۔", "s": [{"t": "k", "v": "1490"}, {"t": "a", "v": ""}]}, {"x": "دونوں طرف سے میراث کی شرط لگائیں تو دونوں ایک دوسرے کے وارث ہوں گے، کیونکہ سبب عقد اور شرط ہے۔ ولاءِ عتاقہ میں صرف اعلیٰ (آزاد کرنے والا) وارث ہوتا ہے، کیونکہ سبب زندہ کرنا ہے جو اسی کی طرف سے ہے۔", "s": [{"t": "s", "v": "الكفاية ٨/١٦٣"}]}, {"x": "«مولیٰ عرب نہ ہو»: حاشیہ شرائط میں اسے موالات کی پیش کش کرنے والے کے بارے میں بیان کرتا ہے: عربی کو اپنے قبیلے کی مدد حاصل ہے، جو موالات سے زیادہ پکی ہے۔", "s": [{"t": "s", "v": "الكفاية ٨/١٦٢"}]}], "lughat": [{"ar": "أولى منه", "ur": "اس سے زیادہ حق دار", "s": [{"t": "a", "v": ""}]}, {"ar": "الالتزام", "ur": "اپنے ذمے لینا", "s": [{"t": "a", "v": ""}]}, {"ar": "أغنى عن الموالاة", "ur": "موالات سے بے نیاز کر دیا", "s": [{"t": "a", "v": ""}]}]}, {"unit": "u1", "pages": [1490, 1491], "lesson": null, "ts": null, "label": null, "title": "موالات سے پھرنا: دیت دیے جانے سے پہلے جائز، بعد میں نہیں؛ دوسرے کی موجودگی کب شرط ہے؛ آزاد کردہ کسی سے موالات نہیں کر سکتا", "start": "قال: وللمولى أن ينتقل عنه بولائه إلى غيره ما لم يَعْقِلْ عنه", "start_note": "«كتاب الولاء» یہاں ص 417 پر ختم ہوتی ہے؛ آگے «كتاب الإكراه» ہے۔", "norec": "اس حصے کی کلاس ریکارڈنگ نہیں ملی۔ یہ کارڈ ہدایہ کے متن اور بشریٰ نسخے کے حاشیے سے بنا ہے؛ تمہید Claude کی لکھی ہوئی ہے۔", "badges": null, "exam": null, "v7": "بشریٰ ج٦ ص 416–417", "tamheed": [{"x": "خالد نے زید سے موالات کی، سال بعد دل بدلا اور بکر سے کرنا چاہتا ہے۔ کیا کر سکتا ہے؟ اور اگر زید اس کی طرف سے دیت بھر چکا ہو تو؟", "s": [{"t": "a", "v": ""}]}], "masala": [{"x": "مولیٰ (اسفل) اپنا ولاء کسی اور کی طرف لے جا سکتا ہے، جب تک پہلے نے اس کی دیت نہ دی ہو۔", "s": [{"t": "k", "v": "1490–1491"}]}, {"x": "اعلیٰ بھی اس کے ولاء سے بری ہو سکتا ہے۔ مگر شرط ہے کہ یہ دوسرے کی موجودگی میں ہو۔", "s": [{"t": "k", "v": "1490–1491"}]}, {"x": "اسفل نے پہلے کی غیر موجودگی میں کسی اور سے موالات کر لی: صحیح ہے، پہلا عقد خود ختم ہو گیا۔", "s": [{"t": "k", "v": "1490–1491"}]}, {"x": "اعلیٰ نے دیت دے دی تو اب اسفل اپنا ولاء کسی اور کی طرف نہیں لے جا سکتا، نہ اس کی اولاد۔", "s": [{"t": "k", "v": "1490–1491"}, {"t": "k", "v": "1491"}]}, {"x": "اعلیٰ نے اسفل کے بچے کی دیت دی، تب بھی باپ اور بچہ دونوں میں سے کوئی نہیں پھر سکتا۔", "s": [{"t": "k", "v": "1491"}]}, {"x": "آزاد کردہ (مولیٰ العتاقہ) کسی سے موالات نہیں کر سکتا۔", "s": [{"t": "k", "v": "1491"}]}], "dalil": [{"x": "پہلے پھرنا جائز: یہ عقد وصیت کی طرح لازم نہیں۔", "s": [{"t": "k", "v": "1490–1491"}]}, {"x": "دوسرے کی موجودگی: جیسے وکیل کو قصداً معزول کرنے میں۔ دوسری موالات کر لینا حکمی فسخ ہے، جیسے وکالت میں حکمی معزولی؛ اس میں موجودگی شرط نہیں۔", "s": [{"t": "k", "v": "1490–1491"}]}, {"x": "دیت کے بعد ناجائز، تین وجہیں: (١) اس سے دوسرے کا حق جڑ گیا؛ (٢) قاضی اس کا فیصلہ کر چکا؛ (٣) دیت اس کے مال (میراث) کے عوض کی طرح ہے، جیسے ہبہ میں عوض مل جائے تو رجوع نہیں رہتا۔", "s": [{"t": "k", "v": "1490–1491"}, {"t": "k", "v": "1491"}, {"t": "s", "v": "البناية ١٣/٣٠٦"}]}, {"x": "باپ اور بچہ ولاء کے حق میں ایک شخص کی طرح ہیں۔", "s": [{"t": "k", "v": "1491"}]}, {"x": "آزاد کردہ: ولاءِ عتاقہ لازم ہے، اور اس کے ہوتے ہوئے کمتر (موالات) ظاہر نہیں ہوتا۔", "s": [{"t": "k", "v": "1491"}]}], "ikhtilaf": [], "faida": [{"x": "موجودگی کیوں: ورنہ دوسرے کو نقصان ہوگا۔ اسفل چپکے سے فسخ کر کے مر جائے تو اعلیٰ مال کو اپنی میراث سمجھ کر خرچ کرے گا اور تاوان پڑے گا۔ اعلیٰ چپکے سے فسخ کرے تو اسفل دیت مولیٰ پر سمجھ کر غلام آزاد کرے گا اور دیت خود اس پر آ پڑے گی۔", "s": [{"t": "s", "v": "النهاية، معراج الدراية (عن الذخيرة)"}]}, {"x": "حکمی معزولی کی مثال: وکیل کو جو چیز بیچنے کو دی تھی مؤکل نے خود بیچ دی، تو وکیل خود بخود معزول۔", "s": [{"t": "s", "v": "بشریٰ ٨ جلدی، حاشیہ (بلا حوالہ)"}, {"t": "a", "v": ""}]}, {"x": "بچہ بڑا ہو کر بھی نہیں پھر سکتا: باپ کا ولاء دیت دیے جانے سے پکا ہو گیا، اور اصل پکا ہو تو تابع بھی پکا ہو جاتا ہے۔", "s": [{"t": "s", "v": "الكفاية ٨/١٦٥"}]}, {"x": "ولاءِ عتاقہ اس لیے لازم ہے کہ اس کا سبب آزادی ہے، جو ثابت ہو کر نسب کی طرح نہیں ٹوٹتی۔", "s": [{"t": "s", "v": "البناية ١٣/٣٠٧"}]}], "lughat": [{"ar": "ينتقل بولائه", "ur": "اپنا ولاء منتقل کر لے", "s": [{"t": "a", "v": ""}]}, {"ar": "يتبرأ عن ولائه", "ur": "اس کے ولاء سے بری ہو جائے", "s": [{"t": "a", "v": ""}]}, {"ar": "بمحضر من الآخر", "ur": "دوسرے کی موجودگی میں", "s": [{"t": "a", "v": ""}]}, {"ar": "العزل الحكمي", "ur": "بغیر صراحت کے، کسی کام کے نتیجے میں معزول ہو جانا", "s": [{"t": "a", "v": ""}]}, {"ar": "الأدنى", "ur": "کمتر، کمزور (یہاں ولاءِ موالات)", "s": [{"t": "s", "v": "البناية ١٣/٣٠٧"}]}]}], "gaps": [{"unit": "u0", "pages": "1486", "page_list": [1486], "v7": "بشریٰ ج٦ ص 407", "text": "ص 407 کے حاشیے ہمارے پاس موجود نقل (OCR) میں نہیں آئے؛ اس صفحے کے مسائل (باپ کی آزادی کے بعد دیت کی واپسی، عجمی کے مسئلے کا آغاز) صرف متن سے ہیں۔"}], "kitabs": [{"title": "كتاب البيوع", "from": 1047, "to": 1170, "href": "buyu.html"}, {"title": "كتاب الصرف", "from": 1171, "to": 1180, "href": "sarf.html"}, {"title": "كتاب الكفالة", "from": 1181, "to": 1203, "href": "kafala.html"}, {"title": "كتاب الحوالة", "from": 1204, "to": 1207, "href": "hawala.html"}, {"title": "كتاب أدب القاضي", "from": 1208, "to": 1238, "href": "adab-qadi.html"}, {"title": "كتاب الشهادة", "from": 1239, "to": 1266, "href": "shahada.html"}, {"title": "كتاب الرجوع عن الشهادة", "from": 1267, "to": 1272, "href": "rujoo.html"}, {"title": "كتاب الوكالة", "from": 1273, "to": 1303, "href": "wakala.html"}, {"title": "كتاب الدعوى", "from": 1304, "to": 1345, "href": "dawa.html"}, {"title": "كتاب الإقرار", "from": 1346, "to": 1364, "href": "iqrar.html"}, {"title": "كتاب الصلح", "from": 1365, "to": 1380, "href": "sulh.html"}, {"title": "كتاب المضاربة", "from": 1381, "to": 1399, "href": "mudaraba.html"}, {"title": "كتاب الوديعة", "from": 1400, "to": 1406, "href": "wadia.html"}, {"title": "كتاب العارية", "from": 1407, "to": 1412, "href": "ariya.html"}, {"title": "كتاب الهبة", "from": 1413, "to": 1425, "href": "hiba.html"}, {"title": "كتاب الإجارات", "from": 1426, "to": 1456, "href": "ijara.html"}, {"title": "كتاب المكاتب", "from": 1457, "to": 1483, "href": "mukatab.html"}, {"title": "كتاب الولاء", "from": 1484, "to": 1491, "href": "wala.html"}, {"title": "كتاب الإكراه", "from": 1492, "to": 1499, "href": "ikrah.html"}, {"title": "كتاب الحجر", "from": 1500, "to": 1511, "href": "hajr.html"}, {"title": "كتاب المأذون", "from": 1512, "to": 1523, "href": "mazun.html"}, {"title": "كتاب الغصب", "from": 1524, "to": 1544, "href": "ghasb.html"}], "sections": [["tamheed", "تمہید"], ["masala", "مسئلہ"], ["dalil", "دلیل"], ["ikhtilaf", "اختلاف"], ["faida", "فائدہ"]], "quick": ["tamheed", "masala"], "footer": ["صفحہ نمبر ساتھیوں والے نسخے (مسلسل صفحات، جلد ثالث ص 1019 سے) کے ہیں۔ باب اور فصل کے صفحے اس نسخے کی فہرست سے ہیں؛ کارڈوں کے صفحے بشریٰ کے آٹھ جلدی نسخے (جلد ٥) سے حساب لگا کر، اس لیے کہیں کہیں ایک صفحہ آگے پیچھے ہو سکتا ہے۔ اصل جگہ کارڈ کی پہلی عربی سطر سے پہچانیں؛ بشریٰ کا صفحہ ہر کارڈ پر ساتھ لکھا ہے۔", "«اس سال کی کلاس» = اس سال (1448) کی کلاس کی ریکارڈنگ۔ «پچھلے سال کی کلاس» = پچھلے سال کی ریکارڈنگ، صرف اس حصے کے لیے جس کی اس سال کی ریکارڈنگ نہیں ملی۔", "ٹرانسکرپٹ ریکارڈنگ سے Gemini نے بنایا اور اس کے وقت آواز سے ملا کر درست کیے گئے۔ کارڈ اسی ٹرانسکرپٹ، کتاب کے متن اور حاشیے سے بنے ہیں؛ ہر سطر کے آخر میں اس کا ماخذ ہے۔", "پیلی (AI) علامت والی سطریں خود جانچیں۔ امتحان میں مسئلہ، اختلاف اور دلیل سبز، نیلی یا سرمئی علامت والی سطروں سے لکھیں۔", "پچھلے پرچوں کے نشان: «★ A» = تین یا زیادہ امتحانوں میں آیا، «B» = ایک دو بار، جس عنوان پر نشان نہیں وہ کبھی نہیں آیا (C)۔ سال 1430–1441 اور 1447 کے پرچوں سے («الجواب للموقوف علیہ» اور 1447 کا پرچہ)؛ 1442–1446 کے پرچے دستیاب نہیں۔"]};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const secs = (ts) => ts.split(":").map(Number).reduce((a, n) => a * 60 + n, 0);
+const B = DATA.book, LES = DATA.lessons, UNITS = DATA.units || [], CARDS = DATA.cards, GAPS = DATA.gaps || [];
+const PAGED = CARDS.some((c) => c.pages && c.pages.length);
+const ONE = B.unitOne || "کارڈ";
+const audio = $("audio");
+const OPUS_OK = (() => { try { return audio.canPlayType('audio/ogg; codecs="opus"') !== ""; } catch (e) { return false; } })();
+const ICON = {
+  play: '<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z"/></svg>',
+  down: '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M5 1h2v5h2.5L6 9.5 2.5 6H5zM1 10.5h10V12H1z"/></svg>',
+};
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+const KEY = DATA.store || "cards";
+const toLatin = (v) => String(v).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim();
+const LRI = "\u2066", PDI = "\u2069";
+const range = (a, b) => (a === b ? `${a}` : `${LRI}${a}–${b}${PDI}`);
+const iso = (s) => String(s ?? "").replace(/(\d+)\s*[–-]\s*(\d+)/g, `${LRI}$1–$2${PDI}`);
+const sizeMB = (x) => `${LRI}${x >= 10 ? Math.round(x) : Math.round(x * 10) / 10} MB${PDI}`;
+const pagesLabel = (ps) => `ص ${range(ps[0], ps[ps.length - 1])}`;
+
+// ---------- header
+document.title = `${B.kitab} · ${B.book}`;
+if (DATA.home) { $("homeLink").href = DATA.home; $("homeLink").textContent = `→ ${DATA.homeLabel || B.book}`; $("homeLink").hidden = false; }
+$("kitab").textContent = B.kitab;
+const usedLessons = [...new Set(CARDS.map((c) => c.lesson).filter(Boolean))].sort();
+$("meta").innerHTML = (PAGED && B.from ? `صفحات <b class="ltr num">${range(B.from, B.to)}</b>، ` : "") +
+  `<b>${CARDS.length}</b> ${esc(B.unit || "کارڈ")}` + (usedLessons.length ? `، <b>${usedLessons.length}</b> اسباق کی ریکارڈنگ سے` : "، کتاب اور حاشیے سے (ریکارڈنگ نہیں)");
+
+// ---------- units
+const unitByKey = Object.fromEntries(UNITS.map((u) => [u.key, u]));
+const cardsOf = (k) => CARDS.filter((c) => c.unit === k);
+const pagesOf = (k) => [...new Set(cardsOf(k).flatMap((c) => c.pages || []))].sort((a, b) => a - b);
+const gapsOf = (k) => GAPS.filter((g) => g.unit === k);
+const parentOf = (u) => {
+  const i = UNITS.indexOf(u);
+  for (let j = i - 1; j >= 0; j--) if (UNITS[j].level < u.level) return UNITS[j];
+  return null;
+};
+
+const PMU = (u) => (u.pm || []).map((m) => `<span class="pmc ${m.k === "nukhba" ? "nk" : m.t.toLowerCase()}" title="${esc(m.n)}: ${esc(m.g)}">${m.k === "nukhba" ? "نخبہ کے پرچوں میں: " : ""}<bdi dir="rtl">${m.t === "A" ? "★ A" : "B"}</bdi> · ${m.y.join("، ")}</span>`).join("");
+$("toc").innerHTML = UNITS.map((u) => {
+  const n = cardsOf(u.key).length, ps = pagesOf(u.key);
+  const pr = PAGED && u.page ? `<span class="pp">${range(u.page, u.page_to || u.page)}</span>` : "";
+  const ex = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "t").length, 0);
+  const px = cardsOf(u.key).reduce((a, c) => a + (c.exam || []).filter((x) => x.k === "p").length, 0);
+  const sub = n
+    ? `<span class="n">${n} ${esc(ONE)}</span>` + (ex ? `<span class="exn" title="استاد نے اہم کہا">★ ${ex}</span>` : "") + (px ? `<span class="pxn" title="وفاق کے پرچوں کے سوال">وفاق ${px}</span>` : "") + (PAGED ? ps.map((p) => `<a class="pchip" href="#${u.key}-${p}" aria-label="صفحہ ${p}">${p}</a>`).join("") : "")
+    : `<span class="none">${gapsOf(u.key).length ? "ریکارڈنگ نہیں ملی" : "ابھی کارڈ نہیں"}</span>`;
+  const pmu = PMU(u);
+  return `<li class="lv${u.level}" id="toc-${u.key}"><a class="row" href="#${u.key}"><span class="tt" lang="ar">${esc(u.title)}</span><span class="dots"></span>${pr}</a>
+    <div class="sub">${sub}${pmu}</div></li>`;
+}).join("");
+if (!PAGED) document.querySelectorAll("form.jump").forEach((f) => { f.hidden = true; });
+
+// ---------- cards (rendered once; views show and hide them)
+function chip(s, lesson) {
+  if (s.t === "u") return `<button type="button" class="chip u" data-ts="${s.v}" data-l="${s.l || lesson || ""}" title="یہاں سے سنیں">استاد ${s.v}</button>`;
+  if (s.t === "k") return `<span class="chip k"${s.v7 ? ` title="بشریٰ ج${s.v7 >= 1000 ? "٨" : "٧"} ص ${s.v7 >= 1000 ? s.v7 - 1000 : s.v7}"` : ""}>کتاب ص ${iso(esc(s.v))}</span>`;
+  if (s.t === "s") return `<span class="chip s">شرح: ${esc(s.v)}</span>`;
+  return `<span class="chip a">AI · تصدیق طلب</span>`;
+}
+const chips = (arr, l) => `<span class="srcs">${arr.map((s) => chip(s, l)).join("")}</span>`;
+const QUICK = DATA.quick || ["tamheed", "masala"];
+$("cards").innerHTML = CARDS.map((c, i) => {
+  const l = c.lesson;
+  const sec = ([key, label]) => {
+    const items = c[key] || [];
+    if (!items.length) return "";
+    return `<div class="sec ${key}"><h4>${label}</h4><ul>${items.map((it) => `<li>${esc(it.x)} ${chips(it.s, l)}</li>`).join("")}</ul></div>`;
+  };
+  const quick = DATA.sections.filter(([k]) => QUICK.includes(k)).map(sec).join("");
+  const examSecs = DATA.sections.filter(([k]) => !QUICK.includes(k) && (c[k] || []).length);
+  const n = examSecs.reduce((a, [k]) => a + c[k].length, 0);
+  const exam = n ? `<details class="more"><summary>${examSecs.map(([, lb]) => lb).join("، ")} <span class="hint">${n} نکات، امتحان کی تیاری کے لیے</span></summary><div class="inner">${examSecs.map(sec).join("")}</div></details>` : "";
+  const words = (c.lughat || []).length ? `<div class="sec lughat"><h4>مشکل الفاظ</h4><div class="words">${c.lughat.map((w) =>
+    `<div class="word"><span class="ar" lang="ar">${esc(w.ar)}</span><span class="ur">${esc(w.ur)}</span>${chips(w.s, l)}</div>`).join("")}</div></div>` : "";
+  const head = l && c.ts
+    ? `<span class="les">${esc(LES[l].label)}</span><button type="button" class="play" data-ts="${c.ts}" data-l="${l}" aria-label="${esc(LES[l].label)}، ${c.ts} سے سنیں">${ICON.play}${c.ts}</button>`
+    : `<span class="norec-chip">ریکارڈنگ نہیں</span>`;
+  const pq = (c.exam || []).filter((x) => x.k === "p").sort((a, b) => a.year - b.year);
+  const pyears = [...new Set(pq.map((x) => x.year))];
+  const badges = (c.badges || []).map((b) => `<span class="badge">${esc(b)}</span>`).join("")
+    + (c.exam || []).filter((x) => x.k === "t").map((x) =>
+      `<button type="button" class="badge exam" data-ts="${x.ts}" data-l="${x.l}" title="استاد (${x.ts}): «${esc(x.said)}»" aria-label="استاد نے ${esc(x.kind)} کہا، ${x.ts} سے سنیں">★ استاد: ${esc(x.kind)}</button>`).join("")
+    + (pq.length ? `<button type="button" class="badge paper${pyears.length >= 3 ? " hot" : ""}" aria-expanded="false" aria-controls="pq${i + 1}" aria-label="وفاق کے پرچوں میں ${pyears.length} بار آیا، سوال دیکھیں">وفاق ${pyears.length > 2 ? `${pyears.length} بار` : pyears.map((y) => iso(String(y))).join("، ")}</button>` : "");
+  const pmb = (c.pm || []).map((m, j) => `<button type="button" class="badge paper pmk${m.t === "A" ? " hot" : ""}${m.k === "nukhba" ? " nk" : ""}" aria-expanded="false" aria-controls="pm${i + 1}-${j}" aria-label="یہ موضوع وفاق کے پرچوں میں آیا، تفصیل دیکھیں">${m.k === "nukhba" ? "نخبہ کے پرچوں میں" : "پرچوں میں"}: ${m.y.join("، ")}</button>`).join("");
+  const pmList = (c.pm || []).map((m, j) => `<div class="paperq pmq" id="pm${i + 1}-${j}" hidden><ul>${m.items.map((x) =>
+    `<li><span class="py"><bdi dir="rtl">${x.t === "A" ? "★ A" : "B"}</bdi> · ${esc(x.n)} · ${esc(x.y)}</span>${x.g ? `<span class="pt">مثال: «${esc(x.g)}»</span>` : ""}</li>`).join("")}</ul><p class="psrc">${m.k === "nukhba" ? "شرح نخبۃ الفکر کے پرچے (اسی پرچے کی کتاب)؛ " : ""}«★ A» = تین یا زیادہ امتحان، «B» = ایک دو بار؛ سال 1430–1441 اور 1447 (1442–1446 کے پرچے دستیاب نہیں)</p></div>`).join("");
+  const paperList = pq.length ? `<div class="paperq" id="pq${i + 1}" hidden><ul>${pq.map((x) =>
+    `<li><span class="py">${iso(String(x.year))}ھ · س ${esc(x.n)}</span><span class="pt" lang="ar">«${esc(x.q)}»</span></li>`).join("")}</ul><p class="psrc">الجواب للموقوف علیہ</p></div>` : "";
+  const pg = PAGED && c.pages && c.pages.length ? `<span class="pg">${pagesLabel(c.pages)}</span>` : (c.group ? `<span class="pg">${esc(c.group)}</span>` : "");
+  return `<article class="card" id="c${i + 1}" data-unit="${esc(c.unit || "")}" data-pages="${(c.pages || []).join("|")}" hidden>
+    <div class="card-head">${pg}${c.v7 ? `<span class="v7">${iso(esc(c.v7))}</span>` : ""}<span class="cnum">${esc(ONE)} ${i + 1}</span>${badges}${pmb}${head}</div>
+    ${paperList}${pmList}
+    ${c.label ? `<p class="label" lang="ar">(${esc(c.label)})</p>` : ""}
+    <h3 class="title">${esc(c.title)}</h3>
+    <p class="start" lang="ar">«${esc(c.start)}»</p>
+    ${c.ref ? `<p class="ref">${esc(c.ref)}</p>` : ""}
+    ${c.start_note ? `<p class="start-note">${esc(c.start_note)}</p>` : ""}
+    <button type="button" class="ctoggle" aria-expanded="true" aria-controls="cb${i + 1}">تفصیل بند کریں</button>
+    <div class="cbody" id="cb${i + 1}">
+    ${c.norec ? `<p class="norec"><b>توجہ:</b> ${esc(c.norec)}</p>` : ""}
+    ${quick}${words}${exam}
+    </div>
+  </article>`;
+}).join("");
+const ARTS = [...document.querySelectorAll("article.card")];
+const usedT = new Set();
+CARDS.forEach((c) => {
+  DATA.sections.forEach(([k]) => (c[k] || []).forEach((it) => it.s.forEach((x) => usedT.add(x.t))));
+  (c.lughat || []).forEach((w) => w.s.forEach((x) => usedT.add(x.t)));
+});
+document.querySelectorAll(".legend .lg").forEach((el) => { el.hidden = !usedT.has(el.dataset.t); });
+$("foot").innerHTML = (DATA.footer || []).map((p) => `<p>${esc(p)}</p>`).join("");
+
+// ---------- views
+function showToc(msg) {
+  $("tocView").hidden = false; $("unitView").hidden = true; document.body.classList.remove("unit");
+  $("tocMsg").hidden = !msg; if (msg) $("tocMsg").innerHTML = msg;
+  document.title = `${B.kitab} · ${B.book}`;
+  const last = store.get(`${KEY}-unit`, "");
+  const row = last && $(`toc-${last}`);
+  if (row && !msg) row.scrollIntoView({ block: "center" }); else window.scrollTo(0, 0);
+}
+function showUnit(key, page, msg) {
+  const u = unitByKey[key];
+  $("tocView").hidden = true; $("unitView").hidden = false; document.body.classList.add("unit");
+  const par = u.level > 1 ? parentOf(u) : null;
+  $("ubarTitle").textContent = u.title;
+  $("uParent").textContent = par ? par.title : "";
+  $("uParent").hidden = !par;
+  $("uTitle").textContent = u.title;
+  const ps = pagesOf(key), n = cardsOf(key).length;
+  $("uMeta").innerHTML = (PAGED && u.page ? `ص <span class="ltr num">${range(u.page, u.page_to || u.page)}</span>، ` : "") + (n ? `${n} ${esc(ONE)}` : "ابھی کارڈ نہیں");
+  $("pbar").innerHTML = (ps.length > 1 || page ? [`<a href="#${key}" aria-current="${!page}">سب</a>`, ...ps.map((p) =>
+    `<a href="#${key}-${p}" aria-current="${page === p}">${p}</a>`)].join("") : "");
+  $("pbar").hidden = !$("pbar").innerHTML;
+  const allView = !page && !$("pbar").hidden;   // the «سب» chip is selected: cards start folded
+  document.body.classList.toggle("allview", allView);
+  $("toggleAll").hidden = !allView;
+  let shown = 0;
+  ARTS.forEach((a) => {
+    const on = a.dataset.unit === key && (!page || a.dataset.pages.split("|").includes(String(page)));
+    a.hidden = !on; if (on) shown++;
+    setFold(a, allView);
+  });
+  syncToggleAll();
+  if (page && !shown && !msg) msg = `صفحہ ${page} کا کوئی ${esc(ONE)} ابھی نہیں بنا۔`;
+  $("uMsg").hidden = !msg; if (msg) $("uMsg").innerHTML = msg;
+  const gs = gapsOf(key).filter((g) => !page || (g.page_list || []).includes(page));
+  $("gaps").hidden = !gs.length;
+  $("gapsTitle").textContent = n ? "اس حصے کی وہ عبارت جو استاد نے نہیں سمجھائی" : "اس حصے کی ریکارڈنگ نہیں ملی";
+  $("gapsLead").textContent = n ? "یہ باتیں کارڈوں میں متن اور حاشیے سے لکھی گئی ہیں؛ ریکارڈنگ میں ان کی وضاحت نہیں۔"
+    : "کسی ساتھی کے پاس اس حصے کی ریکارڈنگ ہو تو بھیج دیں، اس کے کارڈ بھی بن جائیں گے۔";
+  $("gapList").innerHTML = gs.map((g) => `<li><span class="gp">${PAGED && g.pages ? "ص " + iso(esc(g.pages)) : ""}</span><span class="gt">${esc(g.text)}</span>${g.v7 ? `<span class="gv">${iso(esc(g.v7))}</span>` : ""}</li>`).join("");
+  const i = UNITS.indexOf(u), prev = UNITS[i - 1], next = UNITS[i + 1];
+  $("unav").innerHTML = (prev ? `<a class="prev" href="#${prev.key}"><span class="k">پچھلا حصہ</span><span class="t" lang="ar">${esc(prev.title)}</span></a>` : "") +
+    (next ? `<a class="next" href="#${next.key}"><span class="k">اگلا حصہ</span><span class="t" lang="ar">${esc(next.title)}</span></a>` : "");
+  document.title = `${u.title} · ${B.kitab}`;
+  store.set(`${KEY}-unit`, key);
+  window.scrollTo(0, 0);
+}
+function findPage(p) {
+  const withCards = UNITS.find((u) => pagesOf(u.key).includes(p));
+  if (withCards) return { unit: withCards.key, page: p };
+  const inRange = [...UNITS].reverse().find((u) => u.page && u.page <= p && p <= (u.page_to || u.page));
+  if (inRange) return { unit: inRange.key, page: p };
+  return null;
+}
+function outsideMsg(p) {
+  const k = (DATA.kitabs || []).find((x) => x.from <= p && p <= x.to);
+  if (!k) return `صفحہ ${p} اس کتاب میں نہیں۔`;
+  if (k.href) return `صفحہ ${p} <a href="${k.href}#p${p}">${esc(k.title)}</a> میں ہے۔`;
+  return `صفحہ ${p} «${esc(k.title)}» میں ہے؛ اس کے کارڈ ابھی نہیں بنے۔`;
+}
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let m;
+  if ((m = h.match(/^p(\d+)$/))) {
+    const p = +m[1], f = findPage(p);
+    if (f) { history.replaceState(null, "", `#${f.unit}-${p}`); return showUnit(f.unit, p); }
+    return showToc(outsideMsg(p));
+  }
+  if ((m = h.match(/^(u\d+)(?:-(\d+))?$/)) && unitByKey[m[1]]) return showUnit(m[1], m[2] ? +m[2] : null);
+  if (!h && UNITS.length === 1) return showUnit(UNITS[0].key, null);   // nothing to choose from
+  showToc();
+}
+window.addEventListener("hashchange", route);
+document.addEventListener("submit", (e) => {
+  const f = e.target.closest("form[data-jump]");
+  if (!f) return;
+  e.preventDefault();
+  const v = toLatin(f.querySelector("input").value || "");
+  if (!/^\d+$/.test(v)) return;
+  const p = +v, hit = findPage(p);
+  if (hit) location.hash = `${hit.unit}-${p}`;
+  else showToc(outsideMsg(p));
+});
+// folding: «سب تفصیل» opens or folds every card shown; each card's دلیل/اختلاف (details.more) stays as the reader left it
+function setFold(a, fold) {
+  a.classList.toggle("folded", fold);
+  const t = a.querySelector(".ctoggle");
+  t.setAttribute("aria-expanded", String(!fold));
+  t.textContent = fold ? "تمہید اور تفصیل" : "تفصیل بند کریں";
+}
+function syncToggleAll() {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  $("toggleAll").setAttribute("aria-pressed", String(!anyFolded));
+  $("toggleAll").textContent = anyFolded ? "سب تفصیل کھولیں" : "سب تفصیل بند کریں";
+}
+$("toggleAll").addEventListener("click", () => {
+  const anyFolded = ARTS.some((a) => !a.hidden && a.classList.contains("folded"));
+  ARTS.forEach((a) => { if (!a.hidden) setFold(a, !anyFolded); });
+  syncToggleAll();
+});
+$("cards").addEventListener("click", (e) => {
+  const pb = e.target.closest("button.badge.paper");
+  if (pb) {
+    const box = $(pb.getAttribute("aria-controls"));
+    const open = pb.getAttribute("aria-expanded") !== "true";
+    pb.setAttribute("aria-expanded", String(open));
+    if (box) box.hidden = !open;
+    return;
+  }
+  const t = e.target.closest(".ctoggle");
+  if (!t) return;
+  const a = t.closest("article.card");
+  const wasOpen = !a.classList.contains("folded");
+  setFold(a, wasOpen);
+  if (wasOpen && a.getBoundingClientRect().top < 0) a.scrollIntoView({ block: "start" });   // folding a long card: keep it in view
+  syncToggleAll();
+});
+route();
+
+// ---------- recordings: light (Opus) copies on this site
+const hasWeb = (l) => !!(LES[l] && LES[l].web && LES[l].web.length);
+const webOk = (l) => hasWeb(l) && (OPUS_OK || !/\.ogg$/i.test(LES[l].web[0].src));
+const NO_OPUS = "یہ براؤزر یہاں کی ہلکی فائلیں (Opus) نہیں چلاتا۔ آئی فون پر iOS 18.4 یا نیا ورژن چاہیے؛ اینڈرائیڈ پر Chrome میں کھولیں۔";
+let current = null, sheetMode = null;
+const blobUrls = {}, triedBlob = {};
+let curPart = null, lastOffset = 0, pendingSeek = null;
+function webPart(l, sec) {
+  let p = LES[l].web[0];
+  for (const x of LES[l].web) if (x.start <= sec + 0.5) p = x;
+  return p;
+}
+function recRow(l) {
+  const L = LES[l], btns = [];
+  if (webOk(l)) btns.push(`<button type="button" class="btn" data-ts="0:00:00" data-l="${l}">${ICON.play}شروع سے سنیں</button>`);
+  if (hasWeb(l)) {   // one button per lesson, whatever the number of parts
+    const mb = L.web.reduce((a, p) => a + (p.mb || 0), 0);
+    btns.push(`<button type="button" class="btn ghost" data-dl="${l}">${ICON.down}ڈاؤن لوڈ${L.web.length > 1 ? ` (${L.web.length} حصے)` : ""}${mb ? ` ${sizeMB(mb)}` : ""}</button>`);
+  }
+  const mins = L.minutes ? `${Math.round(L.minutes)} منٹ` : "";
+  const state = webOk(l) ? `<span class="state on">یہیں چلتی ہے</span>` : (hasWeb(l) ? "" : `<span class="state off">ابھی نہیں لگی</span>`);
+  return `<div class="rec" id="rec-${l}"><div class="rec-top"><b>${esc(L.label)}</b><span class="sub">${mins}</span>${state}</div>
+    ${btns.length ? `<div class="btns">${btns.join("")}</div>` : ""}</div>`;
+}
+function sheetAll() {
+  sheetMode = "all";
+  const anyWeb = usedLessons.some(hasWeb);
+  const hint = anyWeb && !OPUS_OK ? NO_OPUS : "کسی سبز وقت پر ٹیپ کریں تو استاد کی آواز اسی صفحے پر وہیں سے چلتی ہے۔";
+  const missing = usedLessons.filter((l) => !hasWeb(l)).length;
+  const all = filesOf(usedLessons.filter(hasWeb));
+  const mb = all.reduce((a, f) => a + (f.mb || 0), 0);
+  const dlAll = all.length > 1 ? `<div class="dlall"><div class="btns"><button type="button" class="btn" data-dl="*">${ICON.down}سب ڈاؤن لوڈ کریں</button>
+      <span class="sub">${usedLessons.filter(hasWeb).length} اسباق، ${all.length} فائلیں، کل ${sizeMB(mb)}</span></div>
+      <span class="dlstat" id="dlstat" hidden></span></div>` : "";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">ریکارڈنگز</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${hint}${missing ? ` ${missing} اسباق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔` : ""}</p>
+    ${dlAll}
+    <div>${usedLessons.map(recRow).join("")}</div>`;
+  if (dlBusy) markBusy();
+  $("backdrop").hidden = false;
+}
+function sheetOne(l, ts) {
+  sheetMode = "one";
+  const L = LES[l];
+  const why = hasWeb(l) && !OPUS_OK ? NO_OPUS : "اس سبق کی ریکارڈنگ ابھی اس صفحے پر نہیں لگی۔";
+  $("sheet").innerHTML = `
+    <div class="sheet-head"><h3 id="sheetTitle">یہ حصہ ${esc(L.label)} کی ریکارڈنگ میں <span class="ltr">${ts}</span> پر ہے</h3><button type="button" class="x" data-close aria-label="بند کریں">✕</button></div>
+    <p>${why}</p>
+    <button type="button" class="linkbtn" data-allrecs style="margin-inline-start:0">سب ریکارڈنگز</button>`;
+  $("backdrop").hidden = false;
+  $("sheet").querySelector("[data-close]").focus();
+}
+function closeSheet() { $("backdrop").hidden = true; sheetMode = null; }
+
+// downloads: every part of a lesson, or every lesson of this kitab, one after another.
+// Phones ask once to allow several downloads from this site.
+function filesOf(ls) {
+  return ls.flatMap((l) => LES[l].web.map((p, i, all) => {
+    const ext = (p.src.match(/\.\w+$/) || [".ogg"])[0];
+    return { src: p.src, mb: p.mb, name: `${l} ${B.book}${all.length > 1 ? ` - حصہ ${i + 1}` : ""}${ext}` };
+  }));
+}
+let dlBusy = false;
+function markBusy() { $("sheet").querySelectorAll("[data-dl]").forEach((b) => { b.disabled = dlBusy; }); }
+function dlStatus(html) { const s = $("dlstat"); if (s) { s.hidden = !html; s.innerHTML = html || ""; } }
+async function runDownloads(files) {
+  if (dlBusy || !files.length) return;
+  dlBusy = true; markBusy();
+  const allow = files.length > 1 ? " براؤزر «کئی فائلیں ڈاؤن لوڈ کریں؟» پوچھے تو Allow دبائیں۔" : "";
+  for (let i = 0; i < files.length; i++) {
+    dlStatus(`فائل <span class="ltr num">${i + 1} / ${files.length}</span> ڈاؤن لوڈ کے لیے بھیجی جا رہی ہے…${allow}`);
+    const a = document.createElement("a");
+    a.href = files[i].src; a.download = files[i].name; a.hidden = true;
+    document.body.appendChild(a); a.click(); a.remove();
+    await new Promise((r) => setTimeout(r, 1200));
+  }
+  dlBusy = false; markBusy();
+  dlStatus(files.length > 1
+    ? `${files.length} فائلیں بھیج دی گئیں؛ فون کے Downloads میں دیکھیں۔ اگر کم آئیں تو براؤزر کی سیٹنگ میں اس سائٹ کو <span class="ltr">Automatic downloads</span> کی اجازت دے کر دوبارہ دبائیں۔`
+    : "");
+}
+$("recBtn").addEventListener("click", sheetAll);
+$("backdrop").addEventListener("click", (e) => {
+  if (e.target === $("backdrop") || e.target.closest("[data-close]")) closeSheet();
+  else if (e.target.closest("[data-allrecs]")) sheetAll();
+  else if (e.target.closest("[data-dl]")) {
+    const k = e.target.closest("[data-dl]").dataset.dl;
+    runDownloads(filesOf(k === "*" ? usedLessons.filter(hasWeb) : [k]));
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("backdrop").hidden) closeSheet(); });
+
+function playAt(l, ts) {
+  if (!l || !LES[l]) return;
+  const sec = secs(ts);
+  if (!webOk(l)) { sheetOne(l, ts); return; }
+  const p = webPart(l, sec), src = blobUrls[p.src] || p.src, offset = sec - p.start;
+  curPart = p;
+  closeSheet();
+  current = l; lastOffset = Math.max(0, offset);
+  $("player").hidden = false;
+  if (audio.dataset.src !== src) { audio.dataset.src = src; audio.src = src; pendingSeek = lastOffset; }
+  else if (audio.readyState >= 1) {
+    if (!blobUrls[curPart.src] && !canSeekTo(lastOffset)) { pendingSeek = lastOffset; useBlob(); return; }
+    try { audio.currentTime = lastOffset; } catch (e) {}
+  } else pendingSeek = lastOffset;
+  audio.play().catch(() => {});
+  $("now").innerHTML = `${esc(LES[l].label)} · <span class="ltr">${ts}</span>`;
+}
+function canSeekTo(o) { const r = audio.seekable; return o < 1 || (r && r.length && r.end(r.length - 1) >= o - 1); }
+audio.addEventListener("loadedmetadata", () => {
+  const on = document.querySelector("#speeds button[aria-pressed='true']");
+  if (on) audio.playbackRate = +on.dataset.rate;
+  if (pendingSeek === null) return;
+  const o = pendingSeek;
+  if (curPart && !blobUrls[curPart.src] && !canSeekTo(o)) { useBlob(); return; }
+  pendingSeek = null;
+  try { audio.currentTime = o; } catch (e) {}
+  audio.play().catch(() => {});
+});
+audio.addEventListener("error", () => useBlob());
+async function useBlob() {   // the server can't jump to the time (or the stream failed): fetch the light copy whole
+  const p = curPart;
+  if (!p || blobUrls[p.src] || triedBlob[p.src]) return;
+  triedBlob[p.src] = true;
+  const label = $("now").innerHTML;
+  $("now").textContent = "آواز لوڈ ہو رہی ہے…";
+  try {
+    const r = await fetch(p.src);
+    if (!r.ok) throw new Error(r.status);
+    blobUrls[p.src] = URL.createObjectURL(await r.blob());
+    if (curPart !== p) return;
+    audio.dataset.src = blobUrls[p.src]; audio.src = blobUrls[p.src]; pendingSeek = lastOffset;
+    audio.play().catch(() => {});
+    $("now").innerHTML = label;
+  } catch (e) { $("now").textContent = "یہ آواز نہیں چل سکی؛ انٹرنیٹ دیکھ کر دوبارہ ٹیپ کریں۔"; }
+}
+$("pclose").addEventListener("click", () => { audio.pause(); $("player").hidden = true; });
+
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ts]");
+  if (!b) return;
+  playAt(b.dataset.l, b.dataset.ts);
+  const card = b.closest("article.card");
+  if (card) { card.classList.remove("flash"); void card.offsetWidth; card.classList.add("flash"); }
+});
+$("speeds").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-rate]");
+  if (!b) return;
+  audio.playbackRate = +b.dataset.rate;
+  document.querySelectorAll("#speeds button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+});
+// files people picked on earlier versions of this page: free the space on their phone
+try { if (window.indexedDB) indexedDB.deleteDatabase(`${KEY}-audio`); } catch (e) {}
+try { localStorage.removeItem(`${KEY}-remember`); } catch (e) {}
+</script>
+
+</body>
+</html>

@@ -4829,27 +4829,31 @@
    "id": "h3-norec-wala",
    "kind": "norec",
    "book": "h3",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "C",
    "title": "Hidaya 3 no-recording cards: كتاب الولاء (1484–1491; never asked).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "kitab has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)",
+   "cards": 15,
+   "qa": "full QA vs book: 0 wrong rulings, 2 attributions + 5 lines fixed"
   },
   {
    "id": "h3-norec-madhun",
    "kind": "norec",
    "book": "h3",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "C",
    "title": "Hidaya 3 no-recording cards: كتاب المأذون (1512–1523; never asked).",
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "kitab has cards",
-   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)"
+   "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026)",
+   "cards": 25,
+   "qa": "full QA vs book: 0 reversed rulings, 2 attributions + 9 lines fixed"
   },
   {
    "id": "eng-h3-vol6-reocr",
