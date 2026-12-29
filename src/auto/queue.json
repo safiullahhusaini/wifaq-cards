@@ -4596,7 +4596,10 @@
    "source": "last-year",
    "minutes": 32.8,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-30T00:52+05:00",
+    "by": "https://claude.ai/code/session_018ayvLoZaS2Vfb9iVmBbBZr"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
    "repair": "fixed 72% (26 Dec Daily)"
   },
@@ -4609,7 +4612,10 @@
    "source": "last-year",
    "minutes": 21.6,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-30T00:52+05:00",
+    "by": "https://claude.ai/code/session_018ayvLoZaS2Vfb9iVmBbBZr"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
    "repair": "fixed (27 Dec Daily)"
   },
@@ -4622,7 +4628,10 @@
    "source": "last-year",
    "minutes": 36.6,
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-30T00:52+05:00",
+    "by": "https://claude.ai/code/session_018ayvLoZaS2Vfb9iVmBbBZr"
+   },
    "note": "last year (user, 13 Dec: book order, parallel with the four books); needs eng-h3-buyu-map (vol 6 part); card only passages this year's cards don't cover",
    "repair": "fixed (27 Dec Daily)"
   },
