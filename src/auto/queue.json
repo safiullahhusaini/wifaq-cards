@@ -4871,7 +4871,10 @@
    "kind": "norec",
    "book": "h3",
    "state": "ready",
-   "claim": null,
+   "claim": {
+    "run": "2026-12-31T00:55+05:00",
+    "by": "scheduled run 31 Dec 12:50 am"
+   },
    "created": "2026-12-20",
    "tier": "B",
    "title": "Hidaya 3 no-recording cards: باب الاستحقاق (vol 5 pp. 198-202, between the 30 Jul and 3 Aug 2025 lessons).",
