@@ -4815,7 +4815,7 @@
    "id": "h3-norec-mukatab",
    "kind": "norec",
    "book": "h3",
-   "state": "ready",
+   "state": "done",
    "claim": null,
    "created": "2026-12-20",
    "tier": "C",
@@ -4823,7 +4823,10 @@
    "needs": "nothing (eng-h3-vol6-map / eng-baydawi-text done 23 Dec)",
    "done_when": "kitab has cards",
    "note": "AUTOMATION 5e (no-recording cards, user 20 Dec 2026) | 29 Dec: part 1 done (h3_norec_mukatab-1.py, 20 cards, v6 338–360, full QA 8 lines fixed). Part 2 = 360/361–400: OCR hole between «بقدر الإمكان» and «حتى إن أحد الشريكين» (PDF 363–364) needs re-OCR (eng-mishkat-reocr-style) or scan; fasl heading at 360 not 361 per printed contents, check toc.",
-   "cards_part1": 20
+   "cards_part1": 20,
+   "cards": 50,
+   "cards_part2": 30,
+   "qa": "1 Jan: part 2 (v6 361–400, 30 cards) full QA: 6 lines fixed (5 tags, 1 scope), 0 wrong rulings; OCR hole 362–363 left as GAP; scan checks: v6 p.375 «في قولهم جميعا», pp.360–363 missing matn/heading, p.370, p.383"
   },
   {
    "id": "h3-norec-wala",
